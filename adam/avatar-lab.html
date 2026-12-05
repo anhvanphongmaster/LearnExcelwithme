@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e1d">
+<title>ADAM — Avatar Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1d;--panel:#141d34;--line:#2b3a5d;--text:#f4f6ff;--muted:#9caaca;--accent:#9a88ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#29264d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{height:68px;padding:0 24px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);background:#0b1224d9}
+header a{color:#c9c1ff;text-decoration:none}header strong{letter-spacing:2px}
+main{max-width:1180px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:18px}
+.stage,.panel{background:linear-gradient(145deg,#18223d,#111a2f);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stage-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.stage-head small,.muted{color:var(--muted)}#viewport{height:620px;position:relative;background:radial-gradient(ellipse at 50% 65%,#27345a,#0b1223 70%)}canvas{display:block;width:100%;height:100%}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;pointer-events:none}
+.empty-inner{max-width:360px}.empty b{font-size:19px}.empty p{font-size:13px;color:#aab5d0}
+.controls{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+button,.file-label{border:1px solid #48547a;background:#202c49;color:white;padding:10px 13px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
+button:hover,.file-label:hover{border-color:var(--accent)}button.primary{background:#6957d9;border-color:#8879ff}
+input[type=file]{display:none}.panel{padding:18px}.panel h1{font-size:22px;margin:4px 0 8px}.panel h2{font-size:14px;margin:22px 0 8px}.panel p,.panel li{font-size:13px;color:#b2bdd6}.panel ul{padding-left:19px}.status{padding:11px 12px;border:1px solid #3b496d;border-radius:10px;background:#10182b;font-size:12px;color:#c5cce0}
+.note{margin-top:12px;padding:12px;border-left:3px solid #9a88ff;background:#171d38;color:#c5cce0;font-size:12px}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:0 12px;margin:14px auto}#viewport{height:60vh;min-height:400px}.panel{order:2}header{padding:0 14px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header><a href="./">← ADAM</a><strong>AVATAR LAB</strong><span class="muted">/ kiểm thử mô hình 3D</span></header>
+<main>
+<section class="stage">
+ <div class="stage-head"><div><strong>Không gian nhân vật</strong><br><small>Kéo để xoay · cuộn để phóng to</small></div><span class="muted" id="renderState">Đang khởi tạo…</span></div>
+ <div id="viewport"><div class="empty" id="empty"><div class="empty-inner"><b>Chưa có mô hình 3D</b><p>Đưa tệp .glb hoặc .gltf vào để kiểm tra nhân vật, chất liệu và chuyển động. Chưa có mô hình thì khung cảnh vẫn hoạt động ở chế độ chờ.</p></div></div></div>
+ <div class="controls">
+  <label class="file-label" for="modelFile">＋ Nạp mô hình GLB / GLTF</label><input id="modelFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json">
+  <button id="resetView">Đặt lại góc nhìn</button><button id="wireframe">Khung lưới: tắt</button>
+ </div>
+</section>
+<aside class="panel">
+ <div class="muted">ADAM · PHÁT TRIỂN NHÂN VẬT</div><h1>Avatar Lab</h1>
+ <p>Công cụ nền để tích hợp nhân vật 3D vào lớp học ADAM mà không phụ thuộc vào ảnh đại diện 2D.</p>
+ <div class="status" id="status">Trạng thái: đang tải bộ dựng hình 3D…</div>
+ <h2>Định dạng tiếp nhận</h2><ul><li><b>GLB / GLTF:</b> mô hình, vật liệu, texture và animation.</li><li><b>VRM:</b> cần bộ nạp VRM chuyên dụng; sẽ bổ sung ở bước kế tiếp.</li></ul>
+ <h2>Tiêu chí kiểm tra</h2><ul><li>Tỷ lệ cơ thể và khuôn mặt.</li><li>Chất liệu tóc, da, mắt và trang phục.</li><li>Rig xương và các animation cơ bản.</li><li>Hiệu năng trên điện thoại.</li></ul>
+ <div class="note">Lưu ý: trang này chỉ kiểm thử tệp mô hình ngay trên trình duyệt. Tệp được chọn không tự tải lên máy chủ hay lưu vào repository.</div>
+</aside>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const host=document.getElementById('viewport'), status=document.getElementById('status'), state=document.getElementById('renderState'), empty=document.getElementById('empty');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#0b1223');
+const camera=new THREE.PerspectiveCamera(35,host.clientWidth/host.clientHeight,.1,100);camera.position.set(0,1.45,4.8);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.15,0);controls.enableDamping=true;controls.minDistance=1.2;controls.maxDistance=9;
+scene.add(new THREE.HemisphereLight(0xdce5ff,0x30334c,2));
+const key=new THREE.DirectionalLight(0xffe8dc,3.2);key.position.set(3,5,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0x8d83ff,2.1);rim.position.set(-3,3,-3);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(2.3,64),new THREE.MeshStandardMaterial({color:0x1b2540,roughness:.9,metalness:.05}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;scene.add(floor);
+const grid=new THREE.GridHelper(5,20,0x4b4b80,0x283452);grid.position.y=-.01;scene.add(grid);
+let current=null,mixer=null,wire=false;
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+new ResizeObserver(resize).observe(host);
+document.getElementById('modelFile').addEventListener('change',e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ const url=URL.createObjectURL(file);status.textContent='Trạng thái: đang nạp '+file.name+'…';state.textContent='Đang nạp mô hình…';
+ new GLTFLoader().load(url,gltf=>{
+  if(current)scene.remove(current);current=gltf.scene;scene.add(current);
+  const box=new THREE.Box3().setFromObject(current),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+  current.position.x-=center.x;current.position.z-=center.z;current.position.y-=box.min.y;
+  const maxDim=Math.max(size.x,size.y,size.z);controls.target.set(0,size.y*.48,0);camera.position.set(0,size.y*.55,maxDim*2.8);controls.update();
+  mixer=gltf.animations.length?new THREE.AnimationMixer(current):null;if(mixer)gltf.animations.forEach(a=>mixer.clipAction(a).play());
+  empty.hidden=true;status.textContent='Đã nạp: '+file.name+' · '+gltf.animations.length+' animation';state.textContent='Mô hình đã nạp';
+  URL.revokeObjectURL(url);
+ },undefined,err=>{console.error(err);status.textContent='Không thể đọc mô hình. Kiểm tra tệp GLB/GLTF.';state.textContent='Lỗi nạp mô hình';URL.revokeObjectURL(url)});
+});
+document.getElementById('resetView').onclick=()=>{camera.position.set(0,1.45,4.8);controls.target.set(0,1.15,0);controls.update()};
+document.getElementById('wireframe').onclick=()=>{wire=!wire;document.getElementById('wireframe').textContent='Khung lưới: '+(wire?'bật':'tắt');if(current)current.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.wireframe=wire)}})};
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();if(mixer)mixer.update(dt);controls.update();renderer.render(scene,camera)}animate();
+status.textContent='Trạng thái: bộ dựng hình 3D đã sẵn sàng';state.textContent='Sẵn sàng nhận mô hình';
+</script>
+</body></html>
