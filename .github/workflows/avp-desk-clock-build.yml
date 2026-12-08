@@ -31,3 +31,5 @@ jobs:
         with:
           name: AVP-Desk-Clock-debug-apk
           path: AVPDeskClockAndroid/app/build/outputs/apk/debug/app-debug.apk
+
+# Rebuild after outdoor weather advisor update
