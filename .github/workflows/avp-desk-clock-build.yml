@@ -5,6 +5,7 @@ on:
     branches: [avp-desk-clock]
     paths:
       - 'AVPDeskClockAndroid/**'
+      - '.github/workflows/avp-desk-clock-build.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,7 +15,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: yes | sdkmanager --licenses >/dev/null 2>&1 || true
+      - name: Install required Android platform
+        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.2.1'
