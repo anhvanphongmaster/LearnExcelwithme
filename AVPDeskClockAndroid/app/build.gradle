@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.anhvanphong.deskclock'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.anhvanphong.deskclock'
+        minSdk 26
+        targetSdk 28
+        versionCode 12
+        versionName '1.2'
+    }
+}
