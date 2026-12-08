@@ -2,6 +2,48 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#050608"><title>AVP Desk Clock</title>
 <style>
 :root{--gold:#e6ad54;--gold2:#ffd58b;--muted:#9da4b1;--line:#ffffff18;--panel:#11151de8;--bg:#050608}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#f5f6f8;font-family:Arial, sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{height:100dvh;min-height:100vh;padding:2.2vh 2.5vw;display:grid;grid-template-rows:auto 1fr auto;gap:1.5vh;background:radial-gradient(ellipse at 18% 25%,#50371966,transparent 38%),radial-gradient(ellipse at 88% 80%,#14263d55,transparent 38%),#050608}.header,.footer{display:flex;align-items:center;justify-content:space-between}.brand{font-size:clamp(12px,1.2vw,17px);letter-spacing:.22em;color:var(--gold);font-weight:bold}.subbrand{font-size:clamp(10px,1vw,13px);color:#777f8c;margin-top:4px;letter-spacing:.12em}.headright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:8px 13px;color:#cbd0d8;font-size:clamp(10px,1vw,14px)}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#ffffff0b;color:#eee;font-size:18px}.main{min-height:0;display:grid;grid-template-columns:1.45fr 1fr;gap:1.5vw}.left,.right{min-height:0;display:grid;gap:1.2vh}.left{grid-template-rows:1fr auto}.clockpanel,.weatherpanel,.calendarpanel,.quick{background:linear-gradient(145deg,#151922e8,#0d1016e8);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 38px #0005}.clockpanel{position:relative;display:flex;flex-direction:column;justify-content:center;padding:2.2vh 3vw;overflow:hidden}.clockpanel:after{content:'';position:absolute;width:32vw;height:32vw;right:-10vw;top:-16vw;border-radius:50%;border:1px solid #e6ad541c;box-shadow:0 0 0 28px #e6ad5408,0 0 0 56px #e6ad5405}.eyebrow{color:var(--muted);font-size:clamp(11px,1.1vw,15px);letter-spacing:.16em;text-transform:uppercase}.time{font-size:clamp(82px,15vw,210px);line-height:.94;font-weight:300;letter-spacing:-.075em;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 35px #e6ad541c}.time .sec{font-size:.32em;color:var(--gold);letter-spacing:-.03em;vertical-align:top;margin-left:.15em}.date{font-size:clamp(16px,2vw,28px);color:#d9dce2;margin-top:2.3vh}.lunar{font-size:clamp(11px,1.1vw,15px);color:#8f97a5;margin-top:7px}.clockmeta{display:flex;gap:10px;flex-wrap:wrap;margin-top:2.5vh}.meta{font-size:clamp(10px,1vw,14px);color:#aeb5c0;border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:#ffffff06}.right{grid-template-rows:1fr 1fr}.weatherpanel,.calendarpanel{padding:1.7vh 1.7vw;min-height:0}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3vh}.paneltitle{font-size:clamp(12px,1.2vw,16px);letter-spacing:.12em;color:#c9ced7;text-transform:uppercase}.weatherbody{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.3vw}.weathericon{font-size:clamp(42px,5.3vw,76px);filter:drop-shadow(0 5px 15px #e6ad5430)}.temp{font-size:clamp(42px,6vw,82px);font-weight:300;color:var(--gold2);line-height:1}.condition{font-size:clamp(12px,1.3vw,18px);color:#d5d9e0;margin-top:5px}.place{font-size:clamp(10px,1vw,13px);color:#8992a0;margin-top:5px}.weatherstats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:1.5vh}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:8px 9px}.stat b{display:block;font-size:clamp(12px,1.3vw,17px);font-weight:500}.stat span{font-size:clamp(9px,.9vw,12px);color:#8992a0}.weatherfoot{display:flex;justify-content:space-between;align-items:center;margin-top:1.2vh;font-size:clamp(9px,.9vw,12px);color:#7f8997}.textbtn{border:0;background:transparent;color:var(--gold);padding:5px}.calendargrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.dayname{font-size:clamp(9px,.9vw,12px);color:#8b94a2;padding:4px 0}.day{font-size:clamp(10px,1vw,14px);padding:5px 0;border-radius:8px;color:#dce0e6}.day.dim{color:#505866}.day.today{background:var(--gold);color:#15110a;font-weight:bold}.footer{border-top:1px solid var(--line);padding-top:1vh;gap:10px}.footleft{font-size:clamp(9px,.9vw,12px);color:#717b89;letter-spacing:.12em}.actions{display:flex;gap:8px}.action{background:#ffffff09;border:1px solid var(--line);color:#d9dee7;border-radius:12px;padding:9px 13px;font-size:clamp(10px,1vw,14px)}.action:active,.iconbtn:active{background:#e6ad5425}.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{width:min(520px,94vw);max-height:88vh;overflow:auto;background:#141923;border:1px solid #ffffff25;border-radius:20px;padding:20px;box-shadow:0 20px 70px #000b}.modal h2{font-size:20px;margin:0 0 15px}.modal label{display:block;color:#aab2bf;font-size:13px;margin:12px 0 6px}.modal input,.modal textarea,.modal select{width:100%;background:#080b10;color:#f4f5f7;border:1px solid #ffffff25;border-radius:10px;padding:11px}.modal textarea{min-height:100px;resize:vertical}.modalrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.primary{background:var(--gold);color:#16110a;border:0;border-radius:10px;padding:10px 15px;font-weight:bold}.secondary{background:#ffffff10;color:#eee;border:1px solid var(--line);border-radius:10px;padding:10px 15px}.modalstatus{font-size:13px;color:var(--gold);margin-top:10px}.timerbig{font-size:52px;text-align:center;font-variant-numeric:tabular-nums;margin:20px 0}.ambient .app{filter:brightness(.35)}@media(max-width:650px){.app{padding:10px;gap:8px}.main{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:8px}.left{grid-template-rows:1fr}.right{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.clockpanel{padding:12px}.time{font-size:clamp(70px,18vw,130px)}.date{font-size:15px;margin-top:10px}.lunar{display:none}.clockmeta{margin-top:10px}.weatherpanel,.calendarpanel{padding:10px}.weatherstats{gap:4px}.stat{padding:5px}.footer{padding-top:6px}.action{padding:7px 9px}.brand{font-size:10px}} 
+
+/* Landscape phone layout: compact, non-overlapping panels */
+@media (orientation:landscape) and (max-height:520px){
+ html,body{height:100%;overflow:hidden}
+ .app{height:100vh;min-height:0;padding:5px 8px;grid-template-rows:24px minmax(0,1fr) 24px;gap:5px}
+ .header,.footer{min-height:0}
+ .brand{font-size:10px;letter-spacing:.12em}
+ .headright{gap:5px}.pill{font-size:9px;padding:4px 8px}.iconbtn{width:25px;height:25px;font-size:13px}
+ .main{min-height:0;grid-template-columns:1.08fr 1fr;grid-template-rows:minmax(0,1fr);gap:7px}
+ .left{min-height:0;grid-template-rows:minmax(0,1fr) auto;gap:5px}
+ .right{min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:5px}
+ .clockpanel{min-height:0;padding:7px 12px;border-radius:12px}
+ .eyebrow{font-size:9px;letter-spacing:.1em}
+ .time{font-size:clamp(48px,14vh,88px);line-height:.92;letter-spacing:-.07em}
+ .time .sec{font-size:.27em}
+ .date{font-size:clamp(11px,2.8vh,15px);margin-top:5px}
+ .lunar{display:none}
+ .clockmeta{gap:4px;margin-top:7px}
+ .meta{font-size:8px;padding:3px 6px}
+ .quick{border-radius:10px}
+ .quick .panelhead{padding:5px 8px 0!important;margin:0}
+ .paneltitle{font-size:9px;letter-spacing:.08em}
+ .quick .actions{padding:4px 6px 6px!important;gap:4px}
+ .action{font-size:9px;padding:5px 7px;border-radius:8px}
+ .weatherpanel,.calendarpanel{min-height:0;padding:7px 9px;border-radius:11px;overflow:hidden}
+ .panelhead{margin-bottom:5px}
+ .weatherbody{gap:8px}
+ .weathericon{font-size:clamp(25px,7vh,42px)}
+ .temp{font-size:clamp(30px,8vh,48px)}
+ .condition{font-size:10px;margin-top:2px}
+ .place{font-size:8px;margin-top:2px}
+ .weatherstats{gap:4px;margin-top:6px}
+ .stat{padding:4px 5px;border-radius:7px}
+ .stat b{font-size:10px}.stat span{font-size:8px}
+ .weatherfoot{font-size:8px;margin-top:5px}
+ .calendargrid{gap:1px}
+ .dayname{font-size:8px;padding:2px 0}
+ .day{font-size:9px;padding:3px 0;border-radius:5px}
+ .calendarpanel .weatherfoot{margin-top:4px!important}
+ .footer{padding-top:3px}
+ .footleft{display:none}
+}
 </style></head><body><div class="app" id="app">
 <header class="header"><div><div class="brand">ĐỒNG HỒ</div></div><div class="headright"><span class="pill" id="battery">🔋 --%</span><span class="pill" id="network">● ONLINE</span><button class="iconbtn" onclick="openModal('settings')">⚙</button></div></header>
 <main class="main"><section class="left"><div class="clockpanel"><div class="eyebrow" id="greeting">A MOMENT FOR YOURSELF</div><div class="time" id="time">00:00<span class="sec" id="seconds">00</span></div><div class="date" id="date">Thứ ...</div><div class="lunar" id="lunar">Chúc bạn một ngày tốt lành</div><div class="clockmeta"><span class="meta" id="week">TUẦN --</span><span class="meta" id="yearDay">NGÀY -- / 365</span><span class="meta" id="zone">GMT+7</span></div></div>
