@@ -6,6 +6,11 @@ on:
     paths:
       - 'AVPDeskClockAndroid/**'
       - '.github/workflows/avp-desk-clock-build.yml'
+  pull_request:
+    branches: [avp-desk-clock]
+    paths:
+      - 'AVPDeskClockAndroid/**'
+      - '.github/workflows/avp-desk-clock-build.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
