@@ -12,9 +12,14 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
+import java.util.TimeZone;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
+    public class AndroidClockBridge {
+        @JavascriptInterface public String getTimeZoneId() { return TimeZone.getDefault().getID(); }
+    }
     private WebView web;
     private static final int REQ_LOCATION = 42;
     private void enterImmersiveMode() {
@@ -39,6 +44,7 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient());
+        web.addJavascriptInterface(new AndroidClockBridge(), "AndroidClock");
         web.setWebChromeClient(new WebChromeClient() {
             @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
                 boolean granted = Build.VERSION.SDK_INT < 23 ||
