@@ -726,7 +726,7 @@
       loadAdminMaintenance();
     try{
       const requestedView=new URLSearchParams(location.search).get("view");
-      const validViews=["overview","users","race","practice","content","youtube","downloads","engagement","analytics","community","reviews","grader","professional","tools","retention","projects"];
+      const validViews=["overview","users","race","practice","content","youtube","downloads","engagement","analytics","community","survey","reviews","grader","professional","tools","retention","projects"];
       if(requestedView&&validViews.includes(requestedView)){
         setTimeout(()=>setAdminView(requestedView,{scroll:true}),80);
       }
