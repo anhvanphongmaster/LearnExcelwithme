@@ -22,13 +22,24 @@
     if (!id) { id = uuid(); safeSet(VISITOR_KEY, id); }
     return id;
   }
+  function unlockPage() {
+    document.body.classList.remove('avp-survey-open');
+    document.documentElement.classList.remove('avp-survey-open');
+  }
+  function closeSurvey() {
+    const root = $('avpResearchSurvey');
+    if (root) root.hidden = true;
+    unlockPage();
+    try { sessionStorage.setItem('avp_research_survey_dismissed_v1', '1'); } catch (_) {}
+  }
   function showDone() {
     const root = $('avpResearchSurvey');
     const form = $('avpResearchSurveyForm');
     const success = $('avpResearchSurveySuccess');
-    if (root) root.hidden = false;
     if (form) form.hidden = true;
     if (success) success.hidden = false;
+    const close = $('avpResearchSurveyClose');
+    if (close) close.setAttribute('aria-label', 'Đóng thông báo hoàn tất');
   }
   function status(message, isError) {
     const el = $('avpResearchSurveyStatus');
@@ -49,7 +60,28 @@
     const form = $('avpResearchSurveyForm');
     if (!root || !form) return;
     if (safeGet(DONE_KEY) === '1') { root.hidden = true; return; }
+    try { if (sessionStorage.getItem('avp_research_survey_dismissed_v1') === '1') return; } catch (_) {}
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-labelledby', 'avpResearchSurveyTitle');
+    const head = root.querySelector('.avp-research-head');
+    if (head && !$('avpResearchSurveyClose')) {
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.id = 'avpResearchSurveyClose';
+      close.className = 'avp-research-close';
+      close.setAttribute('aria-label', 'Đóng khảo sát');
+      close.textContent = '×';
+      head.appendChild(close);
+      close.addEventListener('click', closeSurvey);
+    }
     root.hidden = false;
+    document.body.classList.add('avp-survey-open');
+    document.documentElement.classList.add('avp-survey-open');
+    root.addEventListener('click', event => { if (event.target === root) closeSurvey(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !root.hidden) closeSurvey();
+    });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
