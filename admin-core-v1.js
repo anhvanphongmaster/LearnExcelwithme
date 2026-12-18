@@ -805,7 +805,11 @@
     });
     let saved="overview";
     try{saved=localStorage.getItem(ADMIN_VIEW_KEY)||"overview"}catch(e){}
-    setAdminView(saved);
+    try{
+      const requested=new URLSearchParams(window.location.search).get("view");
+      if(requested==="survey") saved="survey";
+    }catch(e){}
+    setAdminView(saved,{scroll:saved==="survey"});
   }
 
 
