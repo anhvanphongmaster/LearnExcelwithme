@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="admin-project-control.css?v=20261104-v1">
 <link rel="stylesheet" href="admin-content-avp-folders.css?v=20261107-v3">
 <link rel="stylesheet" href="admin-content-avp-analysis.css?v=20261107-v3">
+<link rel="stylesheet" href="admin-research-survey.css?v=1">
 </head>
 <body>
 <script src="avp-ui-system.js?v=20261002-ui1" data-avp-ui-system></script>
@@ -115,6 +116,7 @@ where is_admin = true;</pre>
     <button type="button" data-admin-view="projects" role="tab"><b>Project Control</b><small>Checkpoint & hồ sơ dự án</small></button>
     <button type="button" class="active" data-admin-view="overview" role="tab"><b>Tổng quan</b><small>Trạng thái & vận hành</small></button>
     <button type="button" data-admin-view="analytics" role="tab"><b>Phân tích</b><small>Xu hướng & nội dung</small></button>
+    <button type="button" data-admin-view="survey" role="tab"><b>Khảo sát AVP</b><small>Nhu cầu & vấn đề người dùng</small></button>
     <button type="button" data-admin-view="retention" role="tab"><b>Giữ chân học viên</b><small>Quay lại sau đăng ký</small></button>
     <button type="button" data-admin-view="engagement" role="tab"><b>Tương tác</b><small>Tải file, video, sách</small></button>
     <button type="button" data-admin-view="reviews" role="tab"><b>Đánh giá</b><small>Phản hồi website</small></button>
@@ -272,6 +274,38 @@ where is_admin = true;</pre>
             <h2>Đang tải khu quản trị cộng đồng...</h2>
             <p>Nếu dòng này không đổi sau vài giây, kiểm tra file admin-community-center.js trên GitHub.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+<div class="admin-section-heading admin-view-section" data-admin-section="survey">
+      <span>AVP PRODUCT RESEARCH</span><h2>Nhu cầu và vấn đề người dùng</h2>
+    </div>
+    <section class="admin-panel admin-view-section" data-admin-section="survey" id="avpSurveyAdminPanel">
+      <div class="admin-panel-head">
+        <div><span>RESEARCH DASHBOARD</span><h2>Kết quả khảo sát AVP</h2><p>Phản hồi ẩn danh từ khảo sát trên trang chủ. Dùng dữ liệu này để xác định vấn đề đáng giải quyết, không xem lượt chọn là cam kết mua hàng.</p></div>
+        <div class="avp-survey-admin-toolbar"><button type="button" id="avpSurveyAdminReload">↻ Làm mới</button><button type="button" class="primary" id="avpSurveyAdminExport">Xuất CSV</button></div>
+      </div>
+      <div id="avpSurveyAdminNotice" class="avp-survey-admin-alert" hidden></div>
+      <div class="avp-survey-admin">
+        <div class="avp-survey-admin-kpis">
+          <article><small>Tổng phản hồi đã tải</small><strong id="avpSurveyAdminTotal">—</strong></article>
+          <article><small>Có xu hướng trả phí</small><strong id="avpSurveyAdminPay">—</strong></article>
+          <article><small>Vấn đề được chọn nhiều nhất</small><strong id="avpSurveyAdminTop">—</strong></article>
+          <article><small>Đang hiển thị</small><strong id="avpSurveyAdminShown">—</strong></article>
+        </div>
+        <div class="avp-survey-admin-toolbar">
+          <select id="avpSurveyAdminRole" aria-label="Lọc theo nghề nghiệp">
+            <option value="">Tất cả nghề nghiệp</option><option value="office">Văn phòng</option><option value="factory">Sản xuất / nhà máy</option><option value="quality">QC / QA / kỹ thuật</option><option value="business">Kinh doanh / chủ shop</option><option value="student">Sinh viên / học viên</option><option value="other">Khác</option>
+          </select>
+          <input id="avpSurveyAdminSearch" type="search" placeholder="Tìm trong mô tả vấn đề…" aria-label="Tìm phản hồi">
+          <span id="avpSurveyAdminCountNote" class="avp-survey-admin-note">Chưa tải dữ liệu.</span>
+        </div>
+        <div class="avp-survey-admin-table-wrap">
+          <table class="avp-survey-admin-table">
+            <thead><tr><th>Thời gian</th><th>Nghề nghiệp</th><th>Vấn đề</th><th>Tần suất</th><th>Cách xử lý</th><th>Ảnh hưởng</th><th>Trả phí</th><th>Mô tả tình huống</th></tr></thead>
+            <tbody id="avpSurveyAdminBody"><tr><td colspan="8" class="avp-survey-admin-empty">Mở tab Khảo sát AVP để tải dữ liệu.</td></tr></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -961,6 +995,7 @@ where is_admin = true;</pre>
 <script defer src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js?v=20261001-authclean1"></script>
 <script defer src="admin.js?v=20261104-projectcontrol2"></script>
+<script defer src="admin-research-survey.js?v=1"></script>
 <script defer src="avp-core.js"></script>
 <script defer src="personal-dashboard.js"></script>
 <script defer src="cloud-sync-v11.js"></script>
