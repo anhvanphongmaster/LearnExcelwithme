@@ -19,3 +19,17 @@
 .avp-survey-admin-empty{padding:22px;text-align:center;color:#7b8a80}
 .avp-survey-admin-alert{padding:12px 14px;border:1px solid #f0d4a8;border-radius:12px;background:#fff9ed;color:#8a5a13;font-size:13px;line-height:1.5}
 @media(max-width:720px){.avp-survey-admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.avp-survey-admin-kpis strong{font-size:22px}}
+
+/* AVP survey notifications */
+.avp-survey-tab-title{display:flex;align-items:center;gap:8px}
+.avp-survey-tab-title i{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#c93636;color:#fff;font-size:10px;font-style:normal;font-weight:900}
+.avp-survey-tab-title i[hidden]{display:none}
+.avp-survey-notification-permission{align-self:center;min-height:36px;padding:0 12px;border:1px solid #cfe0d3;border-radius:10px;background:#f5faf6;color:#28633f;font-size:12px;font-weight:800;cursor:pointer}
+.avp-survey-notification-permission:disabled{opacity:.7;cursor:default}
+.avp-survey-notification-toast{position:fixed;z-index:99999;right:20px;bottom:20px;display:flex;flex-direction:column;gap:7px;width:min(350px,calc(100vw - 32px));padding:16px;border:1px solid #cfe3d4;border-radius:16px;background:#fff;color:#244331;box-shadow:0 16px 48px rgba(16,45,28,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.avp-survey-notification-toast.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.avp-survey-notification-toast strong{font-size:14px}
+.avp-survey-notification-toast span{font-size:13px;line-height:1.5;color:#617168}
+.avp-survey-notification-toast button{align-self:flex-start;border:0;border-radius:8px;background:#217346;color:white;padding:8px 12px;font-weight:800;cursor:pointer}
+.avp-survey-notification-toast button.close{position:absolute;right:8px;top:7px;padding:2px 7px;background:transparent;color:#6b7b70;font-size:20px}
+@media(max-width:700px){.avp-survey-notification-toast{right:12px;bottom:12px}.avp-survey-notification-permission{font-size:11px}}
