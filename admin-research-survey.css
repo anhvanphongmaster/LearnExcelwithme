@@ -1,0 +1,21 @@
+.avp-survey-admin{display:grid;gap:18px}
+.avp-survey-admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.avp-survey-admin-kpis article{padding:16px;border:1px solid #e1e9e3;border-radius:14px;background:#fbfdfb}
+.avp-survey-admin-kpis small{display:block;color:#718177;font-size:12px}
+.avp-survey-admin-kpis strong{display:block;margin-top:7px;color:#173f2a;font-size:25px;line-height:1.15}
+.avp-survey-admin-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.avp-survey-admin-toolbar select,.avp-survey-admin-toolbar input{min-height:40px;padding:8px 11px;border:1px solid #dce5de;border-radius:10px;background:#fff;color:#20352a}
+.avp-survey-admin-toolbar input{flex:1;min-width:190px}
+.avp-survey-admin-toolbar button{min-height:40px;padding:0 14px;border:1px solid #dce5de;border-radius:10px;background:#fff;color:#244c34;font-weight:700;cursor:pointer}
+.avp-survey-admin-toolbar button.primary{border-color:#217346;background:#217346;color:#fff}
+.avp-survey-admin-note{color:#7b8a80;font-size:12px;line-height:1.5}
+.avp-survey-admin-table-wrap{overflow:auto;border:1px solid #e3eae5;border-radius:14px}
+.avp-survey-admin-table{width:100%;min-width:1050px;border-collapse:collapse;font-size:13px}
+.avp-survey-admin-table th,.avp-survey-admin-table td{padding:11px 12px;border-bottom:1px solid #edf1ee;text-align:left;vertical-align:top}
+.avp-survey-admin-table th{background:#f5f8f5;color:#53675a;font-size:11px;white-space:nowrap}
+.avp-survey-admin-table td{color:#34483b;line-height:1.5}
+.avp-survey-admin-table tr:last-child td{border-bottom:0}
+.avp-survey-admin-table .detail{min-width:250px;max-width:360px;white-space:pre-wrap;overflow-wrap:anywhere}
+.avp-survey-admin-empty{padding:22px;text-align:center;color:#7b8a80}
+.avp-survey-admin-alert{padding:12px 14px;border:1px solid #f0d4a8;border-radius:12px;background:#fff9ed;color:#8a5a13;font-size:13px;line-height:1.5}
+@media(max-width:720px){.avp-survey-admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.avp-survey-admin-kpis strong{font-size:22px}}
