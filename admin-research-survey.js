@@ -100,6 +100,7 @@
     const url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='AVP-Research-Survey.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   }
+  window.addEventListener('avp:admin-survey-open',()=>load());
   document.addEventListener('click',event=>{
     if(event.target.closest('#avpSurveyAdminReload')) load(true);
     if(event.target.closest('#avpSurveyAdminExport')) exportCsv();
