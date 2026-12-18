@@ -778,6 +778,7 @@
     if(view==="retention") loadUserRetention();
     if(view==="race") loadAdminRace();
     if(view==="engagement") loadEngagementOnly();
+    if(view==="survey") window.dispatchEvent(new CustomEvent("avp:admin-survey-open"));
     if(view==="downloads" && !adminDownloadLoaded) loadAdminDownloads();
     if(view==="tools") window.dispatchEvent(new CustomEvent("avp:admin-tools-open"));
     if(view==="practice") window.dispatchEvent(new CustomEvent("avp:admin-tiktok-open"));
