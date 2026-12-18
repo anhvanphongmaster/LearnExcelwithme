@@ -898,6 +898,7 @@
       showDenied("Không xác thực được quyền Admin: "+(e?.message||e));
       return;
     }
+    window.dispatchEvent(new CustomEvent("avp:admin-ready"));
     bindMailTabs();
     bindAdminViews();
     bindUserManagement();
