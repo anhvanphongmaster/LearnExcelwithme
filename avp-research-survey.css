@@ -4,11 +4,11 @@
 html.avp-survey-open,body.avp-survey-open{overflow:hidden!important}
 .avp-research-shell{position:relative;width:min(760px,100%);max-height:min(88vh,900px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #d9e9df;border-radius:24px;background:linear-gradient(145deg,#fbfefc 0%,#f1f8f3 100%);box-shadow:0 28px 100px rgba(0,0,0,.34);animation:avpSurveyPop .22s ease-out}
 @keyframes avpSurveyPop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.avp-research-head{position:relative;padding-right:58px}
+
 .avp-research-close{position:absolute;top:18px;right:18px;width:36px;height:36px;border:1px solid #dce8df;border-radius:50%;background:#fff;color:#476452;font-size:25px;line-height:1;cursor:pointer}
 .avp-research-close:hover{background:#eaf5ed;color:#173f2a}
 
-.avp-research-head{padding:28px 30px 20px;border-bottom:1px solid #e1eee5}
+.avp-research-head{position:relative;padding:28px 58px 20px 30px;border-bottom:1px solid #e1eee5}
 .avp-research-kicker{display:inline-flex;align-items:center;gap:8px;color:#28734a;font-size:11px;font-weight:900;letter-spacing:1.4px}
 .avp-research-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#36a269;box-shadow:0 0 0 4px rgba(54,162,105,.12)}
 .avp-research-head h2{margin:12px 0 8px;color:#153d28;font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.6px}
