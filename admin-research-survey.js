@@ -215,22 +215,20 @@
       return;
     }
     try {
-      const { data, error } = await notificationClient.from('avp_research_survey_responses')
-        .select('id,created_at,problem_detail').order('id', { ascending: true }).limit(1000);
-      if (error) throw error;
-      const existing = Array.isArray(data) ? data : [];
-      const latestId = existing.length ? existing[existing.length - 1].id : 0;
+      const { data: latestRow, error: latestError } = await notificationClient.from('avp_research_survey_responses')
+        .select('id').order('id', { ascending: false }).limit(1).maybeSingle();
+      if (latestError) throw latestError;
+      const latestId = latestRow?.id ?? 0;
       const lastSeenId = getLastSeenSurveyId();
       lastSurveyId = latestId;
       if (!lastSeenId) {
         try { localStorage.setItem(SURVEY_LAST_SEEN_KEY, String(latestId)); } catch (_) {}
-      } else {
-        const unseen = existing.filter(row => Number(row.id) > lastSeenId);
-        if (unseen.length) {
-          unseen.forEach(row => seenSurveyIds.add(String(row.id)));
-          setUnread(unseen.length);
-          showSurveyNotice(unseen);
-        }
+      } else if (Number(latestId) > lastSeenId) {
+        const { data: unseenRows, error: unseenError } = await notificationClient.from('avp_research_survey_responses')
+          .select('id,created_at,problem_detail').gt('id', lastSeenId).order('id', { ascending: true }).limit(100);
+        if (unseenError) throw unseenError;
+        const unseen = Array.isArray(unseenRows) ? unseenRows : [];
+        if (unseen.length) showSurveyNotice(unseen);
       }
     } catch (error) {
       console.warn('[AVP Survey Notifications] Cannot establish initial cursor:', error);
