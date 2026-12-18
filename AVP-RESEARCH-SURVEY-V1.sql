@@ -17,10 +17,12 @@ revoke all on table public.avp_research_survey_responses from anon, authenticate
 grant insert on table public.avp_research_survey_responses to anon, authenticated;
 grant select on table public.avp_research_survey_responses to authenticated;
 
+drop policy if exists "Public can submit AVP research survey" on public.avp_research_survey_responses;
 create policy "Public can submit AVP research survey"
   on public.avp_research_survey_responses for insert to anon, authenticated
   with check (true);
 
+drop policy if exists "Admins can read AVP research survey" on public.avp_research_survey_responses;
 create policy "Admins can read AVP research survey"
   on public.avp_research_survey_responses for select to authenticated
   using (exists (
