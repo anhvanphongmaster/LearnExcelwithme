@@ -34,3 +34,9 @@
 .avp-survey-notification-card span{font-size:14px;line-height:1.6;color:#617168}
 .avp-survey-notification-card button{align-self:flex-start;border:0;border-radius:9px;background:#217346;color:white;padding:10px 14px;font-weight:800;cursor:pointer}
 .avp-survey-notification-card button.close{position:absolute;right:10px;top:8px;padding:2px 7px;background:transparent;color:#6b7b70;font-size:22px}
+
+.avp-survey-realtime-status{align-self:center;color:#718177;font-size:11px;font-weight:700}
+.avp-survey-realtime-status[data-state="ok"]{color:#217346}
+.avp-survey-realtime-status[data-state="warn"]{color:#a56a14}
+.avp-survey-realtime-status[data-state="error"]{color:#b42318}
+@media(max-width:700px){.avp-survey-realtime-status{width:100%;margin-top:3px}}
