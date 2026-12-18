@@ -38,7 +38,7 @@
           button.addEventListener('click',()=>{select.value=option.value;choices.querySelectorAll('.avp-wizard-choice').forEach(x=>x.classList.remove('is-selected'));button.classList.add('is-selected');status('',false)});
           choices.appendChild(button)
         });
-        select.removeAttribute('required');select.tabIndex=-1;select.setAttribute('aria-hidden','true');select.classList.add('avp-wizard-native');step.appendChild(choices);
+        select.removeAttribute('required');select.tabIndex=-1;select.setAttribute('aria-hidden','true');select.classList.add('avp-wizard-native');step.appendChild(choices);step.appendChild(select);
       }else{
         const area=field.querySelector('textarea');if(area){area.placeholder='Hãy mô tả tình huống thực tế… Điều gì xảy ra, bạn mất bao lâu và điều gì khiến bạn thấy phiền nhất?';step.appendChild(area);const hint=field.querySelector('small');if(hint)step.appendChild(hint)}
       }
