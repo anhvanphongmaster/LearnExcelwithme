@@ -8,9 +8,14 @@
   let loading = false;
   let notificationClient = null;
   let notificationTimer = null;
+  let notificationChannel = null;
   let lastSurveyId = null;
   let unreadNotifications = 0;
   let notificationStarted = false;
+  let realtimeConnected = false;
+  let notificationPolling = false;
+  const seenSurveyIds = new Set();
+  const SURVEY_LAST_SEEN_KEY = 'avp_admin_survey_last_seen_id_v1';
   const labels = {
     occupation:{office:'Văn phòng / hành chính',factory:'Sản xuất / nhà máy',quality:'QC / QA / kỹ thuật',business:'Kinh doanh / chủ shop',student:'Sinh viên / học viên',other:'Khác'},
     problem_category:{excel_data:'Nhập liệu / xử lý Excel',reporting:'Báo cáo / tổng hợp',task_tracking:'Theo dõi công việc / tiến độ',sales_inventory:'Đơn hàng / tồn kho / khách hàng',quality_process:'Lỗi / chất lượng / quy trình',personal_admin:'Thủ tục / giấy tờ cá nhân',other:'Khác'},
@@ -113,9 +118,29 @@
       badge.hidden = unreadNotifications === 0;
     }
   }
+  function currentSurveySectionOpen() {
+    const section = document.querySelector('[data-admin-section="survey"]');
+    return !!section && !section.hidden && getComputedStyle(section).display !== 'none';
+  }
+  function getLastSeenSurveyId() {
+    try { return Number(localStorage.getItem(SURVEY_LAST_SEEN_KEY) || 0) || 0; }
+    catch (_) { return 0; }
+  }
+  function markSurveyRead() {
+    if (lastSurveyId === null) return;
+    try { localStorage.setItem(SURVEY_LAST_SEEN_KEY, String(lastSurveyId)); } catch (_) {}
+    setUnread(0);
+  }
   function showSurveyNotice(newRows) {
-    const count = newRows.length;
-    const first = newRows[0] || {};
+    const unique = newRows.filter(row => {
+      const id = String(row?.id ?? '');
+      if (!id || seenSurveyIds.has(id)) return false;
+      seenSurveyIds.add(id);
+      return true;
+    });
+    if (!unique.length) return;
+    const count = unique.length;
+    const first = unique[0] || {};
     const message = count === 1
       ? 'Có một phản hồi khảo sát AVP mới.'
       : 'Có ' + count + ' phản hồi khảo sát AVP mới.';
@@ -137,20 +162,23 @@
     }, { once: true });
     toast.querySelector('.close')?.addEventListener('click', () => toast.classList.remove('is-visible'), { once: true });
     if ('Notification' in window && Notification.permission === 'granted') {
-      const browserNotice = new Notification('AVP · Có khảo sát mới', {
-        body: count === 1 ? (first.problem_detail || message).slice(0, 140) : message,
-        tag: 'avp-survey-' + String(first.id || Date.now()),
-        icon: 'favicon.ico'
-      });
-      browserNotice.onclick = () => {
-        window.focus();
-        document.querySelector('[data-admin-view="survey"]')?.click();
-        browserNotice.close();
-      };
+      try {
+        const browserNotice = new Notification('AVP · Có khảo sát mới', {
+          body: count === 1 ? (first.problem_detail || message).slice(0, 140) : message,
+          tag: 'avp-survey-' + String(first.id || Date.now()),
+          icon: 'favicon.ico'
+        });
+        browserNotice.onclick = () => {
+          window.focus();
+          document.querySelector('[data-admin-view="survey"]')?.click();
+          browserNotice.close();
+        };
+      } catch (error) { console.warn('[AVP Survey Notification API]', error); }
     }
   }
   async function pollNewSurveys() {
-    if (!notificationClient || document.visibilityState === 'hidden') return;
+    if (!notificationClient || document.visibilityState === 'hidden' || notificationPolling) return;
+    notificationPolling = true;
     try {
       let query = notificationClient.from('avp_research_survey_responses')
         .select('id,created_at,problem_detail')
@@ -161,22 +189,49 @@
       const fresh = Array.isArray(data) ? data : [];
       if (fresh.length) {
         lastSurveyId = fresh[fresh.length - 1].id;
-        showSurveyNotice(fresh);
+        if (currentSurveySectionOpen()) {
+          markSurveyRead();
+        } else {
+          showSurveyNotice(fresh);
+        }
       }
     } catch (error) {
-      console.warn('[AVP Survey Notifications]', error);
+      console.warn('[AVP Survey Notifications] Poll fallback failed:', error);
+    } finally {
+      notificationPolling = false;
     }
+  }
+  function startSurveyFallbackPolling() {
+    if (notificationTimer) return;
+    notificationTimer = window.setInterval(pollNewSurveys, 60000);
+    pollNewSurveys();
   }
   async function startNotifications() {
     if (notificationStarted) return;
     notificationStarted = true;
     notificationClient = await waitForClient();
-    if (!notificationClient?.from) return;
+    if (!notificationClient?.from) {
+      notificationStarted = false;
+      return;
+    }
     try {
       const { data, error } = await notificationClient.from('avp_research_survey_responses')
-        .select('id').order('id', { ascending: false }).limit(1).maybeSingle();
+        .select('id,created_at,problem_detail').order('id', { ascending: true }).limit(1000);
       if (error) throw error;
-      lastSurveyId = data?.id ?? 0;
+      const existing = Array.isArray(data) ? data : [];
+      const latestId = existing.length ? existing[existing.length - 1].id : 0;
+      const lastSeenId = getLastSeenSurveyId();
+      lastSurveyId = latestId;
+      if (!lastSeenId) {
+        try { localStorage.setItem(SURVEY_LAST_SEEN_KEY, String(latestId)); } catch (_) {}
+      } else {
+        const unseen = existing.filter(row => Number(row.id) > lastSeenId);
+        if (unseen.length) {
+          unseen.forEach(row => seenSurveyIds.add(String(row.id)));
+          setUnread(unseen.length);
+          showSurveyNotice(unseen);
+        }
+      }
     } catch (error) {
       console.warn('[AVP Survey Notifications] Cannot establish initial cursor:', error);
       notificationStarted = false;
@@ -188,7 +243,7 @@
       if (!('Notification' in window)) {
         permissionButton.textContent = 'Thông báo trong Admin';
         permissionButton.disabled = true;
-        permissionButton.title = 'Trình duyệt này không hỗ trợ thông báo nền.';
+        permissionButton.title = 'Trình duyệt này không hỗ trợ thông báo trình duyệt.';
       } else if (Notification.permission === 'granted') {
         permissionButton.textContent = '✓ Đã bật thông báo';
         permissionButton.disabled = true;
@@ -204,20 +259,61 @@
       try { await Notification.requestPermission(); } catch (_) {}
       updatePermissionButton();
     });
-    notificationTimer = window.setInterval(pollNewSurveys, 30000);
+
+    // Same pattern as Admin Chat: Realtime first, polling only as a fallback.
+    try {
+      if (notificationChannel) await notificationClient.removeChannel(notificationChannel);
+      notificationChannel = notificationClient.channel('avp-survey-admin-live')
+        .on('postgres_changes', {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'avp_research_survey_responses'
+        }, payload => {
+          const row = payload?.new || {};
+          if (row.id === undefined || row.id === null) return;
+          if (lastSurveyId === null || Number(row.id) > Number(lastSurveyId)) lastSurveyId = row.id;
+          if (currentSurveySectionOpen()) {
+            markSurveyRead();
+            load(true);
+          } else {
+            showSurveyNotice([row]);
+          }
+        })
+        .subscribe(status => {
+          if (status === 'SUBSCRIBED') {
+            realtimeConnected = true;
+            clearInterval(notificationTimer);
+            notificationTimer = null;
+            // Catch inserts that occurred between the initial snapshot and subscription.
+            pollNewSurveys();
+            return;
+          }
+          if (['CHANNEL_ERROR', 'TIMED_OUT', 'CLOSED'].includes(status)) {
+            realtimeConnected = false;
+            startSurveyFallbackPolling();
+          }
+        });
+      window.setTimeout(() => {
+        if (!realtimeConnected) startSurveyFallbackPolling();
+      }, 8000);
+    } catch (error) {
+      console.warn('[AVP Survey Notifications] Realtime unavailable; using polling:', error);
+      startSurveyFallbackPolling();
+    }
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') pollNewSurveys();
     });
+    window.addEventListener('focus', pollNewSurveys);
   }
   window.addEventListener('avp:admin-ready', startNotifications);
   window.addEventListener('avp:admin-survey-open', () => {
-    setUnread(0);
-    load();
+    markSurveyRead();
+    load(true);
   });
   document.addEventListener('click',event=>{
     if(event.target.closest('#avpSurveyAdminReload')) load(true);
     if(event.target.closest('#avpSurveyAdminExport')) exportCsv();
-    if(event.target.closest('[data-admin-view="survey"]')) setTimeout(()=>{setUnread(0);load();},80);
+    if(event.target.closest('[data-admin-view="survey"]')) setTimeout(()=>{markSurveyRead();load(true);},80);
   });
   $('avpSurveyAdminRole')?.addEventListener('change',render);
   $('avpSurveyAdminSearch')?.addEventListener('input',render);
