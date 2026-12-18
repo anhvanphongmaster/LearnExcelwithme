@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="admin-project-control.css?v=20261104-v1">
 <link rel="stylesheet" href="admin-content-avp-folders.css?v=20261107-v3">
 <link rel="stylesheet" href="admin-content-avp-analysis.css?v=20261107-v3">
-<link rel="stylesheet" href="admin-research-survey.css?v=3">
+<link rel="stylesheet" href="admin-research-survey.css?v=4">
 </head>
 <body>
 <script src="avp-ui-system.js?v=20261002-ui1" data-avp-ui-system></script>
@@ -110,6 +110,7 @@ where is_admin = true;</pre>
         </div>
         <div class="admin-status-pill"><i></i> Admin đang hoạt động</div>
         <button type="button" id="avpSurveyNotificationPermission" class="avp-survey-notification-permission">Bật thông báo khảo sát</button>
+        <small id="avpSurveyRealtimeStatus" class="avp-survey-realtime-status" role="status">Đang kết nối thông báo…</small>
       </div>
 
       <div class="admin-view-tabs" role="tablist" aria-label="Khu vực Admin">
@@ -1007,7 +1008,7 @@ where is_admin = true;</pre>
 <script defer src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js?v=20261001-authclean1"></script>
 <script defer src="admin.js?v=20261218-survey-final1"></script>
-<script defer src="admin-research-survey.js?v=3"></script>
+<script defer src="admin-research-survey.js?v=4"></script>
 <script defer src="avp-core.js"></script>
 <script defer src="personal-dashboard.js"></script>
 <script defer src="cloud-sync-v11.js"></script>
