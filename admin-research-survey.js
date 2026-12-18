@@ -128,8 +128,9 @@
       toast.setAttribute('role', 'status');
       document.body.appendChild(toast);
     }
-    toast.innerHTML = '<strong>Khảo sát mới</strong><span>' + esc(message) + '</span><button type="button" id="avpSurveyNotificationOpen">Xem phản hồi</button><button type="button" class="close" aria-label="Đóng thông báo">×</button>';
+    toast.innerHTML = '<div class="avp-survey-notification-card"><strong>Khảo sát mới</strong><span>' + esc(message) + '</span><button type="button" id="avpSurveyNotificationOpen">Xem phản hồi</button><button type="button" class="close" aria-label="Đóng thông báo">×</button></div>';
     toast.classList.add('is-visible');
+    toast.onclick = event => { if (event.target === toast) toast.classList.remove('is-visible'); };
     $('avpSurveyNotificationOpen')?.addEventListener('click', () => {
       document.querySelector('[data-admin-view="survey"]')?.click();
       toast.classList.remove('is-visible');
