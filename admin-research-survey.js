@@ -211,7 +211,7 @@
   }
   function startSurveyFallbackPolling() {
     if (notificationTimer) return;
-    notificationTimer = window.setInterval(pollNewSurveys, 60000);
+    notificationTimer = window.setInterval(pollNewSurveys, 20000);
     pollNewSurveys();
   }
   async function startNotifications() {
@@ -298,9 +298,10 @@
         .subscribe(status => {
           if (status === 'SUBSCRIBED') {
             realtimeConnected = true;
-            setRealtimeStatus('đang hoạt động trực tiếp', 'ok');
-            clearInterval(notificationTimer);
-            notificationTimer = null;
+            setRealtimeStatus('Realtime hoạt động · kiểm tra dự phòng mỗi 20 giây', 'ok');
+            // Keep a lightweight polling safety net even while Realtime is subscribed.
+            // This prevents missed notifications if a mobile browser drops a change event.
+            startSurveyFallbackPolling();
             // Catch inserts that occurred between the initial snapshot and subscription.
             pollNewSurveys();
             return;
@@ -328,6 +329,17 @@
     window.addEventListener('focus', pollNewSurveys);
   }
   window.addEventListener('avp:admin-ready', startNotifications);
+  // Defensive startup: if the admin-ready event fired before this module attached,
+  // start once the authenticated dashboard is already visible.
+  const startIfAdminAlreadyReady = () => {
+    const dashboard = $('adminDashboard');
+    if (dashboard && !dashboard.hidden) startNotifications();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => window.setTimeout(startIfAdminAlreadyReady, 0), { once: true });
+  } else {
+    window.setTimeout(startIfAdminAlreadyReady, 0);
+  }
   window.addEventListener('avp:admin-survey-open', () => {
     markSurveyRead();
     load(true);
