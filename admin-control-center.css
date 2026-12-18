@@ -81,3 +81,17 @@ body:has(.admin-page) .top-simple-nav{display:none!important}
 @media(prefers-reduced-motion:reduce){.admin-view-enter{animation:none!important}}
 
 .admin-users-pagination{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 4px 2px;color:var(--avp-admin-muted);font-size:11px;font-weight:700}.admin-users-pagination button{min-height:34px;padding:0 12px;border:1px solid var(--avp-admin-line);border-radius:9px;background:#fff;color:var(--avp-admin-ink);font-size:11px;font-weight:700}.admin-users-pagination button:disabled{opacity:.38;cursor:not-allowed}
+
+
+/* AVP survey entry — prominent standalone admin card */
+.admin-view-group.avp-survey-featured-group{margin:0 0 16px!important;padding:14px 16px 16px!important;border:1px solid #b8d9c5!important;border-left:5px solid #217346!important;border-radius:16px!important;background:linear-gradient(110deg,#f1faf4,#fff)!important}
+.avp-survey-featured-group>h3{margin:0 0 10px!important;color:#217346!important;font-size:10px!important;font-weight:850!important;letter-spacing:.12em!important}
+.avp-survey-featured-group .admin-view-group-grid{display:block!important}
+.admin-view-tabs button.avp-survey-featured-card{display:flex!important;align-items:center!important;gap:13px!important;width:100%!important;min-height:76px!important;padding:14px 16px!important;border:1px solid #b8d9c5!important;border-radius:13px!important;background:#fff!important;color:#183d29!important;text-align:left!important;box-shadow:0 5px 18px rgba(24,80,45,.07)!important}
+.admin-view-tabs button.avp-survey-featured-card:hover,.admin-view-tabs button.avp-survey-featured-card.active{border-color:#217346!important;background:#f5fbf6!important;box-shadow:0 0 0 2px rgba(33,115,70,.12)!important}
+.avp-survey-featured-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#e5f3e9;font-size:22px}
+.avp-survey-featured-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.avp-survey-featured-copy b{font-size:14px!important;font-weight:850!important;color:#185b35!important}
+.avp-survey-featured-copy small{font-size:11px!important;line-height:1.45!important;color:#617568!important}
+.avp-survey-featured-arrow{margin-left:auto;white-space:nowrap;color:#217346;font-size:11px;font-weight:800}
+@media(max-width:640px){.avp-survey-featured-arrow{font-size:10px}.admin-view-tabs button.avp-survey-featured-card{padding:12px!important}}
