@@ -238,7 +238,14 @@
           .select('id,created_at,problem_detail').gt('id', lastSeenId).order('id', { ascending: true }).limit(100);
         if (unseenError) throw unseenError;
         const unseen = Array.isArray(unseenRows) ? unseenRows : [];
-        if (unseen.length) showSurveyNotice(unseen);
+        if (unseen.length) {
+          if (currentSurveySectionOpen()) {
+            markSurveyRead();
+            load(true);
+          } else {
+            showSurveyNotice(unseen);
+          }
+        }
       }
     } catch (error) {
       console.warn('[AVP Survey Notifications] Cannot establish initial cursor:', error);
