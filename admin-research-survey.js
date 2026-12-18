@@ -6,6 +6,11 @@
   let rows = [];
   let loaded = false;
   let loading = false;
+  let notificationClient = null;
+  let notificationTimer = null;
+  let lastSurveyId = null;
+  let unreadNotifications = 0;
+  let notificationStarted = false;
   const labels = {
     occupation:{office:'Văn phòng / hành chính',factory:'Sản xuất / nhà máy',quality:'QC / QA / kỹ thuật',business:'Kinh doanh / chủ shop',student:'Sinh viên / học viên',other:'Khác'},
     problem_category:{excel_data:'Nhập liệu / xử lý Excel',reporting:'Báo cáo / tổng hợp',task_tracking:'Theo dõi công việc / tiến độ',sales_inventory:'Đơn hàng / tồn kho / khách hàng',quality_process:'Lỗi / chất lượng / quy trình',personal_admin:'Thủ tục / giấy tờ cá nhân',other:'Khác'},
@@ -100,11 +105,118 @@
     const url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='AVP-Research-Survey.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   }
-  window.addEventListener('avp:admin-survey-open',()=>load());
+  function setUnread(value) {
+    unreadNotifications = Math.max(0, Number(value) || 0);
+    const badge = $('avpSurveyAdminBadge');
+    if (badge) {
+      badge.textContent = unreadNotifications > 99 ? '99+' : String(unreadNotifications);
+      badge.hidden = unreadNotifications === 0;
+    }
+  }
+  function showSurveyNotice(newRows) {
+    const count = newRows.length;
+    const first = newRows[0] || {};
+    const message = count === 1
+      ? 'Có một phản hồi khảo sát AVP mới.'
+      : 'Có ' + count + ' phản hồi khảo sát AVP mới.';
+    setUnread(unreadNotifications + count);
+    let toast = $('avpSurveyNotificationToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'avpSurveyNotificationToast';
+      toast.className = 'avp-survey-notification-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = '<strong>Khảo sát mới</strong><span>' + esc(message) + '</span><button type="button" id="avpSurveyNotificationOpen">Xem phản hồi</button><button type="button" class="close" aria-label="Đóng thông báo">×</button>';
+    toast.classList.add('is-visible');
+    $('avpSurveyNotificationOpen')?.addEventListener('click', () => {
+      document.querySelector('[data-admin-view="survey"]')?.click();
+      toast.classList.remove('is-visible');
+    }, { once: true });
+    toast.querySelector('.close')?.addEventListener('click', () => toast.classList.remove('is-visible'), { once: true });
+    if ('Notification' in window && Notification.permission === 'granted') {
+      const browserNotice = new Notification('AVP · Có khảo sát mới', {
+        body: count === 1 ? (first.problem_detail || message).slice(0, 140) : message,
+        tag: 'avp-survey-' + String(first.id || Date.now()),
+        icon: 'favicon.ico'
+      });
+      browserNotice.onclick = () => {
+        window.focus();
+        document.querySelector('[data-admin-view="survey"]')?.click();
+        browserNotice.close();
+      };
+    }
+  }
+  async function pollNewSurveys() {
+    if (!notificationClient || document.visibilityState === 'hidden') return;
+    try {
+      let query = notificationClient.from('avp_research_survey_responses')
+        .select('id,created_at,problem_detail')
+        .order('id', { ascending: true }).limit(100);
+      if (lastSurveyId !== null) query = query.gt('id', lastSurveyId);
+      const { data, error } = await query;
+      if (error) throw error;
+      const fresh = Array.isArray(data) ? data : [];
+      if (fresh.length) {
+        lastSurveyId = fresh[fresh.length - 1].id;
+        showSurveyNotice(fresh);
+      }
+    } catch (error) {
+      console.warn('[AVP Survey Notifications]', error);
+    }
+  }
+  async function startNotifications() {
+    if (notificationStarted) return;
+    notificationStarted = true;
+    notificationClient = await waitForClient();
+    if (!notificationClient?.from) return;
+    try {
+      const { data, error } = await notificationClient.from('avp_research_survey_responses')
+        .select('id').order('id', { ascending: false }).limit(1).maybeSingle();
+      if (error) throw error;
+      lastSurveyId = data?.id ?? 0;
+    } catch (error) {
+      console.warn('[AVP Survey Notifications] Cannot establish initial cursor:', error);
+      notificationStarted = false;
+      return;
+    }
+    const permissionButton = $('avpSurveyNotificationPermission');
+    const updatePermissionButton = () => {
+      if (!permissionButton) return;
+      if (!('Notification' in window)) {
+        permissionButton.textContent = 'Thông báo trong Admin';
+        permissionButton.disabled = true;
+        permissionButton.title = 'Trình duyệt này không hỗ trợ thông báo nền.';
+      } else if (Notification.permission === 'granted') {
+        permissionButton.textContent = '✓ Đã bật thông báo';
+        permissionButton.disabled = true;
+      } else if (Notification.permission === 'denied') {
+        permissionButton.textContent = 'Thông báo bị chặn';
+        permissionButton.disabled = true;
+        permissionButton.title = 'Hãy cấp quyền thông báo cho website trong cài đặt trình duyệt.';
+      }
+    };
+    updatePermissionButton();
+    permissionButton?.addEventListener('click', async () => {
+      if (!('Notification' in window)) return;
+      try { await Notification.requestPermission(); } catch (_) {}
+      updatePermissionButton();
+    });
+    notificationTimer = window.setInterval(pollNewSurveys, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') pollNewSurveys();
+    });
+  }
+  window.addEventListener('avp:admin-ready', startNotifications);
+  window.addEventListener('avp:admin-survey-open', () => {
+    setUnread(0);
+    load();
+  });
   document.addEventListener('click',event=>{
     if(event.target.closest('#avpSurveyAdminReload')) load(true);
     if(event.target.closest('#avpSurveyAdminExport')) exportCsv();
-    if(event.target.closest('[data-admin-view="survey"]')) setTimeout(()=>load(),80);
+    if(event.target.closest('[data-admin-view="survey"]')) setTimeout(()=>{setUnread(0);load();},80);
   });
   $('avpSurveyAdminRole')?.addEventListener('change',render);
   $('avpSurveyAdminSearch')?.addEventListener('input',render);
