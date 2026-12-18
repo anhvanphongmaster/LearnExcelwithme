@@ -1,0 +1,32 @@
+/* AVP Product Research Survey V1 — isolated styles */
+.avp-research-survey{width:min(1080px,calc(100% - 32px));margin:34px auto 42px;color:#173326}
+.avp-research-survey[hidden]{display:none!important}
+.avp-research-shell{overflow:hidden;border:1px solid #d9e9df;border-radius:24px;background:linear-gradient(145deg,#fbfefc 0%,#f1f8f3 100%);box-shadow:0 14px 42px rgba(22,73,44,.07)}
+.avp-research-head{padding:28px 30px 20px;border-bottom:1px solid #e1eee5}
+.avp-research-kicker{display:inline-flex;align-items:center;gap:8px;color:#28734a;font-size:11px;font-weight:900;letter-spacing:1.4px}
+.avp-research-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#36a269;box-shadow:0 0 0 4px rgba(54,162,105,.12)}
+.avp-research-head h2{margin:12px 0 8px;color:#153d28;font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.6px}
+.avp-research-head p{max-width:720px;margin:0;color:#63756a;font-size:14px;line-height:1.7}
+.avp-research-form{padding:24px 30px 28px}
+.avp-research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.avp-research-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.avp-research-field.wide{grid-column:1/-1}
+.avp-research-field>span{font-size:13px;font-weight:800;color:#254c35}
+.avp-research-field select,.avp-research-field textarea{width:100%;box-sizing:border-box;border:1px solid #d5e2d9;border-radius:12px;background:#fff;color:#20352a;padding:12px 13px;font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.avp-research-field select{min-height:46px}
+.avp-research-field textarea{min-height:105px;resize:vertical;line-height:1.55}
+.avp-research-field select:focus,.avp-research-field textarea:focus{border-color:#54a878;box-shadow:0 0 0 3px rgba(56,150,91,.12)}
+.avp-research-field small{font-size:11px;color:#7b8a80;line-height:1.5}
+.avp-research-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid #e1eee5}
+.avp-research-privacy{max-width:560px;color:#7b8a80;font-size:11px;line-height:1.55}
+.avp-research-submit{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#1d6b40,#2b8755);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 7px 18px rgba(29,107,64,.18);transition:transform .15s,filter .15s}
+.avp-research-submit:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.avp-research-submit:disabled{opacity:.6;cursor:wait;transform:none}
+.avp-research-status{margin:14px 0 0;color:#52665a;font-size:13px;line-height:1.5}
+.avp-research-status:empty{display:none}
+.avp-research-status.error{color:#b42318}
+.avp-research-success{padding:30px;text-align:center}
+.avp-research-success-mark{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:#dff5e7;color:#217346;font-size:25px;font-weight:900}
+.avp-research-success h3{margin:0 0 7px;color:#173f2a;font-size:22px}
+.avp-research-success p{margin:0;color:#66776c;font-size:14px;line-height:1.6}
+@media(max-width:700px){.avp-research-survey{width:min(100% - 24px,1080px);margin:24px auto 30px}.avp-research-head{padding:22px 19px 17px}.avp-research-form{padding:19px}.avp-research-grid{grid-template-columns:1fr;gap:15px}.avp-research-field.wide{grid-column:auto}.avp-research-footer{align-items:stretch;flex-direction:column}.avp-research-submit{width:100%}}
