@@ -26,10 +26,11 @@
 .avp-survey-tab-title i[hidden]{display:none}
 .avp-survey-notification-permission{align-self:center;min-height:36px;padding:0 12px;border:1px solid #cfe0d3;border-radius:10px;background:#f5faf6;color:#28633f;font-size:12px;font-weight:800;cursor:pointer}
 .avp-survey-notification-permission:disabled{opacity:.7;cursor:default}
-.avp-survey-notification-toast{position:fixed;z-index:99999;right:20px;bottom:20px;display:flex;flex-direction:column;gap:7px;width:min(350px,calc(100vw - 32px));padding:16px;border:1px solid #cfe3d4;border-radius:16px;background:#fff;color:#244331;box-shadow:0 16px 48px rgba(16,45,28,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
-.avp-survey-notification-toast.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
-.avp-survey-notification-toast strong{font-size:14px}
-.avp-survey-notification-toast span{font-size:13px;line-height:1.5;color:#617168}
-.avp-survey-notification-toast button{align-self:flex-start;border:0;border-radius:8px;background:#217346;color:white;padding:8px 12px;font-weight:800;cursor:pointer}
-.avp-survey-notification-toast button.close{position:absolute;right:8px;top:7px;padding:2px 7px;background:transparent;color:#6b7b70;font-size:20px}
-@media(max-width:700px){.avp-survey-notification-toast{right:12px;bottom:12px}.avp-survey-notification-permission{font-size:11px}}
+.avp-survey-notification-toast{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px;box-sizing:border-box;background:rgba(5,18,11,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .18s,visibility .18s}
+.avp-survey-notification-toast.is-visible{opacity:1;pointer-events:auto;visibility:visible}
+.avp-survey-notification-card{position:relative;display:flex;flex-direction:column;gap:10px;width:min(390px,100%);padding:26px 22px 22px;border:1px solid #cfe3d4;border-radius:20px;background:#fff;color:#244331;box-shadow:0 24px 80px rgba(0,0,0,.28);transform:translateY(10px);transition:transform .18s}
+.avp-survey-notification-toast.is-visible .avp-survey-notification-card{transform:translateY(0)}
+.avp-survey-notification-card strong{font-size:17px}
+.avp-survey-notification-card span{font-size:14px;line-height:1.6;color:#617168}
+.avp-survey-notification-card button{align-self:flex-start;border:0;border-radius:9px;background:#217346;color:white;padding:10px 14px;font-weight:800;cursor:pointer}
+.avp-survey-notification-card button.close{position:absolute;right:10px;top:8px;padding:2px 7px;background:transparent;color:#6b7b70;font-size:22px}
