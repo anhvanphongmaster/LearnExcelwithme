@@ -757,7 +757,7 @@
   }
   const ADMIN_VIEW_KEY="avp_admin_view_v1";
   function setAdminView(view,opts){
-    const valid=["overview","users","race","practice","content","youtube","downloads","tools","engagement","analytics","community","reviews","grader","professional","retention","projects"];
+    const valid=["overview","users","race","practice","content","youtube","downloads","tools","engagement","analytics","community","survey","reviews","grader","professional","retention","projects"];
     if(!valid.includes(view)) view="overview";
     document.querySelectorAll("[data-admin-section]").forEach(el=>{
       const show=el.getAttribute("data-admin-section")===view;
