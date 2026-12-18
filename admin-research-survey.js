@@ -110,6 +110,12 @@
     const url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='AVP-Research-Survey.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   }
+  function setRealtimeStatus(text, mode='pending') {
+    const el = $('avpSurveyRealtimeStatus');
+    if (!el) return;
+    el.textContent = 'Thông báo: ' + text;
+    el.dataset.state = mode;
+  }
   function setUnread(value) {
     unreadNotifications = Math.max(0, Number(value) || 0);
     const badge = $('avpSurveyAdminBadge');
@@ -213,9 +219,11 @@
     notificationStarted = true;
     notificationClient = await waitForClient();
     if (!notificationClient?.from) {
+      setRealtimeStatus('chưa kết nối được Supabase', 'error');
       notificationStarted = false;
       return;
     }
+    setRealtimeStatus('đang kết nối…', 'pending');
     try {
       const { data: latestRow, error: latestError } = await notificationClient.from('avp_research_survey_responses')
         .select('id').order('id', { ascending: false }).limit(1).maybeSingle();
@@ -234,6 +242,7 @@
       }
     } catch (error) {
       console.warn('[AVP Survey Notifications] Cannot establish initial cursor:', error);
+      setRealtimeStatus('không đọc được dữ liệu khảo sát', 'error');
       notificationStarted = false;
       return;
     }
@@ -282,6 +291,7 @@
         .subscribe(status => {
           if (status === 'SUBSCRIBED') {
             realtimeConnected = true;
+            setRealtimeStatus('đang hoạt động trực tiếp', 'ok');
             clearInterval(notificationTimer);
             notificationTimer = null;
             // Catch inserts that occurred between the initial snapshot and subscription.
@@ -290,14 +300,19 @@
           }
           if (['CHANNEL_ERROR', 'TIMED_OUT', 'CLOSED'].includes(status)) {
             realtimeConnected = false;
+            setRealtimeStatus('đang dùng kết nối dự phòng', 'warn');
             startSurveyFallbackPolling();
           }
         });
       window.setTimeout(() => {
-        if (!realtimeConnected) startSurveyFallbackPolling();
+        if (!realtimeConnected) {
+          setRealtimeStatus('đang dùng kết nối dự phòng', 'warn');
+          startSurveyFallbackPolling();
+        }
       }, 8000);
     } catch (error) {
       console.warn('[AVP Survey Notifications] Realtime unavailable; using polling:', error);
+      setRealtimeStatus('đang dùng kết nối dự phòng', 'warn');
       startSurveyFallbackPolling();
     }
     document.addEventListener('visibilitychange', () => {
