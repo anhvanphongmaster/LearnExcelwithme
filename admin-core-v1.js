@@ -797,7 +797,7 @@
     }
   }
   function bindAdminViews(){
-    const buttons=document.querySelectorAll(".admin-view-tabs [data-admin-view]");
+    const buttons=document.querySelectorAll(".admin-view-tabs [data-admin-view], .admin-quick-links [data-admin-view]");
     buttons.forEach(btn=>{
       if(btn.dataset.adminBound)return;
       btn.dataset.adminBound="1";
