@@ -1,3 +1,6 @@
+-- AVP Research Survey V1
+-- Anonymous by design; one submission per stored browser visitor UUID.
+-- Public visitors can INSERT only. SELECT is restricted to authenticated Admin profiles.
 create table if not exists public.avp_research_survey_responses (
   id bigint generated always as identity primary key,
   visitor_id uuid not null unique,
