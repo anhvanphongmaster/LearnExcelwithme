@@ -123,8 +123,10 @@
     return !!section && !section.hidden && getComputedStyle(section).display !== 'none';
   }
   function getLastSeenSurveyId() {
-    try { return Number(localStorage.getItem(SURVEY_LAST_SEEN_KEY) || 0) || 0; }
-    catch (_) { return 0; }
+    try {
+      const value = localStorage.getItem(SURVEY_LAST_SEEN_KEY);
+      return value === null ? null : (Number(value) || 0);
+    } catch (_) { return null; }
   }
   function markSurveyRead() {
     if (lastSurveyId === null) return;
@@ -221,7 +223,7 @@
       const latestId = latestRow?.id ?? 0;
       const lastSeenId = getLastSeenSurveyId();
       lastSurveyId = latestId;
-      if (!lastSeenId) {
+      if (lastSeenId === null) {
         try { localStorage.setItem(SURVEY_LAST_SEEN_KEY, String(latestId)); } catch (_) {}
       } else if (Number(latestId) > lastSeenId) {
         const { data: unseenRows, error: unseenError } = await notificationClient.from('avp_research_survey_responses')
