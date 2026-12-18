@@ -95,3 +95,7 @@ body:has(.admin-page) .top-simple-nav{display:none!important}
 .avp-survey-featured-copy small{font-size:11px!important;line-height:1.45!important;color:#617568!important}
 .avp-survey-featured-arrow{margin-left:auto;white-space:nowrap;color:#217346;font-size:11px;font-weight:800}
 @media(max-width:640px){.avp-survey-featured-arrow{font-size:10px}.admin-view-tabs button.avp-survey-featured-card{padding:12px!important}}
+
+/* Survey quick link is a native in-page admin control */
+.admin-quick-links button.avp-survey-admin-direct-link{display:inline-flex!important;align-items:center;min-height:32px;padding:0 10px;border:1px solid var(--avp-admin-line);border-radius:9px;background:#fff;color:#426151!important;font-family:inherit;font-size:10px!important;font-weight:650;cursor:pointer}
+.admin-quick-links button.avp-survey-admin-direct-link:hover{border-color:#9bc9aa;background:#f4faf6}
