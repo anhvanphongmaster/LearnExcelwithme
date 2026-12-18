@@ -237,7 +237,7 @@
 
   async function loadCore() {
     const script = document.createElement('script');
-    script.src = 'admin-core-v1.js?v=20261218-survey-final1';
+    script.src = 'admin-core-v1.js?v=20261218-survey-button3';
     script.defer = true;
 
     script.onload = () => {
