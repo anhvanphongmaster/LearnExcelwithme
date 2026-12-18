@@ -109,6 +109,7 @@ where is_admin = true;</pre>
           <p>Mỗi nhóm được tách riêng để trang Admin gọn hơn và không phải cuộn qua toàn bộ dashboard.</p>
         </div>
         <div class="admin-status-pill"><i></i> Admin đang hoạt động</div>
+        <button type="button" id="avpSurveyNotificationPermission" class="avp-survey-notification-permission">Bật thông báo khảo sát</button>
       </div>
 
       <div class="admin-view-tabs" role="tablist" aria-label="Khu vực Admin">
@@ -116,7 +117,7 @@ where is_admin = true;</pre>
     <button type="button" data-admin-view="projects" role="tab"><b>Project Control</b><small>Checkpoint & hồ sơ dự án</small></button>
     <button type="button" class="active" data-admin-view="overview" role="tab"><b>Tổng quan</b><small>Trạng thái & vận hành</small></button>
     <button type="button" data-admin-view="analytics" role="tab"><b>Phân tích</b><small>Xu hướng & nội dung</small></button>
-    <button type="button" data-admin-view="survey" role="tab"><b>Khảo sát AVP</b><small>Nhu cầu & vấn đề người dùng</small></button>
+    <button type="button" data-admin-view="survey" role="tab"><span class="avp-survey-tab-title"><b>Khảo sát AVP</b><i id="avpSurveyAdminBadge" hidden>0</i></span><small>Nhu cầu & vấn đề người dùng</small></button>
     <button type="button" data-admin-view="retention" role="tab"><b>Giữ chân học viên</b><small>Quay lại sau đăng ký</small></button>
     <button type="button" data-admin-view="engagement" role="tab"><b>Tương tác</b><small>Tải file, video, sách</small></button>
     <button type="button" data-admin-view="reviews" role="tab"><b>Đánh giá</b><small>Phản hồi website</small></button>
