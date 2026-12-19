@@ -15,8 +15,7 @@
     'admin_learning_funnel',
     'admin_top_completed_lessons',
     'admin_quiz_difficulty',
-    'admin_new_user_trend',
-    'admin_list_saved_feedback'
+    'admin_new_user_trend'
   ]);
 
   const HEALTH_RPCS = new Set([
@@ -33,8 +32,7 @@
       'admin_feature_usage_summary'
     ]),
     engagement: new Set([
-      'admin_engagement_summary_v2',
-      'admin_list_saved_feedback'
+      'admin_engagement_summary_v2'
     ]),
     retention: new Set([
       'admin_user_retention_summary'
@@ -57,8 +55,7 @@
     'admin_tiktok_summary_v1',
     'admin_download_summary',
     'avp_chat_admin_threads',
-    'admin_system_notification_list',
-    'admin_list_saved_feedback'
+    'admin_system_notification_list'
   ]);
 
   function currentView() {

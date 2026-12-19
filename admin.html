@@ -146,7 +146,6 @@ where is_admin = true;</pre>
   </div></section>
   <section class="admin-view-group"><h3>CỘNG ĐỒNG & HỖ TRỢ</h3><div class="admin-view-group-grid">
     <button type="button" data-admin-view="community" role="tab"><b>Cộng đồng</b><small>Thông báo & chứng nhận</small></button>
-    <button type="button" data-admin-view="reviews" role="tab"><b>Đánh giá</b><small>Phản hồi website</small></button>
     <button type="button" data-admin-view="survey" role="tab"><span class="avp-survey-tab-title"><b>Khảo sát AVP</b><i id="avpSurveyAdminBadge" hidden>0</i></span><small>Nhu cầu & vấn đề người dùng</small></button>
   </div></section>
 </div>
@@ -154,7 +153,6 @@ where is_admin = true;</pre>
         <button type="button" data-admin-view="survey" class="avp-survey-admin-direct-link">📊 Khảo sát AVP</button>
         <a href="practice-tiktok.html">📱 Kho TikTok</a>
         <a href="practice-youtube.html">▶️ Kho YouTube</a>
-        <a href="office-quest-admin.html">🧑‍💼 Duyệt CV Office Quest</a>
         <a href="index.html">🌐 Xem website</a>
       </div>
     </section>
@@ -320,61 +318,6 @@ where is_admin = true;</pre>
             <tbody id="avpSurveyAdminBody"><tr><td colspan="8" class="avp-survey-admin-empty">Mở tab Khảo sát AVP để tải dữ liệu.</td></tr></tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <div class="admin-section-heading admin-view-section" data-admin-section="reviews">
-      <span>⭐ ĐÁNH GIÁ WEBSITE</span>
-      <h2>Phản hồi từ người dùng</h2>
-    </div>
-
-    <section class="admin-panel admin-view-section admin-reviews-panel" data-admin-section="reviews">
-      <div class="admin-panel-head">
-        <div>
-          <span>💬 FEEDBACK</span>
-          <h2>Bạn thấy website của Anh Văn Phòng thế nào?</h2>
-          <p>Xem điểm sao và nội dung góp ý mà người dùng đã gửi.</p>
-        </div>
-        <button type="button" id="adminReviewReload">↻ Làm mới</button>
-      </div>
-
-      <div class="admin-review-kpis">
-        <article><small>Điểm trung bình</small><strong id="reviewAvg">—</strong></article>
-        <article><small>Tổng đánh giá</small><strong id="reviewTotal">—</strong></article>
-        <article><small>Có nội dung góp ý</small><strong id="reviewWithContent">—</strong></article>
-        <article><small>5 sao</small><strong id="reviewFiveStar">—</strong></article>
-      </div>
-
-      <div class="admin-review-tools">
-        <select id="adminReviewRating">
-          <option value="0">Tất cả số sao</option>
-          <option value="5">5 sao</option>
-          <option value="4">4 sao</option>
-          <option value="3">3 sao</option>
-          <option value="2">2 sao</option>
-          <option value="1">1 sao</option>
-        </select>
-        <input id="adminReviewSearch" type="search" placeholder="Tìm trong nội dung đánh giá…">
-        <button id="adminReviewSearchBtn" type="button">Tìm</button>
-      </div>
-
-      <div id="adminReviewNotice" class="admin-review-notice" hidden></div>
-
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Đánh giá</th>
-              <th>Nội dung</th>
-              <th>Người gửi</th>
-              <th>Trang</th>
-              <th>Thời gian</th>
-            </tr>
-          </thead>
-          <tbody id="adminReviewBody">
-            <tr><td colspan="5">Đang tải…</td></tr>
-          </tbody>
-        </table>
       </div>
     </section>
 

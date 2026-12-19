@@ -56,7 +56,7 @@ async function injectGlobalHeader(req,res){
   try{
     const url=new URL(req.url);
     const page=(url.pathname.split("/").pop()||"index.html").toLowerCase();
-    if(page==="admin.html"||page==="office-quest-admin.html"||page==="office-quest-world.html")return res;
+    if(page==="admin.html")return res;
     const type=res.headers.get("content-type")||"";
     if(!type.includes("text/html"))return res;
     let html=await res.text();
