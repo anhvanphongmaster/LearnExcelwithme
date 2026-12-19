@@ -10,7 +10,7 @@ function header(h,p){title.textContent=h;subtitle.textContent=p||''}
 function root(){state.flow='';state.view='root';grid.hidden=false;app.hidden=true;back.hidden=true;header('Thực hành Excel','Chọn một luồng thực hành để bắt đầu.')}
 function view(v){state.view=v;grid.hidden=true;app.hidden=false;back.hidden=false;app.scrollTop=0;render()}
 function show(){overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.classList.add('avp-practice-library-open');requestAnimationFrame(()=>overlay.classList.add('is-open'))}
-function hide(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-practice-library-open');setTimeout(()=>{overlay.hidden=true;root()},220)}
+function hide(){if(new URLSearchParams(location.search).get('from')==='saved-content'){location.href='saved-content.html';return}overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-practice-library-open');setTimeout(()=>{overlay.hidden=true;root()},220)}
 function backOne(){if(state.view==='detail')view('list');else if(state.view==='list')view('groups');else if(state.view==='groups')root()}
 function backHtml(t){return '<button class="avp-knowledge-back" type="button" data-pback>‹ '+esc(t)+'</button>'}
 function tile(icon,name,desc,count,id){return '<button class="avp-knowledge-category" type="button" data-pgroup="'+esc(id)+'"><span class="ico">'+esc(icon)+'</span><strong>'+esc(name)+'</strong><small>'+esc(desc)+'</small><em>'+count+' nội dung　›</em></button>'}
@@ -36,6 +36,18 @@ function groupsView(){const gs=groups();header(flowNames[state.flow],'Chọn m�
 function listView(){const g=group();if(!g){view('groups');return}const f=state.flow;const name=x=>x.title||x.name||'Nội dung';const desc=x=>f==='tiktok'?x.description||'Video và file thực hành':f==='youtube'?x.summary||'Project thực hành':f==='homework'?'Bài '+(x.order_no||1)+' · '+(x.solution_video_url?'Có video giải':'Chưa có video giải'):f==='grader'?x.description||x.difficulty||'Bài tự chấm':f==='guides'?x.objective||'Hướng dẫn thao tác':x.focus||x.skills||'Tình huống nghiệp vụ';const rows=g.items.filter(x=>(name(x)+' '+desc(x)).toLocaleLowerCase('vi').includes(state.query.toLocaleLowerCase('vi')));header(g.name,rows.length+' nội dung');app.innerHTML=backHtml('Tất cả nhóm')+'<div class="avp-knowledge-toolbar"><input class="avp-knowledge-search" id="practiceSearch" type="search" placeholder="Tìm bài, chủ đề hoặc kỹ năng..." value="'+esc(state.query)+'"></div><div>'+rows.map((x,i)=>row(x.id||x.lessonKey||x.slug||x.title,name(x),desc(x),i)).join('')+'</div>'+(rows.length?'':'<div class="avp-knowledge-empty">Không tìm thấy nội dung phù hợp.</div>');app.querySelector('[data-pback]')?.addEventListener('click',()=>view('groups'));$('practiceSearch')?.addEventListener('input',e=>{state.query=e.target.value;const p=e.target.selectionStart;listView();const n=$('practiceSearch');n?.focus();n?.setSelectionRange(p,p)});app.querySelectorAll('[data-pitem]').forEach(b=>b.addEventListener('click',()=>{state.current=b.dataset.pitem;view('detail')}))}
 function safeUrl(v){const s=String(v||'').trim();return /^https?:\/\/[^\s<>"']+$/i.test(s)?s:''}
 function matrix(a){if(!Array.isArray(a)||!a.length)return '';return '<div class="formula-sheet-wrap"><table class="formula-sheet formula-excel-grid"><thead><tr><th></th>'+arr(a[0]).map((_,i)=>'<th class="formula-col-letter">'+String.fromCharCode(65+i)+'</th>').join('')+'</tr></thead><tbody>'+a.map((r,i)=>'<tr><th class="formula-row-number">'+(i+1)+'</th>'+arr(r).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function progressId(){return 'practice-'+state.flow+'-'+state.current}
+function isDone(){return !!window.AVPContentState?.get(progressId())?.is_completed}
+function isSaved(){return !!window.AVPContentState?.get(progressId())?.is_saved}
+function detailActions(name,description){
+ const d=isDone(),s=isSaved();
+ return '<div class="avp-knowledge-actions"><button type="button" id="practiceMark" class="'+(d?'is-complete':'')+'">'+(d?'✓ Đã đánh dấu hoàn thành':'Đánh dấu đã hoàn thành')+'</button><button type="button" id="practiceSave" class="'+(s?'is-saved':'')+'">'+(s?'★ Đã lưu · Bỏ lưu':'☆ Lưu để xem lại')+'</button></div>';
+}
+function bindDetailActions(name,description){
+ const url='index.html?openPracticeFlow='+encodeURIComponent(state.flow)+'&openPracticeItem='+encodeURIComponent(state.current);
+ $('practiceMark')?.addEventListener('click',()=>{const was=isDone();window.AVPContentState?.setCompleted(progressId(),{type:'practice',title:name,description:description||'',url:url},!was);detailView()});
+ $('practiceSave')?.addEventListener('click',()=>{const was=isSaved();window.AVPContentState?.setSaved(progressId(),{type:'practice',title:name,description:description||'',url:url},!was);detailView()});
+}
 function detailView(){
  const x=item();if(!x){view('list');return}const f=state.flow,n=x.title||x.name||'Nội dung thực hành';let html='';
  header(n,(group()?.name||flowNames[f])+' · Chi tiết');
@@ -45,7 +57,9 @@ function detailView(){
  else if(f==='grader'){const spec=x.spec||{},input=spec.input||[];html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách bài tự chấm</button><span class="formula-eyebrow">AUTO GRADING · '+esc(x.difficulty||'')+'</span><h2>'+esc(n)+'</h2><p>'+esc(x.description||'')+'</p><section class="avp-workbook-panel"><h3>YÊU CẦU BÀI TẬP</h3><p>'+esc(x.description||'')+'</p></section>'+(input.length?'<section class="avp-workbook-panel"><h3>DỮ LIỆU ĐẦU VÀO</h3>'+matrix(input)+'</section>':'')+'<section class="avp-workbook-panel"><h3>TIÊU CHÍ CHẤM ĐIỂM</h3><ul>'+arr(x.rules).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section><p class="avp-reference-disclosure">Đây là phần hướng dẫn và dữ liệu bài tập. Chưa giả lập kết quả chấm khi chưa nộp file qua bộ chấm tự động.</p></article>'}
  else if(f==='guides'){html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách hướng dẫn</button><span class="formula-eyebrow">PRACTICE GUIDE</span><h2>'+esc(n)+'</h2><p>'+esc(x.objective||'')+'</p><section class="avp-workbook-panel"><h3>CÁC BƯỚC THỰC HIỆN</h3><ol>'+arr(x.steps).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol></section><section class="avp-workbook-panel"><h3>LỖI CẦN TRÁNH</h3><ul>'+arr(x.pitfalls).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section><section class="avp-workbook-panel"><h3>KIỂM TRA KẾT QUẢ</h3><ul>'+arr(x.checks).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section></article>'}
  else {html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách module</button><span class="formula-eyebrow">PROFESSIONAL TRACK</span><h2>'+esc(n)+'</h2><section class="avp-workbook-panel"><h3>TRỌNG TÂM</h3><p>'+esc(x.focus||'')+'</p></section><section class="avp-workbook-panel"><h3>KỸ NĂNG</h3><p>'+esc(x.skills||'')+'</p></section><section class="avp-workbook-panel"><h3>ĐẦU RA</h3><p>'+esc(x.output||'')+'</p></section></article>'}
- app.innerHTML=html;app.querySelector('[data-pback]')?.addEventListener('click',()=>view('list'));
+ app.innerHTML=html+detailActions(n,x.description||x.objective||x.focus||'');
+ app.querySelector('[data-pback]')?.addEventListener('click',()=>view('list'));
+ bindDetailActions(n,x.description||x.objective||x.focus||'');
  $('practiceTiktokDownload')?.addEventListener('click',e=>{const b=e.currentTarget,note=$('practiceDownloadNotice');if(window.AVPTikTok?.download)window.AVPTikTok.download(b.dataset.id,b,note);else{note.hidden=false;note.textContent='Chức năng tải file chưa sẵn sàng.'}})
 }
 function render(){if(state.view==='groups')groupsView();else if(state.view==='list')listView();else if(state.view==='detail')detailView()}
@@ -55,4 +69,7 @@ back.addEventListener('click',backOne);close.addEventListener('click',hide);trig
 overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden){e.preventDefault();backOne()}});
 root();
+const launch=new URLSearchParams(location.search),launchFlow=launch.get('openPracticeFlow'),launchItem=launch.get('openPracticeItem');
+if(launchFlow&&flowNames[launchFlow])openFlow(launchFlow).then(()=>{for(const g of groups()){const found=arr(g.items).find(x=>String(x.id||x.lessonKey||x.slug||x.title)===String(launchItem));if(found){state.group=g.id;state.current=launchItem;view('detail');break}}});
+window.addEventListener('avp:content-state-ready',()=>{if(state.view==='detail')detailView()});
 })();
