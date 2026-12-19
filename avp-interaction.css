@@ -1,0 +1,8 @@
+/* AVP Interaction System: touch/click bubble ripple */
+.avp-ripple-host{position:relative!important;isolation:isolate!important;overflow:hidden!important;}
+.avp-ripple-layer{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none;border-radius:inherit;}
+.avp-ripple-core{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border:1px solid rgba(151,255,207,.9);border-radius:50%;background:radial-gradient(circle,rgba(166,255,211,.42),rgba(48,240,151,.12) 48%,transparent 72%);box-shadow:0 0 15px rgba(58,255,164,.45);animation:avp-ripple-expand .72s cubic-bezier(.16,.72,.24,1) forwards;}
+.avp-ripple-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(157,255,207,.95);box-shadow:0 0 8px rgba(78,255,165,.8);animation:avp-ripple-particle .72s cubic-bezier(.16,.72,.24,1) forwards;}
+@keyframes avp-ripple-expand{0%{opacity:.95;transform:scale(.25)}65%{opacity:.55}100%{opacity:0;transform:scale(7)}}
+@keyframes avp-ripple-particle{0%{opacity:0;transform:translate(0,0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:translate(var(--avp-dx),var(--avp-dy)) scale(.15)}}
+@media(prefers-reduced-motion:reduce){.avp-ripple-core,.avp-ripple-dot{animation:none!important;opacity:.88!important;transform:none!important}.avp-ripple-core{width:34px;height:34px;margin:-17px 0 0 -17px;box-shadow:0 0 18px rgba(58,255,164,.5)}.avp-ripple-dot{width:6px;height:6px;transform:translate(var(--avp-dx),var(--avp-dy))!important}}
