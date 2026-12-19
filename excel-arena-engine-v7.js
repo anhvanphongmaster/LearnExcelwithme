@@ -122,12 +122,43 @@
   function saveBest(){try{const k=`avp_arena_s1_best_${S.topic}`,o=Number(localStorage.getItem(k)||0);if(S.score>o)localStorage.setItem(k,String(S.score))}catch{}}
   async function end(reason="Đã dừng lượt chơi."){if(!S.running)return;S.running=false;S.locked=true;stopAnim();saveBest();if(S.mode==="rank")await submit();fb("warn",`<strong>${esc(reason)}</strong> ${S.mode==="rank"?"Rank":"Học"} kết thúc với ${S.score.toLocaleString("vi-VN")} điểm · ${S.correct} câu đúng · combo tốt nhất ${S.bestCombo}.`);$("stopArena").textContent="Đã dừng";$("stopArena").disabled=true;board(S.topic)}
   function reset(){stopAnim();Object.assign(S,{running:true,current:null,retry:[],recent:[],recentFamilies:[],recentTopics:[],seq:0,correct:0,wrong:0,score:0,combo:0,bestCombo:0,lives:3,level:1,cycle:1,locked:false,hiddenAt:0,slotBag:[],lastSlot:-1});S.used=new Set();S.usedConcept=new Set();loadHist();$("stopArena").textContent="Dừng";$("stopArena").disabled=false}
-  async function start(){if(!activeQuestions.length||!B?.concepts?.length)return $("setupHint").textContent="Không tải được ngân hàng câu hỏi.";if(!await identity())return $("setupHint").textContent="Bạn cần đăng nhập trước khi vào Arena.";reset();document.body.classList.add("arena-playing");$("arenaSetup").hidden=true;$("arenaGame").hidden=false;$("currentMode").textContent=S.mode==="rank"?"RANK · 3 MẠNG":"HỌC";$("currentTopic").textContent=meta(S.topic).name;$("boardTopic").value=S.topic;hud();render(pick());fetchRaceRows(S.topic);window.scrollTo({top:0,behavior:"smooth"})}
+  async function start(){if(!$("modeSelect").value||!$("topicSelect").value)return $("setupHint").textContent="Hãy chọn đủ chế độ và chủ đề trước khi bắt đầu.";if(!activeQuestions.length||!B?.concepts?.length)return $("setupHint").textContent="Không tải được ngân hàng câu hỏi.";if(!await identity())return $("setupHint").textContent="Bạn cần đăng nhập trước khi vào Arena.";reset();document.body.classList.add("arena-playing");$("arenaSetup").hidden=true;$("arenaGame").hidden=false;$("currentMode").textContent=S.mode==="rank"?"RANK · 3 MẠNG":"HỌC";$("currentTopic").textContent=meta(S.topic).name;$("boardTopic").value=S.topic;hud();render(pick());fetchRaceRows(S.topic);window.scrollTo({top:0,behavior:"smooth"})}
   async function setup(){if(S.running)await end("Bạn đã rời lượt chơi.");document.body.classList.remove("arena-playing");$("arenaGame").hidden=true;$("arenaSetup").hidden=false;$("arenaSetup").scrollIntoView({behavior:"smooth",block:"start"})}
-  function topics(){const r=$("topicGrid"),cards=[{id:"mixed",icon:"🔥",name:"Tổng hợp Excel",desc:"Đi từ nền tảng rồi mới mở nội dung khó",count:activeQuestions.length,concepts:B.concepts.length},...B.topics.map(t=>({...t,count:activeQuestions.filter(q=>q.topic===t.id).length,concepts:conceptCount(t.id)}))];r.innerHTML=cards.map(t=>`<button type="button" class="topic-card ${t.id==="mixed"?"mixed is-selected":""}" data-topic="${esc(t.id)}"><span class="topic-icon">${esc(t.icon)}</span><strong>${esc(t.name)}</strong><small>${esc(t.desc)}</small><em>${t.concepts} nội dung</em></button>`).join("");qa(".topic-card",r).forEach(b=>b.addEventListener("click",()=>{qa(".topic-card",r).forEach(x=>x.classList.remove("is-selected"));b.classList.add("is-selected");S.topic=b.dataset.topic||"mixed";$("boardTopic").value=S.topic;loadHist();board(S.topic)}))}
+  function topics(){
+    const s=$("topicSelect");
+    const cards=[{id:"mixed",name:"Tổng hợp Excel",count:activeQuestions.length,concepts:B.concepts.length},...B.topics.map(t=>({...t,count:activeQuestions.filter(q=>q.topic===t.id).length,concepts:conceptCount(t.id)}))];
+    s.innerHTML='<option value="">— Chọn một chủ đề —</option>'+cards.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+' · '+t.concepts+' nội dung</option>').join("");
+    s.addEventListener("change",()=>{
+      S.topic=s.value||"mixed";
+      $("boardTopic").value=S.topic;
+      loadHist();
+      board(S.topic);
+      $("startArena").disabled=!s.value;
+      $("setupHint").textContent=s.value?"Đã chọn "+meta(S.topic).name+". Bạn có thể bắt đầu.":"Hãy chọn một chủ đề để tiếp tục.";
+    });
+  }
   function boardOptions(){const s=$("boardTopic");s.innerHTML=[{id:"mixed",name:"Tổng hợp Excel"},...B.topics].map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");s.value=S.topic}
   async function board(topic=$("boardTopic")?.value||"mixed"){const l=$("boardList");l.innerHTML="<li>Đang tải BXH Season 1…</li>";const c=await client();if(!c?.rpc)return l.innerHTML="<li>Chưa kết nối được BXH.</li>";try{const{data,error}=await c.rpc("arena_list_leaderboard_v1",{p_topic:topic,p_limit:100});if(error)throw error;const rows=Array.isArray(data)?data:[];if(!rows.length)return l.innerHTML="<li>Chưa có thành tích Rank ở chủ đề này. Bạn có thể là người đầu tiên.</li>";l.innerHTML=rows.map(x=>`<li class="${x.is_me?"is-me":""}"><span class="rank">#${x.rank_no}</span><span class="name">${esc(x.player_name)}${x.is_me?" · Bạn":""}</span><span class="score">${Number(x.best_score||0).toLocaleString("vi-VN")}</span><span class="level">Lv ${x.best_level||1}</span></li>`).join("")}catch(e){console.warn("[arena] board",e);l.innerHTML="<li>BXH đang tạm thời không tải được.</li>"}}
-  function bind(){qa(".mode-card").forEach(b=>b.addEventListener("click",()=>{qa(".mode-card").forEach(x=>x.classList.remove("is-selected"));b.classList.add("is-selected");S.mode=b.dataset.mode==="rank"?"rank":"learn"}));$("startArena").addEventListener("click",start);$("backSetup").addEventListener("click",setup);$("stopArena").addEventListener("click",()=>end("Bạn đã dừng lượt chơi."));$("boardTopic").addEventListener("change",e=>board(e.target.value));$("refreshBoard").addEventListener("click",()=>board());document.addEventListener("keydown",e=>{if(!S.running||S.locked)return;const k=e.key.toLowerCase();const i=k==="a"?0:k==="b"?1:k==="c"?2:k==="d"?3:-1;if(i>=0){e.preventDefault();choose(i)}});document.addEventListener("visibilitychange",()=>{if(S.mode!=="rank"||!S.running||S.locked)return;if(document.hidden){S.hiddenAt=performance.now();stopAnim()}else if(S.hiddenAt){S.start+=performance.now()-S.hiddenAt;S.hiddenAt=0;S.raf=requestAnimationFrame(anim)}});window.addEventListener("pagehide",stopAnim,{once:true})}
+  function bind(){
+    $("modeSelect").addEventListener("change",e=>{
+      S.mode=e.target.value==="rank"?"rank":"learn";
+      const chosen=!!e.target.value;
+      $("topicStep").classList.toggle("is-locked",!chosen);
+      $("topicSelect").disabled=!chosen;
+      if(!chosen){$("topicSelect").value="";$("startArena").disabled=true;$("setupHint").textContent="Bắt đầu bằng cách chọn chế độ ở bước 1.";$("topicHelp").textContent="Các chủ đề sẽ xuất hiện sau khi chọn chế độ."}
+      else{$("topicHelp").textContent=S.mode==="rank"?"Chọn nội dung để thi đấu và ghi thành tích.":"Chọn nội dung muốn học theo tốc độ riêng.";$("topicSelect").focus();$("setupHint").textContent=S.mode==="rank"?"Chế độ Rank đã chọn. Tiếp theo, chọn chủ đề.":"Chế độ Học đã chọn. Tiếp theo, chọn chủ đề."}
+      document.body.dataset.arenaMode=S.mode;
+      $("startArena").textContent=S.mode==="rank"?"Bắt đầu Rank →":"Bắt đầu học →";
+    });
+    $("startArena").addEventListener("click",start);
+    $("backSetup").addEventListener("click",setup);
+    $("stopArena").addEventListener("click",()=>end("Bạn đã dừng lượt chơi."));
+    $("boardTopic").addEventListener("change",e=>board(e.target.value));
+    $("refreshBoard").addEventListener("click",()=>board());
+    document.addEventListener("keydown",e=>{if(!S.running||S.locked)return;const k=e.key.toLowerCase();const i=k==="a"?0:k==="b"?1:k==="c"?2:k==="d"?3:-1;if(i>=0){e.preventDefault();choose(i)}});
+    document.addEventListener("visibilitychange",()=>{if(S.mode!=="rank"||!S.running||S.locked)return;if(document.hidden){S.hiddenAt=performance.now();stopAnim()}else if(S.hiddenAt){S.start+=performance.now()-S.hiddenAt;S.hiddenAt=0;S.raf=requestAnimationFrame(anim)}});
+    window.addEventListener("pagehide",stopAnim,{once:true});
+  }
   async function boot(){if(!activeQuestions.length||!B?.concepts?.length)return $("setupHint").textContent="Không tải được ngân hàng câu hỏi.";$("bankCount").textContent=activeQuestions.length.toLocaleString("vi-VN");$("topicCount").textContent=B.topics.length;$("setupHint").textContent="Chọn chế độ và chủ đề để bắt đầu.";loadHist();topics();boardOptions();bind();identity();board("mixed")}
   document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot,{once:true}):boot();
 })();

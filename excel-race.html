@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="auth.css">
   <link rel="stylesheet" href="global-search.css">
   <link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2" data-avp-ui-system>
-  <link rel="stylesheet" href="excel-arena-rebuild-v1.css?v=20261219-1">
+  <link rel="stylesheet" href="excel-arena-rebuild-v1.css?v=20261219-2">
 </head>
 <body>
 <script src="avp-ui-system.js?v=20261002-ui1" data-avp-ui-system></script>
@@ -47,22 +47,33 @@
   </section>
 
   <section class="setup-panel" id="arenaSetup">
-    <div class="section-heading"><div><span class="step-label">01</span><div><h2>Chọn cách luyện tập</h2><p>Bạn muốn học theo tốc độ riêng hay thử sức với bảng xếp hạng?</p></div></div></div>
-    <div class="mode-grid">
-      <button type="button" class="mode-card is-selected" data-mode="learn" aria-pressed="true">
-        <span class="mode-title">Học</span><span class="mode-description">Không giới hạn thời gian · Có giải thích đáp án</span>
-      </button>
-      <button type="button" class="mode-card" data-mode="rank" aria-pressed="false">
-        <span class="mode-title">Rank</span><span class="mode-description">Thi đấu tính giờ · 3 lượt sai · Ghi nhận thành tích</span>
-      </button>
+    <div class="setup-intro">
+      <p class="eyebrow">BẮT ĐẦU LUYỆN TẬP</p>
+      <h2>Hôm nay bạn muốn học gì?</h2>
+      <p>Chọn lần lượt hai mục bên dưới. Chỉ hiển thị lựa chọn cần thiết.</p>
     </div>
-
-    <div class="section-heading topic-heading"><div><span class="step-label">02</span><div><h2>Chọn chủ đề</h2><p>Chọn một nội dung để bắt đầu. Bạn có thể đổi chủ đề bất cứ lúc nào.</p></div></div></div>
-    <div class="topic-grid" id="topicGrid" aria-label="Chọn chủ đề"></div>
-
+    <div class="selector-flow">
+      <label class="selector-step" for="modeSelect">
+        <span class="selector-number">1</span>
+        <span class="selector-label">Chọn chế độ</span>
+        <select id="modeSelect" class="arena-select">
+          <option value="" selected>Chọn cách bạn muốn luyện tập…</option>
+          <option value="learn">Học — Không giới hạn thời gian, có giải thích</option>
+          <option value="rank">Rank — Thi đấu tính giờ, ghi nhận thành tích</option>
+        </select>
+      </label>
+      <label class="selector-step is-locked" id="topicStep" for="topicSelect">
+        <span class="selector-number">2</span>
+        <span class="selector-label">Chọn chủ đề</span>
+        <select id="topicSelect" class="arena-select" disabled>
+          <option value="" selected>Chọn chế độ trước…</option>
+        </select>
+        <span class="selector-help" id="topicHelp">Các chủ đề sẽ xuất hiện sau khi chọn chế độ.</span>
+      </label>
+    </div>
     <div class="start-row">
-      <span id="setupHint" aria-live="polite">Chọn chế độ và chủ đề để bắt đầu.</span>
-      <button type="button" id="startArena" class="arena-primary">Bắt đầu luyện tập</button>
+      <span id="setupHint" aria-live="polite">Bắt đầu bằng cách chọn chế độ ở bước 1.</span>
+      <button type="button" id="startArena" class="arena-primary" disabled>Bắt đầu</button>
     </div>
   </section>
 
@@ -114,8 +125,8 @@
 <script src="learning-coach-core-v1.js?v=20260913-coach1"></script>
 <script src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js?v=20261003-reviewcooldown1"></script>
-<script defer src="excel-arena-engine-v7.js?v=20260912-engine7"></script>
-<script defer src="excel-arena-ui-v5.js?v=20260912-ui5"></script>
+<script defer src="excel-arena-engine-v7.js?v=20261219-engine8"></script>
+<script defer src="excel-arena-ui-v5.js?v=20261219-ui6"></script>
 <script defer src="learning-coach-hooks-v1.js?v=20260913-coach1"></script>
 <script defer src="analytics-tracker.js"></script>
 <script defer src="avp-core.js"></script>
