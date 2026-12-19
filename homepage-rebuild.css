@@ -58,3 +58,81 @@ html,body{width:100%;height:100%;min-height:0;overflow:hidden!important}
 }
 @media(max-width:380px){.brand strong{font-size:10px}.global-search kbd{display:none}.primary-nav>a,.primary-nav>button{font-size:7px}.course-meta span:nth-child(2){display:none}}
 @media(max-height:700px) and (max-width:760px){.dashboard{grid-template-rows:minmax(82px,.7fr) minmax(96px,.8fr) minmax(0,2.2fr);gap:5px;padding-top:5px}.welcome h1{margin:4px 0}.benefits{margin-top:4px}.panel{padding:6px}.course-progress{padding:4px 6px}.today label{min-height:23px}}
+
+/* Viewport-fit layout: preserve every section, size content to available space */
+html,body{height:100%;min-height:0}
+.app-shell{height:100vh;height:100dvh;min-height:0}
+@media(min-width:761px){
+ .dashboard{grid-template-rows:minmax(0,1fr) minmax(0,.68fr) minmax(0,1.02fr);gap:clamp(7px,1.15vh,14px);padding-top:clamp(10px,2vh,22px);padding-bottom:10px}
+ .welcome h1{font-size:clamp(25px,2.7vw,43px);margin:clamp(7px,1.5vh,14px) 0}
+ .welcome p{font-size:clamp(12px,1.1vw,16px)}
+ .benefits{margin-top:clamp(9px,1.8vh,20px)}
+ .feature{padding:clamp(9px,1.4vh,16px) clamp(10px,1.5vw,20px)}
+ .feature-icon{font-size:clamp(24px,2.6vw,37px)}
+ .panel{padding:clamp(9px,1.3vh,15px)}
+ .panel-heading{margin-bottom:clamp(6px,1vh,11px)}
+ .course-progress{padding:clamp(6px,1vh,11px)}
+}
+@media(max-width:760px){
+ .app-shell{height:100vh;height:100dvh;min-height:0}
+ .sidebar{height:74px;top:58px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:3px 6px}
+ .primary-nav{height:32px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ .secondary-nav{height:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .side-divider,.side-glow{display:none}
+ .primary-nav>a,.primary-nav>button,.secondary-nav>a{height:29px;min-width:0;justify-content:center;gap:4px;padding:0 2px;border-radius:6px;font-size:clamp(7px,1.9vw,9px);white-space:nowrap}
+ .primary-nav span,.secondary-nav span{width:auto;font-size:13px}
+ .primary-nav b{display:none}
+ .dashboard{top:132px;bottom:0;padding:7px 9px 8px;grid-template-rows:minmax(0,.78fr) minmax(0,.72fr) minmax(0,2.1fr);gap:6px}
+ .welcome{padding:2px;overflow:hidden}
+ .welcome-copy{max-width:72%}
+ .eyebrow{font-size:clamp(6px,1.7vw,8px);letter-spacing:1.5px}
+ .welcome h1{font-size:clamp(16px,4.4vw,23px);line-height:1.08;margin:5px 0}
+ .welcome p{font-size:clamp(8px,2.25vw,10px);line-height:1.28}
+ .benefits{margin-top:6px}
+ .benefits span{font-size:clamp(6px,1.65vw,8px);padding:0 4px;gap:2px}
+ .benefits b{font-size:clamp(12px,3.4vw,17px)}
+ .visual-stage{right:-8px;width:34%;opacity:.42}
+ .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .feature{padding:6px 4px;min-width:0}
+ .feature-icon{font-size:clamp(17px,4.8vw,24px);margin-bottom:3px}
+ .feature h2{font-size:clamp(7px,2.15vw,10px);line-height:1.1;margin-bottom:2px}
+ .feature p{font-size:clamp(6px,1.65vw,8px);line-height:1.18}
+ .feature .arrow{width:16px;height:16px;right:3px;bottom:3px;font-size:12px}
+ .lower-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px}
+ .panel{padding:7px;min-width:0}
+ .roadmap{grid-column:1/-1}
+ .panel-heading{gap:5px;margin-bottom:5px}
+ .panel-heading h2{font-size:clamp(9px,2.7vw,12px)}
+ .panel-heading p{font-size:clamp(7px,1.8vw,8px);margin-top:1px}
+ .panel-symbol{font-size:15px}
+ .panel-heading>a{font-size:7px}
+ .course-progress{gap:6px;padding:5px 6px}
+ .course-cover{flex-basis:28px;height:28px;font-size:15px}
+ .course-info strong{font-size:clamp(8px,2.2vw,10px)}
+ .progress-track{height:6px;margin-top:4px}
+ .course-progress>b{font-size:9px}
+ .course-meta{gap:4px;padding-top:5px;font-size:clamp(6px,1.55vw,7px)}
+ .course-meta>a{padding:5px 6px;font-size:7px}
+ .quick-grid{gap:4px}
+ .quick-grid>a,.quick-grid>button{font-size:clamp(7px,1.8vw,8px);gap:1px}
+ .quick-grid b{font-size:16px}
+ .today label{min-height:clamp(21px,4.2vh,27px);font-size:clamp(7px,1.8vw,8px);gap:4px}
+ .today label input{width:12px;height:12px;flex-basis:12px}
+ .today-progress{height:4px}
+ .today>small{font-size:7px;margin-top:3px}
+}
+@media(max-height:720px) and (max-width:760px){
+ .sidebar{height:64px}.primary-nav{height:27px}.secondary-nav{height:27px}
+ .primary-nav>a,.primary-nav>button,.secondary-nav>a{height:25px}
+ .dashboard{top:122px;grid-template-rows:minmax(0,.72fr) minmax(0,.68fr) minmax(0,2.2fr);gap:4px;padding-top:5px}
+ .panel{padding:5px}.panel-heading{margin-bottom:3px}
+ .course-progress{padding:3px 5px}.course-meta{padding-top:3px}
+ .today label{min-height:20px}
+}
+@media(max-width:370px){
+ .primary-nav>a,.primary-nav>button,.secondary-nav>a{font-size:6px;gap:2px}
+ .primary-nav span,.secondary-nav span{font-size:11px}
+ .welcome-copy{max-width:76%}
+ .benefits span{padding:0 2px}
+ .course-meta span:nth-child(2){display:inline}
+}
