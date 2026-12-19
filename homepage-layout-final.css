@@ -491,3 +491,61 @@ body.avp-new-home .live-line{background:linear-gradient(90deg,#48f4a899,rgba(78,
  body.avp-new-home .visual-stage:before,body.avp-new-home .visual-stage:after,
  body.avp-new-home .sheet,body.avp-new-home .float-icon{animation:none!important}
 }
+
+
+/* AVP HERO — seamless atmospheric depth pass */
+body.avp-new-home .welcome{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ isolation:isolate!important;
+}
+body.avp-new-home .welcome:before{
+ inset:-22% -12%!important;
+ background:
+  radial-gradient(ellipse at 76% 48%,rgba(31,229,157,.23),transparent 31%),
+  radial-gradient(ellipse at 88% 18%,rgba(48,113,255,.19),transparent 30%),
+  radial-gradient(ellipse at 48% 105%,rgba(12,118,99,.18),transparent 42%),
+  linear-gradient(108deg,rgba(3,19,24,.18),rgba(5,34,34,.42) 52%,rgba(5,20,34,.16)),
+  repeating-linear-gradient(116deg,transparent 0 58px,rgba(132,255,211,.035) 59px,transparent 60px 116px),
+  radial-gradient(circle,rgba(133,255,210,.22) 0 1px,transparent 1.8px)!important;
+ background-size:auto,auto,auto,auto,auto,42px 42px!important;
+ mask-image:radial-gradient(ellipse at 60% 50%,#000 35%,rgba(0,0,0,.7) 72%,transparent 100%)!important;
+ filter:saturate(1.18);
+ animation:avpHeroDrift 30s ease-in-out infinite alternate!important;
+}
+body.avp-new-home .welcome:after{
+ width:clamp(300px,48vw,690px)!important;
+ right:-7%!important;top:50%!important;
+ border:0!important;
+ transform:translateY(-50%)!important;
+ background:
+  radial-gradient(ellipse,rgba(65,255,182,.12) 0%,rgba(39,202,158,.055) 30%,transparent 69%)!important;
+ box-shadow:
+  0 0 0 1px rgba(97,255,197,.035),
+  0 0 70px rgba(36,239,164,.09),
+  inset 0 0 90px rgba(67,255,181,.07)!important;
+ animation:avpHeroBreathe 9s ease-in-out infinite!important;
+}
+body.avp-new-home .visual-stage:before{
+ inset:-2%!important;
+ background:conic-gradient(from 0deg,transparent 0 31%,rgba(68,255,183,.34) 38%,transparent 45% 68%,rgba(91,154,255,.27) 76%,transparent 84%)!important;
+ filter:blur(2px) drop-shadow(0 0 18px rgba(53,255,177,.2))!important;
+}
+body.avp-new-home .visual-stage:after{
+ border:0!important;
+ background:radial-gradient(circle,rgba(65,255,184,.12),transparent 68%)!important;
+ box-shadow:0 0 65px rgba(48,245,172,.14),inset 0 0 55px rgba(57,255,181,.1)!important;
+}
+body.avp-new-home .sheet{
+ border-color:rgba(130,255,207,.16)!important;
+ box-shadow:0 30px 90px rgba(0,0,0,.42),0 0 55px rgba(42,255,166,.16)!important;
+}
+body.avp-new-home .hero-live{
+ filter:drop-shadow(0 8px 26px rgba(44,226,150,.12))!important;
+}
+@media(orientation:portrait) and (max-width:760px){
+ body.avp-new-home .welcome:before{inset:-12% -35%!important;mask-image:radial-gradient(ellipse at 62% 40%,#000 25%,transparent 100%)!important}
+ body.avp-new-home .welcome:after{width:105vw!important;right:-53%!important;top:31%!important}
+}
