@@ -364,3 +364,12 @@ body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-heigh
 .arena-life-heart.heart-pulse-slow{animation:arena-heart-pulse 1.15s ease-in-out infinite!important}
 .arena-life-heart.heart-pulse-fast{animation:arena-heart-pulse .42s ease-in-out infinite!important}
 @keyframes arena-heart-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.18;transform:scale(1.24)}}
+
+
+/* Rank: emergency borrowed lives */
+.arena-borrow-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.arena-borrow-choice{display:flex;flex-direction:column;gap:5px;min-width:150px;padding:12px 15px;border:1px solid #d6a94c;border-radius:9px;background:#fff8e7;color:#6d4b08;font-size:13px;font-weight:800;cursor:pointer}
+.arena-borrow-choice:hover{background:#ffefc8;border-color:#c58b20;transform:translateY(-1px)}
+.arena-borrow-choice small{font-size:10px;font-weight:600;line-height:1.4}
+.arena-return-lobby{min-height:36px;padding:0 15px;border:1px solid #8b929b;border-radius:7px;background:#fff;color:#45505d;font-size:12px;font-weight:750;cursor:pointer}
+@media(max-width:600px){.arena-borrow-actions{display:grid;grid-template-columns:1fr}.arena-borrow-choice{width:100%;box-sizing:border-box}}
