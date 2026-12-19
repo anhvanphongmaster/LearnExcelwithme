@@ -175,6 +175,17 @@ body.avp-learning-open{overflow:hidden!important}
 .formula-application h3{margin:12px 0 6px!important}
 @media(max-width:600px){.formula-lesson-intro,.formula-workbook,.formula-result{padding:14px}.avp-formula-lesson{gap:12px}}
 
+
+/* Workbook worksheet grid: Excel column letters and numbered row headers */
+.formula-excel-grid{min-width:440px;table-layout:fixed;background:#171020}
+.formula-excel-grid th,.formula-excel-grid td{height:38px;padding:8px 10px;border:1px solid #514064;font-size:12px}
+.formula-excel-grid .formula-corner,.formula-excel-grid .formula-col-letter{background:#38264b;color:#d9c5f3;text-align:center;font-weight:800}
+.formula-excel-grid .formula-row-number{width:38px;background:#2a2036;color:#bba8d0;text-align:center;font-weight:700}
+.formula-excel-grid thead tr:nth-child(2) th:not(.formula-row-number){background:#4b315f;color:#f5eaff;font-weight:800}
+.formula-excel-grid tbody td{background:#21182d;color:#f5edff}
+.formula-excel-grid tbody tr:nth-child(even) td{background:#291e36}
+.formula-data-pending{padding:15px;border:1px dashed #9875bb;border-radius:12px;background:#241a32;color:#e0ccef;font-size:12px;line-height:1.6}
+.formula-result-explain{margin-top:12px!important;padding:12px;border-radius:10px;background:#241a35;color:#e6d5f7!important;font-size:12px!important}
 </style><link id="avpInteractionStyles" rel="stylesheet" href="avp-interaction.css?v=20261219-ripple1">
 <style>.avp-formula-code{display:flex;align-items:center;gap:8px;margin-top:8px;padding:12px;border:1px solid #7957a7;border-radius:12px;background:#261a3b}.avp-formula-code code{min-width:0;flex:1;color:#f1e8ff;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.avp-formula-code button{flex:none;padding:8px 10px;border:1px solid #8d68b5;border-radius:9px;background:#54327a;color:#fff;font-size:11px;font-weight:800}</style></head>
 <body class="avp-new-home">
@@ -243,6 +254,7 @@ body.avp-learning-open{overflow:hidden!important}
 <script src="excel-knowledge-library-data.js"></script>
 <script src="excel-data-format-library-data.js"></script>
 <script src="excel-formula-library-data.js"></script>
+<script src="excel-formula-library-lessons.js?v=20261220-workbook1"></script>
 <script src="excel-shortcut-library-data.js"></script>
 <script src="chapter-lesson-procedures-v2.js"></script><script src="chapter-lesson-procedures-ch5-12.js"></script>
 <div class="avp-codehub-modal" id="avpCodeHubModal" hidden role="dialog" aria-modal="true" aria-labelledby="avpCodeHubTitle">
@@ -378,24 +390,24 @@ function renderFormulaDetail(){
  subtitle.textContent=(x.level||'Công thức lồng')+' · Thư viện hàm Excel';
  const savedNow=formulaSaved(x.id),done=formulaDone(x.id);
  const lesson=window.AVP_FORMULA_LESSONS?.[x.name]||null;
- const escCell=v=>esc(v);
- const workbook=lesson?.rows||[['A2','15/12/2026'],['B2','FPC-A01'],['C2','125'],['D2','PASS']];
- const columns=lesson?.headers||['Ô','Dữ liệu mẫu'];
- const rowsHtml=workbook.map(row=>'<tr>'+row.map(v=>'<td>'+escCell(v)+'</td>').join('')+'</tr>').join('');
- const result=lesson?.result||'Kết quả phụ thuộc dữ liệu thực tế trong vùng tham chiếu.';
- const input=lesson?.input||'Dữ liệu mẫu trong bảng';
- const output=lesson?.output||'Ô kết quả';
- const formula=lesson?.formula||x.formula;
- const steps=lesson?.steps||['Xác định dữ liệu đầu vào cần xử lý.','Nhập công thức vào ô kết quả.','Kiểm tra vùng tham chiếu và điều kiện trước khi sao chép công thức.'];
- const use=lesson?.use||x.scenario||x.description;
- const caution=lesson?.caution||'Kiểm tra kiểu dữ liệu, vùng tham chiếu và dấu phân cách đối số theo thiết lập Excel của máy.';
+ const escCell=v=>esc(v==null?'':String(v));
+ const headers=lesson?.headers||[];
+ const rows=lesson?.rows||[];
+ const letters=Array.from({length:headers.length},(_,i)=>String.fromCharCode(65+i));
+ const sheet=lesson?'<div class="formula-sheet-wrap"><table class="formula-sheet formula-excel-grid"><thead><tr><th class="formula-corner"></th>'+letters.map(v=>'<th class="formula-col-letter">'+v+'</th>').join('')+'</tr><tr><th class="formula-row-number">1</th>'+headers.map(v=>'<th>'+escCell(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr><th class="formula-row-number">'+(i+2)+'</th>'+row.map(v=>'<td>'+escCell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="formula-data-pending">Bộ dữ liệu workbook cho hàm này đang được chuẩn hóa. Không hiển thị dữ liệu giả hoặc kết quả phỏng đoán.</div>';
+ const formula=lesson?.formula||x.formula||'';
+ const result=lesson?.result||'Chưa có kết quả được kiểm chứng.';
+ const steps=lesson?.steps||[];
+ const use=lesson?.input||x.scenario||x.description;
+ const explain=lesson?.explain||'';
+ const caution=lesson?'Địa chỉ ô trong công thức phải khớp với bảng dữ liệu phía trên. Khi thay dữ liệu mẫu, kết quả sẽ thay đổi theo.':'Chỉ sử dụng công thức sau khi có workbook mẫu và kết quả đã được kiểm chứng.';
  app.innerHTML='<article class="avp-knowledge-article avp-formula-lesson">'+
  '<button class="avp-knowledge-back" id="formulaDetailBack">‹ Danh sách hàm</button>'+
- '<section class="formula-lesson-intro"><span class="formula-eyebrow">HỌC HÀM QUA WORKBOOK</span><h2>'+esc(x.name)+'</h2><p>'+esc(x.description)+'</p><p class="formula-when"><b>Khi nào nên dùng?</b> '+esc(use)+'</p></section>'+
- '<section class="formula-workbook"><div class="formula-section-title"><span>01</span><div><h3>Dữ liệu ban đầu</h3><p>Ví dụ bảng tính trước khi nhập hàm</p></div></div><div class="formula-sheet-wrap"><table class="formula-sheet"><thead><tr>'+columns.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rowsHtml+'</tbody></table></div><p class="formula-cell-note">Dữ liệu đầu vào: <b>'+esc(input)+'</b></p></section>'+
- '<section class="formula-workbook"><div class="formula-section-title"><span>02</span><div><h3>Nhập công thức</h3><p>'+esc(output)+' là ô đặt kết quả</p></div></div><div class="avp-formula-code"><code>'+esc(formula)+'</code><button type="button" id="formulaCopy">Sao chép</button></div><ol class="formula-steps">'+steps.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol></section>'+
- '<section class="formula-result"><div class="formula-section-title"><span>03</span><div><h3>Kết quả nhận được</h3><p>Sau khi Excel tính công thức</p></div></div><div class="formula-result-value">'+esc(result)+'</div></section>'+
- '<section class="formula-workbook formula-application"><h3>Áp dụng trong công việc</h3><p>'+esc(lesson?.application||use)+'</p><h3>Điểm cần chú ý</h3><p>'+esc(caution)+'</p></section>'+
+ '<section class="formula-lesson-intro"><span class="formula-eyebrow">EXCEL WORKBOOK · THỰC HÀNH</span><h2>'+esc(x.name)+'</h2><p>'+esc(x.description)+'</p><p class="formula-when"><b>Sử dụng khi:</b> '+esc(use)+'</p></section>'+
+ '<section class="formula-workbook"><div class="formula-section-title"><span>01</span><div><h3>Dữ liệu mẫu trong worksheet</h3><p>Cột được ký hiệu bằng chữ cái · hàng được đánh số như Excel</p></div></div>'+sheet+'<p class="formula-cell-note">'+(lesson?'Vùng dữ liệu được sử dụng: <b>'+esc(lesson.input)+'</b>':'Chưa có dữ liệu mẫu đã kiểm chứng cho hàm này.')+'</p></section>'+
+ '<section class="formula-workbook"><div class="formula-section-title"><span>02</span><div><h3>Nhập công thức</h3><p>'+(lesson?'Nhập tại ô kết quả được chỉ định trong hướng dẫn.':'Công thức tham khảo, chưa được ghép với workbook mẫu.')+'</p></div></div><div class="avp-formula-code"><code>'+esc(formula)+'</code><button type="button" id="formulaCopy">Sao chép</button></div>'+(steps.length?'<ol class="formula-steps">'+steps.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol>':'')+'</section>'+
+ '<section class="formula-result"><div class="formula-section-title"><span>03</span><div><h3>Kết quả trả về</h3><p>Giá trị thu được khi áp dụng công thức lên dữ liệu mẫu</p></div></div><div class="formula-result-value">'+esc(result)+'</div>'+(explain?'<p class="formula-result-explain">'+esc(explain)+'</p>':'')+'</section>'+
+ '<section class="formula-workbook formula-application"><h3>Ý nghĩa và cách sử dụng</h3><p>'+esc(x.description)+'</p><h3>Lưu ý</h3><p>'+esc(caution)+'</p></section>'+
  '<div class="avp-knowledge-actions"><button id="formulaComplete" class="'+(done?'is-complete':'')+'">'+(done?'✓ Đã đánh dấu đã học':'Đánh dấu đã học')+'</button><button id="formulaSave" class="'+(savedNow?'is-saved':'')+'">'+(savedNow?'★ Đã lưu · Bấm để bỏ lưu':'☆ Lưu để xem lại')+'</button></div></article>';
  app.querySelector('#formulaDetailBack').addEventListener('click',()=>setView('formula-list'));
  app.querySelector('#formulaCopy').addEventListener('click',()=>{const b=app.querySelector('#formulaCopy'),t=formula;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>b.textContent='Đã sao chép').catch(()=>b.textContent='Không sao chép được');else{const a=document.createElement('textarea');a.value=t;app.appendChild(a);a.select();try{document.execCommand('copy');b.textContent='Đã sao chép'}catch(e){b.textContent='Không sao chép được'}a.remove()}});
