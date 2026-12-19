@@ -1125,16 +1125,26 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
    <section class="fp-stage" id="fpFunctionStage" hidden>
     <div class="fp-stage-head"><button class="fp-back" id="fpBackToUpload" type="button">← Đổi file</button><div class="fp-stage-file" id="fpStageFileName"></div></div>
     <h2>Chọn chức năng xử lý</h2>
-    <p class="fp-intro">Chọn thao tác bạn muốn thực hiện với file Excel đã tải.</p>
+    <p class="fp-intro">Chọn đúng thao tác cần thực hiện. Mỗi chức năng sẽ có phần thiết lập riêng ở bước tiếp theo.</p>
     <div class="fp-functions" id="fpFunctionList">
-     <button type="button" class="fp-function" data-function="clean"><span class="fp-function-icon">✦</span><span><b>Làm sạch dữ liệu</b><small>Xử lý ô trống, khoảng trắng và dữ liệu lỗi.</small></span></button>
-     <button type="button" class="fp-function" data-function="filter"><span class="fp-function-icon">⌕</span><span><b>Lọc dữ liệu</b><small>Lọc dòng theo điều kiện và giá trị.</small></span></button>
-     <button type="button" class="fp-function" data-function="merge"><span class="fp-function-icon">▤</span><span><b>Gộp sheet</b><small>Kết hợp dữ liệu từ nhiều sheet.</small></span></button>
-     <button type="button" class="fp-function" data-function="split"><span class="fp-function-icon">⫶</span><span><b>Tách dữ liệu</b><small>Chia dữ liệu thành nhiều phần.</small></span></button>
-     <button type="button" class="fp-function" data-function="duplicates"><span class="fp-function-icon">◎</span><span><b>Xóa trùng lặp</b><small>Tìm và loại bỏ bản ghi trùng.</small></span></button>
-     <button type="button" class="fp-function" data-function="format"><span class="fp-function-icon">▦</span><span><b>Chuẩn hóa dữ liệu</b><small>Đồng nhất định dạng cột và kiểu dữ liệu.</small></span></button>
-     <button type="button" class="fp-function" data-function="report"><span class="fp-function-icon">▥</span><span><b>Tạo báo cáo</b><small>Tổng hợp dữ liệu thành bảng báo cáo.</small></span></button>
-     <button type="button" class="fp-function" data-function="other"><span class="fp-function-icon">＋</span><span><b>Chức năng khác</b><small>Chọn khi cần thao tác khác.</small></span></button>
+     <button type="button" class="fp-function" data-function="remove-duplicates"><span class="fp-function-icon">◎</span><span><b>Xóa dòng trùng lặp</b><small>Loại bỏ bản ghi trùng theo cột được chọn.</small></span></button>
+     <button type="button" class="fp-function" data-function="remove-blanks"><span class="fp-function-icon">□</span><span><b>Xử lý dòng trống</b><small>Xóa hoặc lọc các dòng không có dữ liệu.</small></span></button>
+     <button type="button" class="fp-function" data-function="trim-clean"><span class="fp-function-icon">✦</span><span><b>Làm sạch văn bản</b><small>Xóa khoảng trắng thừa và ký tự không in.</small></span></button>
+     <button type="button" class="fp-function" data-function="find-replace"><span class="fp-function-icon">⌕</span><span><b>Tìm và thay thế</b><small>Thay nội dung trong vùng hoặc cột được chọn.</small></span></button>
+     <button type="button" class="fp-function" data-function="filter-rows"><span class="fp-function-icon">▽</span><span><b>Lọc dòng dữ liệu</b><small>Giữ hoặc loại dòng theo điều kiện.</small></span></button>
+     <button type="button" class="fp-function" data-function="sort-data"><span class="fp-function-icon">↕</span><span><b>Sắp xếp dữ liệu</b><small>Sắp xếp tăng, giảm hoặc theo nhiều khóa.</small></span></button>
+     <button type="button" class="fp-function" data-function="select-columns"><span class="fp-function-icon">▥</span><span><b>Chọn và sắp xếp cột</b><small>Giữ, bỏ hoặc đổi thứ tự các cột.</small></span></button>
+     <button type="button" class="fp-function" data-function="split-column"><span class="fp-function-icon">⫶</span><span><b>Tách cột</b><small>Tách nội dung theo dấu phân cách hoặc vị trí.</small></span></button>
+     <button type="button" class="fp-function" data-function="merge-columns"><span class="fp-function-icon">⇢</span><span><b>Gộp cột</b><small>Nối nội dung nhiều cột theo thứ tự.</small></span></button>
+     <button type="button" class="fp-function" data-function="normalize"><span class="fp-function-icon">▦</span><span><b>Chuẩn hóa dữ liệu</b><small>Chuẩn hóa ngày tháng, số và chữ hoa thường.</small></span></button>
+     <button type="button" class="fp-function" data-function="split-sheet"><span class="fp-function-icon">▤</span><span><b>Tách sheet theo điều kiện</b><small>Tạo sheet riêng theo giá trị của một cột.</small></span></button>
+     <button type="button" class="fp-function" data-function="merge-sheets"><span class="fp-function-icon">▧</span><span><b>Gộp nhiều sheet</b><small>Nối dữ liệu nhiều sheet cùng cấu trúc.</small></span></button>
+     <button type="button" class="fp-function" data-function="combine-files"><span class="fp-function-icon">▣</span><span><b>Gộp nhiều file</b><small>Kết hợp dữ liệu từ nhiều tệp Excel.</small></span></button>
+     <button type="button" class="fp-function" data-function="transpose"><span class="fp-function-icon">⤢</span><span><b>Chuyển hàng thành cột</b><small>Hoán đổi hướng dữ liệu hàng và cột.</small></span></button>
+     <button type="button" class="fp-function" data-function="group-summary"><span class="fp-function-icon">Σ</span><span><b>Nhóm và tổng hợp</b><small>Tổng, đếm, trung bình theo nhóm.</small></span></button>
+     <button type="button" class="fp-function" data-function="pivot-report"><span class="fp-function-icon">▥</span><span><b>Tạo bảng tổng hợp</b><small>Tổng hợp dữ liệu theo trường hàng và giá trị.</small></span></button>
+     <button type="button" class="fp-function" data-function="compare-files"><span class="fp-function-icon">⇄</span><span><b>So sánh dữ liệu</b><small>Đối chiếu hai vùng hoặc hai danh sách.</small></span></button>
+     <button type="button" class="fp-function" data-function="export-csv"><span class="fp-function-icon">↓</span><span><b>Xuất CSV</b><small>Lưu sheet hoặc dữ liệu đã xử lý thành CSV.</small></span></button>
     </div>
     <div class="fp-selection-note" id="fpSelectionNote">Chưa chọn chức năng.</div>
    </section>
