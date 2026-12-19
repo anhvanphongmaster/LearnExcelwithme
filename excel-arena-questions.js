@@ -328,7 +328,40 @@ workflow|RECONCILIATION BY KEY|đối soát hai nguồn theo khóa ghép thay v�
 workflow|DUPLICATE GRAIN|phát hiện một bảng có nhiều dòng cho mức chi tiết lẽ ra phải duy nhất|trung grain;duplicate business key|4|Bảng danh mục quy định mỗi mã sản phẩm chỉ có một dòng nhưng dữ liệu nhận về có nhiều dòng.
 workflow|INPUT CONTRACT|quy định cấu trúc và điều kiện hợp lệ của file đầu vào|quy uoc dau vao;input specification|3|Bạn nhận file từ nhiều bộ phận và cần thống nhất tên cột, kiểu dữ liệu và định dạng.
 workflow|EXCEPTION REPORT|báo cáo riêng các bản ghi không đạt quy tắc kiểm tra|bao cao ngoai le;exception list|3|Bạn cần tách các dòng thiếu mã, sai ngày hoặc sai định dạng để bộ phận nguồn sửa.
-workflow|REPRODUCIBLE REFRESH|đảm bảo cùng nguồn và cùng quy tắc cho ra kết quả nhất quán khi refresh|refresh lap lai;reproducibility|4|Bạn cần chứng minh workbook chạy lại tháng sau vẫn cho cùng kết quả với cùng dữ liệu nguồn.`.trim();
+workflow|REPRODUCIBLE REFRESH|đảm bảo cùng nguồn và cùng quy tắc cho ra kết quả nhất quán khi refresh|refresh lap lai;reproducibility|4|Bạn cần chứng minh workbook chạy lại tháng sau vẫn cho cùng kết quả với cùng dữ liệu nguồn.
+shortcuts|CTRL+SHIFT+END|mở rộng vùng chọn đến ô cuối cùng đang được sử dụng trên worksheet|chon den cuoi sheet;select to last used cell|3|Bạn cần chọn toàn bộ vùng dữ liệu đang sử dụng để sao chép sang workbook khác.
+shortcuts|CTRL+BACKSPACE|đưa màn hình về ô đang hoạt động khi vùng khác đang được chọn|quay ve o hien hanh;active cell view|2|Bạn chọn một vùng rất lớn và muốn cuộn màn hình về ô hiện hành mà không bỏ vùng chọn.
+basic-functions|CORREL|tính hệ số tương quan giữa hai tập dữ liệu số|he so tuong quan;correlation|4|Bạn cần đo mức độ liên hệ tuyến tính giữa sản lượng và số lỗi theo ngày.
+basic-functions|SUMSQ|tính tổng bình phương các giá trị trong một vùng|tong binh phuong;sumsq|3|Bạn cần tính tổng bình phương sai lệch để phục vụ phân tích thống kê.
+basic-functions|GEOMEAN|tính trung bình nhân của tập hợp các số dương|trung binh nhan;geometric mean|4|Bạn cần tính tốc độ tăng trưởng bình quân qua nhiều kỳ liên tiếp.
+conditional|AND array logic|kiểm tra đồng thời nhiều điều kiện logic trên từng bản ghi|and logic;dong thoi dieu kien|2|Một dòng chỉ được đánh dấu hợp lệ khi mã, ngày và số lượng đều đạt quy tắc.
+conditional|OR array logic|kiểm tra ít nhất một trong nhiều điều kiện logic đúng|or logic;mot trong cac dieu kien|2|Một bản ghi cần được gắn cờ nếu lỗi thuộc nhóm ngoại quan hoặc kích thước.
+conditional|CHOOSE with MATCH mapping|kết hợp MATCH và CHOOSE để ánh xạ mã thành nhãn theo danh sách|choose match mapping;anh xa ma|4|Mã trạng thái 1 2 3 cần trả về ba nhãn tương ứng theo bảng quy ước cố định.
+lookup|LOOKUP last nonblank|tìm giá trị cuối cùng khác rỗng trong một vùng theo mẫu LOOKUP|last nonblank;gia tri cuoi khong rong|4|Bạn cần lấy kết quả kiểm tra gần nhất trong một hàng lịch sử có các ô trống xen kẽ.
+lookup|INDEX return entire row|trả về toàn bộ hàng dữ liệu tương ứng với vị trí tìm được|index entire row;tra ve ca dong|4|Bạn tìm thấy mã LOT và cần lấy đồng thời ngày, line, ca và trạng thái trên cùng dòng.
+text|SUBSTITUTE nth occurrence|thay thế một lần xuất hiện cụ thể của chuỗi con bằng đối số instance_num|substitute occurrence;thay lan xuat hien|4|Chuỗi mã có nhiều dấu gạch ngang nhưng bạn chỉ muốn thay dấu gạch ngang thứ hai.
+text|LEFT fixed width|lấy số ký tự cố định tính từ bên trái chuỗi|left fixed width;lay ky tu ben trai|1|Mã sản phẩm luôn có tiền tố nhà máy gồm ba ký tự đầu tiên.
+date-time|DATE function normalization|tạo ngày hợp lệ từ các thành phần năm tháng ngày riêng biệt|date normalization;tao ngay tu thanh phan|2|File nguồn có năm tháng ngày ở ba cột và cần tạo một trường ngày chuẩn.
+date-time|TIMEVALUE|chuyển chuỗi thời gian thành giá trị thời gian Excel|timevalue;doi text thanh gio|3|Thời điểm nhận hàng được nhập dạng văn bản và cần tính khoảng thời gian xử lý.
+dynamic-array|FILTER include array|lọc mảng theo một mảng điều kiện TRUE FALSE tương ứng|filter include;loc mang dieu kien|3|Bạn cần trả về tất cả dòng có trạng thái NG mà không dùng AutoFilter.
+dynamic-array|SORTBY multiple keys|sắp xếp mảng theo một hoặc nhiều mảng khóa độc lập|sortby;sap xep nhieu khoa|4|Bạn cần sắp xếp theo line trước rồi theo ngày giảm dần mà không thay đổi bảng nguồn.
+cleaning|REMOVE BLANK ROWS POWER QUERY|loại bỏ các dòng trống trong query trước khi tải kết quả|remove blank rows;bo dong trong query|2|File nguồn có các dòng trống xen giữa dữ liệu và cần loại bỏ trước khi append.
+cleaning|ERROR CHECK FORMULAS|dùng ISERROR hoặc ISERR để phát hiện công thức trả lỗi|error check;kiem tra loi cong thuc|3|Bạn cần tạo cột kiểm tra để đánh dấu bản ghi có kết quả tính toán lỗi.
+excel-table|TABLE TOTAL ROW COUNT NUMBERS|đếm các ô số trong cột bằng lựa chọn Count Numbers của hàng tổng|count numbers;dem o so table|2|Cột số lượng có ô trống và bạn cần đếm riêng số ô đã có dữ liệu dạng số.
+excel-table|TABLE SLICER|thêm bộ lọc trực quan dạng nút cho Excel Table|table slicer;bo loc truc quan table|3|Người dùng cần lọc nhanh theo ca bằng các nút bấm thay vì danh sách thả xuống.
+pivot|PIVOT BLANK CELL DISPLAY|thiết lập nội dung hiển thị thay cho ô trống trong PivotTable|for empty cells show;hien thi o trong pivot|2|Báo cáo Pivot cần hiển thị số 0 thay vì ô trống ở những tổ hợp chưa phát sinh.
+pivot|PIVOT PRESERVE FORMATTING|giữ định dạng ô khi làm mới PivotTable|preserve formatting;giu dinh dang pivot|3|Sau mỗi lần Refresh, màu nền và định dạng số tùy chỉnh của báo cáo không được mất.
+dashboard|CHART DATA LABELS FROM CELLS|lấy nhãn dữ liệu biểu đồ trực tiếp từ một vùng ô|data labels from cells;nhan tu o|4|Bạn muốn nhãn trên biểu đồ hiển thị tên KPI tùy chỉnh thay vì chỉ giá trị số.
+dashboard|CHART HIDDEN AND EMPTY CELLS|cấu hình cách biểu đồ xử lý dữ liệu ẩn và ô trống|hidden empty cells;du lieu an bieu do|3|Bạn lọc ẩn một số dòng nguồn nhưng cần quyết định biểu đồ có tiếp tục hiển thị chúng hay không.
+power-query|DETECT DATA TYPE|nhận diện và gán kiểu dữ liệu phù hợp cho từng cột trong query|detect data type;nhan dien kieu du lieu|2|Một cột ngày đang được đọc thành văn bản và cần chuyển về kiểu Date.
+power-query|REMOVE ERRORS|loại bỏ các dòng có lỗi trong cột được chọn|remove errors;loai dong loi|2|Một số dòng không chuyển được kiểu số và bạn cần tách hoặc loại chúng theo quy tắc xử lý.
+power-query|KEEP ERRORS|giữ lại riêng các dòng phát sinh lỗi để điều tra|keep errors;giu dong loi|3|Bạn cần lập danh sách các bản ghi lỗi chuyển kiểu để gửi lại bộ phận cung cấp dữ liệu.
+vba|FUNCTION PROCEDURE|tạo thủ tục Function trả về một giá trị để sử dụng trong công thức hoặc mã khác|function procedure;ham vba|3|Bạn muốn đóng gói quy tắc tính điểm thành hàm VBA có thể gọi lại.
+vba|BYREF BYVAL|quy định đối số truyền vào thủ tục theo tham chiếu hoặc theo giá trị|byref byval;truyen tham so|5|Thủ tục thay đổi biến của chương trình gọi và bạn cần kiểm soát việc thay đổi đó.
+vba|WORKSHEETFUNCTION|gọi hàm worksheet có sẵn của Excel từ mã VBA|worksheetfunction;goi ham excel trong vba|3|Macro cần dùng hàm CountIf của Excel để kiểm tra số bản ghi thỏa điều kiện.
+workflow|RELEASE CHECKLIST|danh sách kiểm tra bắt buộc trước khi phát hành báo cáo chính thức|release checklist;kiem tra truoc phat hanh|3|Trước khi gửi báo cáo tuần, bạn cần xác nhận nguồn, số liệu, công thức và thời điểm cập nhật.
+workflow|DATA OWNER|vai trò chịu trách nhiệm về định nghĩa và chất lượng của một tập dữ liệu|data owner;chu so huu du lieu|3|Có tranh chấp về định nghĩa chỉ tiêu và cần xác định bộ phận chịu trách nhiệm quyết định.
+workflow|AUDIT TRAIL|dấu vết có thể kiểm tra về nguồn, thay đổi và xử lý dữ liệu|audit trail;vet kiem toan|4|Quản lý yêu cầu chứng minh một con số trên báo cáo được tạo ra từ dữ liệu nào và qua các bước nào.`.trim();
 
   const concepts=raw.split(/\n+/).filter(Boolean).map((line,i)=>{
     const [topic,answer,meaning,aliasText,difficulty,scenario]=line.split("|");
