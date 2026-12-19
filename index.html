@@ -8,7 +8,7 @@
 <meta name="description" content="Học Excel theo lộ trình thực tế, thư viện file mẫu, công cụ và mẫu báo cáo.">
 <link rel="canonical" href="https://anhvanphongmaster.github.io/LearnExcelwithme/">
 <link rel="icon" href="avp-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="homepage-rebuild.css?v=3">
+<link rel="stylesheet" href="homepage-rebuild.css?v=4">
 <link rel="stylesheet" href="home-code-hub.css?v=20260906-codehub13">
 <script src="supabase-config.js?v=20261031-chat-consistency1"></script>
 <script type="module" src="supabase-auth.js?v=20261031-chat-consistency1"></script>
@@ -16,6 +16,7 @@
 <body class="avp-new-home">
 <div class="app-shell">
 <header class="topbar">
+ <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ẩn hoặc hiện thanh điều hướng" aria-expanded="true">☰</button>
  <a class="brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
  <label class="global-search"><span>⌕</span><input id="avpDashSearch" type="search" placeholder="Tìm bài học, file mẫu, công cụ..." autocomplete="off"><kbd>Ctrl + K</kbd></label>
  <div class="top-actions"><button class="icon-btn notification" aria-label="Thông báo" type="button">♧<i></i></button><a class="icon-btn" href="contact.html" aria-label="Trợ giúp">?</a><button class="profile" type="button"><span class="avatar">T</span><strong class="profile-name">Tài khoản</strong><span>⌄</span></button></div>
@@ -71,6 +72,6 @@
 </script>
 <script defer src="analytics-tracker.js"></script><script defer src="avp-core.js?v=20261031-chat-consistency1"></script><script defer src="cloud-sync-v11.js"></script><script defer src="home-code-hub.js?v=20260906-codehub13"></script>
 <script>
-(()=>{const s=document.getElementById('avpDashSearch'),cards=[...document.querySelectorAll('.feature')];s.addEventListener('input',()=>{const q=s.value.trim().toLocaleLowerCase('vi');cards.forEach(c=>c.hidden=!!q&&!c.innerText.toLocaleLowerCase('vi').includes(q));});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();s.focus();}});document.getElementById('openCodeHubShortcut').addEventListener('click',()=>document.getElementById('homeCodeHubOpen').click());const checks=[...document.querySelectorAll('.today input')],count=document.getElementById('todayCount'),bar=document.querySelector('.today-progress i');function update(){const n=checks.filter(x=>x.checked).length;count.textContent=n+' / 3 hoàn thành';bar.style.width=(n/3*100)+'%';}checks.forEach(x=>x.addEventListener('change',update));update();})();
+(()=>{const shell=document.querySelector('.app-shell'),toggle=document.getElementById('sidebarToggle');toggle.addEventListener('click',()=>{const collapsed=shell.classList.toggle('sidebar-collapsed');toggle.setAttribute('aria-expanded',String(!collapsed));});const s=document.getElementById('avpDashSearch'),cards=[...document.querySelectorAll('.feature')];s.addEventListener('input',()=>{const q=s.value.trim().toLocaleLowerCase('vi');cards.forEach(c=>c.hidden=!!q&&!c.innerText.toLocaleLowerCase('vi').includes(q));});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();s.focus();}});document.getElementById('openCodeHubShortcut').addEventListener('click',()=>document.getElementById('homeCodeHubOpen').click());const checks=[...document.querySelectorAll('.today input')],count=document.getElementById('todayCount'),bar=document.querySelector('.today-progress i');function update(){const n=checks.filter(x=>x.checked).length;count.textContent=n+' / 3 hoàn thành';bar.style.width=(n/3*100)+'%';}checks.forEach(x=>x.addEventListener('change',update));update();})();
 </script>
 </body></html>
