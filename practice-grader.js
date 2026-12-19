@@ -1311,5 +1311,6 @@ function bind(){
     }
   }catch(_){}
 }
+window.AVPPracticeGraderInit=bind;
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
 })();
