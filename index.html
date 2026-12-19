@@ -706,6 +706,15 @@ body.avp-learning-open{overflow:hidden!important}
 })();
 </script>
 <script defer src="analytics-tracker.js"></script><script defer src="avp-core.js?v=20261031-chat-consistency1"></script><script defer src="cloud-sync-v11.js"></script><script defer src="home-code-hub.js?v=20260906-codehub13"></script>
+<div class="avp-tool-library" id="avpToolLibrary" hidden role="dialog" aria-modal="true" aria-labelledby="avpToolLibraryTitle">
+ <div class="avp-tool-library-backdrop" data-tool-library-close></div>
+ <section class="avp-tool-library-window">
+  <header class="avp-tool-library-head"><div><span>ANH VĂN PHÒNG · TOOL LIBRARY</span><h2 id="avpToolLibraryTitle">Kho công cụ</h2><p>Các công cụ thực tế được phát triển để xử lý công việc văn phòng.</p></div><button type="button" data-tool-library-close aria-label="Đóng">×</button></header>
+  <div class="avp-tool-library-toolbar"><input id="avpToolLibrarySearch" type="search" placeholder="Tìm công cụ theo tên hoặc ứng dụng…"><label>Sắp xếp <select id="avpToolLibrarySort"><option value="newest">Mới phát hành</option><option value="oldest">Cũ nhất</option></select></label><span id="avpToolLibraryCount">Đang tải…</span></div>
+  <div class="avp-tool-library-body"><div id="avpToolLibraryList" class="avp-tool-library-list"><div class="avp-tool-library-loading">Đang tải thư viện…</div></div><section id="avpToolLibraryDetail" class="avp-tool-library-detail" hidden></section></div>
+ </section>
+</div>
+<script defer src="avp-home-tool-library.js?v=20261220-library1"></script>
 <script>
 (()=> {
  const shell=document.querySelector('.app-shell');
