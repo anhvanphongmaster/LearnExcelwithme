@@ -162,7 +162,8 @@ body.avp-learning-open{overflow:hidden!important}
 .formula-section-title>span{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:10px;background:#70409a;color:white;font-weight:800}
 .formula-section-title h3{margin:0 0 3px!important}
 .formula-section-title p{margin:0;color:#c4b6d5;font-size:13px}
-.formula-sheet-wrap{overflow-x:auto;border:1px solid rgba(190,155,226,.36);border-radius:12px}
+.formula-sheet-wrap{width:100%;max-width:100%;overflow:hidden;border:1px solid rgba(190,155,226,.36);border-radius:12px;touch-action:pan-y}
+.formula-sheet-wrap *{box-sizing:border-box}
 .formula-sheet{width:100%;border-collapse:collapse;min-width:300px;font-size:13px}
 .formula-sheet th,.formula-sheet td{padding:11px 12px;text-align:left;border:1px solid rgba(190,155,226,.22);white-space:nowrap}
 .formula-sheet th{background:#352047;color:#e7d4ff}
@@ -177,13 +178,20 @@ body.avp-learning-open{overflow:hidden!important}
 
 
 /* Workbook worksheet grid: Excel column letters and numbered row headers */
-.formula-excel-grid{min-width:440px;table-layout:fixed;background:#171020}
-.formula-excel-grid th,.formula-excel-grid td{height:38px;padding:8px 10px;border:1px solid #514064;font-size:12px}
-.formula-excel-grid .formula-corner,.formula-excel-grid .formula-col-letter{background:#38264b;color:#d9c5f3;text-align:center;font-weight:800}
-.formula-excel-grid .formula-row-number{width:38px;background:#2a2036;color:#bba8d0;text-align:center;font-weight:700}
-.formula-excel-grid thead tr:nth-child(2) th:not(.formula-row-number){background:#4b315f;color:#f5eaff;font-weight:800}
+/* Fixed worksheet: fit the app frame, no horizontal zoom or scrolling */
+.formula-excel-grid{width:100%;min-width:0;max-width:100%;table-layout:fixed;border-collapse:collapse;background:#171020}
+.formula-excel-grid col.formula-row-col{width:28px}
+.formula-excel-grid col.formula-data-col{width:auto}
+.formula-excel-grid th,.formula-excel-grid td{height:36px;min-width:0;padding:6px 4px;border:1px solid #514064;font-size:11px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-align:middle}
+.formula-excel-grid .formula-corner,.formula-excel-grid .formula-col-letter{background:#38264b;color:#d9c5f3;text-align:center;font-weight:800;padding:5px 1px}
+.formula-excel-grid .formula-row-number{width:28px;min-width:28px;max-width:28px;padding:4px 1px;background:#2a2036;color:#bba8d0;text-align:center;font-weight:700;font-size:10px;white-space:nowrap}
+.formula-excel-grid thead tr:nth-child(2) th:not(.formula-row-number){background:#4b315f;color:#f5eaff;font-weight:800;text-align:left}
 .formula-excel-grid tbody td{background:#21182d;color:#f5edff}
 .formula-excel-grid tbody tr:nth-child(even) td{background:#291e36}
+.formula-sheet-wrap,.formula-excel-grid{zoom:1}
+.avp-library-app-content{overflow:hidden}
+.avp-library-app-content .avp-knowledge-app{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+
 .formula-data-pending{padding:15px;border:1px dashed #9875bb;border-radius:12px;background:#241a32;color:#e0ccef;font-size:12px;line-height:1.6}
 .formula-result-explain{margin-top:12px!important;padding:12px;border-radius:10px;background:#241a35;color:#e6d5f7!important;font-size:12px!important}
 </style><link id="avpInteractionStyles" rel="stylesheet" href="avp-interaction.css?v=20261219-ripple1">
@@ -254,7 +262,7 @@ body.avp-learning-open{overflow:hidden!important}
 <script src="excel-knowledge-library-data.js"></script>
 <script src="excel-data-format-library-data.js"></script>
 <script src="excel-formula-library-data.js"></script>
-<script src="excel-formula-library-lessons.js?v=20261220-workbook2"></script>
+<script src="excel-formula-library-lessons.js?v=20261220-workbook3"></script>
 <script src="excel-shortcut-library-data.js"></script>
 <script src="chapter-lesson-procedures-v2.js"></script><script src="chapter-lesson-procedures-ch5-12.js"></script>
 <div class="avp-codehub-modal" id="avpCodeHubModal" hidden role="dialog" aria-modal="true" aria-labelledby="avpCodeHubTitle">
@@ -394,7 +402,7 @@ function renderFormulaDetail(){
  const headers=lesson?.headers||[];
  const rows=lesson?.rows||[];
  const letters=Array.from({length:headers.length},(_,i)=>String.fromCharCode(65+i));
- const sheet=lesson?'<div class="formula-sheet-wrap"><table class="formula-sheet formula-excel-grid"><thead><tr><th class="formula-corner"></th>'+letters.map(v=>'<th class="formula-col-letter">'+v+'</th>').join('')+'</tr><tr><th class="formula-row-number">1</th>'+headers.map(v=>'<th>'+escCell(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr><th class="formula-row-number">'+(i+2)+'</th>'+row.map(v=>'<td>'+escCell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="formula-data-pending">Bộ dữ liệu workbook cho hàm này đang được chuẩn hóa. Không hiển thị dữ liệu giả hoặc kết quả phỏng đoán.</div>';
+ const sheet=lesson?'<div class="formula-sheet-wrap"><table class="formula-sheet formula-excel-grid"><colgroup><col class="formula-row-col">'+headers.map(()=>'<col class="formula-data-col">').join('')+'</colgroup><thead><tr><th class="formula-corner"></th>'+letters.map(v=>'<th class="formula-col-letter">'+v+'</th>').join('')+'</tr><tr><th class="formula-row-number">1</th>'+headers.map(v=>'<th>'+escCell(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr><th class="formula-row-number">'+(i+2)+'</th>'+row.map(v=>'<td>'+escCell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="formula-data-pending">Bộ dữ liệu workbook cho hàm này đang được chuẩn hóa. Không hiển thị dữ liệu giả hoặc kết quả phỏng đoán.</div>';
  const formula=lesson?.formula||x.formula||'';
  const result=lesson?.result||'Chưa có kết quả được kiểm chứng.';
  const steps=lesson?.steps||[];
