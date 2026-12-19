@@ -625,7 +625,7 @@ body.avp-learning-open{overflow:hidden!important}
   <a class="feature green" href="practice-video.html"><span class="feature-icon">♧</span><h2>Học Excel</h2><p>Lộ trình bài bản, dễ theo dõi</p><span class="arrow">›</span></a>
   <a class="feature violet" href="excel-library.html" id="avpLibraryOpen"><span class="feature-icon">▱</span><h2>Thư viện</h2><p>Kiến thức, hàm, phím tắt<br>và tài liệu Excel</p><span class="arrow">›</span></a>
   <button class="feature blue" type="button" id="avpPracticeOpen"><span class="feature-icon">▦</span><h2>Thực hành</h2><p>Chọn luồng thực hành Excel<br>phù hợp với nhu cầu</p><span class="arrow">›</span></button>
-  <a class="feature amber" href="workbook-library.html"><span class="feature-icon">▥</span><h2>Mẫu báo cáo</h2><p>Dashboard, KPI, báo cáo<br>chuyên nghiệp</p><span class="arrow">›</span></a>
+  <button class="feature amber" type="button" id="homeCodeHubCard"><span class="feature-icon">⚒</span><h2>Kho tool</h2><p>Công cụ Excel, đoạn mã<br>và tiện ích xử lý công việc</p><span class="arrow">›</span></button>
  </section>
  <section class="lower-grid">
   <article class="panel quick-tools"><header class="panel-heading"><span class="panel-symbol">ϟ</span><h2>Công cụ nhanh</h2></header><div class="quick-grid">
@@ -736,6 +736,8 @@ body.avp-learning-open{overflow:hidden!important}
  s.addEventListener('input',()=>{const q=s.value.trim().toLocaleLowerCase('vi');cards.forEach(c=>{c.hidden=!!q&&!c.innerText.toLocaleLowerCase('vi').includes(q);});});
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();s.focus();}});
  document.getElementById('openCodeHubShortcut').addEventListener('click',()=>document.getElementById('homeCodeHubOpen').click());
+ const toolCard=document.getElementById('homeCodeHubCard');
+ if(toolCard)toolCard.addEventListener('click',()=>document.getElementById('homeCodeHubOpen')?.click());
  const checks=[...document.querySelectorAll('.today input')],count=document.getElementById('todayCount'),bar=document.querySelector('.today-progress i');
  function update(){const n=checks.filter(x=>x.checked).length;if(count)count.textContent=n+' / 3 hoàn thành';if(bar)bar.style.width=(n/3*100)+'%';}
  checks.forEach(x=>x.addEventListener('change',update));update();
