@@ -189,3 +189,106 @@ body.avp-new-home .feature:nth-child(4):after{animation-delay:4.5s}
  body.avp-new-home .sheet-bars i,body.avp-new-home .float-icon,body.avp-new-home .feature,
  body.avp-new-home .feature:after{animation:none!important;transition:none!important}
 }
+
+
+/* AVP HOME — compact hero, full-height feature cards, consistent portrait/landscape */
+body.avp-new-home .dashboard{
+ grid-template-rows:minmax(0,.68fr) minmax(0,1.32fr)!important;
+ gap:clamp(10px,1.5vh,18px)!important;
+}
+body.avp-new-home .welcome{
+ align-items:center!important;
+ min-height:0!important;
+ overflow:visible!important;
+}
+body.avp-new-home .welcome-copy{max-width:62%!important}
+body.avp-new-home .visual-stage{flex-basis:36%!important;min-width:0!important}
+body.avp-new-home .feature-grid{min-height:0!important}
+body.avp-new-home .feature{
+ justify-content:center!important;
+ min-height:0!important;
+ padding:clamp(12px,1.5vw,22px)!important;
+ padding-right:clamp(38px,4vw,54px)!important;
+}
+body.avp-new-home .feature-icon{font-size:clamp(25px,2.8vw,42px)!important}
+body.avp-new-home .feature h2{font-size:clamp(14px,1.5vw,21px)!important}
+body.avp-new-home .feature p{font-size:clamp(10px,.95vw,13px)!important;line-height:1.45!important}
+body.avp-new-home .feature .arrow{right:clamp(7px,.9vw,14px)!important}
+@media(orientation:portrait) and (max-width:760px){
+ body.avp-new-home .dashboard{
+  grid-template-rows:minmax(0,.72fr) minmax(0,1.28fr)!important;
+  padding:clamp(9px,1.4vh,16px) 10px clamp(10px,1.6vh,18px)!important;
+  gap:clamp(9px,1.3vh,15px)!important;
+ }
+ body.avp-new-home .welcome{
+  align-items:center!important;
+  padding:5px 4px!important;
+ }
+ body.avp-new-home .welcome-copy{
+  width:73%!important;max-width:73%!important;
+  align-self:center!important;
+ }
+ body.avp-new-home .eyebrow{font-size:9px!important;letter-spacing:.2em!important}
+ body.avp-new-home .welcome h1{
+  font-size:clamp(22px,5.1vw,32px)!important;
+  line-height:1.12!important;
+  margin:9px 0 8px!important;
+  letter-spacing:-.9px!important;
+ }
+ body.avp-new-home .welcome p{
+  font-size:clamp(10px,2.65vw,13px)!important;
+  line-height:1.42!important;
+ }
+ body.avp-new-home .benefits{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,max-content))!important;
+  gap:7px 9px!important;
+  margin-top:11px!important;
+  align-items:center!important;
+ }
+ body.avp-new-home .benefits span{
+  min-width:0!important;
+  padding:0 8px 0 0!important;
+  border-right:1px solid #b4e6cf38!important;
+  font-size:clamp(8px,2.15vw,10px)!important;
+  line-height:1.2!important;
+ }
+ body.avp-new-home .benefits span:nth-child(2),
+ body.avp-new-home .benefits span:last-child{border-right:0!important}
+ body.avp-new-home .benefits b{font-size:18px!important}
+ body.avp-new-home .visual-stage{
+  position:absolute!important;right:-3px!important;top:7%!important;
+  width:31%!important;height:88%!important;min-width:0!important;
+  flex:none!important;opacity:.82!important;pointer-events:none!important;
+ }
+ body.avp-new-home .sheet{width:74%!important;height:64%!important}
+ body.avp-new-home .feature-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(8px,1.2vh,13px)!important;
+ }
+ body.avp-new-home .feature{
+  padding:clamp(11px,2.4vw,16px)!important;
+  padding-right:36px!important;
+  border-radius:16px!important;
+ }
+ body.avp-new-home .feature-icon{font-size:clamp(24px,6vw,35px)!important;margin-bottom:8px!important}
+ body.avp-new-home .feature h2{font-size:clamp(14px,3.7vw,18px)!important;line-height:1.2!important}
+ body.avp-new-home .feature p{font-size:clamp(10px,2.65vw,12px)!important;line-height:1.35!important}
+ body.avp-new-home .feature .arrow{width:28px!important;height:28px!important;font-size:20px!important}
+}
+@media(orientation:landscape){
+ body.avp-new-home .dashboard{
+  grid-template-rows:minmax(0,.66fr) minmax(0,1.34fr)!important;
+  gap:clamp(7px,1vh,12px)!important;
+ }
+ body.avp-new-home .welcome-copy{max-width:62%!important}
+ body.avp-new-home .visual-stage{flex-basis:34%!important}
+ body.avp-new-home .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ body.avp-new-home .feature{padding:clamp(9px,1.1vw,17px)!important;padding-right:38px!important}
+}
+@media(max-height:430px) and (orientation:landscape){
+ body.avp-new-home .dashboard{grid-template-rows:minmax(0,.62fr) minmax(0,1.38fr)!important}
+ body.avp-new-home .welcome h1{font-size:clamp(16px,2.3vw,25px)!important}
+ body.avp-new-home .benefits{display:flex!important}
+}
