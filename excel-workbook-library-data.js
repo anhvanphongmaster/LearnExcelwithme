@@ -75,7 +75,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 7595
     },
     {
       "id": "WB003",
@@ -91,7 +91,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 7595
     },
     {
       "id": "WB004",
@@ -107,7 +107,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 4169
     },
     {
       "id": "WB005",
@@ -139,7 +139,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 4134
     },
     {
       "id": "WB007",
@@ -155,7 +155,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 4206
     },
     {
       "id": "WB008",
@@ -171,7 +171,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 4765
     },
     {
       "id": "WB009",
@@ -187,7 +187,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 4042
     },
     {
       "id": "WB010",
@@ -203,7 +203,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 4017
     },
     {
       "id": "WB011",
@@ -315,7 +315,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 4145
     },
     {
       "id": "WB018",
@@ -715,7 +715,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 4212
     },
     {
       "id": "WB043",
@@ -731,7 +731,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 7597
     },
     {
       "id": "WB044",
@@ -1019,7 +1019,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 8316
     },
     {
       "id": "WB062",
@@ -1035,7 +1035,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 7595
     },
     {
       "id": "WB063",
@@ -1051,7 +1051,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 5847
     },
     {
       "id": "WB064",
@@ -1067,7 +1067,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 7599
     },
     {
       "id": "WB065",
@@ -1083,7 +1083,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 10912
     },
     {
       "id": "WB068",
@@ -1195,7 +1195,7 @@ window.AVP_WORKBOOK_LIBRARY={
         "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
-      "size": 0
+      "size": 7597
     },
     {
       "id": "WB075",
