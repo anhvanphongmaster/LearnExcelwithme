@@ -2934,6 +2934,7 @@
             throw new Error("First sheet is empty");
           }
 
+          document.querySelector(".mobile-excel-page")?.classList.add("has-file");
           renderHistory();
           success("Đọc file thành công.");
         }catch(e){
@@ -2942,6 +2943,7 @@
           state.workbook=null;
           state.data=[];
           state.fileSizeBytes=0;
+          document.querySelector(".mobile-excel-page")?.classList.remove("has-file");
           sheetSelect.innerHTML="";
           sheetSelect.disabled=true;
           processBtn.disabled=true;
@@ -2980,6 +2982,7 @@
     shareBtn.disabled=true;
     resetBtn.disabled=true;
     $("mobileFileInfo").hidden=true;
+    document.querySelector(".mobile-excel-page")?.classList.remove("has-file");
     message.textContent="";
     renderPreview();
     renderHistory();
