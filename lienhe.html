@@ -16,7 +16,7 @@ body{min-height:100dvh}
 .support-app{height:100dvh;height:100svh;min-height:0;display:grid;grid-template-rows:58px minmax(0,1fr);overflow:hidden;background:radial-gradient(ellipse at 75% 0%,#0b4432 0,transparent 42%),linear-gradient(145deg,#041b17,#031510)}
 .support-top{display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 76px;border-bottom:1px solid #ffffff12;min-width:0}
 .brand{display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#1bd78b,#08754e);font-size:12px;font-weight:900}.brand strong{font-size:14px}.home-link{color:var(--mint);font-size:12px;font-weight:700;text-decoration:none}
-.support-main{min-height:0;display:grid;place-items:center;padding:12px 18px}
+.support-main{min-height:0;display:grid;place-items:start center;padding:clamp(18px,5vh,42px) 18px 12px}
 .support-card{width:min(100%,760px);max-height:100%;border:1px solid #1c5945;border-radius:19px;background:linear-gradient(145deg,#0a3026f2,#06221c);box-shadow:0 20px 60px #0003;padding:clamp(15px,2.5vw,24px);overflow:hidden}
 .heading{margin-bottom:16px}.eyebrow{color:#55e8a6;font-size:9px;letter-spacing:2.5px;font-weight:900;margin-bottom:6px}.heading h1{font-size:clamp(21px,3vw,28px);line-height:1.2;margin:0 0 5px}.heading p{margin:0;color:var(--muted);font-size:12px}
 .support-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
@@ -33,8 +33,8 @@ body{min-height:100dvh}
 .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.dialog-head h2{font-size:17px;margin:0}.close{width:32px;height:32px;border:1px solid #2a5947;border-radius:9px;background:#0c3529;color:#dffff0;font-size:19px;cursor:pointer}
 form{display:grid;gap:10px}label{font-size:11px;font-weight:700;color:#c6e5d5}input,textarea{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid #285744;border-radius:9px;background:#041d17;color:#effff6;font:inherit;font-size:12px;outline:none}input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #20d58a18}textarea{height:100px;resize:vertical}
 .send{border:0;border-radius:10px;padding:12px;background:linear-gradient(100deg,#0eaa6b,#17c982);color:white;font-size:12px;font-weight:900;cursor:pointer}.hint{font-size:10px;line-height:1.5;color:var(--muted);margin:0}.status{font-size:10px;color:var(--mint);min-height:14px}
-@media(max-width:560px){.support-top{padding-left:68px;padding-right:13px}.support-main{padding:10px}.support-card{padding:15px;border-radius:15px}.heading{margin-bottom:12px}.support-options{gap:7px}.option{min-height:106px;padding:10px 8px;gap:7px}.option strong{font-size:11px}.option small{font-size:9px}.bottom-row{grid-template-columns:1fr;gap:9px;margin-top:11px;padding-top:10px}.email{font-size:9px}}
-@media(max-height:540px) and (orientation:landscape){.support-app{grid-template-rows:44px minmax(0,1fr)}.support-top{padding-left:68px}.support-main{padding:6px 12px}.support-card{width:min(100%,800px);padding:12px 17px}.heading{margin-bottom:9px}.heading h1{font-size:20px}.heading p{font-size:10px}.option{min-height:82px;padding:8px;gap:5px}.option-icon{width:26px;height:26px}.bottom-row{margin-top:8px;padding-top:8px}}
+@media(max-width:560px){.support-main{padding-top:clamp(14px,3vh,28px)}.support-top{padding-left:68px;padding-right:13px}.support-main{padding:10px}.support-card{padding:15px;border-radius:15px}.heading{margin-bottom:12px}.support-options{gap:7px}.option{min-height:106px;padding:10px 8px;gap:7px}.option strong{font-size:11px}.option small{font-size:9px}.bottom-row{grid-template-columns:1fr;gap:9px;margin-top:11px;padding-top:10px}.email{font-size:9px}}
+@media(max-height:540px) and (orientation:landscape){.support-main{padding-top:6px}.support-app{grid-template-rows:44px minmax(0,1fr)}.support-top{padding-left:68px}.support-main{padding:6px 12px}.support-card{width:min(100%,800px);padding:12px 17px}.heading{margin-bottom:9px}.heading h1{font-size:20px}.heading p{font-size:10px}.option{min-height:82px;padding:8px;gap:5px}.option-icon{width:26px;height:26px}.bottom-row{margin-top:8px;padding-top:8px}}
 </style>
 </head>
 <body>
@@ -65,6 +65,23 @@ form{display:grid;gap:10px}label{font-size:11px;font-weight:700;color:#c6e5d5}in
 </section>
 </div>
 <script src="simple-nav.js?v=20261220-sidebar1"></script>
+<script src="supabase-config.js?v=20261220-support-chat"></script>
+<script type="module" src="supabase-auth.js"></script>
+<script>
+(()=>{const layer=document.getElementById('dialogLayer'),form=document.getElementById('supportForm'),title=document.getElementById('dialogTitle'),message=document.getElementById('message'),status=document.getElementById('status');let kind='';
+function close(){layer.classList.remove('open');layer.setAttribute('aria-hidden','true')}
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;title.textContent=kind;form.reset();status.textContent='';message.placeholder=kind==='Đặt Project Excel'?'Mô tả quy trình, mục tiêu, dữ liệu đầu vào và kết quả mong muốn...':kind==='Hỗ trợ file & kỹ thuật'?'Mô tả lỗi đang gặp và kết quả bạn mong muốn...':'Chia sẻ ý kiến hoặc nội dung bạn muốn trao đổi...';layer.classList.add('open');layer.setAttribute('aria-hidden','false');setTimeout(()=>form.elements.name.focus(),80)}));
+document.getElementById('closeDialog').addEventListener('click',close);layer.addEventListener('click',e=>{if(e.target===layer)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const client=window.avpSupabase;if(!client){status.textContent='Hệ thống đang khởi tạo. Vui lòng thử lại sau ít giây.';return}const submit=form.querySelector('[type="submit"]');submit.disabled=true;submit.textContent='Đang gửi...';status.textContent='';
+try{const {data:{user},error:authError}=await client.auth.getUser();if(authError)throw authError;if(!user){status.innerHTML='Bạn cần <a href="auth.html" style="color:#91f8c2;font-weight:800">đăng nhập</a> để gửi yêu cầu và theo dõi phản hồi.';return}
+const d=new FormData(form);const body='['+kind+']\nNgười gửi: '+d.get('name')+'\nEmail phản hồi: '+d.get('email')+'\n\n'+d.get('message');const {error}=await client.rpc('avp_chat_send_user_message',{p_body:body});if(error)throw error;status.textContent='Đã gửi yêu cầu. Anh sẽ nhận thông báo và phản hồi trong hộp thư hỗ trợ.';form.reset();setTimeout(close,1800);
+}catch(err){console.error('[AVP Support]',err);status.textContent='Chưa gửi được. '+(String(err?.message||'').includes('login_required')?'Vui lòng đăng nhập trước.':'Vui lòng thử lại sau.')}
+finally{submit.disabled=false;submit.textContent='Gửi yêu cầu trực tiếp ↗'}
+});
+})();
+</script>
+<script defer src="avp-core.js"></script>
+<script src="avp-display-mode.js?v=1"></script>
 <script>
 (()=>{const layer=document.getElementById('dialogLayer'),form=document.getElementById('supportForm'),title=document.getElementById('dialogTitle'),message=document.getElementById('message');let kind='';
 function close(){layer.classList.remove('open');layer.setAttribute('aria-hidden','true')}
