@@ -574,3 +574,6 @@ document.addEventListener("DOMContentLoaded",function(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountAvpFooter,{once:true});
   else mountAvpFooter();
 })();
+
+/* AVP Interaction System loader — shared on pages using simple-nav.js */
+(function(){if(document.getElementById('avpInteractionStyles'))return;var l=document.createElement('link');l.id='avpInteractionStyles';l.rel='stylesheet';l.href='avp-interaction.css?v=20261219-ripple1';document.head.appendChild(l);var s=document.createElement('script');s.src='avp-interaction.js?v=20261219-ripple1';s.defer=true;document.head.appendChild(s)})();
