@@ -628,7 +628,7 @@ body.avp-learning-open{overflow:hidden!important}
  </section>
  <section class="lower-grid">
   <article class="panel quick-tools"><header class="panel-heading"><span class="panel-symbol">ϟ</span><h2>Công cụ nhanh</h2></header><div class="quick-grid">
-   <a class="quick-file-tool" id="quickExcelFileTool" href="excel-mobile.html"><b>▦</b>Xử lý file<br>Excel</a><a href="excel-handbook.html"><b>▤</b>Xử lý<br>dữ liệu</a><a href="workbook-library.html"><b>▥</b>Tạo<br>báo cáo</a><button type="button" id="openCodeHubShortcut"><b>⚙</b>Giải đáp<br>lỗi Excel</button>
+   <button class="quick-file-tool" id="quickExcelFileTool" type="button" aria-haspopup="dialog" aria-controls="avpFileToolOverlay"><b>▦</b>Xử lý file<br>Excel</button><a href="excel-handbook.html"><b>▤</b>Xử lý<br>dữ liệu</a><a href="workbook-library.html"><b>▥</b>Tạo<br>báo cáo</a><button type="button" id="openCodeHubShortcut"><b>⚙</b>Giải đáp<br>lỗi Excel</button>
   </div></article>
   
  </section>
@@ -1063,5 +1063,68 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 
 
 
+
+
+<style id="avp-file-tool-overlay-style">
+#avpFileToolOverlay[hidden]{display:none!important}
+#avpFileToolOverlay{position:fixed;inset:0;z-index:18020;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 10px);background:rgba(0,8,6,.68);backdrop-filter:blur(15px) saturate(.75);-webkit-backdrop-filter:blur(15px) saturate(.75);opacity:0;transition:opacity .2s ease}
+#avpFileToolOverlay.is-open{opacity:1}
+#avpFileToolOverlay .avp-file-tool-window{width:min(760px,100%);height:min(920px,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px));min-height:0;overflow:hidden;display:grid;grid-template-rows:62px minmax(0,1fr);border:1px solid rgba(56,222,148,.34);border-radius:25px;background:#03130f;box-shadow:0 28px 100px #000c,0 0 48px rgba(31,213,133,.1);transform:translateY(12px);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+#avpFileToolOverlay.is-open .avp-file-tool-window{transform:translateY(0)}
+#avpFileToolOverlay .avp-file-tool-head{display:flex;align-items:center;gap:10px;min-width:0;padding:0 15px;border-bottom:1px solid rgba(115,226,192,.2);background:linear-gradient(100deg,#08271c,#041910);color:#f4fff8}
+#avpFileToolOverlay .avp-file-tool-logo{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:12px;background:linear-gradient(145deg,#20d889,#08784d);color:#042319;font-size:11px;font-weight:950;box-shadow:0 0 18px rgba(32,216,137,.18)}
+#avpFileToolOverlay .avp-file-tool-title{min-width:0;display:grid;gap:2px}
+#avpFileToolOverlay .avp-file-tool-title strong{font-size:13px;line-height:1.2}
+#avpFileToolOverlay .avp-file-tool-title small{font-size:9px;color:#9dbbab;letter-spacing:.5px}
+#avpFileToolOverlay .avp-file-tool-close{margin-left:auto;display:grid;place-items:center;width:37px;height:37px;flex:none;border:1px solid rgba(115,226,192,.23);border-radius:12px;background:#ffffff08;color:#eafff1;font-size:23px;line-height:1;cursor:pointer}
+#avpFileToolOverlay .avp-file-tool-close:active{background:#ffffff16}
+#avpFileToolOverlay .avp-file-tool-frame{display:block;width:100%;height:100%;min-width:0;min-height:0;border:0;background:#03130f}
+body.avp-file-tool-open{overflow:hidden!important;overscroll-behavior:none!important}
+@media(max-width:600px){
+ #avpFileToolOverlay{padding:calc(env(safe-area-inset-top) + 5px) 5px calc(env(safe-area-inset-bottom) + 5px)}
+ #avpFileToolOverlay .avp-file-tool-window{width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px);border-radius:20px;grid-template-rows:58px minmax(0,1fr)}
+ #avpFileToolOverlay .avp-file-tool-head{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){#avpFileToolOverlay,#avpFileToolOverlay .avp-file-tool-window{transition:none}}
+</style>
+<div id="avpFileToolOverlay" hidden aria-hidden="true">
+ <section class="avp-file-tool-window" role="dialog" aria-modal="true" aria-labelledby="avpFileToolTitle">
+  <header class="avp-file-tool-head">
+   <span class="avp-file-tool-logo">AVP</span>
+   <span class="avp-file-tool-title"><strong id="avpFileToolTitle">Xử lý file Excel</strong><small>LEARNEXCELWITHME · FILE WORKSPACE</small></span>
+   <button type="button" class="avp-file-tool-close" id="avpFileToolClose" aria-label="Đóng ứng dụng">×</button>
+  </header>
+  <iframe id="avpFileToolFrame" class="avp-file-tool-frame" title="Ứng dụng xử lý file Excel" loading="lazy" allow="clipboard-read; clipboard-write; web-share"></iframe>
+ </section>
+</div>
+<script id="avp-file-tool-overlay-controller">
+(()=>{'use strict';
+ const trigger=document.getElementById('quickExcelFileTool');
+ const overlay=document.getElementById('avpFileToolOverlay');
+ const closeBtn=document.getElementById('avpFileToolClose');
+ const frame=document.getElementById('avpFileToolFrame');
+ if(!trigger||!overlay||!closeBtn||!frame)return;
+ let loaded=false;
+ function open(){
+  if(!loaded){frame.src='excel-mobile.html?embed=1';loaded=true;}
+  overlay.hidden=false;overlay.setAttribute('aria-hidden','false');
+  document.body.classList.add('avp-file-tool-open');
+  requestAnimationFrame(()=>overlay.classList.add('is-open'));
+  closeBtn.focus({preventScroll:true});
+ }
+ function close(){
+  overlay.classList.remove('is-open');
+  overlay.setAttribute('aria-hidden','true');
+  document.body.classList.remove('avp-file-tool-open');
+  window.setTimeout(()=>{overlay.hidden=true;trigger.focus({preventScroll:true});},210);
+ }
+ trigger.addEventListener('click',open);
+ closeBtn.addEventListener('click',close);
+ overlay.addEventListener('click',event=>{if(event.target===overlay)close();});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!overlay.hidden){event.preventDefault();close();}
+ });
+})();
+</script>
 
 </body></html>
