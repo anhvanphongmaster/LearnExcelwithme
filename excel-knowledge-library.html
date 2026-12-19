@@ -76,6 +76,9 @@ html[data-avp-display-mode=desktop] .kl-topic-grid{grid-template-columns:repeat(
 html[data-avp-display-mode=mobile] .kl-page{width:calc(100% - 24px);margin:16px auto 48px}
 html[data-avp-display-mode=mobile] .kl-categories,html[data-avp-display-mode=mobile] .kl-topic-grid{grid-template-columns:1fr}
 </style>
+<script src="supabase-config.js?v=20261031-chat-consistency1"></script>
+<script type="module" src="supabase-auth.js?v=20261031-chat-consistency1"></script>
+<script defer src="avp-content-state.js?v=1"></script>
 </head>
 <body>
 <script src="avp-ui-system.js?v=20261002-ui1" data-avp-ui-system></script>
@@ -117,8 +120,9 @@ const bank=Array.isArray(window.AVP_KNOWLEDGE_BANK)?window.AVP_KNOWLEDGE_BANK:[]
 const categories=Array.isArray(window.AVP_KNOWLEDGE_CATEGORIES)?window.AVP_KNOWLEDGE_CATEGORIES:[];
 const $=id=>document.getElementById(id),KEY='avp_excel_knowledge_progress_v2';
 const state={category:'all',level:'Tất cả',status:'all',query:'',completed:[],current:null,answered:false};
-const SAVE_KEY='avp_saved_content_v1';function savedItems(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}function isSaved(id){return savedItems().some(x=>x&&x.id==='knowledge-'+id)}function persistSaved(items){try{localStorage.setItem(SAVE_KEY,JSON.stringify(items));return true}catch(e){alert('Không thể lưu nội dung trên thiết bị này.');return false}}
+function isSaved(id){return !!window.AVPContentState?.get('knowledge-'+id)?.is_saved}
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(Array.isArray(saved.completed))state.completed=saved.completed.filter(id=>bank.some(x=>x.id===id));}catch(e){}
+window.addEventListener('avp:content-state-ready',()=>{const api=window.AVPContentState;if(!api)return;state.completed=api.completedIds('knowledge').map(id=>id.replace(/^knowledge-/,'')).filter(id=>bank.some(x=>x.id===id));render();if(state.current)syncActionButtons();});
 function save(){try{localStorage.setItem(KEY,JSON.stringify({completed:state.completed}));}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function matches(x){const q=state.query;return(state.category==='all'||x.categoryId===state.category)&&(state.level==='Tất cả'||x.level===state.level)&&(state.status==='all'||(state.status==='done'?state.completed.includes(x.id):!state.completed.includes(x.id)))&&(!q||[x.title,x.category,x.summary,x.concept,x.principle,x.example,x.scenario,x.misconception].join(' ').toLocaleLowerCase('vi').includes(q));}
@@ -163,14 +167,14 @@ $('klComplete').addEventListener('click',()=>{
  if(!state.current)return;const i=state.completed.indexOf(state.current);
  if(i>=0){if(!window.confirm('Bỏ đánh dấu đã học bài này? Tiến độ hoàn thành sẽ bị hủy.'))return;state.completed.splice(i,1);}
  else state.completed.push(state.current);
- save();render();syncActionButtons();
+ save();if(window.AVPContentState){const item=bank.find(x=>x.id===state.current);window.AVPContentState.setCompleted('knowledge-'+state.current,{type:'knowledge',title:item?.title,description:item?.category,url:'excel-knowledge-library.html?open='+encodeURIComponent(state.current)},state.completed.includes(state.current));}render();syncActionButtons();
 });
 $('klSave').addEventListener('click',()=>{
  if(!state.current)return;const x=bank.find(t=>t.id===state.current);if(!x)return;
- const items=savedItems(),key='knowledge-'+x.id,i=items.findIndex(v=>v&&v.id===key);
- if(i>=0){if(!window.confirm('Bỏ lưu bài này khỏi Nội dung đã lưu?'))return;items.splice(i,1);}
- else items.push({id:key,type:'knowledge',title:x.title,description:x.category+' · '+x.level,url:'excel-knowledge-library.html?open='+encodeURIComponent(x.id),sourceId:x.id});
- if(persistSaved(items))syncActionButtons();
+ const id='knowledge-'+x.id,wasSaved=!!window.AVPContentState?.get(id)?.is_saved;
+ if(wasSaved&&!window.confirm('Bỏ lưu bài này khỏi Nội dung đã lưu?'))return;
+ if(window.AVPContentState){window.AVPContentState.setSaved(id,{type:'knowledge',title:x.title,description:x.category+' · '+x.level,url:'excel-knowledge-library.html?open='+encodeURIComponent(x.id)},!wasSaved);syncActionButtons();}
+ else alert('Hệ thống lưu đang khởi tạo. Vui lòng thử lại.');
 });
 $('klPrevious').addEventListener('click',()=>{const i=bank.findIndex(x=>x.id===state.current);if(i>0)openArticle(bank[i-1].id);});
 $('klNext').addEventListener('click',()=>{const i=bank.findIndex(x=>x.id===state.current);if(i<bank.length-1)openArticle(bank[i+1].id);});
