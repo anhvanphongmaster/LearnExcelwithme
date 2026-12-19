@@ -206,3 +206,6 @@ body.avp-tool-library-lock{overflow:hidden}
 .avp-tool-library-detail-actions button{background:#bd8c2f;color:#171307}
 .avp-tool-library-footnote{color:#c5ae79}
 @media(hover:hover){.avp-tool-library-detail-actions button:hover{background:#d9aa4d}}
+
+/* Respect native hidden state: never leave list cards visible behind a selected tool. */
+.avp-tool-library [hidden]{display:none!important}
