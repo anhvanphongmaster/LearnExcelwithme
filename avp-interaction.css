@@ -1,5 +1,4 @@
 /* AVP Interaction System: touch/click bubble ripple */
-.avp-ripple-host{position:relative!important;isolation:isolate!important;overflow:hidden!important;}
 .avp-ripple-layer{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none;border-radius:inherit;}
 .avp-ripple-core{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border:1px solid rgba(151,255,207,.9);border-radius:50%;background:radial-gradient(circle,rgba(166,255,211,.42),rgba(48,240,151,.12) 48%,transparent 72%);box-shadow:0 0 15px rgba(58,255,164,.45);animation:avp-ripple-expand .72s cubic-bezier(.16,.72,.24,1) forwards;}
 .avp-ripple-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(157,255,207,.95);box-shadow:0 0 8px rgba(78,255,165,.8);animation:avp-ripple-particle .72s cubic-bezier(.16,.72,.24,1) forwards;}
