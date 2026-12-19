@@ -180,3 +180,64 @@ body.arena-playing .arena-page{padding-top:24px}
 .start-row{margin:20px 0 0;padding-top:17px}
 .arena-primary:disabled{border-color:#d9e1db;background:#e9eeea;color:#8b968e;cursor:not-allowed}
 @media(max-width:700px){.setup-panel{margin-top:20px;padding:22px 17px}.setup-intro h2{font-size:19px}.arena-select{height:46px;font-size:12px}}
+
+/* Excel Arena gameplay refresh: compact focus, color hierarchy and motion */
+:root{--ea-blue:#2689ed;--ea-cyan:#20bda8;--ea-good:#18a873;--ea-bad:#df4e62}
+body.arena-playing{background:#eef2f8!important}
+body.arena-playing .arena-page{width:min(100% - 32px,1080px);padding-top:14px;padding-bottom:28px}
+body.arena-playing .arena-heading,body.arena-playing .player-strip{display:none}
+body.arena-playing .game-panel{margin:0;border:1px solid #d7e0ed;border-radius:14px;box-shadow:0 12px 36px #192b461a}
+.game-topbar{min-height:46px;padding:8px 15px;background:#f7f9fd}
+.game-context span{background:#e6f1ff;color:#1766b3}
+.game-stats{background:#fff}
+.game-stats>div{padding:8px 12px;gap:2px}
+.game-stats span{font-size:9px;color:#718096}
+.game-stats strong{font-size:16px;color:#1c2e46}
+.game-stats small{font-size:9px;color:#8493a7}
+.game-stats>div:first-child strong{color:#1674cf}
+.game-stats>div:nth-child(3) strong{color:#0b9c7a}
+.lives-stat strong{color:#e34f68!important;letter-spacing:1px}
+.race-stage{padding:10px 16px 11px;background:#f0f6ff;border-bottom:1px solid #dce8f8}
+.race-stage-top{margin-bottom:7px}.race-kicker{color:#2477c7}
+.race-track{height:76px;border-color:#d5e4f7;border-radius:9px;background:linear-gradient(90deg,#f8fbff,#edf5ff)}
+.race-lane{background:#dce8f5}.race-marker{background:#d4e1f1}
+.racer-core{width:23px;height:23px;border:2px solid #fff;background:#dceeff;box-shadow:0 2px 8px #7ca9d755}
+.racer-me .racer-core{background:#1676d2;box-shadow:0 0 0 4px #1676d222,0 3px 10px #1676d255}
+.racer-me .racer-avatar{color:#fff}.racer-rival .racer-core{background:#ffe2a1;border-color:#fff}.racer-rival .racer-avatar{color:#8c5b00}.racer-ghost{opacity:.6}
+.racer-label{padding:3px 6px;border-color:#d9e5f2;box-shadow:0 2px 5px #28466a10}
+.race-progress{height:5px;border-radius:9px;background:#dbe7f5;overflow:hidden}
+.race-progress i{border-radius:9px;background:linear-gradient(90deg,#2689ed,#28c5ae);transition:width .65s cubic-bezier(.2,.8,.2,1)}
+.question-panel{padding:19px clamp(16px,3.2vw,34px) 22px;background:linear-gradient(180deg,#fff,#fbfdff)}
+.question-progress{height:5px;margin:-19px calc(-1 * clamp(16px,3.2vw,34px)) 14px;background:#e8eef6}
+.question-progress i{border-radius:0 8px 8px 0;background:linear-gradient(90deg,#2689ed,#24c7b0);transition:width .12s linear}
+.question-meta{gap:6px;margin-bottom:10px}
+.question-meta span{padding:4px 8px;border:0;border-radius:20px;background:#edf4fc;color:#37658f;font-size:9px;font-weight:700}
+.question-meta #questionDifficulty{background:#fff1d8;color:#96600a}.question-meta #questionTopic{background:#e8f8f4;color:#087c69}
+.question-meta #bossBadge{background:#fff0c2;color:#9a6500;animation:ea-pulse 1.4s infinite}.question-meta #roundBadge{margin-left:auto;background:#eaf0f8;color:#53657c}
+.question-panel h2{max-width:850px;margin:0 0 15px;color:#172b45;font-size:clamp(18px,2.15vw,22px)!important;line-height:1.38!important}
+.answer-grid{gap:9px}
+.answer-option{position:relative;min-height:52px;padding:9px 12px;border:1.5px solid #dce5f0;border-radius:9px;background:#fff;color:#24364d;box-shadow:0 2px 5px #1f375408;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s}
+.answer-option:hover:not(:disabled){transform:translateY(-2px);border-color:#64a8ed;background:#f2f8ff;box-shadow:0 6px 16px #397fbd20}
+.answer-option:active:not(:disabled){transform:scale(.985)}
+.answer-letter{width:27px;height:27px;flex-basis:27px;border:0;border-radius:8px;background:#eaf1fa;color:#42617f;font-size:10px;transition:all .16s}
+.answer-copy strong{font-size:12px;line-height:1.4}
+.answer-option.is-correct{border-color:#18a873;background:#e9fbf3;box-shadow:0 0 0 3px #20b77a20,inset 4px 0 #16a36e;animation:ea-correct .42s ease}
+.answer-option.is-correct .answer-letter{background:#18a873;color:#fff;transform:scale(1.08)}
+.answer-option.is-wrong{border-color:#e45466;background:#fff0f1;box-shadow:0 0 0 3px #e4546620,inset 4px 0 #df4e62;animation:ea-wrong .38s ease}
+.answer-option.is-wrong .answer-letter{background:#df4e62;color:#fff}.answer-option:disabled{opacity:1}
+.question-hint{margin-top:11px;padding:8px 11px;border:0;border-left:3px solid #62a8e9;border-radius:5px;background:#f0f6fd}
+.question-hint span{color:#246eae}.question-hint p{color:#5d718a;font-size:10px}
+.arena-feedback{margin-top:10px;padding:10px 13px;border-radius:8px;font-size:11px;animation:ea-feedback-in .24s ease}
+.arena-feedback.good{border-color:#a7e7ca;background:#e8fbf2;color:#08784e}.arena-feedback.bad{border-color:#ffc3ca;background:#fff0f1;color:#b32d43}.arena-feedback.warn{border-color:#f2dda5;background:#fff9e8;color:#85620c}
+.arena-learn-next{min-height:35px;border:0;border-radius:7px;background:linear-gradient(100deg,#176fca,#168f9c);box-shadow:0 4px 12px #176fca30}
+.race-track.is-boost{animation:ea-track-good .48s ease}.race-track.is-hit{animation:ea-track-bad .42s ease}
+.question-panel.question-enter{animation:ea-question-in .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes ea-question-in{from{opacity:.45;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ea-correct{0%{transform:scale(.985)}55%{transform:scale(1.018)}100%{transform:scale(1)}}
+@keyframes ea-wrong{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes ea-feedback-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ea-track-good{50%{box-shadow:inset 0 0 0 3px #20b77a,0 0 22px #20b77a55}}
+@keyframes ea-track-bad{25%,75%{border-color:#e45466;box-shadow:0 0 0 3px #e4546620}}
+@keyframes ea-pulse{50%{box-shadow:0 0 0 4px #ffc85735}}
+@media(max-width:700px){body.arena-playing .arena-page{width:calc(100% - 16px);padding-top:8px}.game-topbar{padding:8px 10px}.game-stats>div{padding:7px 9px}.game-stats strong{font-size:15px}.race-stage{padding:9px 10px}.race-track{height:68px}.question-panel{padding:16px 12px 17px}.question-progress{margin:-16px -12px 12px}.question-panel h2{margin-bottom:12px;font-size:18px!important}.answer-grid{gap:7px}.answer-option{min-height:48px;padding:8px 10px}.question-hint{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.question-panel.question-enter,.answer-option.is-correct,.answer-option.is-wrong,.arena-feedback,.race-track.is-boost,.race-track.is-hit{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
