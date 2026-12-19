@@ -653,3 +653,32 @@ html,body{margin:0!important;width:100%!important;height:100%!important;min-heig
  .today-progress{height:4px!important;margin-top:4px!important}
  .today>small{font-size:7px!important}
 }
+
+
+/* APP DRAWER — same left sidebar behavior on desktop and every mobile orientation */
+body.avp-new-home .app-shell{--app-header:clamp(48px,7.5vh,68px);position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important}
+body.avp-new-home .topbar{position:absolute!important;inset:0 0 auto!important;height:var(--app-header)!important;z-index:60!important}
+body.avp-new-home .sidebar{position:absolute!important;left:0!important;right:auto!important;top:var(--app-header)!important;bottom:0!important;width:min(286px,82vw)!important;height:auto!important;max-height:none!important;padding:clamp(12px,2vh,24px) 14px max(14px,env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;transform:translateX(-105%)!important;z-index:55!important;box-shadow:14px 0 38px #0009!important;transition:transform .22s ease!important}
+body.avp-new-home .app-shell.sidebar-open .sidebar{transform:translateX(0)!important}
+body.avp-new-home .app-shell.sidebar-open .sidebar-backdrop{display:block!important;position:absolute!important;inset:var(--app-header) 0 0!important;background:rgba(0,8,6,.62)!important;backdrop-filter:blur(2px);z-index:50!important}
+body.avp-new-home .sidebar-backdrop{display:none}
+body.avp-new-home .primary-nav,body.avp-new-home .secondary-nav{display:flex!important;flex-direction:column!important;gap:clamp(4px,.8vh,9px)!important}
+body.avp-new-home .primary-nav>a,body.avp-new-home .primary-nav>button,body.avp-new-home .secondary-nav>a{height:auto!important;min-height:clamp(38px,6vh,48px)!important;flex:0 0 auto!important;padding:8px 11px!important;gap:12px!important;font-size:13px!important;white-space:normal!important}
+body.avp-new-home .primary-nav span,body.avp-new-home .secondary-nav span{width:22px!important;flex:0 0 22px!important;font-size:19px!important}
+body.avp-new-home .primary-nav b{display:block!important;margin-left:auto!important}
+body.avp-new-home .side-divider{display:block!important;flex:0 0 1px!important}
+body.avp-new-home .secondary-nav{display:flex!important}
+body.avp-new-home .dashboard{position:absolute!important;left:0!important;right:0!important;top:var(--app-header)!important;bottom:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important}
+body.avp-new-home .sidebar-toggle{position:relative!important;z-index:65!important;flex:0 0 40px!important;width:40px!important;height:40px!important}
+@media(orientation:landscape){
+ body.avp-new-home .app-shell{--app-header:clamp(44px,10vh,60px)}
+ body.avp-new-home .sidebar{width:clamp(190px,25vw,260px)!important}
+ body.avp-new-home .dashboard{padding:clamp(5px,1.2vh,12px) clamp(8px,1.4vw,18px)!important;grid-template-rows:minmax(0,1fr) minmax(0,.78fr)!important;gap:clamp(5px,1vh,10px)!important}
+ body.avp-new-home .lower-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+ body.avp-new-home .quick-tools{grid-column:1!important}
+ body.avp-new-home .welcome-copy{max-width:64%!important}
+}
+@media(orientation:portrait) and (max-width:760px){
+ body.avp-new-home .app-shell{--app-header:50px}
+ body.avp-new-home .dashboard{padding:clamp(6px,1vh,10px)!important;grid-template-rows:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.05fr)!important;gap:6px!important}
+}
