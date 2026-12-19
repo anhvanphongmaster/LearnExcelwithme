@@ -1118,5 +1118,67 @@ window.addEventListener("load", function(){
 <script src="avp-display-mode.js?v=1"></script>
 
 
+
+<style id="avp-excel-flow-v1">
+body.avp-excel-embed .mobile-excel-page{height:100dvh;min-height:0;overflow:hidden;padding:0!important}
+body.avp-excel-embed .mobile-excel-hero{display:none!important}
+#avpExcelFlow{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);color:#eef8f1}
+#avpExcelFlow .flow-head{padding:14px 16px;background:#071d15;border-bottom:1px solid #244536}
+#avpExcelFlow .flow-title{font-size:19px;font-weight:850}
+#avpExcelFlow .flow-sub{font-size:11px;color:#a9c5b5;margin-top:4px}
+#avpExcelFlow .flow-body{overflow:auto;min-height:0;padding:14px}
+#avpExcelFlow .flow-pane[hidden]{display:none!important}
+#avpExcelFlow .flow-back{border:1px solid #365847;border-radius:9px;background:#102b20;color:#e9f8ef;padding:9px 12px;margin-bottom:12px}
+#avpExcelFlow .flow-pane>h2{font-size:15px;margin:2px 0 12px}
+#avpExcelFlow .flow-actions{display:flex;gap:8px;margin-top:14px}
+#avpExcelFlow .flow-actions button{flex:1;min-height:44px;border:1px solid #e66aa5;border-radius:10px;background:#e66aa5;color:#260f1b;font-weight:800}
+#avpExcelFlow .flow-actions .secondary{background:#102b20;color:#eef8f1;border-color:#365847}
+#avpExcelFlow .mobile-preview-shell{max-height:none!important;overflow:auto!important}
+#avpExcelFlow .mobile-preview-scroll{max-height:none!important;overflow:auto!important}
+#avpExcelFlow #mobilePreviewTable{width:max-content;min-width:100%}
+#avpExcelFlow #mobilePreviewTable th{position:sticky;top:0;z-index:2}
+</style>
+<script id="avp-excel-flow-controller">
+document.addEventListener('DOMContentLoaded',()=>{
+ const page=document.querySelector('.mobile-excel-page'),ws=page?.querySelector('.mobile-excel-workspace');
+ if(!page||!ws||document.getElementById('avpExcelFlow'))return;
+ const flow=document.createElement('section');flow.id='avpExcelFlow';
+ flow.innerHTML='<header class="flow-head"><div class="flow-title" id="avpFlowTitle">Tải file Excel</div><div class="flow-sub" id="avpFlowSub">Chọn file để bắt đầu.</div></header><div class="flow-body"><section class="flow-pane" data-step="upload"><h2>01 · Tải file Excel</h2><div id="flowUpload"></div></section><section class="flow-pane" data-step="tools" hidden><button class="flow-back" data-back="upload">← Đổi file</button><h2>02 · Chọn công cụ</h2><div id="flowTools"></div></section><section class="flow-pane" data-step="config" hidden><button class="flow-back" data-back="tools">← Danh sách công cụ</button><h2 id="flowConfigTitle">03 · Cấu hình</h2><div id="flowConfig"></div><div id="flowProcess"></div></section><section class="flow-pane" data-step="preview" hidden><button class="flow-back" data-back="config">← Cấu hình</button><h2>04 · Kết quả</h2><div id="flowPreview"></div><div class="flow-actions"><button class="secondary" id="flowMore">Tiếp tục dùng công cụ khác</button><button id="flowSave">Lưu file Excel</button></div></section></div>';
+ const body=flow.querySelector('.flow-body');
+ const panes={upload:flow.querySelector('[data-step=upload]'),tools:flow.querySelector('[data-step=tools]'),config:flow.querySelector('[data-step=config]'),preview:flow.querySelector('[data-step=preview]')};
+ ws.replaceWith(flow);
+ const find=s=>ws.querySelector(s)||page.querySelector(s)||document.querySelector(s);
+ const move=(s,t)=>{const e=find(s);if(e)t.appendChild(e);return e;};
+ const up=flow.querySelector('#flowUpload'),tl=flow.querySelector('#flowTools'),cf=flow.querySelector('#flowConfig'),pr=flow.querySelector('#flowPreview'),proc=flow.querySelector('#flowProcess');
+ ['.mobile-excel-step:not(.preview-step)','.mobile-upload-zone','.mobile-privacy-note','#mobileFileInfo','#mobilePerformanceBar','.mobile-sheet-row'].forEach(s=>move(s,up));
+ ['.mobile-tool-search-wrap','.mobile-tool-categories','.mobile-tools-toggle-wrap','.mobile-tools-grid'].forEach(s=>move(s,tl));
+ const settings=move('#mobileToolSettings',cf);
+ move('.mobile-process-actions',proc);move('#mobileProcessMessage',proc);move('.mobile-safe-hint',proc);
+ ['.mobile-excel-step.preview-step','.mobile-data-search-wrap','#mobileDataSearchInfo','.mobile-preview-shell'].forEach(s=>move(s,pr));
+ const result=move('.mobile-result-grid',pr);move('.mobile-warning',pr);
+ const undo=proc.querySelector('#mobileUndoBtn');
+ const headTitle=flow.querySelector('#avpFlowTitle'),headSub=flow.querySelector('#avpFlowSub');
+ const copy={upload:['Tải file Excel','Chọn file từ thiết bị.'],tools:['Thư viện công cụ','Chọn thao tác cần thực hiện.'],config:['Cấu hình xử lý','Thiết lập các thông số rồi chạy công cụ.'],preview:['Kết quả xem trước','Kiểm tra và chỉnh sửa dữ liệu trước khi lưu.']};
+ let step='upload';
+ function show(s){step=s;Object.entries(panes).forEach(([k,p])=>p.hidden=k!==s);headTitle.textContent=copy[s][0];headSub.textContent=copy[s][1];body.scrollTop=0;}
+ flow.addEventListener('click',e=>{
+  const back=e.target.closest('[data-back]');if(back){show(back.dataset.back);return;}
+  if(e.target.closest('#flowMore')){show('tools');return;}
+  if(e.target.closest('#flowSave')){document.getElementById('mobileDownloadBtn')?.click();return;}
+ });
+ tl.addEventListener('click',e=>{const b=e.target.closest('.mobile-tool');if(!b)return;flow.querySelector('#flowConfigTitle').textContent='03 · '+(b.querySelector('strong')?.textContent||'Cấu hình');setTimeout(()=>show('config'),0);});
+ document.getElementById('mobileExcelFile')?.addEventListener('change',()=>{
+  const input=document.getElementById('mobileExcelFile');
+  const check=()=>{if(input?.files?.length&&document.getElementById('mobileSheetSelect')?.options?.length){show('tools');return;}if(input?.files?.length)setTimeout(check,250);};
+  setTimeout(check,250);
+ });
+ document.getElementById('mobileProcessBtn')?.addEventListener('click',()=>{
+  const msg=document.getElementById('mobileProcessMessage');
+  const check=()=>{if(msg?.textContent&&(/thành công|hoàn tất|đã chạy/i).test(msg.textContent)){show('preview');return;}if(document.getElementById('mobileDownloadBtn')?.disabled===false){show('preview');return;}if(document.querySelector('.mobile-excel-page.is-processing'))setTimeout(check,250);};
+  setTimeout(check,300);
+ });
+ show('upload');
+});
+</script>
 </body>
 </html>
