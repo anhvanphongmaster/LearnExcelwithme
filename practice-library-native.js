@@ -134,6 +134,20 @@ function injectGraderStyles(){
 @media(max-width:480px){#avpPracticeApp .avp-native-panel{padding:12px}#avpPracticeApp .avp-native-topic-grid{gap:7px}}
 `;document.head.appendChild(st);
 }
+async function loadScriptOnce(src,key){
+ const existing=document.querySelector('script[data-avp-dynamic="'+key+'"]');
+ if(existing){
+  if(existing.dataset.loaded==="1")return;
+  await new Promise((resolve,reject)=>{existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',()=>reject(Error('Không tải được '+src)),{once:true})});
+  return;
+ }
+ await new Promise((resolve,reject)=>{
+  const el=document.createElement('script');el.src=src;el.dataset.avpDynamic=key;
+  el.onload=()=>{el.dataset.loaded="1";resolve()};
+  el.onerror=()=>reject(Error('Không tải được '+src));
+  document.body.appendChild(el);
+ });
+}
 async function mountNativeGrader(){
  const host=$('avpGraderMount');if(!host||graderLoading)return;
  graderLoading=true;
