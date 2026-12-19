@@ -232,3 +232,82 @@ body.avp-new-home .app-shell.sidebar-collapsed .dashboard{grid-column:1/-1}
  body.avp-new-home .welcome-copy{max-width:78%}
  body.avp-new-home .benefits span{padding-inline:2px}
 }
+
+
+/* AVP dashboard refinement — remove low-value panels, balance the app grid */
+body.avp-new-home .dashboard{
+ grid-template-rows:minmax(0,1fr) minmax(112px,.78fr) minmax(0,1.08fr)!important;
+ gap:clamp(8px,1.35vh,13px)!important;
+ padding:clamp(10px,1.7vh,18px) clamp(12px,1.8vw,26px)!important;
+}
+body.avp-new-home .welcome-copy{max-width:64%!important}
+body.avp-new-home .feature-grid{gap:clamp(8px,1.2vw,16px)!important}
+body.avp-new-home .feature{
+ padding:clamp(10px,1.25vw,17px)!important;
+ padding-right:clamp(42px,4.2vw,58px)!important;
+ justify-content:center!important;
+}
+body.avp-new-home .feature-icon{margin-bottom:8px!important;line-height:1!important}
+body.avp-new-home .feature h2{line-height:1.18!important;margin:0 0 5px!important}
+body.avp-new-home .feature p{max-width:100%!important;line-height:1.32!important;overflow-wrap:anywhere}
+body.avp-new-home .feature .arrow{
+ top:50%!important;right:10px!important;bottom:auto!important;
+ transform:translateY(-50%)!important;
+ width:34px!important;height:34px!important;
+ display:grid!important;place-items:center!important;
+ padding:0 0 3px 1px!important;
+ font-size:23px!important;line-height:1!important;
+}
+body.avp-new-home .lower-grid{
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ gap:0!important;
+}
+body.avp-new-home .quick-tools{
+ grid-column:1!important;grid-row:1!important;
+ display:flex!important;flex-direction:column!important;
+ min-width:0!important;min-height:0!important;
+ padding:clamp(9px,1.2vw,16px)!important;
+}
+body.avp-new-home .quick-tools .panel-heading{margin-bottom:clamp(7px,1vh,11px)!important}
+body.avp-new-home .quick-tools .panel-heading h2{font-size:clamp(13px,1.25vw,17px)!important}
+body.avp-new-home .quick-grid{
+ flex:1!important;min-height:0!important;
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ gap:clamp(7px,1vw,12px)!important;
+}
+body.avp-new-home .quick-grid>a,body.avp-new-home .quick-grid>button{
+ min-width:0!important;min-height:0!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:clamp(5px,.8vh,9px)!important;
+ padding:8px 6px!important;
+ overflow:hidden!important;text-align:center!important;
+ font-size:clamp(10px,1vw,13px)!important;
+ line-height:1.25!important;overflow-wrap:anywhere!important;
+}
+body.avp-new-home .quick-grid b{
+ display:block!important;font-size:clamp(20px,2.1vw,29px)!important;
+ line-height:1!important;flex:0 0 auto!important;
+}
+@media(orientation:landscape) and (max-height:600px){
+ body.avp-new-home .dashboard{grid-template-rows:minmax(0,1fr) minmax(95px,.76fr) minmax(0,1.08fr)!important}
+ body.avp-new-home .feature{padding:8px 10px!important;padding-right:42px!important}
+ body.avp-new-home .feature .arrow{width:28px!important;height:28px!important;right:7px!important;font-size:20px!important}
+ body.avp-new-home .quick-tools{padding:7px!important}
+ body.avp-new-home .quick-tools .panel-heading{margin-bottom:5px!important}
+ body.avp-new-home .quick-grid{gap:6px!important}
+ body.avp-new-home .quick-grid>a,body.avp-new-home .quick-grid>button{font-size:clamp(9px,.95vw,12px)!important;padding:5px!important}
+ body.avp-new-home .quick-grid b{font-size:clamp(17px,1.8vw,24px)!important}
+}
+@media(orientation:portrait) and (max-width:760px){
+ body.avp-new-home .dashboard{grid-template-rows:minmax(0,.78fr) minmax(0,1.05fr) minmax(0,1.05fr)!important;gap:7px!important}
+ body.avp-new-home .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+ body.avp-new-home .feature{padding:8px!important;padding-right:34px!important}
+ body.avp-new-home .feature .arrow{width:23px!important;height:23px!important;right:5px!important;font-size:17px!important}
+ body.avp-new-home .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+ body.avp-new-home .quick-grid>a,body.avp-new-home .quick-grid>button{font-size:clamp(9px,2.5vw,12px)!important}
+ body.avp-new-home .quick-grid b{font-size:clamp(17px,4vw,23px)!important}
+}
