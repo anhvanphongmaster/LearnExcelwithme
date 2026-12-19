@@ -289,7 +289,7 @@
       const groups={
         home:new Set(["","index.html","gioithieu.html","lienhe.html","terms.html","privacy.html","disclaimer.html","open-source.html"]),
         learn:new Set([
-          "excel-handbook.html","focus-room.html","certificate.html"
+          "excel-handbook.html","focus-room.html"
         ]),
         ai:new Set(["ai.html"]),
         practice:new Set([
@@ -297,7 +297,7 @@
           "baitapexcel.html","excel-race.html"
         ]),
         tools:new Set([
-          "tools-center.html","excel-mobile.html","formula-finder.html",
+          "tools-center.html","excel-mobile.html",
           "qc-dashboard.html","playground.html"
         ])
       };
