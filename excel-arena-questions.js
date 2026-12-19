@@ -18,8 +18,7 @@
   ].map(([id,icon,name,desc])=>({id,icon,name,desc}));
 
   // topic|answer|meaning|aliases separated by ;|difficulty|real scenario
-  const raw=`
-shortcuts|CTRL+C|sao chép vùng đang chọn|copy;sao chep|1|Bạn cần sao chép một vùng dữ liệu mà không dùng chuột.
+  const raw=`shortcuts|CTRL+C|sao chép vùng đang chọn|copy;sao chep|1|Bạn cần sao chép một vùng dữ liệu mà không dùng chuột.
 shortcuts|CTRL+V|dán nội dung đã sao chép|paste;dan|1|Bạn vừa copy dữ liệu và cần dán vào vị trí mới.
 shortcuts|CTRL+Z|hoàn tác thao tác vừa làm|undo;hoan tac|1|Bạn vừa xóa nhầm dữ liệu và muốn quay lại bước trước.
 shortcuts|CTRL+SHIFT+L|bật hoặc tắt bộ lọc|filter;bat loc|2|Bạn cần bật Filter cho hàng tiêu đề.
@@ -190,7 +189,76 @@ workflow|REFRESH TEST|kiểm tra file sau khi thay dữ liệu nguồn và refre
 workflow|EDGE CASE|trường hợp biên như rỗng trùng lỗi hoặc ngày cuối tháng cần test|truong hop bien;case dac biet|4|Bạn cần kiểm thử ngoài dữ liệu đẹp bình thường.
 workflow|HANDOVER|bàn giao kèm hướng dẫn nguồn refresh và giới hạn sử dụng|ban giao;huong dan su dung|3|Bạn chuẩn bị giao dashboard cho người khác vận hành.
 workflow|SCHEMA CHECK|kiểm tra tên số lượng và kiểu cột của nguồn|kiem tra schema;kiem tra cot|4|Một trăm file đầu vào có thể bị đảo hoặc thiếu cột.
-`.trim();
+shortcuts|CTRL+PAGE DOWN|chuyển sang worksheet kế tiếp trong workbook|sheet tiep;tab tiep|2|Workbook có nhiều sheet và bạn cần chuyển sang sheet bên phải mà không dùng chuột.
+shortcuts|CTRL+PAGE UP|chuyển sang worksheet trước đó trong workbook|sheet truoc;tab truoc|2|Bạn đang ở sheet thứ năm và cần quay về sheet thứ tư bằng bàn phím.
+shortcuts|CTRL+SPACE|chọn toàn bộ cột của ô đang hoạt động|chon cot;select column|2|Bạn cần chọn nhanh toàn bộ cột chứa mã nhân viên.
+shortcuts|SHIFT+SPACE|chọn toàn bộ hàng của ô đang hoạt động|chon hang;select row|2|Bạn cần chọn nhanh cả dòng có bản ghi lỗi.
+shortcuts|CTRL+;|chèn ngày hiện tại dưới dạng giá trị tĩnh|chen ngay;ngay tinh|3|Bạn cần đóng dấu ngày kiểm tra nhưng không muốn ngày tự thay đổi khi mở file sau này.
+basic-functions|SUMIF|tính tổng theo một điều kiện|tong mot dieu kien;sum if|2|Bạn cần cộng số lượng chỉ cho mã sản phẩm SP01 trong bảng giao dịch.
+basic-functions|COUNTBLANK|đếm số ô trống trong một vùng|dem o trong;count blank|2|Bạn cần kiểm tra còn bao nhiêu dòng chưa nhập mã lô.
+basic-functions|PRODUCT|nhân các số hoặc vùng số với nhau|nhan cac so;tich cac gia tri|2|Bạn cần tính tích của số lượng, số lớp và hệ số đóng gói.
+basic-functions|INT|làm tròn một số xuống số nguyên gần nhất|lay phan nguyen;lam tron xuong|3|Bạn cần xác định số thùng nguyên có thể đóng từ tổng số sản phẩm.
+basic-functions|MOD|trả về số dư của phép chia|so du;chia lay du|3|Bạn cần xác định pallet cuối còn dư bao nhiêu sản phẩm khi chia theo sức chứa cố định.
+conditional|SWITCH|đối chiếu một biểu thức với nhiều giá trị và trả kết quả tương ứng|doi chieu nhieu gia tri;switch case|3|Mã ca chỉ có A B C D và mỗi mã cần trả về tên ca tương ứng.
+conditional|NOT|đảo ngược giá trị logic TRUE và FALSE|phu dinh;dao logic|2|Bạn cần đánh dấu các dòng không đạt điều kiện kiểm tra.
+conditional|XOR|trả về TRUE khi có số lượng lẻ điều kiện đúng|phep hoac loai tru;xor|4|Một bản ghi chỉ hợp lệ khi đúng một trong hai cột xác nhận được đánh dấu.
+conditional|AVERAGEIF|tính trung bình các giá trị thỏa một điều kiện|trung binh mot dieu kien;average if|3|Bạn cần tính thời gian xử lý trung bình riêng cho line L2.
+conditional|IFNA|thay riêng lỗi #N/A bằng kết quả do người dùng chỉ định|xu ly loi na;neu khong tim thay|3|Công thức tra cứu có thể không tìm thấy mã và bạn chỉ muốn xử lý lỗi #N/A.
+lookup|CHOOSE|trả về phần tử theo số thứ tự trong danh sách đối số|chon theo vi tri;choose|3|Một ô nhập số 1 2 hoặc 3 cần trả về tên ba khu vực tương ứng.
+lookup|HLOOKUP|tra cứu ở hàng đầu tiên và trả về giá trị ở hàng chỉ định|tra cuu ngang;tim theo hang|2|Bảng danh mục đặt mã sản phẩm theo hàng ngang và bạn cần lấy giá ở hàng dưới.
+lookup|MATCH exact|tìm vị trí khớp chính xác của một giá trị trong danh sách|match chinh xac;tim vi tri chinh xac|3|Bạn cần xác định vị trí chính xác của mã LOT trong danh sách.
+lookup|CHOOSECOLS|trả về các cột được chỉ định từ một mảng|chon cot mang;choose columns|4|Bảng nguồn có nhiều cột nhưng báo cáo chỉ cần cột mã, ngày và kết quả.
+lookup|CHOOSEROWS|trả về các hàng được chỉ định từ một mảng|chon hang mang;choose rows|4|Bạn cần lấy một số hàng cụ thể từ mảng kết quả mà không sao chép thủ công.
+text|FIND|tìm vị trí ký tự hoặc chuỗi con có phân biệt hoa thường|tim vi tri phan biet hoa thuong|3|Bạn cần xác định vị trí chữ A viết hoa trong mã có thể chứa cả a và A.
+text|SEARCH|tìm vị trí chuỗi con không phân biệt hoa thường|tim vi tri khong phan biet hoa thuong|2|Bạn cần tìm từ defect trong mô tả lỗi dù dữ liệu có thể viết DEFECT hoặc defect.
+text|REPLACE|thay thế ký tự theo vị trí và số lượng ký tự|thay theo vi tri;replace|3|Mã cũ có tiền tố cố định ở ba ký tự đầu và cần thay bằng tiền tố mới.
+text|PROPER|viết hoa chữ cái đầu mỗi từ|viet hoa dau tu;chuan hoa ten|2|Danh sách tên nhân viên đang viết toàn chữ thường và cần chuẩn hóa kiểu tên.
+text|EXACT|kiểm tra hai chuỗi có giống hệt nhau kể cả hoa thường|so sanh chuoi tuyet doi;exact|3|Bạn cần kiểm tra mã phân biệt ABC với abc trước khi đối chiếu.
+date-time|YEAR|trích xuất năm từ một giá trị ngày hợp lệ|lay nam;trich nam|1|Bạn cần tạo cột năm báo cáo từ ngày kiểm tra.
+date-time|MONTH|trích xuất tháng dạng số từ một giá trị ngày|lay thang;trich thang|1|Bạn cần phân nhóm giao dịch theo tháng bằng một cột phụ.
+date-time|DAY|trích xuất ngày trong tháng từ một giá trị ngày|lay ngay;trich ngay trong thang|1|Bạn cần tách số ngày trong tháng để lập báo cáo theo ngày.
+date-time|ISOWEEKNUM|trả về số tuần theo chuẩn ISO 8601|tuan iso;so tuan iso|4|Báo cáo tuần của nhà máy dùng tuần bắt đầu thứ Hai theo chuẩn ISO.
+date-time|WORKDAY.INTL|tính ngày làm việc với quy ước cuối tuần tùy chỉnh|ngay lam viec tuy chinh;workday intl|4|Lịch làm việc có ngày nghỉ cuối tuần vào thứ Sáu và thứ Bảy nên cần quy ước riêng.
+dynamic-array|TOCOL|gom một mảng thành một cột duy nhất|gom thanh mot cot;to column|4|Bạn có dữ liệu kiểm tra nằm ở nhiều cột và cần đưa tất cả kết quả thành một danh sách dọc.
+dynamic-array|TOROW|gom một mảng thành một hàng duy nhất|gom thanh mot hang;to row|4|Bạn cần chuyển một ma trận kết quả thành một hàng để đưa vào biểu mẫu.
+dynamic-array|WRAPROWS|ngắt một danh sách thành nhiều hàng có số phần tử cố định|chia danh sach thanh hang;wrap rows|4|Danh sách 30 mã cần được trình bày thành các hàng, mỗi hàng 5 mã.
+dynamic-array|WRAPCOLS|ngắt một danh sách thành nhiều cột có số phần tử cố định|chia danh sach thanh cot;wrap cols|4|Danh sách nhân viên cần được dàn thành các cột, mỗi cột 10 người.
+dynamic-array|EXPAND|mở rộng mảng đến kích thước hàng và cột chỉ định|mo rong mang;expand array|5|Hai mảng có kích thước khác nhau cần được bổ sung phần tử đệm trước khi ghép.
+cleaning|UPPER|chuyển toàn bộ chữ trong chuỗi thành chữ hoa|viet hoa;upper case|1|Mã nhân viên nhập lẫn chữ thường và chữ hoa cần chuẩn hóa thống nhất.
+cleaning|LOWER|chuyển toàn bộ chữ trong chuỗi thành chữ thường|viet thuong;lower case|1|Email nhân viên cần được chuẩn hóa chữ thường trước khi kiểm tra trùng.
+cleaning|NUMBERVALUE|chuyển chuỗi số thành số theo dấu thập phân và phân nhóm chỉ định|chuyen chuoi so;number value|4|File CSV dùng dấu phẩy thập phân nhưng thiết lập vùng của máy dùng dấu chấm.
+cleaning|ISNUMBER|kiểm tra một giá trị có phải kiểu số hay không|kiem tra kieu so;is number|2|Bạn cần phát hiện các ô số lượng đang bị lưu dưới dạng văn bản.
+cleaning|ISBLANK|kiểm tra một ô có thực sự trống hay không|kiem tra o trong;is blank|2|Bạn cần phân biệt ô trống thật với ô chứa công thức trả về chuỗi rỗng.
+excel-table|TABLE DESIGN|khu vực công cụ thiết kế xuất hiện khi chọn một Excel Table|thiet ke table;table design|2|Bạn cần đổi tên bảng và bật hàng tổng sau khi chọn Table.
+excel-table|HEADER ROW|tùy chọn hiển thị hoặc ẩn hàng tiêu đề của Table|hang tieu de;header row|2|Bạn muốn ẩn hàng tiêu đề của Table khi trình bày dữ liệu theo mẫu riêng.
+excel-table|FIRST COLUMN|tùy chọn nhấn mạnh cột đầu tiên của Table|nhan manh cot dau;first column|2|Bảng danh sách cần làm nổi bật cột mã định danh đầu tiên.
+excel-table|LAST COLUMN|tùy chọn nhấn mạnh cột cuối cùng của Table|nhan manh cot cuoi;last column|2|Bảng theo dõi cần làm nổi bật cột trạng thái cuối cùng.
+excel-table|TABLE STYLE|bộ định dạng có sẵn áp dụng cho toàn bộ Table|kieu table;table style|2|Bạn cần đổi nhanh màu và kiểu hiển thị của toàn bộ bảng dữ liệu.
+pivot|REPORT FILTER|khu vực lọc toàn bộ báo cáo PivotTable theo một trường|bo loc bao cao;report filter|2|Bạn muốn chọn một nhà máy để lọc toàn bộ báo cáo PivotTable.
+pivot|DRILL DOWN|mở danh sách bản ghi nguồn tạo nên một giá trị tổng hợp|xem du lieu chi tiet;drill down|3|Bạn thấy tổng lỗi của một line bất thường và cần mở các bản ghi cấu thành con số đó.
+pivot|CALCULATED FIELD|tạo trường tính toán bằng công thức trong PivotTable thông thường|truong tinh toan;calculated field|4|Bạn cần thêm chỉ số lợi nhuận bằng doanh thu trừ chi phí ngay trong PivotTable.
+pivot|PIVOT CACHE|bộ nhớ đệm dữ liệu nguồn mà PivotTable sử dụng|bo dem pivot;cache pivot|5|Nhiều PivotTable dùng chung nguồn và bạn cần hiểu vì sao kích thước file tăng.
+pivot|REPEAT ITEM LABELS|lặp lại nhãn của nhóm ở từng dòng trong PivotTable|lap lai nhan;repeat labels|3|Báo cáo xuất ra cần mỗi dòng đều có tên cửa hàng thay vì chỉ hiện ở dòng đầu nhóm.
+dashboard|WATERFALL CHART|biểu đồ thể hiện các khoản tăng giảm dẫn đến giá trị cuối|bieu do thac nuoc;waterfall|3|Bạn cần giải thích doanh thu đầu kỳ thay đổi qua từng khoản tăng giảm để thành doanh thu cuối kỳ.
+dashboard|HISTOGRAM|biểu đồ phân bố tần suất theo các khoảng giá trị|bieu do tan suat;histogram|3|Bạn cần xem phân bố thời gian xử lý lỗi theo các khoảng phút.
+dashboard|BOX AND WHISKER|biểu đồ thể hiện trung vị, tứ phân vị và điểm ngoại lệ|bieu do hop;box plot|4|Bạn cần so sánh độ phân tán thời gian xử lý giữa các ca.
+dashboard|TREEMAP|biểu đồ phân cấp bằng các hình chữ nhật có diện tích theo giá trị|bieu do cay;treemap|4|Bạn cần thể hiện tỷ trọng doanh thu theo nhóm ngành hàng và nhóm con.
+dashboard|CHART FILTERS|bộ lọc chuỗi hoặc danh mục hiển thị trên biểu đồ|bo loc bieu do;chart filters|2|Người xem cần ẩn một số dòng dữ liệu khỏi biểu đồ mà không thay đổi bảng nguồn.
+power-query|REFERENCE QUERY|tạo query mới tham chiếu kết quả của query hiện có|tham chieu query;reference|3|Bạn cần tạo hai đầu ra khác nhau dựa trên một query chuẩn mà không lặp lại toàn bộ bước nhập nguồn.
+power-query|DUPLICATE QUERY|tạo bản sao độc lập của một query hiện có|nhan ban query;duplicate query|2|Bạn cần thử một nhánh biến đổi mới mà không ảnh hưởng query gốc.
+power-query|KEEP ROWS|giữ lại một phần dòng theo vị trí hoặc điều kiện|giu dong;keep rows|2|Bạn chỉ cần giữ 100 dòng đầu để kiểm tra cấu trúc file nguồn.
+power-query|REMOVE COLUMNS|xóa các cột không cần thiết khỏi kết quả query|xoa cot;remove columns|1|File nguồn có 80 cột nhưng báo cáo chỉ dùng 12 cột.
+power-query|REPLACE VALUES|thay một giá trị cụ thể trong cột bằng giá trị khác|thay gia tri;replace values|2|Trạng thái N/A trong nguồn cần chuyển thành Chưa cập nhật.
+vba|MSGBOX|hiển thị hộp thoại thông báo hoặc lựa chọn cho người dùng|hop thong bao;message box|1|Macro hoàn tất và cần thông báo kết quả cho người chạy.
+vba|INPUTBOX|hiển thị hộp thoại để người dùng nhập một giá trị|hop nhap lieu;input box|2|Macro cần hỏi người dùng nhập tháng báo cáo trước khi chạy.
+vba|WITH|gom nhiều thao tác trên cùng một đối tượng trong một khối lệnh|with block;gom thao tac|3|Bạn cần định dạng nhiều thuộc tính của cùng một vùng Range mà không lặp lại tên đối tượng.
+vba|EXIT FOR|thoát khỏi vòng lặp FOR hoặc FOR EACH hiện tại|thoat vong lap;exit for|3|Macro tìm thấy mã cần tìm và không cần duyệt các dòng còn lại.
+vba|ERR NUMBER|đọc mã số của lỗi runtime hiện tại thông qua đối tượng Err|ma loi;err number|4|Bạn cần ghi lại mã lỗi cụ thể khi macro rơi vào nhánh xử lý lỗi.
+workflow|DATA LINEAGE|truy vết nguồn gốc và các bước biến đổi của dữ liệu|nguon goc du lieu;data lineage|4|Quản lý hỏi một KPI trên dashboard được lấy từ file nào và qua những bước xử lý nào.
+workflow|GRAIN|mức độ chi tiết mà mỗi dòng trong bảng đại diện|do hat du lieu;grain|4|Bảng bán hàng có một dòng mỗi giao dịch nhưng bảng mục tiêu có một dòng mỗi cửa hàng và tháng.
+workflow|CARDINALITY|mối quan hệ số lượng bản ghi giữa các khóa khi ghép bảng|so luong khoa;cardinality|4|Merge hai bảng làm số dòng tăng bất thường và bạn cần kiểm tra quan hệ một-nhiều.
+workflow|NULL HANDLING|quy tắc xử lý giá trị null hoặc thiếu dữ liệu|null handling;gia tri null|3|Một số dòng thiếu ngày kiểm tra và bạn cần quyết định giữ, loại hay gắn cờ.
+workflow|VERSION CONTROL|quản lý phiên bản và lịch sử thay đổi của workbook hoặc quy trình|quan ly phien ban;versioning|3|Nhiều người chỉnh sửa file báo cáo và cần xác định bản nào là bản chính thức.`.trim();
 
   const concepts=raw.split(/\n+/).filter(Boolean).map((line,i)=>{
     const [topic,answer,meaning,aliasText,difficulty,scenario]=line.split("|");
