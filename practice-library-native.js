@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),overlay=$('avpPracticeOverlay'),trigger=$('avpPracticeOpen'),close=$('avpPracticeClose'),back=$('avpPracticeBack'),grid=$('avpPracticeGrid'),app=$('avpPracticeApp'),title=$('avpPracticeTitle'),subtitle=$('avpPracticeSubtitle');
 if(!overlay||!trigger||!close||!back||!grid||!app||!title||!subtitle)return;
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const arr=v=>Array.isArray(v)?v:[];
+const arr=v=>{if(Array.isArray(v))return v;if(typeof v==='string'){try{const x=JSON.parse(v);return Array.isArray(x)?x:[]}catch(_){return []}}return []};
 const flowNames={tiktok:'Kho bài TikTok',youtube:'Project theo YouTube',homework:'Bài tập về nhà',grader:'Bài tập tự chấm',pro:'Lộ trình chuyên nghiệp',guides:'Hướng dẫn thực hành'};
 const state={flow:'',view:'root',group:'',current:'',query:'',data:{}};
 const folders=[{id:'data',icon:'▤',name:'Dữ liệu',desc:'Làm sạch, chuẩn hóa và kết hợp dữ liệu',re:/data|dữ liệu|power query|query|làm sạch|gộp|combine|transform|unpivot|merge/i},{id:'report',icon:'▥',name:'Báo cáo',desc:'Báo cáo, biểu đồ, KPI và dashboard',re:/báo cáo|report|dashboard|kpi|pivot|biểu đồ|chart|phân tích/i},{id:'formula',icon:'ƒx',name:'Công thức',desc:'Hàm Excel và xử lý nghiệp vụ',re:/công thức|formula|hàm|function|lookup|tính toán/i},{id:'auto',icon:'↻',name:'Tự động hóa',desc:'Tối ưu thao tác và quy trình lặp lại',re:/tự động|automation|vba|macro|nâng cao/i},{id:'error',icon:'⌕',name:'Sửa lỗi Excel',desc:'Tìm nguyên nhân và xử lý lỗi',re:/lỗi|error|sửa lỗi|debug|kiểm tra|khắc phục/i}];
@@ -22,7 +22,15 @@ function graderRows(){return arr(window.AVP_PRACTICE_LESSONS).filter(x=>x.isActi
 function proDomains(){return window.AVPProfessionalTrackData?.domains||{}}
 function groups(){
  const f=state.flow;
- if(f==='tiktok'){const d=state.data.tiktok||{},ls=arr(d.lessons).filter(x=>x.tiktok_url),ts=arr(d.topics).filter(x=>ls.some(l=>l.topic_id===x.id));return folders.map(g=>({id:g.id,name:g.name,icon:g.icon,desc:g.desc,items:ts.filter(t=>g.re.test((t.title||'')+' '+(t.description||'')))}))}
+ if(f==='tiktok'){
+  const d=state.data.tiktok||{},ls=arr(d.lessons).filter(x=>window.AVPTikTok?.videoUrl(x.tiktok_url));
+  const ts=arr(d.topics),topicById=new Map(ts.map(t=>[String(t.id),t]));
+  const groups=folders.map(g=>({...g,items:ls.filter(l=>{const t=topicById.get(String(l.topic_id));const hay=[t?.title,t?.description,l.title,l.description].filter(Boolean).join(' ');return g.re.test(hay)})}));
+  const assigned=new Set(groups.flatMap(g=>g.items.map(l=>String(l.id))));
+  const other=ls.filter(l=>!assigned.has(String(l.id)));
+  if(other.length)groups.push({id:'other',name:'Nội dung khác',icon:'▤',desc:'Các bài chưa thuộc nhóm chủ đề phía trên',items:other});
+  return groups.filter(g=>g.items.length);
+}
  if(f==='youtube')return [{id:'projects',name:'Project đang phát hành',icon:'▣',desc:'Mỗi project gồm các phần thực hành và tài nguyên.',items:arr(state.data.youtube)}];
  if(f==='homework'){const a=arr(state.data.homework);return [...new Set(a.map(x=>String(x.topic||'Khác').trim()))].map(n=>({id:n,name:n,icon:'✎',desc:'Bài tập và video giải theo chủ đề.',items:a.filter(x=>String(x.topic||'Khác').trim()===n)}))}
  if(f==='grader'){const a=graderRows(),ns=[...new Set(a.map(x=>x.topicLabel||x.topic||'Khác'))];return ns.map(n=>({id:n,name:n,icon:'✓',desc:'Bài thực hành có tiêu chí chấm điểm.',items:a.filter(x=>(x.topicLabel||x.topic||'Khác')===n)}))}
