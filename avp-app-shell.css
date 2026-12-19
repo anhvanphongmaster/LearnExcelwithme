@@ -311,3 +311,36 @@ body.avp-new-home .quick-grid b{
  body.avp-new-home .quick-grid>a,body.avp-new-home .quick-grid>button{font-size:clamp(9px,2.5vw,12px)!important}
  body.avp-new-home .quick-grid b{font-size:clamp(17px,4vw,23px)!important}
 }
+
+
+/* V3 — remove oversized empty hero band above the greeting */
+body.avp-new-home .dashboard{
+ grid-template-rows:minmax(145px,.72fr) minmax(125px,.62fr) minmax(145px,1fr)!important;
+}
+body.avp-new-home .welcome{
+ align-items:center!important;
+ padding-top:0!important;
+}
+body.avp-new-home .welcome-copy{
+ transform:translateY(-2px);
+}
+@media(orientation:portrait) and (max-width:760px){
+ body.avp-new-home .dashboard{
+  grid-template-rows:clamp(150px,22vh,230px) minmax(250px,1.2fr) minmax(190px,.9fr)!important;
+  gap:7px!important;
+ }
+ body.avp-new-home .welcome{
+  align-items:center!important;
+  padding:0 4px!important;
+ }
+ body.avp-new-home .welcome-copy{
+  max-width:76%!important;
+  transform:none!important;
+ }
+}
+@media(orientation:landscape) and (max-height:600px){
+ body.avp-new-home .dashboard{
+  grid-template-rows:minmax(105px,.72fr) minmax(90px,.62fr) minmax(110px,1fr)!important;
+ }
+ body.avp-new-home .welcome-copy{transform:none}
+}
