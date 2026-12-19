@@ -408,6 +408,12 @@ body.avp-learning-open{overflow:hidden!important}
 #avpFileProcessorOverlay .fp-search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#d8b9bc;pointer-events:none;font-size:20px}
 #avpFileProcessorOverlay .fp-search-meta{margin:8px 2px 0;color:#bba8aa;font-size:12px}
 #avpFileProcessorOverlay .fp-search-empty{padding:22px 16px;border:1px dashed #65484b;border-radius:13px;color:#d5c3c5;text-align:center;font-size:14px}
+
+#avpFileProcessorOverlay .fp-config-fields{display:grid;gap:14px;margin:20px 0}
+#avpFileProcessorOverlay .fp-config-field{display:grid;gap:7px;color:#eadbdd;font-size:14px;font-weight:700}
+#avpFileProcessorOverlay .fp-config-field input,#avpFileProcessorOverlay .fp-config-field select{width:100%;min-height:46px;box-sizing:border-box;padding:10px 12px;border:1px solid #65484b;border-radius:11px;background:#241a1c;color:#fff0f0;font:inherit;font-weight:400}
+#avpFileProcessorOverlay .fp-config-field small{color:#bba8aa;font-size:12px;font-weight:400}
+#avpFileProcessorOverlay .fp-config-warning{padding:13px;border:1px solid #65484b;border-radius:11px;color:#d7c2c5;background:#241a1c;font-size:13px;line-height:1.5;margin-bottom:14px}
 </style><link id="avpInteractionStyles" rel="stylesheet" href="avp-interaction.css?v=20261219-ripple1">
 <style>.avp-formula-code{display:flex;align-items:center;gap:8px;margin-top:8px;padding:12px;border:1px solid #7957a7;border-radius:12px;background:#261a3b}.avp-formula-code code{min-width:0;flex:1;color:#f1e8ff;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.avp-formula-code button{flex:none;padding:8px 10px;border:1px solid #8d68b5;border-radius:9px;background:#54327a;color:#fff;font-size:11px;font-weight:800}/* Reference library — shared native Excel Library frame */
 .avp-reference-view{min-width:0;color:#f4edff}
@@ -1219,6 +1225,15 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
     </div>
     <div class="fp-selection-note" id="fpSelectionNote">Chưa chọn chức năng.</div>
    </section>
+   <section class="fp-stage" id="fpConfigStage" hidden>
+    <div class="fp-stage-head"><button class="fp-back" id="fpBackToFunctions" type="button">← Danh sách chức năng</button><div class="fp-stage-file" id="fpConfigFileName"></div></div>
+    <h2 id="fpConfigTitle">Thiết lập xử lý</h2>
+    <p class="fp-intro" id="fpConfigDescription">Thiết lập điều kiện trước khi xử lý dữ liệu.</p>
+    <div class="fp-config-fields" id="fpConfigFields"></div>
+    <div class="fp-config-warning" id="fpConfigWarning">Dữ liệu gốc sẽ được giữ nguyên cho đến khi bạn xác nhận xử lý.</div>
+    <button type="button" class="fp-continue" id="fpProcessButton">Xử lý dữ liệu</button>
+    <div class="fp-selection-note" id="fpProcessStatus" aria-live="polite">Chưa thực hiện xử lý.</div>
+   </section>
   </main>
  </section>
 </div>
@@ -1227,11 +1242,12 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
  const searchInput=$('fpFunctionSearch'),searchMeta=$('fpSearchMeta'),searchEmpty=$('fpSearchEmpty');
+ const configStage=$('fpConfigStage'),configTitle=$('fpConfigTitle'),configDescription=$('fpConfigDescription'),configFields=$('fpConfigFields'),configFileName=$('fpConfigFileName'),backFunctions=$('fpBackToFunctions'),processButton=$('fpProcessButton'),processStatus=$('fpProcessStatus');
  const trigger=$('quickExcelFileProcessor'),overlay=$('avpFileProcessorOverlay'),close=$('avpFileProcessorClose'),input=$('avpExcelFileInput'),fileInfo=$('avpExcelChosenFile');
  const uploadStage=$('fpUploadStage'),sheetStage=$('fpSheetStage'),functionStage=$('fpFunctionStage'),stageFile=$('fpStageFileName'),sheetFile=$('fpSheetFileName'),back=$('fpBackToUpload'),backSheets=$('fpBackToUploadFromSheets'),note=$('fpSelectionNote'),list=$('fpFunctionList'),sheetList=$('fpSheetList'),sheetNote=$('fpSheetNote'),continueBtn=$('fpContinueToFunctions');
- if(!trigger||!overlay||!close||!input||!fileInfo||!uploadStage||!sheetStage||!functionStage||!back||!backSheets||!note||!list||!sheetList||!continueBtn)return;
+ if(!trigger||!overlay||!close||!input||!fileInfo||!uploadStage||!sheetStage||!functionStage||!back||!backSheets||!note||!list||!sheetList||!continueBtn||!configStage||!backFunctions||!processButton)return;
  let workbook=null,selectedSheet='',selectedFunction='';
- function showUpload(){uploadStage.hidden=false;sheetStage.hidden=true;functionStage.hidden=true;list.querySelectorAll('.fp-function').forEach(x=>x.classList.remove('selected'));selectedFunction='';note.textContent='Chưa chọn chức năng.';}
+ function showUpload(){uploadStage.hidden=false;sheetStage.hidden=true;functionStage.hidden=true;configStage.hidden=true;list.querySelectorAll('.fp-function').forEach(x=>x.classList.remove('selected'));selectedFunction='';note.textContent='Chưa chọn chức năng.';}
  function open(){overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';requestAnimationFrame(()=>overlay.classList.add('is-open'));close.focus({preventScroll:true});}
  function shut(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>{overlay.hidden=true;trigger.focus({preventScroll:true});},210);}
  function showSheetStage(){uploadStage.hidden=true;sheetStage.hidden=false;functionStage.hidden=true;}
@@ -1251,7 +1267,23 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
  function nearWord(a,b){if(!a||!b)return false;if(a.includes(b)||b.includes(a))return true;if(Math.abs(a.length-b.length)>2||Math.min(a.length,b.length)<4)return false;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}return prev[b.length]<=Math.max(1,Math.floor(Math.min(a.length,b.length)*0.25));}
  function filterFunctions(){if(!searchInput)return;const q=normalizeSearch(searchInput.value),terms=q.split(/\s+/).filter(Boolean);let shown=0;list.querySelectorAll('.fp-function-group').forEach(group=>{let inGroup=0;group.querySelectorAll('.fp-function').forEach(btn=>{const hay=normalizeSearch(btn.innerText+' '+btn.dataset.function),words=hay.split(' ');const match=!terms.length||terms.every(t=>words.some(w=>nearWord(w,t))||hay.includes(t));btn.hidden=!match;if(match){shown++;inGroup++;}});group.hidden=inGroup===0;});searchEmpty.hidden=shown!==0;searchMeta.textContent=q?(shown+' chức năng phù hợp'):'Có thể tìm bằng tên hoặc từ khóa gần đúng.';}
  if(searchInput)searchInput.addEventListener('input',filterFunctions);
- list.addEventListener('click',e=>{const btn=e.target.closest('.fp-function');if(!btn)return;list.querySelectorAll('.fp-function').forEach(x=>x.classList.toggle('selected',x===btn));selectedFunction=btn.dataset.function;note.textContent='Đã chọn: '+btn.querySelector('b').textContent+'. Bước tiếp theo sẽ cấu hình thao tác trên sheet “'+selectedSheet+'”.';});
+ function addConfigField(label,name,type='text',value='',help=''){const wrap=document.createElement('label');wrap.className='fp-config-field';const title=document.createElement('span');title.textContent=label;let control;if(type==='select'){control=document.createElement('select');String(value).split('|').forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;control.append(o);});}else{control=document.createElement('input');control.type=type;control.value=value;}control.name=name;wrap.append(title,control);if(help){const small=document.createElement('small');small.textContent=help;wrap.append(small);}configFields.append(wrap);return control;}
+ function openConfig(btn){selectedFunction=btn.dataset.function;functionStage.hidden=true;configStage.hidden=false;configTitle.textContent=btn.querySelector('b').textContent;configDescription.textContent=btn.querySelector('small').textContent;configFileName.textContent='Sheet: '+selectedSheet;configFields.replaceChildren();processStatus.textContent='Kiểm tra điều kiện trước khi xử lý.';const ws=workbook.Sheets[selectedSheet],rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}),headers=(rows[0]||[]).map((v,i)=>String(v||('Cột '+(i+1))));const columns=headers.map((v,i)=>String.fromCharCode(65+i)+' · '+v).join('|')||'A · Cột A';
+ addConfigField('Vùng dữ liệu','range','text',ws['!ref']||'A1','Có thể sửa phạm vi cần áp dụng.');
+ if(['auto-number','group-number','add-index'].includes(selectedFunction)){addConfigField('Cột ghi số thứ tự','target','text','A','Nhập chữ cái cột đích, ví dụ A hoặc D.');addConfigField('Số bắt đầu','start','number','1');addConfigField('Bước nhảy','step','number','1');addConfigField('Bỏ qua dòng trống','blank','select','Có|Không');}
+ else if(['fill-down','fill-up'].includes(selectedFunction)){addConfigField('Cột cần điền','target','text','A','Nhập chữ cái cột hoặc vùng, ví dụ B hoặc B2:D100.');}
+ else if(['remove-duplicates','color-duplicates','unique-values'].includes(selectedFunction)){addConfigField('Cột dùng để kiểm tra','target','text','A','Nhập một hoặc nhiều cột, phân cách bằng dấu phẩy. Để trống nếu áp dụng toàn dòng.');addConfigField('Phạm vi so sánh','scope','select','Toàn bộ dòng|Chỉ các cột đã nhập');}
+ else if(['fill-formula','add-formula'].includes(selectedFunction)){addConfigField('Cột đích','target','text','D');addConfigField('Công thức','formula','text','=A2&B2','Công thức Excel, bắt đầu bằng dấu =.');}
+ else if(['filter-rows','sort-data','color-conditions','color-entire-row'].includes(selectedFunction)){addConfigField('Cột điều kiện','target','text','A');addConfigField('Điều kiện','operator','select','Bằng|Khác|Chứa|Không chứa|Lớn hơn|Lớn hơn hoặc bằng|Nhỏ hơn|Nhỏ hơn hoặc bằng|Bắt đầu bằng|Kết thúc bằng');addConfigField('Giá trị so sánh','value','text','');}
+ else if(['split-column','merge-columns','select-columns','compare-sheets','find-missing'].includes(selectedFunction)){addConfigField('Cột hoặc vùng dữ liệu','target','text','A:B','Nhập chữ cái cột hoặc vùng cần thao tác.');}
+ else if(['change-case','trim-clean','convert-type','auto-convert'].includes(selectedFunction)){addConfigField('Cột cần áp dụng','target','text','A','Nhập một hoặc nhiều cột, phân cách bằng dấu phẩy.');addConfigField('Kiểu chuyển đổi','mode','select',selectedFunction==='change-case'?'CHỮ HOA|chữ thường|Viết Hoa Đầu Từ':'Tự nhận diện|Văn bản|Số|Ngày tháng');}
+ else if(['export-csv'].includes(selectedFunction)){addConfigField('Tên tệp xuất','filename','text',selectedSheet+'.csv');}
+ else {addConfigField('Cột hoặc vùng dữ liệu','target','text','A','Chọn phạm vi áp dụng cho thao tác này.');addConfigField('Cách thực hiện','mode','select','Áp dụng cho ô|Áp dụng cho dòng|Áp dụng cho cột');}
+ }
+ list.addEventListener('click',e=>{const btn=e.target.closest('.fp-function');if(!btn)return;list.querySelectorAll('.fp-function').forEach(x=>x.classList.toggle('selected',x===btn));note.textContent='Đã chọn: '+btn.querySelector('b').textContent;openConfig(btn);});
+ backFunctions.addEventListener('click',()=>{configStage.hidden=true;functionStage.hidden=false;});
+ processButton.addEventListener('click',()=>{processStatus.textContent='Đã nhận thiết lập. Bộ xử lý dữ liệu cho chức năng này chưa được triển khai; chưa có dữ liệu nào bị thay đổi.';});
+
 })();
 </script>
 </body></html>
