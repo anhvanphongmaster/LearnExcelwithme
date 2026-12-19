@@ -426,6 +426,17 @@ body.avp-learning-open{overflow:hidden!important}
 
 
 
+/* In-place practice navigation: keep all six learning flows inside the fixed library window */
+#avpPracticeGrid .avp-library-card[data-practice-src]{width:100%;font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+#avpPracticeBack[hidden],#avpPracticeInner[hidden]{display:none!important}
+#avpPracticeContent{overflow:hidden!important;display:flex;flex-direction:column}
+#avpPracticeGrid[hidden]{display:none!important}
+#avpPracticeInner{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}
+#avpPracticeFrame{display:block;width:100%;height:100%;min-height:0;border:0;background:#fff;border-radius:0}
+#avpPracticeOverlay .avp-library-app-head{min-width:0}
+#avpPracticeOverlay .avp-library-app-head>div{min-width:0;flex:1}
+@media(max-width:460px){#avpPracticeInner{min-height:0}#avpPracticeFrame{height:100%;min-height:100%}}
+
 /* Entire practice library frame, including its top header, follows the blue Applications theme */
 #avpPracticeOverlay .avp-library-window{
  background:linear-gradient(150deg,#06445b 0%,#03344d 58%,#02283d 100%)!important;
@@ -548,18 +559,20 @@ body.avp-learning-open{overflow:hidden!important}
 <div id="avpPracticeOverlay" hidden aria-hidden="true">
  <section class="avp-library-window avp-library-window-app" role="dialog" aria-modal="true" aria-labelledby="avpPracticeTitle">
   <header class="avp-library-head avp-library-app-head">
-   <div><small>LEARNEXCELWITHME · PRACTICE LIBRARY</small><h2 id="avpPracticeTitle">Thực hành Excel</h2><p>Chọn một luồng thực hành để bắt đầu.</p></div>
+   <button type="button" class="avp-library-back" id="avpPracticeBack" aria-label="Quay lại" hidden>‹</button>
+   <div><small>LEARNEXCELWITHME · PRACTICE LIBRARY</small><h2 id="avpPracticeTitle">Thực hành Excel</h2><p id="avpPracticeSubtitle">Chọn một luồng thực hành để bắt đầu.</p></div>
    <button type="button" class="avp-library-close" id="avpPracticeClose" aria-label="Đóng">×</button>
   </header>
-  <div class="avp-library-app-content">
+  <div class="avp-library-app-content" id="avpPracticeContent">
    <div class="avp-library-grid" id="avpPracticeGrid">
-    <a class="avp-library-card" href="practice-tiktok.html"><span class="avp-library-card-icon">▶</span><span class="avp-library-card-copy"><b>Kho bài TikTok</b><small>Video ngắn, kỹ thuật Excel và file thực hành.</small></span><em>›</em></a>
-    <a class="avp-library-card" href="practice-youtube.html"><span class="avp-library-card-icon">▣</span><span class="avp-library-card-copy"><b>Project theo YouTube</b><small>Thực hành theo dự án dài, từng bước.</small></span><em>›</em></a>
-    <a class="avp-library-card" href="homework.html"><span class="avp-library-card-icon">✎</span><span class="avp-library-card-copy"><b>Bài tập về nhà</b><small>Luyện lại kiến thức và kỹ năng đã học.</small></span><em>›</em></a>
-    <a class="avp-library-card" href="practice-grader.html"><span class="avp-library-card-icon">✓</span><span class="avp-library-card-copy"><b>Bài tập tự chấm</b><small>Nộp bài, xem kết quả và phần cần cải thiện.</small></span><em>›</em></a>
-    <a class="avp-library-card" href="professional-access.html?intro=1"><span class="avp-library-card-icon">◆</span><span class="avp-library-card-copy"><b>Lộ trình chuyên nghiệp</b><small>Rèn kỹ năng qua tình huống nghiệp vụ.</small></span><em>›</em></a>
-    <a class="avp-library-card" href="practice-guides.html"><span class="avp-library-card-icon">?</span><span class="avp-library-card-copy"><b>Hướng dẫn thực hành</b><small>Cách tiếp cận, kiến thức cần dùng và lỗi thường gặp.</small></span><em>›</em></a>
+    <button type="button" class="avp-library-card" data-practice-src="practice-tiktok.html" data-title="Kho bài TikTok" data-subtitle="Video ngắn, kỹ thuật Excel và file thực hành."><span class="avp-library-card-icon">▶</span><span class="avp-library-card-copy"><b>Kho bài TikTok</b><small>Video ngắn, kỹ thuật Excel và file thực hành.</small></span><em>›</em></button>
+    <button type="button" class="avp-library-card" data-practice-src="practice-youtube.html" data-title="Project theo YouTube" data-subtitle="Thực hành theo dự án dài, từng bước."><span class="avp-library-card-icon">▣</span><span class="avp-library-card-copy"><b>Project theo YouTube</b><small>Thực hành theo dự án dài, từng bước.</small></span><em>›</em></button>
+    <button type="button" class="avp-library-card" data-practice-src="homework.html" data-title="Bài tập về nhà" data-subtitle="Luyện lại kiến thức và kỹ năng đã học."><span class="avp-library-card-icon">✎</span><span class="avp-library-card-copy"><b>Bài tập về nhà</b><small>Luyện lại kiến thức và kỹ năng đã học.</small></span><em>›</em></button>
+    <button type="button" class="avp-library-card" data-practice-src="practice-grader.html" data-title="Bài tập tự chấm" data-subtitle="Nộp bài, xem kết quả và phần cần cải thiện."><span class="avp-library-card-icon">✓</span><span class="avp-library-card-copy"><b>Bài tập tự chấm</b><small>Nộp bài, xem kết quả và phần cần cải thiện.</small></span><em>›</em></button>
+    <button type="button" class="avp-library-card" data-practice-src="professional-access.html?intro=1" data-title="Lộ trình chuyên nghiệp" data-subtitle="Rèn kỹ năng qua tình huống nghiệp vụ."><span class="avp-library-card-icon">◆</span><span class="avp-library-card-copy"><b>Lộ trình chuyên nghiệp</b><small>Rèn kỹ năng qua tình huống nghiệp vụ.</small></span><em>›</em></button>
+    <button type="button" class="avp-library-card" data-practice-src="practice-guides.html" data-title="Hướng dẫn thực hành" data-subtitle="Cách tiếp cận, kiến thức cần dùng và lỗi thường gặp."><span class="avp-library-card-icon">?</span><span class="avp-library-card-copy"><b>Hướng dẫn thực hành</b><small>Cách tiếp cận, kiến thức cần dùng và lỗi thường gặp.</small></span><em>›</em></button>
    </div>
+   <div id="avpPracticeInner" class="avp-practice-inner" hidden><iframe id="avpPracticeFrame" title="Nội dung thực hành" loading="lazy"></iframe></div>
   </div>
  </section>
 </div>
@@ -956,12 +969,44 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 const overlay=document.getElementById('avpPracticeOverlay');
 const trigger=document.getElementById('avpPracticeOpen');
 const close=document.getElementById('avpPracticeClose');
-if(!overlay||!trigger||!close)return;
+const back=document.getElementById('avpPracticeBack');
+const grid=document.getElementById('avpPracticeGrid');
+const inner=document.getElementById('avpPracticeInner');
+const frame=document.getElementById('avpPracticeFrame');
+const title=document.getElementById('avpPracticeTitle');
+const subtitle=document.getElementById('avpPracticeSubtitle');
+if(!overlay||!trigger||!close||!back||!grid||!inner||!frame||!title||!subtitle)return;
+const rootTitle='Thực hành Excel';
+const rootSubtitle='Chọn một luồng thực hành để bắt đầu.';
+function showRoot(){
+ frame.removeAttribute('src');inner.hidden=true;grid.hidden=false;back.hidden=true;
+ title.textContent=rootTitle;subtitle.textContent=rootSubtitle;
+}
+function showFlow(card){
+ const src=card.dataset.practiceSrc;if(!src)return;
+ title.textContent=card.dataset.title||'Thực hành Excel';
+ subtitle.textContent=card.dataset.subtitle||'Nội dung thực hành';
+ grid.hidden=true;inner.hidden=false;back.hidden=false;
+ frame.src=src;
+}
 function open(){overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.classList.add('avp-practice-library-open');requestAnimationFrame(()=>overlay.classList.add('is-open'));close.focus();}
-function shut(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-practice-library-open');window.setTimeout(()=>{overlay.hidden=true;},220);}
+function shut(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-practice-library-open');window.setTimeout(()=>{overlay.hidden=true;showRoot();},220);}
+grid.addEventListener('click',e=>{const card=e.target.closest('[data-practice-src]');if(card)showFlow(card);});
+back.addEventListener('click',showRoot);
 trigger.addEventListener('click',open);close.addEventListener('click',shut);
 overlay.addEventListener('click',e=>{if(e.target===overlay)shut();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)shut();});
+frame.addEventListener('load',()=>{
+ try{
+  const doc=frame.contentDocument;if(!doc)return;
+  let meta=doc.querySelector('meta[name="viewport"]');
+  if(!meta){meta=doc.createElement('meta');meta.name='viewport';doc.head.appendChild(meta);}
+  meta.content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';
+  const style=doc.createElement('style');
+  style.textContent='html,body{width:100%!important;min-width:0!important;margin:0!important;overflow-x:hidden!important}body{padding-top:0!important}.top-simple-nav{display:none!important}main{width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important}';
+  doc.head.appendChild(style);
+ }catch(err){/* same-origin pages only; keep the embedded page usable if a page blocks styling */}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden){if(!inner.hidden)showRoot();else shut();}});
 })();
 </script>
 </body></html>
