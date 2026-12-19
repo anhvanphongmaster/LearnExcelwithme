@@ -1115,6 +1115,16 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 #avpFileProcessorOverlay .fp-function-group h3{margin:0 0 10px;color:#e3c6c8;font-size:13px;font-weight:750;letter-spacing:.02em}
 #avpFileProcessorOverlay .fp-function-group .fp-functions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 @media(max-width:520px){#avpFileProcessorOverlay .fp-function-group .fp-functions{grid-template-columns:1fr}}
+
+#avpFileProcessorOverlay .fp-sheet-list{display:grid;gap:9px}
+#avpFileProcessorOverlay .fp-sheet-option{display:flex;align-items:center;gap:12px;min-height:62px;padding:12px;border:1px solid #574044;border-radius:12px;background:#241a1c;cursor:pointer}
+#avpFileProcessorOverlay .fp-sheet-option.selected{border-color:#cf9297;background:#392529;box-shadow:inset 0 0 0 1px #a66a70}
+#avpFileProcessorOverlay .fp-sheet-option input{width:18px;height:18px;accent-color:#b87980;flex:none}
+#avpFileProcessorOverlay .fp-sheet-copy{min-width:0;display:grid;gap:4px}
+#avpFileProcessorOverlay .fp-sheet-copy b{color:#f7eeee;font-size:14px;overflow-wrap:anywhere}
+#avpFileProcessorOverlay .fp-sheet-copy small{color:#c7b4b6;font-size:11px}
+#avpFileProcessorOverlay .fp-continue{width:100%;min-height:46px;margin-top:15px;border:1px solid #c38b90;border-radius:11px;background:#8f555a;color:#fff;font-size:14px;font-weight:800}
+#avpFileProcessorOverlay .fp-continue:disabled{opacity:.45;cursor:not-allowed}
 </style>
 <div id="avpFileProcessorOverlay" hidden aria-hidden="true">
  <section class="fp-window" role="dialog" aria-modal="true" aria-labelledby="avpFileProcessorTitle">
@@ -1126,6 +1136,14 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
     <div class="fp-upload"><div class="fp-upload-icon">▦</div><strong>Chưa có file Excel</strong><span>Hỗ trợ định dạng .xlsx, .xls và .csv</span><label class="fp-choose" for="avpExcelFileInput">Chọn file Excel</label><input id="avpExcelFileInput" type="file" accept=".xlsx,.xls,.csv" hidden></div>
     <div class="fp-file" id="avpExcelChosenFile" hidden></div>
     <section class="fp-privacy"><strong>🔒 Quyền riêng tư — Không thu thập dữ liệu</strong><p>Tệp và nội dung bên trong được xử lý trực tiếp trên trình duyệt. Website không tự động tải tệp lên máy chủ hoặc thu thập dữ liệu từ file.</p></section>
+   </section>
+   <section class="fp-stage" id="fpSheetStage" hidden>
+    <div class="fp-stage-head"><button class="fp-back" id="fpBackToUploadFromSheets" type="button">← Đổi file</button><div class="fp-stage-file" id="fpSheetFileName"></div></div>
+    <h2>Chọn sheet cần xử lý</h2>
+    <p class="fp-intro">File có nhiều sheet? Chọn sheet làm việc trước. Các sheet còn lại vẫn được giữ trong workbook.</p>
+    <div class="fp-sheet-list" id="fpSheetList" role="radiogroup" aria-label="Danh sách sheet"></div>
+    <div class="fp-selection-note" id="fpSheetNote">Chưa chọn sheet.</div>
+    <button type="button" class="fp-continue" id="fpContinueToFunctions" disabled>Tiếp tục chọn chức năng →</button>
    </section>
    <section class="fp-stage" id="fpFunctionStage" hidden>
     <div class="fp-stage-head"><button class="fp-back" id="fpBackToUpload" type="button">← Đổi file</button><div class="fp-stage-file" id="fpStageFileName"></div></div>
@@ -1186,21 +1204,30 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
   </main>
  </section>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script id="avp-file-processor-entry-controller">
 (()=>{'use strict';
- const trigger=document.getElementById('quickExcelFileProcessor'),overlay=document.getElementById('avpFileProcessorOverlay'),close=document.getElementById('avpFileProcessorClose'),input=document.getElementById('avpExcelFileInput'),fileInfo=document.getElementById('avpExcelChosenFile');
- const uploadStage=document.getElementById('fpUploadStage'),functionStage=document.getElementById('fpFunctionStage'),stageFile=document.getElementById('fpStageFileName'),back=document.getElementById('fpBackToUpload'),note=document.getElementById('fpSelectionNote'),list=document.getElementById('fpFunctionList');
- if(!trigger||!overlay||!close||!input||!fileInfo||!uploadStage||!functionStage||!back||!note||!list)return;
- let selectedFunction='';
- function showUpload(){uploadStage.hidden=false;functionStage.hidden=true;list.querySelectorAll('.fp-function').forEach(x=>x.classList.remove('selected'));selectedFunction='';note.textContent='Chưa chọn chức năng.';}
+ const $=id=>document.getElementById(id);
+ const trigger=$('quickExcelFileProcessor'),overlay=$('avpFileProcessorOverlay'),close=$('avpFileProcessorClose'),input=$('avpExcelFileInput'),fileInfo=$('avpExcelChosenFile');
+ const uploadStage=$('fpUploadStage'),sheetStage=$('fpSheetStage'),functionStage=$('fpFunctionStage'),stageFile=$('fpStageFileName'),sheetFile=$('fpSheetFileName'),back=$('fpBackToUpload'),backSheets=$('fpBackToUploadFromSheets'),note=$('fpSelectionNote'),list=$('fpFunctionList'),sheetList=$('fpSheetList'),sheetNote=$('fpSheetNote'),continueBtn=$('fpContinueToFunctions');
+ if(!trigger||!overlay||!close||!input||!fileInfo||!uploadStage||!sheetStage||!functionStage||!back||!backSheets||!note||!list||!sheetList||!continueBtn)return;
+ let workbook=null,selectedSheet='',selectedFunction='';
+ function showUpload(){uploadStage.hidden=false;sheetStage.hidden=true;functionStage.hidden=true;list.querySelectorAll('.fp-function').forEach(x=>x.classList.remove('selected'));selectedFunction='';note.textContent='Chưa chọn chức năng.';}
  function open(){overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';requestAnimationFrame(()=>overlay.classList.add('is-open'));close.focus({preventScroll:true});}
  function shut(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>{overlay.hidden=true;trigger.focus({preventScroll:true});},210);}
+ function showSheetStage(){uploadStage.hidden=true;sheetStage.hidden=false;functionStage.hidden=true;}
+ function renderSheets(){sheetList.replaceChildren();workbook.SheetNames.forEach((name,index)=>{const id='fp-sheet-'+index,label=document.createElement('label');label.className='fp-sheet-option'+(name===selectedSheet?' selected':'');label.htmlFor=id;const radio=document.createElement('input');radio.type='radio';radio.name='fpActiveSheet';radio.id=id;radio.value=name;radio.checked=name===selectedSheet;const copy=document.createElement('span');copy.className='fp-sheet-copy';const title=document.createElement('b');title.textContent=name;const meta=document.createElement('small');const ws=workbook.Sheets[name],ref=ws&&ws['!ref']?ws['!ref']:'Chưa có dữ liệu';meta.textContent='Phạm vi: '+ref;copy.append(title,meta);label.append(radio,copy);sheetList.append(label);radio.addEventListener('change',()=>{selectedSheet=name;sheetList.querySelectorAll('.fp-sheet-option').forEach(x=>x.classList.toggle('selected',x===label));sheetNote.textContent='Sheet đang chọn: '+name;continueBtn.disabled=false;});});}
  trigger.addEventListener('click',()=>{showUpload();open();});
  close.addEventListener('click',shut);overlay.addEventListener('click',e=>{if(e.target===overlay)shut();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)shut();});
- back.addEventListener('click',showUpload);
- input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f){fileInfo.hidden=true;fileInfo.textContent='';return;}fileInfo.hidden=false;fileInfo.textContent='Đã chọn: '+f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';stageFile.textContent=f.name;uploadStage.hidden=true;functionStage.hidden=false;});
- list.addEventListener('click',e=>{const btn=e.target.closest('.fp-function');if(!btn)return;list.querySelectorAll('.fp-function').forEach(x=>x.classList.toggle('selected',x===btn));selectedFunction=btn.dataset.function;note.textContent='Đã chọn: '+btn.querySelector('b').textContent+'. Bước tiếp theo sẽ cấu hình thao tác này.';});
+ back.addEventListener('click',()=>{showUpload();input.value='';fileInfo.hidden=true;});
+ backSheets.addEventListener('click',()=>{showUpload();input.value='';fileInfo.hidden=true;});
+ input.addEventListener('change',async()=>{const f=input.files&&input.files[0];if(!f){fileInfo.hidden=true;fileInfo.textContent='';return;}fileInfo.hidden=false;fileInfo.textContent='Đang đọc cấu trúc file: '+f.name;stageFile.textContent=f.name;sheetFile.textContent=f.name;uploadStage.hidden=true;sheetStage.hidden=false;sheetList.textContent='Đang đọc danh sách sheet…';sheetNote.textContent='';continueBtn.disabled=true;
+  try{if(!window.XLSX)throw new Error('Không tải được thư viện đọc Excel. Kiểm tra kết nối mạng rồi thử lại.');const data=await f.arrayBuffer();workbook=XLSX.read(data,{type:'array',cellDates:true});if(!workbook.SheetNames.length)throw new Error('Không tìm thấy sheet trong file.');selectedSheet=workbook.SheetNames[0];renderSheets();sheetNote.textContent='Đã tìm thấy '+workbook.SheetNames.length+' sheet. Sheet đầu tiên đang được chọn.';continueBtn.disabled=false;fileInfo.textContent='Đã đọc file: '+f.name+' · '+workbook.SheetNames.length+' sheet';}
+  catch(err){sheetList.textContent=err.message||'Không thể đọc file này.';sheetNote.textContent='Không thể tiếp tục khi chưa đọc được danh sách sheet.';continueBtn.disabled=true;}}
+ );
+ continueBtn.addEventListener('click',()=>{if(!selectedSheet)return;sheetStage.hidden=true;functionStage.hidden=false;stageFile.textContent='Sheet: '+selectedSheet;});
+ list.addEventListener('click',e=>{const btn=e.target.closest('.fp-function');if(!btn)return;list.querySelectorAll('.fp-function').forEach(x=>x.classList.toggle('selected',x===btn));selectedFunction=btn.dataset.function;note.textContent='Đã chọn: '+btn.querySelector('b').textContent+'. Bước tiếp theo sẽ cấu hình thao tác trên sheet “'+selectedSheet+'”.';});
 })();
 </script>
 </body></html>
