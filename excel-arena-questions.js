@@ -28,7 +28,6 @@ shortcuts|ALT+=|chèn AutoSum nhanh|autosum;tinh tong nhanh|2|Bạn muốn Excel
 shortcuts|ALT+ENTER|xuống dòng trong cùng một ô|xuong dong trong o;new line|2|Bạn cần nhập hai dòng văn bản trong một cell.
 shortcuts|CTRL+ARROW|nhảy đến biên vùng dữ liệu|nhay den bien;di nhanh|3|Bạn đang ở đầu cột dài và muốn tới cuối vùng dữ liệu.
 shortcuts|CTRL+SHIFT+ARROW|chọn nhanh đến biên vùng dữ liệu|chon den bien;chon nhanh|3|Bạn muốn chọn cả vùng liên tục tới cuối cột.
-
 basic-functions|SUM|tính tổng các giá trị|tong;tinh tong|1|Bạn cần cộng doanh thu của cả tháng.
 basic-functions|AVERAGE|tính giá trị trung bình|trung binh;binh quan|1|Bạn cần tính điểm trung bình của một nhóm.
 basic-functions|MAX|lấy giá trị lớn nhất|lon nhat;cao nhat|1|Bạn cần tìm doanh số cao nhất.
@@ -39,7 +38,6 @@ basic-functions|ROUND|làm tròn số theo số chữ số chỉ định|lam tro
 basic-functions|SUBTOTAL|tổng hợp dữ liệu và có thể bỏ qua hàng bị lọc|tong khi loc;tong bo qua hang an|3|Bạn cần tổng doanh thu chỉ của các dòng đang hiển thị sau Filter.
 basic-functions|AGGREGATE|tổng hợp và có thể bỏ qua lỗi hoặc hàng ẩn|tong bo qua loi;bo qua loi|4|Bạn cần lấy MAX nhưng bỏ qua các giá trị lỗi.
 basic-functions|SUMPRODUCT|nhân tương ứng rồi cộng tổng|nhan roi cong;tong tich|4|Bạn cần tính tổng Số lượng nhân Đơn giá mà không tạo cột phụ.
-
 conditional|IF|trả về kết quả khác nhau theo một điều kiện|neu thi;dieu kien|1|Nếu doanh số đạt mục tiêu thì trả về Đạt, ngược lại Chưa đạt.
 conditional|IFS|kiểm tra nhiều điều kiện theo thứ tự|nhieu dieu kien;phan nhom dieu kien|2|Bạn cần xếp loại A B C theo nhiều ngưỡng.
 conditional|AND|đúng khi tất cả điều kiện đều đúng|tat ca dieu kien;va|2|Nhân viên chỉ đạt khi cả doanh số và tỷ lệ chuyển đổi cùng đạt.
@@ -48,9 +46,8 @@ conditional|IFERROR|thay kết quả lỗi bằng giá trị khác|neu loi;xu ly
 conditional|SUMIFS|tính tổng theo nhiều điều kiện|tong nhieu dieu kien;tong theo nhieu dieu kien|2|Bạn cần cộng doanh thu theo cửa hàng và khoảng ngày.
 conditional|COUNTIFS|đếm theo nhiều điều kiện|dem nhieu dieu kien;dem theo nhieu dieu kien|3|Bạn cần đếm đơn hàng của cửa hàng A trong tháng 8.
 conditional|AVERAGEIFS|tính trung bình theo nhiều điều kiện|trung binh nhieu dieu kien|4|Bạn cần tỷ lệ trung bình theo cửa hàng và ca.
-conditional|MAXIFS|lấy giá trị lớn nhất theo điều kiện|lon nhat co dieu kien|max dieu kien|4|Bạn cần doanh số lớn nhất của riêng khu vực Bắc.
-conditional|MINIFS|lấy giá trị nhỏ nhất theo điều kiện|nho nhat co dieu kien|min dieu kien|4|Bạn cần thời gian xử lý thấp nhất của một nhóm.
-
+conditional|MAXIFS|lấy giá trị lớn nhất theo điều kiện|lon nhat co dieu kien;max dieu kien|4|Bạn cần doanh số lớn nhất của riêng khu vực Bắc.
+conditional|MINIFS|lấy giá trị nhỏ nhất theo điều kiện|nho nhat co dieu kien;min dieu kien|4|Bạn cần thời gian xử lý thấp nhất của một nhóm.
 lookup|XLOOKUP|tra cứu linh hoạt theo khóa và trả về cột mong muốn|tra cuu;tim theo ma|1|Bạn cần tìm giá sản phẩm theo mã và muốn trả về được cả bên trái hoặc bên phải.
 lookup|VLOOKUP|tra cứu theo cột đầu tiên và trả về cột bên phải|tra cuu doc;tim theo cot dau|2|Bạn cần tìm tên sản phẩm theo mã trong bảng truyền thống.
 lookup|INDEX|trả về giá trị tại vị trí hàng và cột trong vùng|lay theo vi tri;tra gia tri vi tri|3|Bạn biết số thứ tự hàng và cột và cần lấy giá trị tương ứng.
@@ -61,7 +58,6 @@ lookup|FILTER|lọc và trả về nhiều dòng thỏa điều kiện|loc bang 
 lookup|INDIRECT|biến chuỗi văn bản thành tham chiếu|tham chieu tu chuoi;chuoi thanh tham chieu|5|Tên sheet nằm trong một ô và bạn muốn tạo tham chiếu động từ tên đó.
 lookup|OFFSET|tạo tham chiếu dịch chuyển từ một điểm gốc|dich tham chieu;vung dong|4|Bạn cần tham chiếu tới vùng cách ô gốc một số hàng và cột.
 lookup|LOOKUP|tra cứu gần đúng trong vector đã sắp xếp|tra cuu gan dung|4|Bạn cần ánh xạ điểm sang mức xếp loại theo ngưỡng tăng dần.
-
 text|LEFT|lấy ký tự từ bên trái chuỗi|lay ben trai;tach trai|1|Mã HN-001 và bạn cần lấy HN.
 text|RIGHT|lấy ký tự từ bên phải chuỗi|lay ben phai;tach phai|1|Mã SP-2026 và bạn cần lấy 4 số cuối.
 text|MID|lấy một đoạn ký tự từ vị trí giữa chuỗi|lay o giua;tach giua|2|Bạn cần lấy 3 ký tự nằm giữa mã sản phẩm.
@@ -72,7 +68,6 @@ text|TEXTJOIN|nối nhiều chuỗi với dấu phân cách và có thể bỏ �
 text|TEXT|định dạng số hoặc ngày thành chuỗi theo mẫu|dinh dang thanh text;so thanh chuoi|3|Bạn cần hiển thị ngày thành dd/mm/yyyy bên trong chuỗi.
 text|SUBSTITUTE|thay thế chuỗi con theo nội dung|thay chuoi;doi ky tu|3|Bạn cần đổi dấu gạch ngang thành dấu gạch chéo trong toàn bộ mã.
 text|VALUE|chuyển số đang lưu dạng text thành số|text thanh so;chuyen thanh so|2|Cột doanh thu nhìn như số nhưng đang là text.
-
 date-time|TODAY|trả về ngày hiện tại|hom nay;ngay hien tai|1|Bạn cần ngày hôm nay tự cập nhật mỗi ngày.
 date-time|NOW|trả về ngày và giờ hiện tại|bay gio;ngay gio hien tai|1|Bạn cần timestamp động gồm cả ngày và giờ.
 date-time|DATE|tạo ngày từ năm tháng và ngày|tao ngay;ghep ngay|2|Năm tháng ngày nằm ở ba cột riêng và cần ghép thành ngày hợp lệ.
@@ -83,7 +78,6 @@ date-time|NETWORKDAYS|đếm số ngày làm việc giữa hai ngày|ngay lam vi
 date-time|WORKDAY|trả về ngày làm việc sau một số ngày|cong ngay lam viec;ngay lam viec tiep|3|Deadline là sau 5 ngày làm việc và phải bỏ cuối tuần.
 date-time|WEEKDAY|trả về thứ của một ngày dưới dạng số|thu trong tuan;ngay thu may|2|Bạn cần xác định một ngày rơi vào thứ mấy.
 date-time|WEEKNUM|trả về số tuần trong năm|tuan trong nam;so tuan|3|Bạn cần nhóm báo cáo theo tuần số mấy.
-
 dynamic-array|FILTER|trả về mảng các dòng thỏa điều kiện|loc dong;loc dong bang cong thuc|1|Bạn cần danh sách tự tràn chỉ gồm đơn hàng miền Bắc.
 dynamic-array|UNIQUE|trả về danh sách giá trị duy nhất|loai trung;gia tri duy nhat|1|Bạn cần danh sách cửa hàng không trùng.
 dynamic-array|SORT|sắp xếp mảng theo cột chỉ định|sap xep|2|Bạn cần kết quả công thức tự sắp xếp tăng dần.
@@ -94,7 +88,6 @@ dynamic-array|VSTACK|xếp nhiều mảng theo chiều dọc|xep doc mang;ghep d
 dynamic-array|HSTACK|xếp nhiều mảng theo chiều ngang|xep ngang mang;ghep ngang|4|Bạn muốn ghép hai mảng cạnh nhau theo chiều ngang.
 dynamic-array|LET|đặt tên biến bên trong một công thức|dat bien cong thuc;bien trong cong thuc|4|Công thức dài lặp cùng biểu thức nhiều lần và bạn muốn đặt biến.
 dynamic-array|LAMBDA|tạo hàm tùy biến không cần VBA|tao ham rieng;ham tuy bien|5|Bạn muốn đóng gói logic công thức thành một hàm tự đặt tên.
-
 cleaning|REMOVE DUPLICATES|xóa các dòng trùng theo cột được chọn|xoa trung;loai trung|1|Danh sách khách hàng bị lặp mã và bạn cần loại dòng trùng.
 cleaning|TEXT TO COLUMNS|tách một cột thành nhiều cột theo dấu phân cách hoặc độ rộng|tach cot;chia cot|1|Họ tên và mã nằm chung một cột và cần tách ra.
 cleaning|FLASH FILL|tự nhận mẫu và điền dữ liệu theo mẫu|dien nhanh theo mau;tu nhan mau|2|Bạn gõ vài mẫu tên và muốn Excel suy ra cách tách cho các dòng còn lại.
@@ -105,7 +98,6 @@ cleaning|TYPE CONVERSION|chuyển dữ liệu về đúng kiểu số ngày ho�
 cleaning|DEDUP KEY|xác định khóa duy nhất trước khi loại trùng|khoa duy nhat;kiem tra khoa|4|Bạn cần tránh xóa nhầm dòng chỉ vì một cột giống nhau.
 cleaning|STANDARDIZE CASE|chuẩn hóa chữ hoa chữ thường trước khi đối chiếu|chuan hoa hoa thuong;chuan hoa chu|3|Mã abc và ABC cần được chuẩn hóa trước khi so sánh.
 cleaning|ERROR CHECKING|kiểm tra các lỗi công thức được Excel cảnh báo|kiem tra loi;loi cong thuc|3|Bạn cần rà các ô có dấu cảnh báo lỗi công thức.
-
 excel-table|EXCEL TABLE|biến vùng dữ liệu thành bảng có cấu trúc|table;bang excel|1|Bạn cần bảng nguồn tự mở rộng khi thêm dòng.
 excel-table|TOTAL ROW|hàng tổng có sẵn trong Table|hang tong;total|2|Bạn muốn thêm nhanh hàng tổng ở cuối Table.
 excel-table|STRUCTURED REFERENCE|tham chiếu bằng tên Table và tên cột|tham chieu co cau truc;tham chieu ten cot|2|Bạn muốn công thức dễ đọc thay vì B2:B1000.
@@ -116,7 +108,6 @@ excel-table|RESIZE TABLE|thay đổi phạm vi của Table|doi kich thuoc table;
 excel-table|CONVERT TO RANGE|chuyển Table về vùng dữ liệu thường|table thanh range;chuyen ve vung|3|Bạn muốn bỏ tính năng Table nhưng giữ dữ liệu.
 excel-table|SLICER|bộ lọc trực quan có nút bấm cho Table|bo loc truc quan;nut loc|3|Bạn muốn lọc Table bằng các nút chọn trực quan.
 excel-table|TABLE EXPANSION|Table tự mở rộng khi nhập dòng hoặc cột liền kề|tu mo rong;mo rong tu dong|2|Nguồn cần nhận thêm dòng mới mà công thức vẫn theo.
-
 pivot|PIVOTTABLE|tổng hợp và phân tích dữ liệu bằng kéo thả trường|pivot;bang tong hop|1|Bạn có 100 nghìn dòng bán hàng và cần tổng hợp nhanh theo cửa hàng.
 pivot|ROWS|khu vực đặt trường theo chiều dòng trong PivotTable|dong pivot;hang pivot|1|Bạn muốn mỗi cửa hàng xuất hiện thành một dòng.
 pivot|COLUMNS|khu vực đặt trường theo chiều cột trong PivotTable|cot pivot;columns pivot|1|Bạn muốn tháng hiển thị ngang theo cột.
@@ -127,7 +118,6 @@ pivot|SLICER|bộ lọc trực quan bằng nút cho PivotTable|bo loc truc quan;
 pivot|SHOW VALUES AS|hiển thị giá trị theo phần trăm tổng chênh lệch hoặc xếp hạng|hien thi theo phan tram;phan tram tong|3|Bạn muốn mỗi cửa hàng hiển thị phần trăm đóng góp tổng doanh thu.
 pivot|GETPIVOTDATA|lấy giá trị cụ thể từ PivotTable bằng công thức|lay du lieu pivot;doc pivot bang cong thuc|4|Bạn cần kéo một KPI từ Pivot sang dashboard ổn định.
 pivot|DISTINCT COUNT|đếm giá trị duy nhất trong Pivot qua Data Model|dem duy nhat;dem khong trung|4|Bạn cần đếm số khách hàng khác nhau chứ không phải số dòng.
-
 dashboard|KPI CARD|ô hiển thị chỉ số quan trọng nổi bật|the kpi;chi so lon|1|Bạn cần hiển thị Revenue Target và CR thật nổi bật trên dashboard.
 dashboard|COLUMN CHART|biểu đồ cột phù hợp so sánh giá trị giữa nhóm|bieu do cot;so sanh nhom|1|Bạn cần so sánh doanh thu giữa các cửa hàng.
 dashboard|LINE CHART|biểu đồ đường phù hợp xem xu hướng theo thời gian|bieu do duong;xu huong|1|Bạn cần xem doanh thu biến động theo ngày.
@@ -138,7 +128,6 @@ dashboard|SLICER|bộ lọc trực quan bằng nút bấm|bo loc nut;loc truc qu
 dashboard|SPARKLINE|biểu đồ mini nằm trong một ô|bieu do mini;mini chart|3|Bạn cần xem xu hướng nhỏ gọn cạnh từng dòng KPI.
 dashboard|DYNAMIC TITLE|tiêu đề thay đổi theo bộ lọc hoặc lựa chọn|tieu de dong;title dong|3|Tiêu đề dashboard cần hiện cửa hàng đang được chọn.
 dashboard|TARGET LINE|đường mục tiêu dùng để so sánh thực tế với kế hoạch|duong muc tieu;target|2|Biểu đồ cần thấy ngay doanh số vượt hay chưa đạt kế hoạch.
-
 power-query|GET DATA|kết nối và nhập dữ liệu từ nguồn|lay du lieu;ket noi du lieu|1|Bạn cần đưa file Excel hoặc CSV vào Power Query.
 power-query|CHANGE TYPE|đặt đúng kiểu dữ liệu cho cột|doi kieu;kieu du lieu|1|Cột ngày đang bị nhận là Text trong Power Query.
 power-query|FILTER ROWS|giữ hoặc loại dòng theo điều kiện|loc dong;filter|1|Bạn chỉ cần các giao dịch trạng thái Hoàn tất.
@@ -159,7 +148,6 @@ power-query|CLOSE & LOAD|đóng Power Query Editor và nạp kết quả ra Exce
 power-query|QUERY FOLDING|đẩy các bước biến đổi về nguồn hỗ trợ để xử lý|day xu ly ve nguon;folding|5|Query database lớn cần giảm dữ liệu trước khi kéo về máy.
 power-query|TABLE.SELECTCOLUMNS|chỉ giữ các cột cần thiết bằng M|chon cot m;select columns|5|Bạn muốn giảm tải query bằng cách giữ đúng vài cột cần dùng.
 power-query|TABLE.BUFFER|đệm một bảng trong bộ nhớ trong một số tình huống|dem bang;buffer|5|Bạn đang tối ưu một chuỗi tính toán M đặc biệt và cần cân nhắc vật hóa bảng.
-
 vba|SUB|thủ tục VBA thực hiện một chuỗi lệnh|thu tuc;macro|1|Bạn cần viết một macro không trả về giá trị.
 vba|FUNCTION|hàm VBA có thể trả về giá trị|ham vba;tra ve gia tri|2|Bạn muốn tạo UDF dùng được trong worksheet.
 vba|RANGE|đối tượng đại diện ô hoặc vùng ô|vung o;o|1|Bạn cần đọc hoặc ghi giá trị ô A1 trong VBA.
@@ -174,7 +162,6 @@ vba|ON ERROR|thiết lập cách xử lý lỗi runtime|xu ly loi vba;bat loi|3|
 vba|SCREENUPDATING|bật hoặc tắt cập nhật màn hình để macro chạy mượt hơn|tat cap nhat man hinh;tang toc macro|4|Macro chậm do Excel vẽ lại màn hình liên tục.
 vba|CALCULATION|điều khiển chế độ tính toán của Excel|che do tinh toan;tat tu dong tinh|4|Macro lớn cần tạm chuyển Calculation sang Manual.
 vba|DEBUG.PRINT|ghi thông tin ra Immediate Window để debug|in debug;immediate|4|Bạn cần xem giá trị biến trong lúc chạy macro.
-
 workflow|POWER QUERY|công cụ phù hợp để nhập làm sạch và biến đổi dữ liệu lặp lại|pq;lam sach tu dong|1|Mỗi tháng nhận file cùng cấu trúc và phải làm sạch lặp đi lặp lại.
 workflow|PIVOTTABLE|công cụ phù hợp để tổng hợp nhanh dữ liệu lớn theo chiều phân tích|pivot;tong hop nhanh|1|Bạn cần tổng doanh thu theo cửa hàng và tháng mà không viết nhiều công thức.
 workflow|XLOOKUP|công cụ phù hợp để kéo thuộc tính từ bảng danh mục theo khóa|tra cuu;tim theo khoa|1|Bạn cần lấy Region từ Master theo STORE_CODE.
