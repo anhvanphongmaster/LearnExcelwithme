@@ -1,0 +1,255 @@
+/* AVP FILE PROCESSOR — unified dark-green shell with the magenta quick-tool accent */
+:root{
+  --avp-file-bg:#03130f;
+  --avp-file-surface:#081e17;
+  --avp-file-surface-2:#0d281f;
+  --avp-file-border:rgba(116,196,157,.22);
+  --avp-file-text:#edf8f1;
+  --avp-file-muted:#9bb5a7;
+  --avp-file-accent:#e66aa5;
+  --avp-file-accent-soft:rgba(230,106,165,.14);
+  --avp-file-green:#39df91;
+}
+html:has(body.avp-excel-file-app),body.avp-excel-file-app{background:var(--avp-file-bg)!important;color:var(--avp-file-text)}
+body.avp-excel-file-app{min-height:100vh}
+body.avp-excel-file-app .top-simple-nav{
+  position:sticky;top:0;z-index:100;
+  padding:10px max(14px,calc((100vw - 1120px)/2));
+  background:rgba(3,19,15,.94)!important;
+  border-bottom:1px solid var(--avp-file-border)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+}
+body.avp-excel-file-app .top-simple-links{gap:8px}
+body.avp-excel-file-app .top-simple-links a,
+body.avp-excel-file-app .top-search-button,
+body.avp-excel-file-app .top-theme-button{
+  min-height:38px;padding:8px 12px;border-radius:11px;
+  border:1px solid transparent;background:transparent;color:#c9ded2;
+  font-size:12px;font-weight:750
+}
+body.avp-excel-file-app .top-simple-links a:hover,
+body.avp-excel-file-app .top-search-button:hover,
+body.avp-excel-file-app .top-theme-button:hover{
+  background:rgba(255,255,255,.06);border-color:var(--avp-file-border);color:#fff
+}
+body.avp-excel-file-app .mobile-excel-page{
+  min-height:calc(100vh - 60px);padding-bottom:54px;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(27,135,91,.14),transparent 32%),
+    var(--avp-file-bg)!important;color:var(--avp-file-text)
+}
+body.avp-excel-file-app .mobile-excel-hero{
+  position:relative;overflow:hidden;
+  width:min(1120px,calc(100% - 28px));margin:22px auto 0;
+  padding:25px 27px!important;
+  border:1px solid rgba(57,223,145,.22);border-radius:20px;
+  background:linear-gradient(125deg,rgba(9,54,37,.96),rgba(7,31,24,.96))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 18px 45px rgba(0,0,0,.18);
+  color:var(--avp-file-text)
+}
+body.avp-excel-file-app .mobile-excel-hero:after{
+  content:"";position:absolute;width:230px;height:230px;right:-100px;top:-130px;
+  border:1px solid rgba(57,223,145,.22);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(57,223,145,.025),0 0 0 46px rgba(57,223,145,.02);
+  pointer-events:none
+}
+body.avp-excel-file-app .mobile-excel-kicker{
+  padding:0;border:0;background:transparent;color:#74efb0;
+  font-size:10px;letter-spacing:2px
+}
+body.avp-excel-file-app .mobile-excel-hero h1{
+  position:relative;z-index:1;margin:9px 0 8px;
+  color:#f3fff8;font-size:clamp(25px,4vw,36px);line-height:1.16
+}
+body.avp-excel-file-app .mobile-excel-hero h1 span{font-weight:750!important;color:#70e9a8}
+body.avp-excel-file-app .mobile-excel-hero p{
+  position:relative;z-index:1;max-width:760px;color:#b8d1c3;font-size:13px;line-height:1.65
+}
+body.avp-excel-file-app .mobile-excel-hero-badges{gap:7px;margin-top:15px}
+body.avp-excel-file-app .mobile-excel-hero-badges span{
+  padding:6px 9px;border:1px solid rgba(255,255,255,.09);border-radius:9px;
+  background:rgba(255,255,255,.045);color:#cfe4d7;font-size:10px;font-weight:700
+}
+body.avp-excel-file-app .mobile-excel-workspace{
+  width:min(1120px,calc(100% - 28px));margin:14px auto 0
+}
+body.avp-excel-file-app .mobile-excel-step{gap:11px;margin:20px 0 12px}
+body.avp-excel-file-app .mobile-step-number{
+  flex-basis:30px;width:30px;height:30px;border-radius:9px;
+  background:var(--avp-file-accent)!important;color:#fff;font-size:13px;
+  box-shadow:0 0 18px rgba(230,106,165,.16)
+}
+body.avp-excel-file-app .mobile-excel-step h2{color:#effaf3;font-size:17px;font-weight:800}
+body.avp-excel-file-app .mobile-excel-step p{color:var(--avp-file-muted);font-size:11px}
+body.avp-excel-file-app .mobile-upload-zone{
+  min-height:155px;padding:23px;border:1px dashed rgba(230,106,165,.65);
+  border-radius:17px;background:linear-gradient(145deg,rgba(65,26,53,.52),rgba(22,25,32,.92));
+  color:#f5dce9;box-shadow:inset 0 1px rgba(255,255,255,.035);
+  transition:border-color .18s ease,background .18s ease,transform .18s ease
+}
+body.avp-excel-file-app .mobile-upload-zone:hover{
+  border-color:#f39bc4;background:linear-gradient(145deg,rgba(83,31,65,.68),rgba(22,25,32,.96));transform:translateY(-1px)
+}
+body.avp-excel-file-app .mobile-upload-icon{font-size:31px}
+body.avp-excel-file-app .mobile-upload-zone strong{color:#fff;font-size:15px}
+body.avp-excel-file-app .mobile-upload-zone small{color:#cba9bb;font-size:11px}
+body.avp-excel-file-app .mobile-privacy-note{
+  margin-top:10px;padding:12px 14px;border:1px solid rgba(57,223,145,.16);
+  border-radius:13px;background:rgba(10,42,29,.62);color:#cfe7d8
+}
+body.avp-excel-file-app .mobile-privacy-icon{background:rgba(57,223,145,.12);color:#79eab0}
+body.avp-excel-file-app .mobile-privacy-copy strong{color:#91efba;font-size:12px}
+body.avp-excel-file-app .mobile-privacy-copy p{color:#a9c3b4;font-size:10px;line-height:1.55}
+body.avp-excel-file-app .mobile-file-info{
+  margin-top:10px;padding:11px 13px;border:1px solid rgba(230,106,165,.28);
+  border-radius:11px;background:var(--avp-file-accent-soft);color:#ffd7e9;font-size:12px
+}
+body.avp-excel-file-app .mobile-performance-bar,
+body.avp-excel-file-app .mobile-sheet-row,
+body.avp-excel-file-app .mobile-tool-settings,
+body.avp-excel-file-app .mobile-preview-shell,
+body.avp-excel-file-app .mobile-history-card,
+body.avp-excel-file-app .mobile-download-card{
+  border:1px solid var(--avp-file-border);border-radius:15px;
+  background:linear-gradient(145deg,rgba(11,36,27,.96),rgba(7,25,20,.98));
+  color:var(--avp-file-text);box-shadow:inset 0 1px rgba(255,255,255,.025)
+}
+body.avp-excel-file-app .mobile-performance-bar{padding:13px;margin-top:10px}
+body.avp-excel-file-app .mobile-performance-stats{color:#d7e9de}
+body.avp-excel-file-app .mobile-sheet-row{padding:13px;margin:12px 0 22px}
+body.avp-excel-file-app .mobile-sheet-row label span,
+body.avp-excel-file-app .tool-settings-panel label{color:#b8d1c3}
+body.avp-excel-file-app .mobile-sheet-row select,
+body.avp-excel-file-app .tool-settings-panel select,
+body.avp-excel-file-app .tool-settings-panel input,
+body.avp-excel-file-app .tool-settings-panel textarea{
+  border:1px solid rgba(139,185,157,.25);border-radius:10px;
+  background:#071a13;color:#edf8f1
+}
+body.avp-excel-file-app .mobile-tool-search{
+  min-height:43px;border:1px solid var(--avp-file-border);border-radius:11px;
+  background:#071a13;color:#effaf3;font-size:12px
+}
+body.avp-excel-file-app .mobile-tool-search:focus{
+  border-color:var(--avp-file-accent);box-shadow:0 0 0 3px rgba(230,106,165,.12);background:#0a2119
+}
+body.avp-excel-file-app .mobile-tool-search::placeholder{color:#809b8c}
+body.avp-excel-file-app .mobile-tool-search-icon{filter:grayscale(1);opacity:.75}
+body.avp-excel-file-app .mobile-tool-search-clear{background:var(--avp-file-accent-soft);color:#ffd5e7}
+body.avp-excel-file-app .mobile-tool-category{
+  min-height:34px;padding:6px 10px;border:1px solid var(--avp-file-border);
+  border-radius:9px;background:#0a2119;color:#afc7b8;font-size:10px;font-weight:750
+}
+body.avp-excel-file-app .mobile-tool-category.active{
+  border-color:rgba(230,106,165,.65);background:var(--avp-file-accent-soft);color:#ffd9e9
+}
+body.avp-excel-file-app .mobile-tool{
+  min-height:105px;padding:13px;border:1px solid var(--avp-file-border);
+  border-radius:13px;background:linear-gradient(145deg,#0c2a1e,#081d16);
+  color:#e9f7ee;box-shadow:inset 0 1px rgba(255,255,255,.025)
+}
+body.avp-excel-file-app .mobile-tool>span{font-size:22px}
+body.avp-excel-file-app .mobile-tool strong{font-size:12px;color:#f2fbf5}
+body.avp-excel-file-app .mobile-tool small{color:#9db7a8;font-size:10px}
+body.avp-excel-file-app .mobile-tool:hover,
+body.avp-excel-file-app .mobile-tool.active{
+  border-color:rgba(230,106,165,.65);background:linear-gradient(145deg,rgba(76,31,60,.75),rgba(12,36,27,.98));
+  box-shadow:0 0 0 1px rgba(230,106,165,.08),0 8px 22px rgba(0,0,0,.18);transform:translateY(-1px)
+}
+body.avp-excel-file-app .mobile-tool-settings{margin-top:12px;padding:16px}
+body.avp-excel-file-app .tool-settings-panel h3{color:#f09ac1;font-size:15px}
+body.avp-excel-file-app .tool-settings-panel p{color:#a9c1b3;font-size:12px}
+body.avp-excel-file-app .mobile-tool-help{background:rgba(57,223,145,.08);color:#b9d8c6!important}
+body.avp-excel-file-app .mobile-btn{min-height:42px;border-radius:10px;font-size:12px}
+body.avp-excel-file-app .mobile-btn.primary,
+body.avp-excel-file-app .mobile-btn.process,
+body.avp-excel-file-app .mobile-btn.download{
+  border:1px solid var(--avp-file-accent);background:var(--avp-file-accent);color:#190b13;
+  box-shadow:0 7px 18px rgba(230,106,165,.14)
+}
+body.avp-excel-file-app .mobile-btn.primary:hover,
+body.avp-excel-file-app .mobile-btn.download:hover{background:#f18ab8}
+body.avp-excel-file-app .mobile-btn.ghost,
+body.avp-excel-file-app .mobile-btn.share,
+body.avp-excel-file-app .mobile-btn.undo{
+  border:1px solid var(--avp-file-border);background:#0a2119;color:#d7e9de
+}
+body.avp-excel-file-app .mobile-process-message{color:#f09ac1;font-size:12px}
+body.avp-excel-file-app .mobile-safe-hint{color:#91b3a0;font-size:10px}
+body.avp-excel-file-app .mobile-data-search-wrap{
+  border:1px solid var(--avp-file-border);border-radius:11px;background:#071a13
+}
+body.avp-excel-file-app .mobile-data-search-wrap input{background:transparent;color:#effaf3}
+body.avp-excel-file-app .mobile-preview-shell{overflow:hidden}
+body.avp-excel-file-app .mobile-preview-empty{padding:42px 18px;color:#9bb5a7;font-size:12px}
+body.avp-excel-file-app #mobilePreviewTable th{
+  background:#123c2b;color:#effaf3;border-color:rgba(139,185,157,.2)
+}
+body.avp-excel-file-app #mobilePreviewTable td{
+  background:#0a2119;color:#dcece2;border-color:rgba(139,185,157,.14)
+}
+body.avp-excel-file-app #mobilePreviewTable tr:nth-child(even) td{background:#0d291f}
+body.avp-excel-file-app .mobile-history-card,
+body.avp-excel-file-app .mobile-download-card{padding:15px}
+body.avp-excel-file-app .mobile-history-card h3,
+body.avp-excel-file-app .mobile-download-card h3{color:#f09ac1;font-size:14px}
+body.avp-excel-file-app .mobile-history-item{border-color:rgba(139,185,157,.14);color:#b7cebf}
+body.avp-excel-file-app .mobile-download-card p{color:#9bb5a7;font-size:11px}
+body.avp-excel-file-app .mobile-warning{
+  border:1px solid rgba(230,106,165,.2);border-radius:12px;
+  background:rgba(67,28,51,.28);color:#e3bdcf;font-size:10px
+}
+body.avp-excel-file-app .site-footer{
+  border-top:1px solid var(--avp-file-border);background:#041710;color:#8ea99a
+}
+body.avp-excel-file-app .site-footer a{color:#a9c6b6}
+
+/* Progressive flow: do not expose tool filters or work panels before a file is opened. */
+.mobile-excel-page:not(.has-file) .mobile-performance-bar,
+.mobile-excel-page:not(.has-file) .mobile-sheet-row,
+.mobile-excel-page:not(.has-file) .tool-step,
+.mobile-excel-page:not(.has-file) .mobile-tool-search-wrap,
+.mobile-excel-page:not(.has-file) .mobile-tool-categories,
+.mobile-excel-page:not(.has-file) .mobile-tools-grid,
+.mobile-excel-page:not(.has-file) .mobile-tools-toggle-wrap,
+.mobile-excel-page:not(.has-file) .mobile-tool-settings,
+.mobile-excel-page:not(.has-file) .mobile-process-actions,
+.mobile-excel-page:not(.has-file) .mobile-process-message,
+.mobile-excel-page:not(.has-file) .mobile-safe-hint,
+.mobile-excel-page:not(.has-file) .preview-step,
+.mobile-excel-page:not(.has-file) .mobile-data-search-wrap,
+.mobile-excel-page:not(.has-file) #mobileDataSearchInfo,
+.mobile-excel-page:not(.has-file) .mobile-preview-shell,
+.mobile-excel-page:not(.has-file) .mobile-result-grid,
+.mobile-excel-page:not(.has-file) .mobile-warning{display:none!important}
+.mobile-excel-page.has-file .mobile-upload-zone{min-height:92px;padding:13px 16px;flex-direction:row;justify-content:flex-start;gap:12px;text-align:left}
+.mobile-excel-page.has-file .mobile-upload-icon{font-size:22px}
+.mobile-excel-page.has-file .mobile-upload-zone strong{font-size:12px}
+.mobile-excel-page.has-file .mobile-upload-zone small{font-size:10px}
+.mobile-excel-page.has-file .mobile-privacy-note{padding:9px 12px}
+.mobile-excel-page.has-file .mobile-privacy-copy p{display:none}
+.mobile-excel-page.has-file .mobile-excel-step.tool-step{margin-top:22px}
+.mobile-excel-page.has-file .mobile-tools-grid{gap:9px}
+body.avp-excel-file-app .mobile-processing-card,
+body.avp-excel-file-app .mobile-login-required-card{
+  border:1px solid var(--avp-file-border);border-radius:18px;
+  background:#0b2118;color:#effaf3
+}
+body.avp-excel-file-app .mobile-processing-card p,
+body.avp-excel-file-app .mobile-login-required-card p{color:#aac2b3}
+body.avp-excel-file-app .mobile-login-primary{background:var(--avp-file-accent);color:#190b13}
+@media(max-width:600px){
+  body.avp-excel-file-app .top-simple-nav{padding:8px 10px}
+  body.avp-excel-file-app .top-simple-links{gap:3px;overflow:auto;scrollbar-width:none}
+  body.avp-excel-file-app .top-simple-links a{padding:7px 8px;font-size:10px;white-space:nowrap}
+  body.avp-excel-file-app .mobile-excel-hero{width:calc(100% - 20px);margin-top:12px;padding:19px 17px!important;border-radius:16px}
+  body.avp-excel-file-app .mobile-excel-hero h1{font-size:25px}
+  body.avp-excel-file-app .mobile-excel-hero p{font-size:11px}
+  body.avp-excel-file-app .mobile-excel-hero-badges span{font-size:9px}
+  body.avp-excel-file-app .mobile-excel-workspace{width:calc(100% - 20px);margin-top:12px}
+  body.avp-excel-file-app .mobile-tool{min-height:96px;padding:10px}
+  body.avp-excel-file-app .mobile-tool strong{font-size:11px}
+  body.avp-excel-file-app .mobile-tool small{font-size:9px}
+  body.avp-excel-file-app .mobile-tool-settings{padding:12px}
+}
