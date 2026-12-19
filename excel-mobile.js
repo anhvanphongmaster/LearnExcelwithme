@@ -19,7 +19,7 @@
     performanceMode: false,
     fileSizeBytes: 0,
     isProcessing: false,
-    previewLimit: 30,
+    previewLimit: Number.MAX_SAFE_INTEGER,
     searchLimit: 100,
     authChecked: false,
     currentUser: null
@@ -243,7 +243,7 @@
       cells >= PERF_THRESHOLDS.mediumCells;
 
     state.performanceMode=performance;
-    state.previewLimit=danger ? 12 : performance ? 20 : 30;
+    state.previewLimit=Number.MAX_SAFE_INTEGER;
     state.searchLimit=danger ? 50 : performance ? 75 : 100;
 
     updatePerformanceBar({rows,cols,cells,bytes,danger,performance});
