@@ -75,7 +75,7 @@ function detailView(){
 let graderReady=false,graderLoading=false;
 function graderShell(){
  return '<section class="avp-native-grader">'+
- '<div class="avp-native-grader-intro"><span class="avp-native-kicker">EXCEL PRACTICE · AUTO GRADING</span><h2>Bài tập tự chấm</h2><p>Chọn chủ đề để xem toàn bộ bài tập cũ. Mỗi bài có file mẫu, hướng dẫn và bộ tiêu chí chấm riêng.</p></div>'+
+
  '<section id="pgTopicPicker" class="avp-native-panel"><div class="avp-native-section-head"><div><small>THƯ VIỆN CHỦ ĐỀ</small><h3>Chọn chủ đề</h3></div><span>05 chủ đề</span></div><div id="pgTopicRoll"><div id="pgTopicRollStage" class="avp-native-topic-grid" data-practice-roll-stage></div></div><div class="avp-native-roll-dots" data-practice-roll-dots></div></section>'+
  '<section id="pgLessonFrame" class="avp-native-panel" hidden><button id="pgTopicBack" class="avp-native-back" type="button">← Tất cả chủ đề</button><div class="avp-native-section-head"><div><small>DANH SÁCH BÀI TẬP</small><h3 id="pgLessonTopicTitle">Bài tập</h3></div><span id="pgEngineSummary"></span></div><div class="avp-native-filters"><div id="pgTopicTabs"></div><div class="avp-native-levels"><button data-pg-difficulty="all" class="active">Tất cả</button><button data-pg-difficulty="basic">Cơ bản</button><button data-pg-difficulty="intermediate">Trung cấp</button><button data-pg-difficulty="advanced">Nâng cao</button></div></div><div id="pgLessonScroll"><div id="pgLessonGrid"></div></div></section>'+
  '<section class="avp-native-panel"><div class="avp-native-section-head"><div><small>BẢNG THÀNH TÍCH</small><h3>Học viên nổi bật</h3></div><button id="pgBoardRefresh" type="button">↻ Làm mới</button></div><div class="avp-native-levels"><button data-rank-difficulty="basic" class="active">Cơ bản</button><button data-rank-difficulty="intermediate">Trung cấp</button><button data-rank-difficulty="advanced">Nâng cao</button><button data-rank-difficulty="all">Tổng</button></div><div id="pgBoardScroll"><ol id="pgBoardList"></ol></div></section>'+
@@ -132,6 +132,26 @@ function injectGraderStyles(){
 #avpPracticeApp .avp-native-dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #avpPracticeApp .avp-native-dialog-actions button{padding:10px 13px;border:1px solid #60c7dc;border-radius:10px;background:#08718e;color:white}
 @media(max-width:480px){#avpPracticeApp .avp-native-panel{padding:12px}#avpPracticeApp .avp-native-topic-grid{gap:7px}}
+#avpPracticeApp #pgTopicTabs{display:none!important}
+#avpPracticeApp .avp-native-grader{gap:12px}
+#avpPracticeApp .avp-native-panel{border-color:#ffffff22;background:linear-gradient(145deg,#103c59,#092b43);box-shadow:0 8px 22px #001b2b55}
+#avpPracticeApp .avp-native-section-head h3{color:#f3fbff}
+#avpPracticeApp .avp-native-lesson-list>.pg-card{background:linear-gradient(145deg,#123f5c,#0c3049)!important;border:1px solid #3c8eae!important;border-radius:15px!important;color:#f2f9fc!important;box-shadow:0 6px 18px #001c2b55!important}
+#avpPracticeApp .avp-native-lesson-list .pg-card-index{background:#0b7897;color:#e8fbff}
+#avpPracticeApp .avp-native-lesson-list .pg-card-topic{color:#82d8ec}
+#avpPracticeApp .avp-native-lesson-list .pg-card h3{color:#f2fbff!important}
+#avpPracticeApp .avp-native-lesson-list .pg-card p{color:#c0dce6!important}
+#avpPracticeApp .avp-native-lesson-list .pg-card-rules span{background:#0a2b42;border:1px solid #285b73;color:#c8e4ed}
+#avpPracticeApp .avp-native-lesson-list .pg-card-foot{color:#a8cbd7!important}
+#avpPracticeApp .avp-native-lesson-list .pg-card-status.open{background:#0c604f;color:#b8f5df}
+#avpPracticeApp .avp-native-lesson-list .pg-card-status.done{background:#214f77;color:#d4edff}
+#avpPracticeApp .avp-native-lesson-list .pg-card-status.soon{background:#354b59;color:#d1dfe5}
+#avpPracticeApp .avp-native-lesson-list .pg-card-btn{border:1px solid #398cac!important;border-radius:10px!important;background:#0b5876!important;color:#e9f9ff!important;min-height:40px}
+#avpPracticeApp .avp-native-lesson-list .pg-card-btn.submit{background:#087b70!important;border-color:#42c4ad!important}
+#avpPracticeApp .avp-native-lesson-list .pg-card-btn.visibility{background:#164d68!important}
+#avpPracticeApp .avp-native-lesson-list .pg-card-score{background:#0b2d44;border-color:#35758f}
+#avpPracticeApp .avp-native-lesson-list .pg-card-score small{color:#a8cbd7}
+#avpPracticeApp .avp-native-lesson-list .pg-card-score strong{color:#8de8f5}
 #avpPracticeApp .avp-native-lesson-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0}
 #avpPracticeApp .avp-native-lesson-list>.pg-card{position:relative!important;inset:auto!important;transform:none!important;left:auto!important;top:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:15px!important;overflow:visible!important;box-sizing:border-box!important;opacity:1!important;visibility:visible!important}
 #avpPracticeApp .avp-native-lesson-list .pg-card-main{display:flex!important;gap:10px;min-width:0}
