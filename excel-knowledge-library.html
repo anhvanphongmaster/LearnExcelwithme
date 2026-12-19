@@ -150,7 +150,7 @@ function openArticle(id){
 }
 function checkAnswer(index){if(state.answered)return;const x=bank.find(t=>t.id===state.current);if(!x)return;state.answered=true;const opts=quizOptions(x),buttons=[...$('klOptions').querySelectorAll('button')];buttons.forEach((b,i)=>{b.disabled=true;if(opts[i]===String(x.answer))b.classList.add('correct');else if(i===index)b.classList.add('wrong');});$('klFeedback').textContent=opts[index]===String(x.answer)?'Chính xác. Bạn đã nắm được ý chính của bài.':'Chưa chính xác. Đáp án đúng đã được đánh dấu. Hãy đọc lại phần nguyên lý.';
 }
-function close(){ $('klModal').classList.remove('open');document.body.style.overflow='';}
+function close(){const params=new URLSearchParams(location.search);if(params.get('from')==='saved-content'){location.href='saved-content.html';return;}$('klModal').classList.remove('open');document.body.style.overflow='';}
 function setActive(container,selector,active){$(container).querySelectorAll(selector).forEach(b=>{const yes=b===active;b.classList.toggle('active',yes);b.setAttribute('aria-pressed',String(yes));});}
 $('klSearch').addEventListener('input',e=>{state.query=e.target.value.trim().toLocaleLowerCase('vi');render();});
 $('klLevels').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(!b)return;state.level=b.dataset.level;setActive('klLevels','[data-level]',b);render();});
