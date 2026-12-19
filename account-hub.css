@@ -70,7 +70,7 @@ body.account-hub-page .avp-nav-v2-foot,body.account-hub-page footer,body.account
 @media(max-height:560px){.account-app{grid-template-rows:44px minmax(0,1fr)}.account-topbar{min-height:44px}.account-sidebar{top:44px}.account-sidebar-backdrop{top:44px}.account-shell{padding:6px 10px;gap:5px}.account-heading{display:none}.account-identity{padding:6px 8px!important;grid-template-columns:40px minmax(100px,.7fr) minmax(220px,1.5fr)!important;gap:7px!important}.account-avatar{width:38px!important;height:38px!important}.avatar-editor{padding:4px 6px!important}.avatar-editor-heading{margin-bottom:3px!important}.avatar-editor-heading h3{font-size:9px}.avatar-editor-heading p{display:none}.avatar-preset{width:22px!important;height:22px!important;font-size:13px!important}.account-tabs{min-height:30px}.account-tab{padding:6px 8px!important;font-size:9px!important}.account-panel{padding:8px!important}.account-section-head{margin-bottom:6px!important}.account-note{display:none}}
 
 
-/* Account page uses the exact global navigation drawer loaded by simple-nav.js */
+/* Account page header reserves room for the shared homepage navigation trigger. */
 .account-app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:60px minmax(0,1fr)!important}
 .account-topbar{grid-column:1!important;grid-row:1!important;position:relative!important;height:60px!important;min-height:0!important;padding:0 clamp(14px,2.5vw,28px)!important;padding-left:76px!important;gap:14px!important;z-index:2!important}
 .account-topbar .brand{display:flex;align-items:center;gap:10px;min-width:0;color:#f4fff8;text-decoration:none}
