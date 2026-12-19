@@ -222,3 +222,94 @@ html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden!important
  .panel-heading{margin-bottom:5px}
  .course-progress{padding:6px}
 }
+
+/* iPhone viewport correction: paint the full safe area and fit all dashboard blocks */
+html{background:#03130f!important;min-height:100%;overscroll-behavior:none}
+body{background:#03130f!important;min-height:100%;overscroll-behavior:none}
+.app-shell{height:100vh;height:100dvh;min-height:0;max-height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:760px) and (orientation:portrait){
+ .app-shell{height:100vh;height:100dvh;min-height:0;max-height:100dvh}
+ .topbar{top:0;height:48px;padding-left:8px;padding-right:8px}
+ .sidebar{top:48px}
+ .dashboard{top:48px;bottom:0;padding:5px 7px 6px;grid-template-rows:minmax(0,.72fr) minmax(0,.82fr) minmax(0,1.28fr)!important;gap:5px}
+ .welcome{padding:1px 3px}
+ .eyebrow{font-size:5px;letter-spacing:1.2px}
+ .welcome h1{font-size:clamp(14px,4vw,19px);margin:3px 0;line-height:1.05}
+ .welcome p{font-size:clamp(7px,2vw,9px);line-height:1.18}
+ .benefits{margin-top:4px}
+ .benefits span{font-size:6px;padding:0 3px;gap:2px}
+ .benefits b{font-size:12px}
+ .visual-stage{width:31%;min-width:0}
+ .sheet{height:65%;padding:5px}
+ .sheet-grid{inset:17px 5px 5px;background-size:10px 8px}
+ .sheet-dots{height:7px}
+ .sheet-bars{inset:auto 9px 9px;gap:2px}
+ .sheet>b{font-size:23px}
+ .float-icon{width:22px;height:22px;font-size:11px}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:5px}
+ .feature{padding:5px 7px;min-height:0;border-radius:8px}
+ .feature-icon{font-size:17px;margin:0 0 1px}
+ .feature h2{font-size:clamp(8px,2.4vw,10px);margin:0 0 1px}
+ .feature p{font-size:7px;line-height:1.1}
+ .feature .arrow{width:15px;height:15px;right:4px;bottom:4px;font-size:11px}
+ .lower-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.03fr) minmax(0,.97fr)!important;gap:5px;min-height:0}
+ .roadmap{grid-column:1/-1!important}
+ .panel{padding:5px;border-radius:8px;min-height:0}
+ .panel-heading{gap:4px;margin-bottom:3px}
+ .panel-heading h2{font-size:clamp(8px,2.25vw,10px)}
+ .panel-heading p{font-size:6px;line-height:1.1}
+ .panel-symbol{font-size:12px}
+ .panel-heading>a{font-size:6px}
+ .course-progress{padding:3px 4px;gap:4px}
+ .course-cover{flex-basis:21px;height:21px;font-size:11px}
+ .course-info strong{font-size:7px}
+ .progress-track{height:4px;margin-top:3px}
+ .course-progress>b{font-size:7px}
+ .course-meta{padding-top:3px;gap:2px;font-size:5px;flex-wrap:nowrap}
+ .course-meta>a{padding:3px 4px;font-size:6px}
+ .quick-grid{gap:3px}
+ .quick-grid>a,.quick-grid>button{font-size:6px;line-height:1.05;gap:0}
+ .quick-grid b{font-size:12px}
+ .today label{min-height:18px;font-size:6px;gap:3px}
+ .today label input{width:10px;height:10px;flex-basis:10px}
+ .today label input:checked:after{font-size:8px;line-height:8px}
+ .today-progress{height:3px}
+ .today>small{font-size:6px;margin-top:2px}
+}
+@media(max-width:760px) and (orientation:landscape){
+ .app-shell{height:100vh;height:100dvh;min-height:0;max-height:100dvh}
+ .topbar{top:0;height:40px}
+ .sidebar{top:40px}
+ .dashboard{top:40px;bottom:0;padding:3px 5px;grid-template-rows:minmax(0,1fr) minmax(0,.56fr) minmax(0,.9fr)!important;gap:3px}
+ .welcome h1{font-size:clamp(12px,2.2vw,18px);margin:2px 0}
+ .welcome p{font-size:7px;line-height:1.1}
+ .benefits{margin-top:2px}
+ .benefits span{font-size:5px;padding:0 3px}
+ .benefits b{font-size:10px}
+ .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;gap:4px}
+ .feature{padding:3px 4px}
+ .feature-icon{font-size:13px;margin:0}
+ .feature h2{font-size:7px;margin:0}
+ .feature p{font-size:6px;line-height:1.05}
+ .lower-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:4px}
+ .roadmap{grid-column:auto!important}
+ .panel{padding:3px}
+ .panel-heading{margin-bottom:2px;gap:2px}
+ .panel-heading h2{font-size:7px}
+ .panel-heading p{font-size:5px}
+ .panel-symbol{font-size:9px}
+ .course-progress{padding:2px;gap:2px}
+ .course-cover{flex-basis:15px;height:15px;font-size:8px}
+ .course-info strong{font-size:5px}
+ .progress-track{height:3px;margin-top:2px}
+ .course-progress>b{font-size:5px}
+ .course-meta{padding-top:2px;font-size:4px;gap:1px}
+ .course-meta>a{padding:2px;font-size:5px}
+ .quick-grid{gap:2px}
+ .quick-grid>a,.quick-grid>button{font-size:5px}
+ .quick-grid b{font-size:9px}
+ .today label{min-height:13px;font-size:5px;gap:2px}
+ .today label input{width:8px;height:8px;flex-basis:8px}
+ .today-progress{height:2px}
+ .today>small{font-size:5px}
+}
