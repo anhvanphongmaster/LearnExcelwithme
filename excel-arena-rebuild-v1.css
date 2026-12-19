@@ -357,3 +357,10 @@ body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-heigh
 #hudLives.heart-pulse-fast{animation:arena-heart-pulse .48s ease-in-out infinite;transform-origin:center}
 @keyframes arena-heart-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(1.16)}}
 @media(prefers-reduced-motion:reduce){#hudLives.heart-pulse-slow,#hudLives.heart-pulse-fast{animation:none}}
+
+
+/* Hiệu ứng nhấp nháy áp dụng trực tiếp lên từng biểu tượng mạng */
+.arena-life-heart{display:inline-block;transform-origin:center;vertical-align:middle}
+.arena-life-heart.heart-pulse-slow{animation:arena-heart-pulse 1.15s ease-in-out infinite!important}
+.arena-life-heart.heart-pulse-fast{animation:arena-heart-pulse .42s ease-in-out infinite!important}
+@keyframes arena-heart-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.18;transform:scale(1.24)}}
