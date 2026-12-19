@@ -350,3 +350,10 @@ body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-heigh
  body.arena-playing #arenaGame.arena-review-mode #arenaFeedback{width:calc(100vw - 24px);max-height:78dvh;padding:17px;font-size:14px}
  body.arena-playing #arenaGame.arena-review-mode .arena-feedback-actions{gap:7px}
 }
+
+
+/* Mạng trong Excel Arena: 2 mạng nhấp nháy chậm, 1 mạng nhấp nháy nhanh */
+#hudLives.heart-pulse-slow{animation:arena-heart-pulse 1.25s ease-in-out infinite;transform-origin:center}
+#hudLives.heart-pulse-fast{animation:arena-heart-pulse .48s ease-in-out infinite;transform-origin:center}
+@keyframes arena-heart-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(1.16)}}
+@media(prefers-reduced-motion:reduce){#hudLives.heart-pulse-slow,#hudLives.heart-pulse-fast{animation:none}}
