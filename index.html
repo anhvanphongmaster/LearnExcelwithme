@@ -1061,7 +1061,7 @@ a.avp-yt-combo.avp-mobile-main-cta{
     <a href="practice-video.html"><span>▤</span>Học Excel</a>
     <a href="excel-handbook.html"><span>▦</span>Cẩm nang Excel</a>
     <a href="tai-lieu-tham-khao.html"><span>▱</span>Thư viện tài liệu</a>
-    <button type="button" id="avpOpenCodeHub"><span>⌘</span>Thư viện Code</button>
+    <button type="button" id="homeCodeHubOpen"><span>⌘</span>Thư viện Code</button>
     <div class="avp-side-divider"></div>
     <div class="avp-side-label">TÀI KHOẢN</div>
     <a href="auth.html?mode=login"><span>◉</span>Đăng nhập tài khoản khác</a>
@@ -1094,7 +1094,16 @@ a.avp-yt-combo.avp-mobile-main-cta{
     <footer class="avp-dash-footer"><span>© 2026 LearnExcelwithme</span><span>Excel · Data · Reporting · Automation</span><a href="privacy.html">Quyền riêng tư</a></footer>
   </main>
 </section>
-
+<script>
+(function(){
+ const search=document.getElementById("avpDashSearch");
+ const cards=[...document.querySelectorAll(".avp-feature-card")];
+ const launcher=document.getElementById("homeCodeHubOpen");
+ document.getElementById("avpOpenCodeHubCard")?.addEventListener("click",()=>launcher?.click());
+ search?.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase("vi");cards.forEach(card=>{card.hidden=!!q&&!card.textContent.toLocaleLowerCase("vi").includes(q);});});
+ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search?.focus();}});
+})();
+</script>
 
 <!-- AVP PRODUCT RESEARCH SURVEY — inline, one submission per browser -->
 <section class="avp-research-survey" id="avpResearchSurvey" hidden aria-labelledby="avpResearchSurveyTitle">
