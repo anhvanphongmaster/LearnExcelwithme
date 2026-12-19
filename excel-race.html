@@ -2,18 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1200, initial-scale=0.32, minimum-scale=0.1, maximum-scale=2, user-scalable=yes">
-  <title>Excel Arena | Learn Excel with Anh Van Phong</title>
-  <meta name="description" content="Excel Arena Season 1: luyện Excel theo chủ đề, thi đấu Rank và theo dõi bảng xếp hạng.">
-  <meta name="theme-color" content="#eef4f0">
-  <link rel="stylesheet" href="excel-arena-v4.css?v=20260912-arena4">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Arena | Anh Văn Phòng</title>
+  <meta name="description" content="Luyện tập và kiểm tra kỹ năng Excel theo từng chủ đề.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="avp-core.css">
   <link rel="stylesheet" href="simple-nav.css">
   <link rel="stylesheet" href="auth.css">
   <link rel="stylesheet" href="global-search.css">
   <link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2" data-avp-ui-system>
-  <link rel="stylesheet" href="excel-arena-polish-v5.css?v=20260912-arena5">
-  <link rel="stylesheet" href="excel-arena-learning-v7.css?v=20260912-learn7">
+  <link rel="stylesheet" href="excel-arena-rebuild-v1.css?v=20261219-1">
 </head>
 <body>
 <script src="avp-ui-system.js?v=20261002-ui1" data-avp-ui-system></script>
@@ -30,102 +28,85 @@
   <button class="top-mobile-toggle" type="button" aria-label="Mở menu">☰</button>
 </nav>
 
-<main class="arena-shell">
-  <header class="arena-hero">
-    <div class="arena-hero-copy">
-      <span class="arena-season">EXCEL ARENA · SEASON 1</span>
-      <h1>Chọn nhanh. Đuổi người phía trên.<br>Leo Rank bằng Excel.</h1>
-      <div class="arena-hero-chips">
-        <span><strong id="bankCount">—</strong> câu</span>
-        <span><strong id="topicCount">—</strong> chủ đề</span>
-        <span>5 độ khó</span>
-        <span>3 ❤️ Rank</span>
-        <span>Boss Round</span>
-      </div>
+<main class="arena-page">
+  <header class="arena-heading">
+    <div>
+      <p class="eyebrow">ANH VĂN PHÒNG / LUYỆN TẬP</p>
+      <h1>Excel Arena</h1>
+      <p class="arena-subtitle">Rèn kỹ năng Excel qua những tình huống thực tế.</p>
+    </div>
+    <div class="arena-summary" aria-label="Ngân hàng câu hỏi">
+      <div><strong id="bankCount">—</strong><span>Câu hỏi</span></div>
+      <div><strong id="topicCount">—</strong><span>Chủ đề</span></div>
     </div>
   </header>
 
-  <section class="arena-profile" id="arenaProfile">
-    <div><span>Người chơi</span><strong id="playerName">Đang kiểm tra đăng nhập…</strong></div>
-    <p id="loginMessage">Đăng nhập để chơi và ghi thành tích Rank.</p>
+  <section class="player-strip" id="arenaProfile">
+    <div class="player-info"><span class="status-dot"></span><div><span class="field-label">TÀI KHOẢN</span><strong id="playerName">Đang kiểm tra đăng nhập…</strong></div></div>
+    <p id="loginMessage">Đăng nhập để lưu kết quả và tham gia bảng xếp hạng.</p>
   </section>
 
-  <section class="arena-setup" id="arenaSetup">
-    <div class="arena-step">
-      <div class="arena-step-head"><span>01</span><div><h2>Chọn chế độ</h2><p>Học để hiểu và nhớ; Rank để thi đấu tốc độ.</p></div></div>
-      <div class="mode-grid">
-        <button type="button" class="mode-card is-selected" data-mode="learn"><b>HỌC</b><strong>Học và ôn lại</strong><small>Không giới hạn thời gian · có phần Ghi nhớ</small></button>
-        <button type="button" class="mode-card" data-mode="rank"><b>RANK</b><strong>Đuổi top Season 1</strong><small>Có thời gian · 3 mạng · tính BXH</small></button>
-      </div>
+  <section class="setup-panel" id="arenaSetup">
+    <div class="section-heading"><div><span class="step-label">01</span><div><h2>Chọn cách luyện tập</h2><p>Bạn muốn học theo tốc độ riêng hay thử sức với bảng xếp hạng?</p></div></div></div>
+    <div class="mode-grid">
+      <button type="button" class="mode-card is-selected" data-mode="learn" aria-pressed="true">
+        <span class="mode-title">Học</span><span class="mode-description">Không giới hạn thời gian · Có giải thích đáp án</span>
+      </button>
+      <button type="button" class="mode-card" data-mode="rank" aria-pressed="false">
+        <span class="mode-title">Rank</span><span class="mode-description">Thi đấu tính giờ · 3 lượt sai · Ghi nhận thành tích</span>
+      </button>
     </div>
 
-    <div class="arena-step">
-      <div class="arena-step-head"><span>02</span><div><h2>Chọn chủ đề</h2><p>Chọn nội dung bạn muốn thử sức.</p></div></div>
-      <div class="topic-grid" id="topicGrid" aria-label="Chọn chủ đề"></div>
-    </div>
+    <div class="section-heading topic-heading"><div><span class="step-label">02</span><div><h2>Chọn chủ đề</h2><p>Chọn một nội dung để bắt đầu. Bạn có thể đổi chủ đề bất cứ lúc nào.</p></div></div></div>
+    <div class="topic-grid" id="topicGrid" aria-label="Chọn chủ đề"></div>
 
-    <div class="arena-start-row">
-      <button type="button" id="startArena" class="arena-primary">Bắt đầu Học →</button>
-      <span id="setupHint">Chọn chế độ và chủ đề.</span>
+    <div class="start-row">
+      <span id="setupHint" aria-live="polite">Chọn chế độ và chủ đề để bắt đầu.</span>
+      <button type="button" id="startArena" class="arena-primary">Bắt đầu luyện tập</button>
     </div>
   </section>
 
-  <section class="arena-game" id="arenaGame" hidden>
-    <div class="arena-toolbar">
-      <button type="button" id="backSetup" class="arena-secondary">← Chọn lại</button>
-      <div class="arena-current"><span id="currentMode">HỌC</span><strong id="currentTopic">—</strong></div>
-      <button type="button" id="stopArena" class="arena-secondary">Dừng</button>
+  <section class="game-panel" id="arenaGame" hidden>
+    <div class="game-topbar">
+      <button type="button" id="backSetup" class="text-button">← Đổi chủ đề</button>
+      <div class="game-context"><span id="currentMode">HỌC</span><strong id="currentTopic">—</strong></div>
+      <button type="button" id="stopArena" class="text-button">Kết thúc</button>
+    </div>
+    <div class="game-stats" aria-label="Tiến độ lượt chơi">
+      <div><span>Điểm</span><strong id="hudScore">0</strong></div>
+      <div><span>Câu hỏi</span><strong id="hudQuestion">0</strong><small id="hudPool">—</small></div>
+      <div><span>Đúng liên tiếp</span><strong id="hudCombo">0</strong><small id="hudAccuracy">Đúng 0</small></div>
+      <div><span>Cấp độ</span><strong id="hudLevel">1</strong><small id="hudTitle">Tân binh</small></div>
+      <div class="lives-stat"><span>Lượt còn lại</span><strong id="hudLives">∞</strong><small id="hudRank">Học</small></div>
     </div>
 
-    <div class="arena-hud" aria-label="Thông tin lượt chơi">
-      <div><span>Cấp</span><strong id="hudLevel">1</strong><small id="hudTitle">Tân binh</small></div>
-      <div><span>Điểm</span><strong id="hudScore">0</strong><small>Season 1</small></div>
-      <div><span>Combo</span><strong id="hudCombo">0</strong><small id="hudAccuracy">Đúng 0</small></div>
-      <div><span>Câu</span><strong id="hudQuestion">0</strong><small id="hudPool">—</small></div>
-      <div><span>Mạng</span><strong id="hudLives">∞</strong><small id="hudRank">Học</small></div>
-    </div>
-
-    <section class="race-stage" aria-label="Đường đua bảng xếp hạng">
-      <div class="race-stage-top">
-        <div><span class="race-kicker">LIVE RACE</span><strong id="raceChase">Đang tải đối thủ…</strong></div>
-        <span id="raceScale">0 → mục tiêu</span>
-      </div>
+    <section class="race-stage" aria-label="Tiến độ thi đấu">
+      <div class="race-stage-top"><div><span class="race-kicker">TIẾN ĐỘ RANK</span><strong id="raceChase">Đang tải đối thủ…</strong></div><span id="raceScale">0 → mục tiêu</span></div>
       <div class="race-track" id="raceTrack">
         <i class="race-lane l1"></i><i class="race-lane l2"></i><i class="race-lane l3"></i><i class="race-lane l4"></i>
         <i class="race-marker m25" data-label="25%"></i><i class="race-marker m50" data-label="50%"></i><i class="race-marker m75" data-label="75%"></i>
-        <div class="race-finish"><span>MỐC ĐUỔI</span></div>
-        <div id="rivalLayer" class="rival-layer"></div>
-        <div class="racer racer-me" id="playerRacer" style="--x:6%;--lane:82%">
-          <div class="racer-core"><span class="racer-avatar" id="playerInitial">B</span></div>
-          <div class="racer-label"><strong id="playerRaceName">Bạn</strong><small id="playerRaceScore">0</small></div>
-        </div>
+        <div class="race-finish"><span>MỤC TIÊU</span></div><div id="rivalLayer" class="rival-layer"></div>
+        <div class="racer racer-me" id="playerRacer" style="--x:6%;--lane:82%"><div class="racer-core"><span class="racer-avatar" id="playerInitial">B</span></div><div class="racer-label"><strong id="playerRaceName">Bạn</strong><small id="playerRaceScore">0</small></div></div>
       </div>
       <div class="race-progress"><i id="raceProgress"></i></div>
     </section>
 
-    <section class="question-console">
-      <div class="question-timer" aria-label="Thời gian còn lại"><i id="timerFill"></i></div>
-      <div class="question-meta">
-        <span id="questionDifficulty">Mức 1 · Cơ bản</span>
-        <span id="questionTopic">Excel</span>
-        <span id="bossBadge" hidden>BOSS ROUND</span>
-        <span id="roundBadge">ROUND 1</span>
-      </div>
+    <section class="question-panel">
+      <div class="question-progress"><i id="timerFill"></i></div>
+      <div class="question-meta"><span id="questionDifficulty">Mức 1 · Cơ bản</span><span id="questionTopic">Excel</span><span id="bossBadge" hidden>VÒNG ĐẶC BIỆT</span><span id="roundBadge">CÂU 1</span></div>
       <h2 id="questionPrompt">Sẵn sàng?</h2>
-      <div class="answer-grid" id="answerGrid" aria-label="4 đáp án"></div>
-      <div class="question-hint" id="questionHint"><span>💡 Gợi ý</span><p>Chọn chủ đề và bắt đầu để nhận gợi ý.</p></div>
+      <div class="answer-grid" id="answerGrid" aria-label="Các phương án trả lời"></div>
+      <div class="question-hint" id="questionHint"><span>Gợi ý</span><p>Chọn đáp án phù hợp nhất với tình huống.</p></div>
       <div class="arena-feedback" id="arenaFeedback" aria-live="polite"></div>
     </section>
   </section>
 
-  <section class="arena-board" id="arenaBoard">
-    <div class="board-head">
-      <div><span>SEASON 1</span><h2>Bảng xếp hạng</h2></div>
-      <div class="board-actions"><select id="boardTopic" aria-label="Chủ đề bảng xếp hạng"></select><button type="button" id="refreshBoard" class="arena-secondary">Làm mới</button></div>
-    </div>
-    <div class="board-note">BXH Excel Race cũ đã reset. Chỉ thành tích Rank của Excel Arena Season 1 được tính.</div>
-    <ol id="boardList" class="board-list"><li>Đang tải…</li></ol>
+  <section class="leaderboard-panel" id="arenaBoard">
+    <div class="leaderboard-heading"><div><p class="eyebrow">THÀNH TÍCH CỘNG ĐỒNG</p><h2>Bảng xếp hạng</h2></div><div class="board-controls"><select id="boardTopic" aria-label="Chủ đề bảng xếp hạng"></select><button type="button" id="refreshBoard" class="outline-button">Làm mới</button></div></div>
+    <p class="board-note">Chỉ thành tích từ chế độ Rank được ghi nhận.</p>
+    <ol id="boardList" class="board-list"><li>Đang tải bảng xếp hạng…</li></ol>
   </section>
+  <footer class="arena-footer">Excel Arena · Một sản phẩm học tập của Anh Văn Phòng</footer>
 </main>
 
 <script src="excel-arena-questions.js?v=20260912-qbank1"></script>
@@ -140,5 +121,6 @@
 <script defer src="avp-core.js"></script>
 <script defer src="global-search.js"></script>
 <script defer src="simple-nav.js?v=20261101-nav3"></script>
-<script src="avp-display-mode.js?v=1"></script></body>
+<script src="avp-display-mode.js?v=1"></script>
+</body>
 </html>
