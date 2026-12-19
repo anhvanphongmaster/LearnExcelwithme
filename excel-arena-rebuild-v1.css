@@ -310,3 +310,9 @@ body.arena-playing #arenaGame.arena-review-mode .arena-pause-status{flex:0 0 aut
  body.arena-playing #arenaGame.arena-review-mode .arena-feedback{padding:9px 10px;line-height:1.4}
  body.arena-playing #arenaGame.arena-review-mode .arena-learn-note{line-height:1.4}
 }
+
+/* Nút bỏ qua phần giải thích */
+body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-height:34px;padding:0 16px;border:1px solid #202a36;border-radius:7px;background:#202a36;color:#fff;font-size:11px;font-weight:800;cursor:pointer;}
+body.arena-playing #arenaGame.arena-review-mode .arena-continue-button:hover{filter:brightness(1.15)}
+body.arena-playing #arenaGame.arena-review-mode .arena-continue-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:600px){body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-height:32px;padding:0 12px}}
