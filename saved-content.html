@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#03130f">
 <title>Nội dung đã lưu | LearnExcelwithme</title>
 <link rel="icon" href="avp-logo.svg" type="image/svg+xml">
@@ -10,77 +10,95 @@
 <link rel="stylesheet" href="avp-app-shell.css?v=4">
 <link rel="stylesheet" href="homepage-layout-final.css?v=2">
 <style>
-/* Saved content uses the homepage app shell and its original green palette. */
-.saved-dashboard{position:absolute!important;left:var(--rail,248px)!important;right:0!important;top:var(--head,68px)!important;bottom:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;display:block!important;overflow:auto!important;overscroll-behavior:contain;padding:clamp(16px,2.5vw,30px)!important}
-.saved-wrap{width:min(1120px,100%);margin:0 auto;display:grid;gap:16px}
-.saved-heading{display:flex;align-items:center;gap:12px}.saved-heading-icon{width:46px;height:46px;display:grid;place-items:center;flex:none;border:1px solid #38b98266;border-radius:14px;background:linear-gradient(145deg,#116345,#073a2a);color:#8ef0b7;font-size:24px;box-shadow:0 8px 22px #0004}.saved-heading h1{margin:0;font-size:clamp(22px,3vw,32px);letter-spacing:-.7px}.saved-heading p{margin:4px 0 0;color:#a9c9ba;font-size:12px}
-.saved-overview{padding:clamp(16px,2.2vw,24px);border:1px solid rgba(117,231,195,.23);border-radius:18px;background:linear-gradient(145deg,rgba(8,48,37,.94),rgba(4,28,23,.96));box-shadow:0 12px 32px #0003}
-.saved-overview-top{display:flex;align-items:start;justify-content:space-between;gap:16px}.saved-overview h2{margin:0;color:#f3fff8;font-size:16px}.saved-overview p{margin:6px 0 0;color:#a9c9ba;font-size:11px;line-height:1.55}
-.saved-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.saved-stat{padding:8px 11px;border:1px solid #277d5a88;border-radius:10px;background:#0a392b;color:#dfffee;font-size:11px}.saved-stat b{color:#70f0ae;margin-left:4px}
-.saved-toolbar{display:flex;gap:10px;align-items:center}.saved-search{height:42px;min-width:0;flex:1;padding:0 13px;border:1px solid #397e6266;border-radius:11px;background:#071f19;color:#f4fff9;font:inherit;font-size:12px;outline:none}.saved-search:focus{border-color:#39f49a;box-shadow:0 0 0 3px #39f49a18}.saved-search::placeholder{color:#8eac9e}
-.saved-filters{display:flex;gap:7px;overflow-x:auto;padding:1px 0 7px;scrollbar-width:thin}.saved-filters button{flex:none;padding:8px 12px;border:1px solid #397e6266;border-radius:22px;background:#09271f;color:#bdd9ca;font-size:11px;cursor:pointer}.saved-filters button.active{border-color:#39f49a;background:linear-gradient(100deg,#087d4c,#075235);color:#fff;box-shadow:0 0 14px #1eff8930}
-.saved-count{margin:0;color:#91b7a5;font-size:11px}
-.saved-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.saved-item{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid rgba(117,231,195,.22);border-radius:14px;background:linear-gradient(145deg,#0b3027,#06231d);color:#f1fff7}.saved-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border:1px solid #2b9c6b77;border-radius:11px;background:#0d4934;color:#8ff1ba;font-size:19px}.saved-copy{flex:1;min-width:0}.saved-copy strong{display:block;font-size:12px;line-height:1.4}.saved-copy small{display:block;margin-top:4px;color:#9cbead;font-size:10px;line-height:1.4}.saved-actions{display:flex;gap:6px;flex:none}.saved-actions button,.saved-actions a{padding:8px 10px;border:1px solid #27885d;border-radius:9px;background:#0c5538;color:#d8ffe8;text-decoration:none;font-size:10px;font-weight:700;cursor:pointer}.saved-actions button{background:#09291f;border-color:#397e6266;color:#b9d7c7}
-.saved-empty{grid-column:1/-1;padding:34px 18px;border:1px dashed #39876688;border-radius:16px;background:#06251e;text-align:center}.saved-empty .heart{font-size:32px;color:#6de9a7}.saved-empty h2{margin:8px 0;color:#f2fff8;font-size:16px}.saved-empty p{max-width:440px;margin:0 auto 14px;color:#a9c9ba;font-size:11px;line-height:1.6}.saved-empty a{display:inline-block;padding:9px 14px;border:1px solid #39c987;border-radius:10px;background:linear-gradient(100deg,#087d4c,#075235);color:#fff;text-decoration:none;font-size:11px;font-weight:800}
-@media(max-width:760px){.saved-dashboard{left:0!important;padding:14px 12px 22px!important}.saved-list{grid-template-columns:1fr}.saved-item{padding:11px}.saved-actions{flex-direction:column}.saved-overview-top{display:block}}
-@media(max-height:520px) and (orientation:landscape){.saved-dashboard{padding:10px 16px!important}.saved-wrap{gap:10px}.saved-overview{padding:12px}.saved-stats{margin-top:8px}}
+/* This page follows the homepage shell: fixed viewport, internal content only. */
+body.avp-saved-page .avp-global-footer,body.avp-saved-page .site-footer{display:none!important}
+body.avp-saved-page .app-shell{grid-template-columns:var(--rail,248px) minmax(0,1fr)!important}
+body.avp-saved-page .saved-dashboard{grid-column:2!important;grid-row:2!important;position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;margin:0!important;padding:clamp(12px,2vh,22px) clamp(12px,2vw,26px)!important;display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:14px!important;overflow:hidden!important}
+.saved-wrap{width:min(1100px,100%);height:100%;min-width:0;min-height:0;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px}
+.saved-heading{display:flex;align-items:center;gap:12px;min-width:0}.saved-heading-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border:1px solid #38b98266;border-radius:13px;background:linear-gradient(145deg,#116345,#073a2a);color:#8ef0b7;font-size:23px}.saved-heading h1{margin:0;color:#f4fff8;font-size:clamp(21px,2.6vw,30px);letter-spacing:-.6px}.saved-heading p{margin:4px 0 0;color:#a9c9ba;font-size:11px}
+.saved-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(105px,1fr);align-content:start;gap:11px;min-height:0;overflow:auto;padding:1px 2px 5px;overscroll-behavior:contain}
+.saved-category{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:105px;padding:15px;border:1px solid rgba(117,231,195,.23);border-radius:15px;background:linear-gradient(145deg,#0b3027,#06231d);color:#f1fff7;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+.saved-category:active{transform:scale(.985)}.saved-category:hover,.saved-category:focus-visible{border-color:#39f49a;outline:none;background:linear-gradient(145deg,#104432,#073025)}
+.saved-category-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.saved-category-icon{color:#73e9aa;font-size:22px}.saved-category-count{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:27px;padding:0 8px;border:1px solid #27885d;border-radius:9px;background:#0c5538;color:#d8ffe8;font-size:12px;font-weight:800}
+.saved-category strong{display:block;margin-top:12px;font-size:13px;line-height:1.3}.saved-category small{display:block;margin-top:4px;color:#9cbead;font-size:10px;line-height:1.35}
+.saved-view{display:none;min-height:0;overflow:hidden;grid-template-rows:auto minmax(0,1fr);gap:12px}
+.saved-view.active{display:grid}.saved-category-view{display:grid;min-height:0;overflow:hidden;grid-template-rows:auto minmax(0,1fr);gap:12px}
+.saved-view-head{display:flex;align-items:center;gap:10px;min-width:0}.saved-back{width:36px;height:36px;flex:none;border:1px solid #397e6266;border-radius:10px;background:#09271f;color:#dfffee;font-size:21px;cursor:pointer}.saved-view-head h2{margin:0;font-size:17px;color:#f4fff8}.saved-view-head p{margin:3px 0 0;color:#9cbead;font-size:10px}
+.saved-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:9px;min-height:0;overflow:auto;padding:1px 2px 5px;overscroll-behavior:contain}
+.saved-item{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid rgba(117,231,195,.22);border-radius:13px;background:linear-gradient(145deg,#0b3027,#06231d);color:#f1fff7}
+.saved-item-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;border:1px solid #2b9c6b77;border-radius:10px;background:#0d4934;color:#8ff1ba;font-size:18px}
+.saved-item-copy{flex:1;min-width:0}.saved-item-copy strong{display:block;font-size:12px;line-height:1.4}.saved-item-copy small{display:block;margin-top:4px;color:#9cbead;font-size:10px;line-height:1.35}
+.saved-item-actions{display:flex;gap:6px;flex:none}.saved-item-actions a,.saved-item-actions button{padding:7px 9px;border:1px solid #27885d;border-radius:8px;background:#0c5538;color:#e1ffed;text-decoration:none;font-size:10px;font-weight:750;cursor:pointer}.saved-item-actions button{background:#09291f;border-color:#397e6266;color:#b9d7c7}
+.saved-empty{grid-column:1/-1;align-self:start;padding:26px 16px;border:1px dashed #39876688;border-radius:14px;background:#06251e;text-align:center}.saved-empty .heart{font-size:28px;color:#6de9a7}.saved-empty h3{margin:7px 0;color:#f2fff8;font-size:15px}.saved-empty p{margin:0;color:#a9c9ba;font-size:11px;line-height:1.5}
+@media(max-width:760px){
+ body.avp-saved-page .app-shell{grid-template-columns:minmax(0,1fr)!important}
+ body.avp-saved-page .saved-dashboard{grid-column:1!important;grid-row:2!important;padding:12px 10px!important;gap:10px!important}
+ .saved-wrap{gap:10px}.saved-categories{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(104px,1fr);gap:8px}
+ .saved-category{padding:12px;min-height:104px}.saved-category strong{font-size:12px}.saved-category small{font-size:9px}
+ .saved-items{grid-template-columns:1fr;gap:7px}.saved-item{padding:10px}.saved-item-actions{flex-direction:column}
+}
+@media(max-height:500px) and (orientation:landscape){.saved-categories{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(86px,1fr)}.saved-category{min-height:86px;padding:9px}.saved-category strong{margin-top:5px}.saved-wrap{gap:8px}.saved-dashboard{gap:8px!important}}
 </style>
 </head>
-<body class="avp-new-home">
+<body class="avp-new-home avp-saved-page">
 <div class="app-shell">
 <header class="topbar">
- <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ẩn hoặc hiện thanh điều hướng" aria-expanded="true">☰</button>
+ <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
  <a class="brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
- <label class="global-search"><span>⌕</span><input id="savedSearchTop" type="search" placeholder="Tìm trong nội dung đã lưu..." autocomplete="off"></label>
- <div class="top-actions"><a class="icon-btn" href="contact.html" aria-label="Trợ giúp">?</a><a class="profile" href="index.html" aria-label="Về trang chủ"><span class="avatar">AVP</span></a></div>
+ <div class="top-actions"><a class="icon-btn" href="contact.html" aria-label="Trợ giúp">?</a><a class="profile" href="account.html" aria-label="Hồ sơ cá nhân"><span class="avatar">AVP</span></a></div>
 </header>
 <aside class="sidebar">
- <nav class="primary-nav" aria-label="Điều hướng">
-  <a href="index.html"><span>⌂</span>Trang chủ</a>
-  <a href="practice-video.html"><span>♧</span>Học Excel <b>›</b></a>
-  <a href="excel-handbook.html"><span>▦</span>Ứng dụng thực tế <b>›</b></a>
-  <a href="tai-lieu-tham-khao.html"><span>▱</span>Thư viện file <b>›</b></a>
-  <a href="tools-center.html"><span>⚒</span>Công cụ tiện ích <b>›</b></a>
-  <a href="workbook-library.html"><span>▥</span>Mẫu báo cáo <b>›</b></a>
- </nav>
- <div class="side-divider"></div>
- <nav class="secondary-nav">
-  <a class="active" href="saved-content.html"><span>♡</span>Nội dung đã lưu</a>
-  <a href="practice-video.html"><span>◷</span>Lịch sử học</a>
-  <a href="account.html"><span>⚙</span>Cài đặt</a>
- </nav><div class="side-glow"></div>
+ <nav class="primary-nav" aria-label="Điều hướng chính">
+  <a href="index.html"><span>⌂</span>Trang chủ</a><a href="practice-video.html"><span>♧</span>Học Excel <b>›</b></a><a href="excel-handbook.html"><span>▦</span>Ứng dụng thực tế <b>›</b></a><a href="tai-lieu-tham-khao.html"><span>▱</span>Thư viện file <b>›</b></a><a href="tools-center.html"><span>⚒</span>Công cụ tiện ích <b>›</b></a><a href="workbook-library.html"><span>▥</span>Mẫu báo cáo <b>›</b></a>
+ </nav><div class="side-divider"></div><nav class="secondary-nav"><a class="active" href="saved-content.html"><span>♡</span>Nội dung đã lưu</a><a href="practice-video.html"><span>◷</span>Lịch sử học</a><a href="account.html"><span>⚙</span>Cài đặt</a></nav><div class="side-glow"></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 <main class="dashboard saved-dashboard">
  <div class="saved-wrap">
-  <div class="saved-heading"><div class="saved-heading-icon">♡</div><div><h1>Nội dung đã lưu</h1><p>Không gian cá nhân · Những nội dung em muốn xem lại</p></div></div>
-  <section class="saved-overview"><div class="saved-overview-top"><div><h2>Thư viện cá nhân</h2><p>Bài học, hàm Excel, phím tắt, video và tài liệu được lưu sẽ tập hợp tại đây.</p></div></div><div class="saved-stats" id="savedSummary"></div></section>
-  <div class="saved-toolbar"><input class="saved-search" id="savedSearch" type="search" placeholder="Tìm nội dung đã lưu..." autocomplete="off"></div>
-  <div class="saved-filters" id="savedFilters"></div>
-  <p class="saved-count" id="savedCount"></p>
-  <section class="saved-list" id="savedList" aria-live="polite"></section>
+  <div class="saved-heading"><div class="saved-heading-icon">♡</div><div><h1>Nội dung đã lưu</h1><p>Chọn một nhóm để xem các nội dung đã lưu.</p></div></div>
+  <section class="saved-categories" id="savedCategories" aria-label="Nhóm nội dung đã lưu"></section>
+  <section class="saved-view" id="savedView" aria-live="polite">
+   <div class="saved-view-head"><button class="saved-back" id="savedBack" type="button" aria-label="Quay lại">‹</button><div><h2 id="savedViewTitle"></h2><p id="savedViewCount"></p></div></div>
+   <div class="saved-items" id="savedItems"></div>
+  </section>
  </div>
 </main>
 </div>
 <script>
 (()=>{'use strict';
 const KEY='avp_saved_content_v1';
-const types=[['all','Tất cả','✦'],['knowledge','Bài học kiến thức','▤'],['formula','Hàm Excel','ƒ'],['shortcut','Phím tắt','⌨'],['video','Video bài học','▶'],['operation','Hướng dẫn thao tác','⚙'],['workbook','Workbook','▧'],['reference','Tài liệu','▱']];
-const icons={knowledge:'▤',formula:'ƒ',shortcut:'⌨',video:'▶',operation:'⚙',workbook:'▧',reference:'▱'};
-let items=[],filter='all',query='';
+const types=[
+ {id:'knowledge',name:'Bài học kiến thức',desc:'Các chủ đề trong thư viện Kiến thức Excel',icon:'▤'},
+ {id:'formula',name:'Hàm Excel',desc:'Hàm và công thức đã lưu',icon:'ƒ'},
+ {id:'shortcut',name:'Phím tắt',desc:'Tổ hợp phím cần nhớ',icon:'⌨'},
+ {id:'video',name:'Video bài học',desc:'Video muốn xem lại',icon:'▶'},
+ {id:'operation',name:'Hướng dẫn thao tác',desc:'Quy trình và hướng dẫn',icon:'⚙'},
+ {id:'workbook',name:'Workbook',desc:'File thực hành và mẫu báo cáo',icon:'▧'},
+ {id:'reference',name:'Tài liệu tham khảo',desc:'Tài liệu đọc và tra cứu',icon:'▱'}
+];
+let items=[],active=null;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(v)?v.filter(x=>x&&x.id&&x.type):[]}catch(e){items=[]}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){alert('Không thể lưu thay đổi trên thiết bị này.');}}
-function render(){const counts=Object.fromEntries(types.slice(1).map(t=>[t[0],items.filter(x=>x.type===t[0]).length]));$('savedSummary').innerHTML='<span class="saved-stat">Tổng cộng <b>'+items.length+'</b> mục</span>'+types.slice(1).map(t=>'<span class="saved-stat">'+t[1]+' <b>'+counts[t[0]]+'</b></span>').join('');$('savedFilters').innerHTML=types.map(t=>'<button data-filter="'+t[0]+'" class="'+(filter===t[0]?'active':'')+'">'+t[2]+' '+t[1]+(t[0]!=='all'?' · '+(counts[t[0]]||0):'')+'</button>').join('');const q=query.toLocaleLowerCase('vi');const visible=items.filter(x=>(filter==='all'||x.type===filter)&&(!q||(x.title+' '+(x.description||'')).toLocaleLowerCase('vi').includes(q)));$('savedCount').textContent='Đang hiển thị '+visible.length+' / '+items.length+' nội dung';$('savedList').innerHTML=visible.length?visible.map(x=>'<article class="saved-item"><div class="saved-icon">'+(icons[x.type]||'♡')+'</div><div class="saved-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(types.find(t=>t[0]===x.type)?.[1]||'Nội dung')+(x.description?' · '+esc(x.description):'')+'</small></div><div class="saved-actions">'+(x.url?'<a href="'+esc(x.url)+'">Mở</a>':'')+'<button data-remove="'+esc(x.id)+'">Bỏ lưu</button></div></article>').join(''):'<div class="saved-empty"><div class="heart">♡</div><h2>'+(items.length?'Không tìm thấy nội dung':'Chưa có nội dung nào được lưu')+'</h2><p>'+(items.length?'Thử từ khóa khác hoặc chọn nhóm nội dung khác.':'Khi gặp nội dung hữu ích, nhấn nút Lưu. Nội dung sẽ xuất hiện tại đây.')+'</p><a href="index.html">Khám phá thư viện Excel</a></div>';}
-function setQuery(v){query=v;$('savedSearch').value=v;render()}
-$('savedFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;render()});
-$('savedList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;items=items.filter(x=>String(x.id)!==b.dataset.remove);save();render()});
-$('savedSearch').addEventListener('input',e=>{query=e.target.value;render()});
-$('savedSearchTop').addEventListener('input',e=>setQuery(e.target.value));
-$('sidebarToggle').addEventListener('click',()=>{document.body.classList.toggle('sidebar-collapsed');const b=$('sidebarToggle');b.setAttribute('aria-expanded',String(!document.body.classList.contains('sidebar-collapsed')))});
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){alert('Không thể cập nhật dữ liệu đã lưu trên thiết bị này.')}}
+function renderCategories(){
+ $('savedCategories').innerHTML=types.map(t=>{const n=items.filter(x=>x.type===t.id).length;return '<button class="saved-category" type="button" data-open="'+t.id+'"><span class="saved-category-top"><span class="saved-category-icon">'+t.icon+'</span><span class="saved-category-count">'+n+'</span></span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small></span></button>'}).join('');
+}
+function renderItems(){
+ const t=types.find(x=>x.id===active);if(!t)return;
+ const list=items.filter(x=>x.type===active);
+ $('savedViewTitle').textContent=t.name;$('savedViewCount').textContent=list.length+' nội dung đã lưu';
+ $('savedItems').innerHTML=list.length?list.map(x=>'<article class="saved-item"><div class="saved-item-icon">'+t.icon+'</div><div class="saved-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.description||t.name)+'</small></div><div class="saved-item-actions">'+(x.url?'<a href="'+esc(x.url)+'">Mở</a>':'')+'<button type="button" data-remove="'+esc(x.id)+'">Bỏ lưu</button></div></article>').join(''):'<div class="saved-empty"><div class="heart">'+t.icon+'</div><h3>Chưa có nội dung được lưu</h3><p>Khi lưu nội dung thuộc nhóm này, mục đó sẽ xuất hiện tại đây.</p></div>';
+}
+function showCategory(id){active=id;$('savedCategories').hidden=true;$('savedView').classList.add('active');renderItems()}
+function showCategories(){active=null;$('savedCategories').hidden=false;$('savedView').classList.remove('active');renderCategories()}
+$('savedCategories').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showCategory(b.dataset.open)});
+$('savedBack').addEventListener('click',showCategories);
+$('savedItems').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;items=items.filter(x=>String(x.id)!==b.dataset.remove);persist();renderCategories();renderItems()});
+$('sidebarToggle').addEventListener('click',()=>{const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);$('sidebarToggle').setAttribute('aria-expanded',String(open))});
 $('sidebarBackdrop').addEventListener('click',()=>document.body.classList.remove('sidebar-open'));
-load();render();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)showCategories();else document.body.classList.remove('sidebar-open')}});
+load();renderCategories();
 })();
 </script>
 </body></html>
