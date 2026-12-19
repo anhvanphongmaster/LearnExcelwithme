@@ -599,6 +599,7 @@ in
   }
 
   function init(){
+    if($("avpToolLibrary")) return; // Native homepage Kho Tool owns this launcher.
     const launcher = $("homeCodeHubOpen");
     const modal = $("avpCodeHubModal");
     if(!launcher || !modal) return;
