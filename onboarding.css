@@ -1,0 +1,25 @@
+/* AVP first-visit onboarding — fixed viewport app shell */
+:root{--avp-onboard-green:#167342;--avp-onboard-ink:#17251d;--avp-onboard-muted:#718078}
+html.avp-onboarding-active,html.avp-onboarding-active body{height:100%;overflow:hidden!important;overscroll-behavior:none}
+#avpOnboarding{position:fixed;inset:0;z-index:2147483000;display:none;place-items:center;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));background:#f3f6f3;color:var(--avp-onboard-ink);font-family:Inter,Arial,sans-serif}
+#avpOnboarding.is-visible{display:grid}
+#avpOnboarding *{box-sizing:border-box}
+.avp-ob-frame{width:min(100%,920px);height:min(720px,calc(100dvh - 28px));min-height:500px;background:#fff;border:1px solid #dfe8e1;border-radius:24px;box-shadow:0 24px 80px rgba(25,55,36,.12);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.avp-ob-top{padding:24px 34px 18px;border-bottom:1px solid #edf1ed;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.avp-ob-brand{font-size:15px;font-weight:850;letter-spacing:-.03em}.avp-ob-brand span{color:var(--avp-onboard-green)}
+.avp-ob-step{font-size:12px;color:#718078;font-weight:700}
+.avp-ob-progress{height:3px;background:#edf2ee}.avp-ob-progress>i{display:block;height:100%;width:20%;background:var(--avp-onboard-green);transition:width .25s ease}
+.avp-ob-content{min-height:0;display:flex;flex-direction:column;justify-content:center;width:min(100%,650px);margin:auto;padding:34px 28px;overflow:hidden}
+.avp-ob-kicker{font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--avp-onboard-green);margin-bottom:16px}
+.avp-ob-title{font-size:clamp(25px,4vw,38px);line-height:1.16;letter-spacing:-.045em;margin:0 0 10px;font-weight:800}
+.avp-ob-desc{margin:0 0 26px;color:var(--avp-onboard-muted);font-size:14px;line-height:1.5}
+.avp-ob-options{display:grid;grid-template-columns:1fr 1fr;gap:11px;max-height:100%;overflow:auto;overscroll-behavior:contain;padding:2px}
+.avp-ob-option{appearance:none;text-align:left;min-height:66px;padding:14px 16px;border:1px solid #dfe7e1;border-radius:13px;background:#fff;color:#26352c;font-size:14px;line-height:1.35;font-weight:650;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s,background .15s}
+.avp-ob-option:hover{border-color:#8eb69a;background:#f8fbf8}.avp-ob-option[aria-pressed=true]{border:1.5px solid var(--avp-onboard-green);background:#eff7f1;color:#145b35}
+.avp-ob-option b{font-size:18px;color:var(--avp-onboard-green);opacity:0}.avp-ob-option[aria-pressed=true] b{opacity:1}
+.avp-ob-footer{padding:18px 34px 22px;border-top:1px solid #edf1ed;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.avp-ob-btn{min-height:44px;border:0;border-radius:11px;padding:0 20px;font-size:13px;font-weight:750;cursor:pointer}
+.avp-ob-back{background:#f1f4f1;color:#47564c}.avp-ob-next{background:var(--avp-onboard-green);color:#fff;min-width:145px}.avp-ob-next:disabled{opacity:.35;cursor:not-allowed}
+.avp-ob-auth{width:min(100%,460px);margin:auto;text-align:center}.avp-ob-auth .avp-ob-title{font-size:34px}.avp-ob-auth-actions{display:grid;gap:10px;margin-top:26px}.avp-ob-auth-actions a{display:flex;align-items:center;justify-content:center;min-height:49px;border-radius:11px;text-decoration:none;font-size:14px;font-weight:750}.avp-ob-signup{background:var(--avp-onboard-green);color:#fff}.avp-ob-login{border:1px solid #dce5de;color:#2e4536;background:#fff}.avp-ob-note{font-size:12px;color:#7a887f;margin-top:18px}
+@media(max-width:640px){#avpOnboarding{padding:0;background:#fff}.avp-ob-frame{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}.avp-ob-top{padding:calc(15px + env(safe-area-inset-top)) 20px 14px}.avp-ob-content{padding:24px 20px}.avp-ob-title{font-size:29px}.avp-ob-desc{margin-bottom:20px}.avp-ob-options{grid-template-columns:1fr;gap:9px}.avp-ob-option{min-height:58px;padding:12px 14px}.avp-ob-footer{padding:14px 20px calc(14px + env(safe-area-inset-bottom))}.avp-ob-next{min-width:130px}}
+@media(max-height:620px) and (min-width:641px){.avp-ob-frame{height:calc(100dvh - 20px);min-height:0}.avp-ob-content{padding:18px 28px}.avp-ob-title{font-size:27px}.avp-ob-desc{margin-bottom:15px}.avp-ob-option{min-height:54px;padding:10px 13px}}
