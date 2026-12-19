@@ -38,6 +38,7 @@
  </nav>
  <div class="side-glow"></div>
 </aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 <main class="dashboard">
  <section class="welcome">
   <div class="welcome-copy"><span class="eyebrow">LEARNEXCELWITHME</span><h1>Chào mừng, <em class="greeting-name">bạn!</em></h1><p>Học Excel theo lộ trình thực tế, từ cơ bản đến nâng cao,<br>để giải quyết công việc hiệu quả hơn mỗi ngày.</p>
@@ -68,6 +69,28 @@
 </script>
 <script defer src="analytics-tracker.js"></script><script defer src="avp-core.js?v=20261031-chat-consistency1"></script><script defer src="cloud-sync-v11.js"></script><script defer src="home-code-hub.js?v=20260906-codehub13"></script>
 <script>
-(()=>{const shell=document.querySelector('.app-shell'),toggle=document.getElementById('sidebarToggle');if(window.matchMedia('(orientation:portrait) and (max-width:760px)').matches){shell.classList.add('sidebar-collapsed');toggle.setAttribute('aria-expanded','false');}toggle.addEventListener('click',()=>{const collapsed=shell.classList.toggle('sidebar-collapsed');toggle.setAttribute('aria-expanded',String(!collapsed));});const s=document.getElementById('avpDashSearch'),cards=[...document.querySelectorAll('.feature')];s.addEventListener('input',()=>{const q=s.value.trim().toLocaleLowerCase('vi');cards.forEach(c=>c.hidden=!!q&&!c.innerText.toLocaleLowerCase('vi').includes(q));});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();s.focus();}});document.getElementById('openCodeHubShortcut').addEventListener('click',()=>document.getElementById('homeCodeHubOpen').click());const checks=[...document.querySelectorAll('.today input')],count=document.getElementById('todayCount'),bar=document.querySelector('.today-progress i');function update(){const n=checks.filter(x=>x.checked).length;count.textContent=n+' / 3 hoàn thành';bar.style.width=(n/3*100)+'%';}checks.forEach(x=>x.addEventListener('change',update));update();})();
-</script>
+(()=> {
+ const shell=document.querySelector('.app-shell');
+ const toggle=document.getElementById('sidebarToggle');
+ const sidebar=document.querySelector('.sidebar');
+ const backdrop=document.getElementById('sidebarBackdrop');
+ const setOpen=open=>{
+   shell.classList.toggle('sidebar-open',open);
+   toggle.setAttribute('aria-expanded',String(open));
+   backdrop.setAttribute('aria-hidden',String(!open));
+ };
+ setOpen(false);
+ toggle.addEventListener('click',e=>{e.stopPropagation();setOpen(!shell.classList.contains('sidebar-open'));});
+ backdrop.addEventListener('click',()=>setOpen(false));
+ sidebar.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+ const s=document.getElementById('avpDashSearch'),cards=[...document.querySelectorAll('.feature')];
+ s.addEventListener('input',()=>{const q=s.value.trim().toLocaleLowerCase('vi');cards.forEach(c=>{c.hidden=!!q&&!c.innerText.toLocaleLowerCase('vi').includes(q);});});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();s.focus();}});
+ document.getElementById('openCodeHubShortcut').addEventListener('click',()=>document.getElementById('homeCodeHubOpen').click());
+ const checks=[...document.querySelectorAll('.today input')],count=document.getElementById('todayCount'),bar=document.querySelector('.today-progress i');
+ function update(){const n=checks.filter(x=>x.checked).length;if(count)count.textContent=n+' / 3 hoàn thành';if(bar)bar.style.width=(n/3*100)+'%';}
+ checks.forEach(x=>x.addEventListener('change',update));update();
+})();
+</script>>
 </body></html>
