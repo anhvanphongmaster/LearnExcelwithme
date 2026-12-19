@@ -110,6 +110,9 @@ body.avp-learning-open{overflow:hidden!important}
 
 
 /* Native in-app Excel knowledge library */
+/* Explicitly override author display rules when switching library views */
+.avp-library-grid[hidden],.avp-knowledge-app[hidden]{display:none!important}
+
 .avp-knowledge-app{height:100%;min-height:0;overflow:auto;padding:16px;color:#eaf8ef;background:#031711;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .avp-knowledge-toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.avp-knowledge-search{flex:1;min-width:160px;height:40px;padding:0 12px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff0b;color:#fff;font:inherit;font-size:12px}.avp-knowledge-search::placeholder{color:#8aa99a}
 .avp-knowledge-filter{display:flex;gap:6px;overflow:auto;padding:2px 0 10px}.avp-knowledge-filter button,.avp-knowledge-back{white-space:nowrap;border:1px solid #ffffff20;border-radius:20px;padding:7px 11px;background:#ffffff09;color:#cce6d6;font-size:10px;cursor:pointer}.avp-knowledge-filter button.active{border-color:#45c98a;background:#0b4a32;color:#baffd5}
