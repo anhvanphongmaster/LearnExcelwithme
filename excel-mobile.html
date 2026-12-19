@@ -1107,7 +1107,7 @@ window.addEventListener("load", function(){
 
 <script src="avp-modal.js"></script>
 
-<script defer src="excel-mobile.js?v=20261220-wizard2"></script>
+<script defer src="excel-mobile.js?v=20261220-unified1"></script>
 <script defer src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js?v=20261003-reviewcooldown1"></script>
 
@@ -1116,113 +1116,7 @@ window.addEventListener("load", function(){
 <script defer src="personal-dashboard.js"></script>
 <script defer src="cloud-sync-v11.js"></script>
 <script src="avp-display-mode.js?v=1"></script>
-<style id="avp-excel-wizard-style">
-body.avp-excel-embed .mobile-excel-page{padding:0!important;overflow:hidden!important}
-#avpExcelWizard{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);color:#f3fff7}
-#avpExcelWizard .wiz-head{padding:13px 15px 10px;border-bottom:1px solid #244536;background:#071d15}
-#avpExcelWizard .wiz-kicker{font-size:9px;letter-spacing:1.7px;color:#e98ab7;font-weight:900}
-#avpExcelWizard .wiz-title{font-size:19px;font-weight:850;margin:4px 0}
-#avpExcelWizard .wiz-sub{font-size:11px;color:#a9c5b5}
-#avpExcelWizard .wiz-steps{display:flex;gap:5px;margin-top:12px}
-#avpExcelWizard .wiz-step{flex:1;height:3px;border-radius:9px;background:#244536}
-#avpExcelWizard .wiz-step.active,#avpExcelWizard .wiz-step.done{background:#e66aa5}
-#avpExcelWizard .wiz-body{overflow:auto;min-height:0;padding:13px 13px 22px;overscroll-behavior:contain}
-#avpExcelWizard .wiz-pane[hidden]{display:none!important}
-#avpExcelWizard .wiz-pane h2{font-size:15px;margin:2px 0 12px}
-#avpExcelWizard .wiz-nav{display:flex;gap:8px;margin:0 0 12px}
-#avpExcelWizard .wiz-nav button,#avpExcelWizard .wiz-action{border:1px solid #365847;border-radius:11px;padding:10px 13px;background:#102b20;color:#e9f8ef;font-size:11px;font-weight:800}
-#avpExcelWizard .wiz-action.primary{background:#e66aa5;color:#260f1b;border-color:#e66aa5}
-#avpExcelWizard .wiz-footer{display:flex;gap:8px;position:sticky;bottom:-22px;padding:12px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#03130f 20%)}
-#avpExcelWizard .wiz-footer button{flex:1}
-#avpExcelWizard .mobile-tools-grid{margin-top:10px}
-#avpExcelWizard .mobile-tool-search-wrap,#avpExcelWizard .mobile-tool-categories{margin-bottom:10px}
-#avpExcelWizard .mobile-tool{min-height:76px}
-#avpExcelWizard .mobile-excel-step,#avpExcelWizard .mobile-excel-hero{display:none!important}
-#avpExcelWizard .mobile-preview-shell{max-height:none!important;overflow:auto!important}
-#avpExcelWizard .mobile-preview-scroll{max-height:none!important;overflow:auto!important}
-#avpExcelWizard .mobile-preview-shell table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}
-#avpExcelWizard .mobile-preview-shell th{position:sticky;top:0;z-index:2}
-#avpExcelWizard .mobile-preview-shell td{min-width:100px;max-width:260px;white-space:pre-wrap;overflow-wrap:anywhere}
-#avpExcelWizard .mobile-result-grid{display:none!important}
-#avpExcelWizard .wiz-result-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
-#avpExcelWizard .wiz-result-actions button{min-height:44px}
-#avpExcelWizard .mobile-data-search-wrap{margin:10px 0 5px}
-#avpExcelWizard .mobile-data-search-info{font-size:10px;color:#9ebaaa;margin:5px 0}
-#avpExcelWizard .mobile-process-actions{margin-top:14px}
-#avpExcelWizard .mobile-tool-settings{margin-top:12px}
-</style>
-<script id="avp-excel-wizard-controller">
-document.addEventListener('DOMContentLoaded',()=>{
- const $=id=>document.getElementById(id);
- const root=$('avpExcelWizard');if(root)return;
- const main=document.querySelector('.mobile-excel-page');if(!main)return;
- const original=[...main.querySelector('.mobile-excel-workspace').children];
- const wizard=document.createElement('section');wizard.id='avpExcelWizard';
- wizard.innerHTML=`<header class="wiz-head">
- <div class="wiz-kicker">ANH VĂN PHÒNG · EXCEL WORKSPACE</div>
- <div class="wiz-title" id="wizTitle">Tải file Excel lên</div>
- <div class="wiz-sub" id="wizSub">Chọn file để bắt đầu phiên xử lý.</div>
- <div class="wiz-steps"><i class="wiz-step active"></i><i class="wiz-step"></i><i class="wiz-step"></i><i class="wiz-step"></i></div>
- </header><div class="wiz-body">
- <section class="wiz-pane" data-pane="upload"><h2>01 · Chọn file Excel</h2><div id="wizUpload"></div></section>
- <section class="wiz-pane" data-pane="tools" hidden><div class="wiz-nav"><button type="button" data-back="upload">← Đổi file</button></div><h2>02 · Chọn cách xử lý</h2><div id="wizTools"></div></section>
- <section class="wiz-pane" data-pane="config" hidden><div class="wiz-nav"><button type="button" data-back="tools">← Thư viện công cụ</button></div><h2 id="wizConfigTitle">03 · Cấu hình xử lý</h2><div id="wizConfig"></div><div id="wizProcess"></div></section>
- <section class="wiz-pane" data-pane="preview" hidden><div class="wiz-nav"><button type="button" data-back="config">← Cấu hình</button></div><h2>04 · Kết quả xem trước</h2><div id="wizPreview"></div><div class="wiz-result-actions" id="wizResultActions"></div></section>
- </div>`;
- const workspace=main.querySelector('.mobile-excel-workspace');
- workspace.replaceWith(wizard);
- const panes={upload:wizard.querySelector('[data-pane=upload]'),tools:wizard.querySelector('[data-pane=tools]'),config:wizard.querySelector('[data-pane=config]'),preview:wizard.querySelector('[data-pane=preview]')};
- const move=(selector,target)=>{const el=main.querySelector(selector)||document.querySelector(selector);if(el)target.appendChild(el);return el;};
- const upload=wizard.querySelector('#wizUpload');
- ['.mobile-upload-zone','#mobileFileInfo','#mobilePerformanceBar','.mobile-privacy-note','.mobile-sheet-row'].forEach(s=>move(s,upload));
- const tools=wizard.querySelector('#wizTools');
- ['.mobile-tool-search-wrap','.mobile-tool-categories','.mobile-tools-grid'].forEach(s=>move(s,tools));
- const config=wizard.querySelector('#wizConfig');
- const panels=main.querySelectorAll('.tool-settings-panel');
- const settingsWrap=document.createElement('div');settingsWrap.id='wizSettingsWrap';config.appendChild(settingsWrap);
- panels.forEach(p=>settingsWrap.appendChild(p));
- move('.mobile-process-actions',wizard.querySelector('#wizProcess'));
- move('#mobileProcessMessage',wizard.querySelector('#wizProcess'));
- move('.mobile-safe-hint',wizard.querySelector('#wizProcess'));
- const preview=wizard.querySelector('#wizPreview');
- ['.mobile-data-search-wrap','#mobileDataSearchInfo','.mobile-preview-shell'].forEach(s=>move(s,preview));
- const actions=wizard.querySelector('#wizResultActions');
- const download=move('#mobileDownloadBtn',actions),share=move('#mobileShareBtn',actions),undo=move('#mobileUndoBtn',wizard.querySelector('#wizProcess'));
- const title=$('wizTitle'),sub=$('wizSub'),steps=[...wizard.querySelectorAll('.wiz-step')];
- let current='upload';
- const labels={upload:['Tải file Excel lên','Chọn file để bắt đầu phiên xử lý.',0],tools:['Thư viện xử lý','Chọn một công cụ phù hợp với dữ liệu.',1],config:['Thiết lập cách xử lý','Cấu hình thao tác rồi bắt đầu xử lý.',2],preview:['Bản xem trước','Kiểm tra toàn bộ dòng, chỉnh sửa trực tiếp hoặc tiếp tục.',3]};
- function show(name){
- current=name;Object.entries(panes).forEach(([k,p])=>p.hidden=k!==name);
- title.textContent=labels[name][0];sub.textContent=labels[name][1];
- steps.forEach((x,i)=>{x.classList.toggle('active',i===labels[name][2]);x.classList.toggle('done',i<labels[name][2]);});
- wizard.querySelector('.wiz-body').scrollTop=0;
- }
- function fileReady(){return !!$('mobileExcelFile')?.files?.length;}
- $('mobileExcelFile')?.addEventListener('change',()=>{setTimeout(()=>{if(fileReady()&&$('mobileFileInfo')?.textContent.trim())show('tools');},700);});
- tools.addEventListener('click',e=>{
- const btn=e.target.closest('.mobile-tool');if(!btn)return;
- setTimeout(()=>{
- const name=btn.querySelector('strong')?.textContent.trim()||'Công cụ xử lý';
- $('wizConfigTitle').textContent='03 · '+name;
- show('config');
- },80);
- });
- $('mobileProcessBtn')?.addEventListener('click',()=>{setTimeout(()=>{
- const msg=$('mobileProcessMessage')?.textContent||'';
- if(msg.includes('thành công')||msg.includes('hoàn tất')||$('mobileDownloadBtn')&&!$('mobileDownloadBtn').disabled)show('preview');
- },500);});
- wizard.addEventListener('click',e=>{
- const back=e.target.closest('[data-back]');if(back){show(back.dataset.back);return;}
- if(e.target.closest('#wizContinueTool')){show('tools');return;}
- });
- const continueBtn=document.createElement('button');continueBtn.type='button';continueBtn.id='wizContinueTool';continueBtn.className='wiz-action';continueBtn.textContent='＋ Tiếp tục dùng công cụ khác';
- const saveBtn=document.createElement('button');saveBtn.type='button';saveBtn.className='wiz-action primary';saveBtn.textContent='↓ Lưu file Excel';
- saveBtn.addEventListener('click',()=>download?.click());
- actions.append(continueBtn,saveBtn);
- if(download)download.hidden=true;if(share)share.hidden=true;
- show('upload');
-});
-</script>
+
 
 </body>
 </html>
