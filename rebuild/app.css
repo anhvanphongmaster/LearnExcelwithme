@@ -82,3 +82,58 @@ button{font:inherit}
 /* Mobile navigation scrim */
 .mobile-scrim{position:fixed;inset:0;z-index:25;background:rgba(20,31,23,.28);backdrop-filter:blur(2px)}
 .mobile-scrim.is-visible{display:block}
+
+
+/* Settings foundation: fixed application viewport */
+html,body{height:100%;overflow:hidden}
+.app-shell{height:100dvh;min-height:0;overflow:hidden}
+.main-area{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.topbar{flex:none}
+.page-content{flex:1;min-height:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.page-footer{flex:none}
+.settings-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;height:100%;min-height:0}
+.settings-menu{padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.settings-menu button{display:flex;width:100%;align-items:center;gap:10px;padding:12px;border:0;border-radius:9px;background:transparent;color:var(--muted);text-align:left;font-weight:600;cursor:pointer}
+.settings-menu button[aria-current="page"]{background:var(--brand-soft);color:var(--brand-dark)}
+.settings-main{display:grid;align-content:start;gap:12px;min-width:0}
+.settings-card{padding:17px 19px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.settings-card h3{margin:0 0 5px;font:700 14px Manrope,sans-serif}
+.settings-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.settings-card-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.setting-options{display:flex;flex-wrap:wrap;gap:8px}
+.setting-option{min-width:110px;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer}
+.setting-option[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark);box-shadow:inset 0 0 0 1px var(--brand)}
+.setting-option .option-check{margin-left:auto;color:var(--brand);font-weight:800}
+.settings-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:4px}
+.settings-actions button{padding:10px 15px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.settings-actions .save-settings{border-color:var(--brand);background:var(--brand);color:#fff}
+.settings-hint{color:var(--muted);font-size:10px}
+.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.settings-heading h1{margin:0;font:800 28px Manrope,sans-serif;letter-spacing:-.05em}
+.settings-heading p{margin:6px 0 0;color:var(--muted);font-size:12px}
+:root[data-theme="dark"]{color-scheme:dark;--canvas:#111914;--surface:#19231c;--ink:#e8eee9;--muted:#9aa99d;--line:#2b392f;--brand:#70c28d;--brand-dark:#b5e2c1;--brand-soft:#21382a;--accent:#355b40;--shadow:0 8px 28px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .sidebar{background:#151f19;border-color:var(--line)}
+:root[data-theme="dark"] .topbar{background:rgba(17,25,20,.92);border-color:var(--line)}
+:root[data-theme="dark"] .brand-mark{background:#2e7048}
+:root[data-theme="dark"] .nav-link:hover{background:#202e24}
+:root[data-theme="dark"] .sidebar-note,.dark .info-panel,:root[data-theme="dark"] .module-card,:root[data-theme="dark"] .module-row,:root[data-theme="dark"] .settings-menu button{background:var(--surface)}
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .page-heading h1{color:#e8eee9}
+:root[data-theme="dark"] .hero-aside{background:linear-gradient(90deg,#1d3023,transparent)}
+:root[data-theme="dark"] .hero-aside strong{color:#c3e5ca}
+:root[data-theme="dark"] .module-symbol{background:#263b2c;color:#b5e2c1}
+:root[data-theme="dark"] .environment-tag{background:#332b1d;border-color:#5b4b2c;color:#e2c38b}
+:root[data-theme="dark"] .profile-avatar{background:#2a3a2e;color:#c1e7ca}
+:root[data-theme="dark"] .settings-card,:root[data-theme="dark"] .settings-menu{background:var(--surface)}
+:root[data-theme="dark"] .setting-option{background:#1a251e;color:var(--ink)}
+:root[data-theme="dark"] .setting-option[aria-pressed="true"]{background:#243d2b}
+:root[data-layout="mobile"] .app-shell{max-width:480px;margin:0 auto;border-inline:1px solid var(--line)}
+:root[data-layout="mobile"] .sidebar{width:210px}
+@media(max-width:720px){
+ .settings-layout{grid-template-columns:1fr;gap:9px}
+ .settings-menu{display:flex;gap:5px;overflow-x:auto;padding:6px}
+ .settings-menu button{flex:none;width:auto;white-space:nowrap;padding:9px 11px;font-size:11px}
+ .settings-card{padding:14px}
+ .settings-heading h1{font-size:25px}
+ .setting-option{flex:1;min-width:calc(50% - 8px)}
+ .settings-actions{position:sticky;bottom:-1px;padding:10px 0;background:var(--canvas)}
+}
