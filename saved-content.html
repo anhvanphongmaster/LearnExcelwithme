@@ -89,7 +89,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){
 function renderCategories(){
  $('savedCategories').innerHTML=types.map(t=>{const n=items.filter(x=>x.type===t.id).length;return '<button class="saved-category" type="button" data-open="'+t.id+'"><span class="saved-category-top"><span class="saved-category-icon">'+t.icon+'</span><span class="saved-category-count">'+n+'</span></span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small></span></button>'}).join('');
 }
-function itemUrl(x){if(x.type==='knowledge'){const id=String(x.id||'').replace(/^knowledge-/,'');return 'excel-knowledge-library.html?open='+encodeURIComponent(id)+'&from=saved-content'}return x.url||''}
+function itemUrl(x){if(x.type==='knowledge'){const id=String(x.sourceId||x.id||'').replace(/^knowledge-/,'');return 'index.html?openSavedKnowledge='+encodeURIComponent(id)+'&from=saved-content'}return x.url||''}
 function renderItems(){
  const t=types.find(x=>x.id===active);if(!t)return;
  const list=items.filter(x=>x.type===active);
