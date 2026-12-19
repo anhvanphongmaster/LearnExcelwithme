@@ -34,6 +34,39 @@
 .profile-menu-version{text-align:center;color:#668579;font-size:10px;margin:8px 0 2px}
 .profile-backdrop{position:fixed;inset:0;z-index:1550;background:transparent}
 @media(max-width:600px){.profile-menu{top:calc(58px + env(safe-area-inset-top));right:10px;width:min(320px,calc(100vw - 20px));}}
+
+/* Home learning library — iPhone-style expanded folder */
+#avpLearningOverlay[hidden]{display:none!important}
+#avpLearningOverlay{position:fixed;inset:0;z-index:18000;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px);background:rgba(0,8,6,.58);backdrop-filter:blur(13px) saturate(.72);-webkit-backdrop-filter:blur(13px) saturate(.72);opacity:0;transition:opacity .22s ease}
+#avpLearningOverlay.is-open{opacity:1}
+.avp-learning-window{width:min(620px,100%);max-height:min(760px,90dvh);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);border:1px solid rgba(105,238,176,.32);border-radius:26px;background:linear-gradient(150deg,rgba(7,43,32,.98),rgba(3,23,19,.99));box-shadow:0 28px 100px #000b,0 0 55px #13d98218;transform:translateY(16px) scale(.97);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+#avpLearningOverlay.is-open .avp-learning-window{transform:translateY(0) scale(1)}
+.avp-learning-head{display:flex;align-items:center;gap:12px;padding:18px 19px 14px;border-bottom:1px solid #ffffff14}
+.avp-learning-head small{display:block;color:#79eab0;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.avp-learning-head h2{margin:4px 0 0;font-size:clamp(19px,4vw,25px);line-height:1.15}
+.avp-learning-close{margin-left:auto;width:38px;height:38px;flex:none;border:1px solid #ffffff20;border-radius:50%;background:#ffffff0b;color:#effff6;font-size:24px;cursor:pointer}
+.avp-learning-content{min-height:0;overflow:auto;padding:18px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.avp-learning-intro{margin:0 0 15px;color:#a9c9ba;font-size:11px;line-height:1.5}
+.avp-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,20px) 10px}
+.avp-learning-app{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 4px 10px;border:1px solid transparent;border-radius:15px;background:transparent;color:#f2fff8;text-align:center;cursor:pointer}
+.avp-learning-app:hover,.avp-learning-app:focus-visible{background:#ffffff0a;border-color:#ffffff18;outline:none}
+.avp-learning-icon{width:clamp(58px,15vw,76px);height:clamp(58px,15vw,76px);display:grid;place-items:center;border:1px solid #ffffff25;border-radius:19px;background:linear-gradient(145deg,#116345,#073a2a);box-shadow:inset 0 1px #ffffff20,0 8px 22px #0004;font-size:clamp(27px,7vw,36px);line-height:1}
+.avp-learning-app:nth-child(3n+2) .avp-learning-icon{background:linear-gradient(145deg,#255c52,#12382f)}
+.avp-learning-app:nth-child(3n) .avp-learning-icon{background:linear-gradient(145deg,#23516a,#102f40)}
+.avp-learning-app strong{font-size:clamp(10px,2.8vw,12px);line-height:1.3;font-weight:750;max-width:112px}
+.avp-learning-app small{color:#91b7a5;font-size:9px}
+.avp-learning-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:7px 11px;border:1px solid #ffffff1c;border-radius:20px;background:#ffffff09;color:#c8e8d8;font-size:11px;cursor:pointer}
+.avp-learning-lesson-list{display:grid;gap:8px}
+.avp-learning-lesson{width:100%;display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #ffffff16;border-radius:13px;background:#ffffff08;color:#f0fff6;text-align:left;cursor:pointer}
+.avp-learning-lesson b{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:9px;background:#0d4934;color:#8ff1ba;font-size:10px}
+.avp-learning-lesson span{flex:1;font-size:11px;font-weight:700;line-height:1.4}
+.avp-learning-lesson em{font-style:normal;color:#83b89e}
+.avp-learning-detail{color:#c5dfd1;font-size:11px;line-height:1.65}
+.avp-learning-detail h3{margin:14px 0 5px;color:#8ef0b7;font-size:10px;letter-spacing:.8px}
+.avp-learning-detail p{margin:5px 0}.avp-learning-detail ol{padding-left:20px;margin:6px 0}.avp-learning-detail li{margin:4px 0}
+body.avp-learning-open{overflow:hidden!important}
+@media(max-width:420px){.avp-learning-window{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 22px);border-radius:23px}.avp-learning-content{padding:13px}.avp-learning-head{padding:15px}.avp-learning-grid{gap:9px 6px}}
+@media(max-height:520px) and (orientation:landscape){.avp-learning-window{max-height:94dvh}.avp-learning-head{padding:9px 14px}.avp-learning-content{padding:10px 14px}.avp-learning-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.avp-learning-icon{width:48px;height:48px;border-radius:13px;font-size:23px}.avp-learning-app{gap:4px;padding:4px}.avp-learning-app strong{font-size:9px}}
 </style></head>
 <body class="avp-new-home">
 <div class="app-shell">
@@ -95,6 +128,9 @@
  
 </main>
 </div>
+
+<div id="avpLearningOverlay" hidden aria-hidden="true"><section class="avp-learning-window" role="dialog" aria-modal="true" aria-labelledby="avpLearningTitle"><header class="avp-learning-head"><div><small>LEARNEXCELWITHME · THƯ VIỆN HỌC TẬP</small><h2 id="avpLearningTitle">Học Excel</h2></div><button type="button" class="avp-learning-close" id="avpLearningClose" aria-label="Đóng">×</button></header><div class="avp-learning-content" id="avpLearningContent"><p class="avp-learning-intro">Chọn một chương để mở thư mục bài học.</p><div class="avp-learning-grid" id="avpLearningGrid"></div></div></section></div>
+<script src="chapter-lesson-procedures-v2.js"></script><script src="chapter-lesson-procedures-ch5-12.js"></script>
 <div class="avp-codehub-modal" id="avpCodeHubModal" hidden role="dialog" aria-modal="true" aria-labelledby="avpCodeHubTitle">
  <div class="avp-codehub-backdrop"></div><section class="avp-codehub-dialog"><header class="avp-codehub-head"><div><span class="avp-codehub-kicker">⌨ Excel Code Hub</span><h2 id="avpCodeHubTitle">Code thực dụng cho Excel &amp; Automation</h2><p>Chọn code, xem cách dùng và sao chép.</p></div><button type="button" class="avp-codehub-close" id="avpCodeHubClose">×</button></header><div class="avp-codehub-toolbar"><input class="avp-codehub-search" id="avpCodeHubSearch" type="search" placeholder="Tìm: gộp file, audit header, PDF, backup..."><div class="avp-codehub-filters"><button type="button" class="avp-codehub-filter is-active" data-code-filter="all">Tất cả</button><button type="button" class="avp-codehub-filter" data-code-filter="Python">Python</button><button type="button" class="avp-codehub-filter" data-code-filter="VBA">VBA</button><button type="button" class="avp-codehub-filter" data-code-filter="Power Query">Power Query</button></div><span class="avp-codehub-count" id="avpCodeHubCount"></span></div><div class="avp-codehub-list" id="avpCodeHubList"></div></section>
 </div>
@@ -159,6 +195,21 @@
  const checks=[...document.querySelectorAll('.today input')],count=document.getElementById('todayCount'),bar=document.querySelector('.today-progress i');
  function update(){const n=checks.filter(x=>x.checked).length;if(count)count.textContent=n+' / 3 hoàn thành';if(bar)bar.style.width=(n/3*100)+'%';}
  checks.forEach(x=>x.addEventListener('change',update));update();
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const data=[['01','Bắt đầu đúng với Excel','📊','Nền tảng'],['02','Nhập dữ liệu đúng ngay từ đầu','⌨️','Nền tảng'],['03','Công thức: từ phép tính đến IF','∑','Công thức'],['04','Tra cứu với XLOOKUP','🔎','Công thức'],['05','Filter & Sort để đọc dữ liệu nhanh','↕️','Phân tích'],['06','Làm sạch dữ liệu thực tế','🧹','Phân tích'],['07','PivotTable để tổng hợp','📈','Phân tích'],['08','Power Query: quy trình lặp lại','⚙️','Tự động hóa'],['09','Dashboard có mục tiêu','📉','Báo cáo'],['10','Các lỗi Excel thường gặp','🛠️','Nền tảng'],['11','Quy trình xử lý file công việc','📁','Ứng dụng'],['12','Checklist Excel A–Z','✅','Ứng dụng']];
+const all=[...(window.AVP_LESSON_PROCEDURES_V2||[]),...(window.AVP_LESSON_PROCEDURES_CH5_12||[])];
+const overlay=document.getElementById('avpLearningOverlay'),content=document.getElementById('avpLearningContent'),grid=document.getElementById('avpLearningGrid'),title=document.getElementById('avpLearningTitle');
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+function showLibrary(){title.textContent='Học Excel';content.innerHTML='<p class="avp-learning-intro">12 chương · Chọn một biểu tượng để mở thư mục bài học.</p><div class="avp-learning-grid" id="avpLearningGrid">'+data.map(x=>'<button class="avp-learning-app" type="button" data-chapter="'+x[0]+'"><span class="avp-learning-icon">'+x[2]+'</span><strong>'+esc(x[1])+'</strong><small>CHƯƠNG '+x[0]+'</small></button>').join('')+'</div>';}
+function showChapter(n){const c=data.find(x=>x[0]===n);if(!c)return;const lessons=all.filter(x=>x.id?.startsWith('C'+Number(n)+'L')).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));title.textContent=c[1];content.innerHTML='<button class="avp-learning-back" type="button" id="avpLearningBack">‹ Tất cả 12 chương</button><p class="avp-learning-intro">CHƯƠNG '+n+' · '+lessons.length+' bài học</p><div class="avp-learning-lesson-list">'+lessons.map((x,i)=>'<button class="avp-learning-lesson" type="button" data-lesson="'+esc(x.id)+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x.title)+'</span><em>›</em></button>').join('')+'</div>'+(lessons.length?'':'<p class="avp-learning-intro">Chưa có dữ liệu bài học trong nguồn hiện tại.</p>');}
+function showLesson(id){const x=all.find(a=>a.id===id);if(!x)return;title.textContent=x.title;content.innerHTML='<button class="avp-learning-back" type="button" id="avpLearningBack">‹ Quay lại chương</button><article class="avp-learning-detail">'+(x.goal?'<h3>MỤC TIÊU</h3><p>'+esc(x.goal)+'</p>':'')+(Array.isArray(x.steps)&&x.steps.length?'<h3>CÁC BƯỚC THỰC HIỆN</h3><ol>'+x.steps.map(s=>'<li>'+esc(String(s).replace(/^\\d+\\.\\s*/,''))+'</li>').join('')+'</ol>':'')+(x.concept?'<h3>KIẾN THỨC CỐT LÕI</h3><p>'+esc(x.concept)+'</p>':'')+(x.example?'<h3>VÍ DỤ</h3><p>'+esc(x.example)+'</p>':'')+(x.practice?'<h3>THỰC HÀNH</h3><p>'+esc(x.practice)+'</p>':'')+(x.expected?'<h3>KẾT QUẢ MONG ĐỢI</h3><p>'+esc(x.expected)+'</p>':'')+(x.errors?'<h3>LỖI THƯỜNG GẶP</h3><p>'+esc(x.errors)+'</p>':'')+'</article>';}
+let current='';function open(){showLibrary();overlay.hidden=false;document.body.classList.add('avp-learning-open');requestAnimationFrame(()=>overlay.classList.add('is-open'));overlay.setAttribute('aria-hidden','false');document.getElementById('avpLearningClose').focus();}
+function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-learning-open');setTimeout(()=>{overlay.hidden=true;showLibrary()},220);}
+document.querySelector('.feature.green')?.addEventListener('click',e=>{e.preventDefault();open()});document.getElementById('avpLearningClose').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close();const ch=e.target.closest('[data-chapter]');if(ch)showChapter(ch.dataset.chapter);const le=e.target.closest('[data-lesson]');if(le)showLesson(le.dataset.lesson);if(e.target.closest('#avpLearningBack')){if(title.textContent==='Học Excel')showLibrary();else{const m=title.textContent;const c=data.find(x=>x[1]===m);if(c)showChapter(c[0]);else showLibrary();}}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
 })();
 </script>
 </body></html>
