@@ -97,7 +97,9 @@ async function mountLegacyGrader(){
   if(!workspace)throw Error('Không tìm thấy vùng bài tập trong giao diện cũ.');
   host.innerHTML=workspace.innerHTML;
   await loadScriptOnce('practice-roll.js?v=20260901-rollfix3','grader-roll');
+  const graderWasLoaded=!!document.querySelector('script[data-avp-dynamic="grader-engine"]');
   await loadScriptOnce('practice-grader.js?v=20261030-folders1','grader-engine');
+  if(graderWasLoaded)window.AVPPracticeGraderInit?.();
   graderMounted=true;
  }catch(e){host.innerHTML='<p class="avp-knowledge-empty">'+esc(e.message||e)+'</p>'}
  finally{graderLoading=false}
