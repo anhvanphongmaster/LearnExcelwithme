@@ -6,18 +6,18 @@
 <meta name="theme-color" content="#041b17">
 <title>Tài khoản | LearnExcelwithme</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="simple-nav.css">
+
 <link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-home-standard2">
 <style>
 :root{color-scheme:dark;--bg:#041b17;--panel:#092a22;--line:#1b5141;--green:#20d58a;--mint:#91f8c2;--muted:#a5c2b5}
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);color:#effff6;font-family:"Be Vietnam Pro",Inter,Arial,sans-serif}
-body{min-height:100dvh}
-.auth-app{height:100dvh;height:100svh;min-height:0;display:grid;grid-template-rows:58px minmax(0,1fr);overflow:hidden;background:radial-gradient(ellipse at 80% 0%,#0b4432 0,transparent 42%),linear-gradient(145deg,#041b17,#031510)}
+html,body{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0!important;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:#effff6;font-family:"Be Vietnam Pro",Inter,Arial,sans-serif;touch-action:pan-x pan-y}
+body{min-height:0}
+.auth-app{position:fixed;inset:0;width:100%;height:100dvh;min-height:0;padding-top:env(safe-area-inset-top,0px);display:grid;grid-template-rows:58px minmax(0,1fr);overflow:hidden;background:radial-gradient(ellipse at 80% 0%,#0b4432 0,transparent 42%),linear-gradient(145deg,#041b17,#031510)}
 .auth-top{display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 76px;border-bottom:1px solid #ffffff12;min-width:0}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#1bd78b,#08754e);font-size:12px;font-weight:900;flex:none}.brand strong{font-size:14px}.home-link{color:var(--mint);font-size:12px;font-weight:700;text-decoration:none}
-.auth-main{min-height:0;display:grid;place-items:center;padding:12px 18px}
-.auth-card{width:min(100%,900px);max-height:100%;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);border:1px solid #1c5945;border-radius:20px;background:linear-gradient(145deg,#0a3026f5,#06221c);box-shadow:0 20px 60px #0003;overflow:hidden}
+.auth-main{min-height:0;min-width:0;display:grid;place-items:start center;padding:0 18px 12px;overflow:hidden}
+.auth-card{width:min(100%,900px);max-height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);border:1px solid #1c5945;border-radius:20px;background:linear-gradient(145deg,#0a3026f5,#06221c);box-shadow:0 20px 60px #0003;overflow:hidden}
 .auth-intro{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#0b392b,#06251e);border-right:1px solid #ffffff12}
 .eyebrow{color:#55e8a6;font-size:9px;letter-spacing:2.5px;font-weight:900;margin-bottom:10px}.auth-intro h1{font-size:clamp(23px,3vw,32px);line-height:1.15;margin:0 0 9px}.auth-intro p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
 .benefits{display:grid;gap:9px;margin-top:20px}.benefit{display:flex;align-items:center;gap:9px;color:#d9f5e6;font-size:11px}.check{width:23px;height:23px;border-radius:8px;background:#104b35;color:var(--mint);display:grid;place-items:center;flex:none}
@@ -37,8 +37,8 @@ body{min-height:100dvh}
 .auth-note{margin-top:12px;padding:9px 10px;border:1px solid #1b4939;border-radius:9px;background:#06251d;color:#8fb5a2;font-size:9px;line-height:1.5}
 #loginMessage,#registerMessage{font-size:11px;line-height:1.45;margin-top:10px;overflow-wrap:anywhere}.auth-error{color:#ff9e9e}.auth-success{color:var(--mint)}
 .supabase-setup-warning{margin-bottom:12px;padding:10px;border:1px solid #7b6131;border-radius:9px;color:#f4d99d;font-size:10px}
-@media(max-width:680px){.auth-main{padding:10px}.auth-card{width:min(100%,460px);grid-template-columns:1fr}.auth-intro{padding:15px 17px 13px;border-right:0;border-bottom:1px solid #ffffff12}.auth-intro h1{font-size:20px;margin-bottom:5px}.auth-intro p{font-size:10px}.benefits{display:none}.auth-panel{padding:16px 18px 18px}.mode-switch{margin-bottom:13px}.auth-form h2{font-size:19px}.auth-form>p{margin-bottom:12px}.auth-field{margin-bottom:9px}.auth-field input{height:40px}}
-@media(max-height:650px) and (orientation:landscape){.auth-app{grid-template-rows:44px minmax(0,1fr)}.auth-main{padding:5px 12px}.auth-card{width:min(100%,850px);grid-template-columns:.75fr 1.25fr}.auth-intro{padding:12px 18px}.auth-intro h1{font-size:20px}.auth-intro p{font-size:10px}.benefits{gap:5px;margin-top:10px}.benefit{font-size:9px}.check{width:19px;height:19px}.auth-panel{padding:12px 22px}.mode-switch{margin-bottom:9px}.auth-form h2{font-size:18px}.auth-form>p{margin-bottom:8px}.auth-field{margin-bottom:7px}.auth-field input{height:34px}.auth-submit{height:36px}.auth-note{margin-top:7px;padding:6px}}
+@media(max-width:680px){.auth-main{padding:0 10px 10px;align-content:start}.auth-card{width:100%;max-width:460px;grid-template-columns:1fr}.auth-intro{padding:15px 17px 13px;border-right:0;border-bottom:1px solid #ffffff12}.auth-intro h1{font-size:20px;margin-bottom:5px}.auth-intro p{font-size:10px}.benefits{display:none}.auth-panel{padding:16px 18px 18px}.mode-switch{margin-bottom:13px}.auth-form h2{font-size:19px}.auth-form>p{margin-bottom:12px}.auth-field{margin-bottom:9px}.auth-field input{height:40px}}
+@media(max-height:650px) and (orientation:landscape){.auth-app{grid-template-rows:44px minmax(0,1fr)}.auth-main{padding:0 12px 5px}.auth-card{width:min(100%,850px);grid-template-columns:.75fr 1.25fr}.auth-intro{padding:12px 18px}.auth-intro h1{font-size:20px}.auth-intro p{font-size:10px}.benefits{gap:5px;margin-top:10px}.benefit{font-size:9px}.check{width:19px;height:19px}.auth-panel{padding:12px 22px}.mode-switch{margin-bottom:9px}.auth-form h2{font-size:18px}.auth-form>p{margin-bottom:8px}.auth-field{margin-bottom:7px}.auth-field input{height:34px}.auth-submit{height:36px}.auth-note{margin-top:7px;padding:6px}}
 @media(max-width:420px) and (max-height:740px){.auth-intro{padding:12px 15px 10px}.auth-panel{padding:12px 15px}.auth-field input{height:38px}}
 </style>
 </head>
@@ -81,6 +81,9 @@ function show(mode){const isLogin=mode==='login';login.classList.toggle('active'
 a.addEventListener('click',()=>show('login'));b.addEventListener('click',()=>show('register'));document.getElementById('authSwitchLogin').addEventListener('click',()=>show('login'));document.getElementById('authSwitchRegister').addEventListener('click',()=>show('register'));
 const q=new URLSearchParams(location.search),mode=(q.get('mode')||q.get('tab')||'login').toLowerCase();show(mode==='register'?'register':'login');
 })();
+</script>
+<script>
+(()=>{const stop=e=>{if(e.cancelable)e.preventDefault()};document.addEventListener('gesturestart',stop,{passive:false});document.addEventListener('gesturechange',stop,{passive:false});document.addEventListener('gestureend',stop,{passive:false});let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<=300)stop(e);lastTouchEnd=now},{passive:false});})();
 </script>
 <script defer src="simple-nav.js?v=20261220-sidebar1"></script>
 <script defer src="supabase-config.js"></script>
