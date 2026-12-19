@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="homepage-rebuild.css?v=9">
 <link rel="stylesheet" href="avp-app-shell.css?v=4">
 <link rel="stylesheet" href="homepage-layout-final.css?v=2">
+<script src="supabase-config.js?v=20261031-chat-consistency1"></script>
+<script type="module" src="supabase-auth.js?v=20261031-chat-consistency1"></script>
+<script defer src="avp-content-state.js?v=1"></script>
 <style>
 /* This page follows the homepage shell: fixed viewport, internal content only. */
 body.avp-saved-page .avp-global-footer,body.avp-saved-page .site-footer{display:none!important}
@@ -81,7 +84,7 @@ const types=[
 let items=[],active=null;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(v)?v.filter(x=>x&&x.id&&x.type):[]}catch(e){items=[]}}
+function load(){if(window.AVPContentState?.isReady()){items=window.AVPContentState.savedItems();return}try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(v)?v.filter(x=>x&&x.id&&x.type):[]}catch(e){items=[]}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){alert('Không thể cập nhật dữ liệu đã lưu trên thiết bị này.')}}
 function renderCategories(){
  $('savedCategories').innerHTML=types.map(t=>{const n=items.filter(x=>x.type===t.id).length;return '<button class="saved-category" type="button" data-open="'+t.id+'"><span class="saved-category-top"><span class="saved-category-icon">'+t.icon+'</span><span class="saved-category-count">'+n+'</span></span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small></span></button>'}).join('');
@@ -96,7 +99,9 @@ function showCategory(id){active=id;$('savedCategories').hidden=true;$('savedVie
 function showCategories(){active=null;$('savedCategories').hidden=false;$('savedView').classList.remove('active');$('savedView').hidden=true;renderCategories()}
 $('savedCategories').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showCategory(b.dataset.open)});
 $('savedBack').addEventListener('click',showCategories);
-$('savedItems').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;items=items.filter(x=>String(x.id)!==b.dataset.remove);persist();renderCategories();renderItems()});
+$('savedItems').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const item=items.find(x=>String(x.id)===b.dataset.remove);if(window.AVPContentState&&item){window.AVPContentState.setSaved(item.id,{type:item.type,title:item.title,description:item.description,url:item.url},false);items=window.AVPContentState.savedItems();}else{items=items.filter(x=>String(x.id)!==b.dataset.remove);persist()}renderCategories();renderItems()});
+window.addEventListener('avp:content-state-ready',()=>{load();renderCategories();if(active)renderItems()});
+window.addEventListener('avp:content-state-change',()=>{load();renderCategories();if(active)renderItems()});
 $('sidebarToggle').addEventListener('click',()=>{const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);$('sidebarToggle').setAttribute('aria-expanded',String(open))});
 $('sidebarBackdrop').addEventListener('click',()=>document.body.classList.remove('sidebar-open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)showCategories();else document.body.classList.remove('sidebar-open')}});
