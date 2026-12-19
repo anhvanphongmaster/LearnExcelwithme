@@ -94,6 +94,29 @@ BYCOL:[['Ngày 1','Ngày 2','Ngày 3'],[[10,20,30],[5,5,10]], '=BYCOL(A2:C3,LAMB
 REDUCE:[['Giá trị'],[[1],[2],[3],[4]], '=REDUCE(0,A2:A5,LAMBDA(a,v,a+v))','10','Cộng dồn bốn giá trị','0 + 1 + 2 + 3 + 4 = 10.'],
 SCAN:[['Giá trị'],[[1],[2],[3],[4]], '=SCAN(0,A2:A5,LAMBDA(a,v,a+v))','1; 3; 6; 10','Tạo tổng lũy kế','Các tổng trung gian lần lượt là 1, 3, 6, 10.']
 };
+Object.assign(D,{
+SUM:[['Mã hàng','Số lượng'],[['FPC-A01',120],['FPC-A02',85],['FPC-A03',145],['FPC-A04',100]],'=SUM(B2:B5)','450','B2:B5 · bốn giá trị số','120 + 85 + 145 + 100 = 450.'],
+AVERAGE:[['Mã hàng','Số lượng'],[['FPC-A01',100],['FPC-A02',120],['FPC-A03',140],['FPC-A04',160],['FPC-A05',180]],'=AVERAGE(B2:B6)','140','B2:B6 · năm giá trị số','(100 + 120 + 140 + 160 + 180) / 5 = 140.'],
+MIN:[['Mã hàng','Số lượng'],[['FPC-A01',120],['FPC-A02',85],['FPC-A03',145],['FPC-A04',100]],'=MIN(B2:B5)','85','B2:B5 · bốn giá trị số','85 là giá trị nhỏ nhất.'],
+MAX:[['Mã hàng','Số lượng'],[['FPC-A01',120],['FPC-A02',85],['FPC-A03',145],['FPC-A04',100]],'=MAX(B2:B5)','145','B2:B5 · bốn giá trị số','145 là giá trị lớn nhất.'],
+COUNT:[['Mã hàng','Số lượng'],[['FPC-A01',120],['FPC-A02','Chưa nhập'],['FPC-A03',145],['FPC-A04',100]],'=COUNT(B2:B5)','3','B2:B5 · ba số và một văn bản','COUNT chỉ đếm ô có giá trị số.'],
+COUNTA:[['Mã hàng','Người kiểm tra'],[['FPC-A01','Lan'],['FPC-A02','Minh'],['FPC-A03','Huy'],['FPC-A04','An']],'=COUNTA(A2:A5)','4','A2:A5 · bốn mã hàng không trống','Cả bốn ô đều có dữ liệu.'],
+COUNTBLANK:[['Mã hàng','Người kiểm tra'],[['FPC-A01','Lan'],['FPC-A02',''],['FPC-A03','Minh'],['FPC-A04','']], '=COUNTBLANK(B2:B5)','2','B2:B5 · có hai ô trống','B3 và B5 trống nên kết quả là 2.'],
+IF:[['Mã kiểm tra','Số lượng','Kết luận'],[['LOT-001',125,''],['LOT-002',92,''],['LOT-003',150,'']], '=IF(B2>=100,"Đạt","Chưa đạt")','Đạt','B2 = 125; ngưỡng là 100','125 >= 100 nên điều kiện TRUE và trả về Đạt.'],
+SUMIF:[['Model','Số lượng'],[['FPC-A01',120],['FPC-B02',85],['FPC-A01',145],['FPC-C03',100],['FPC-A01',80]], '=SUMIF(A2:A6,"FPC-A01",B2:B6)','345','Cộng số lượng của Model FPC-A01','120 + 145 + 80 = 345.'],
+SUMIFS:[['Model','Ca','Số lượng'],[['FPC-A01','Ngày',120],['FPC-A01','Đêm',85],['FPC-B02','Ngày',145],['FPC-A01','Ngày',100],['FPC-A01','Đêm',80]], '=SUMIFS(C2:C6,A2:A6,"FPC-A01",B2:B6,"Ngày")','220','Model FPC-A01 và ca Ngày','120 + 100 = 220.'],
+COUNTIF:[['Mã lỗi','Trạng thái'],[['ER-01','NG'],['ER-02','PASS'],['ER-03','NG'],['ER-04','NG'],['ER-05','PASS']], '=COUNTIF(B2:B6,"NG")','3','Đếm trạng thái NG trong B2:B6','Có ba dòng trạng thái NG.'],
+COUNTIFS:[['Model','Trạng thái'],[['FPC-A01','NG'],['FPC-A01','PASS'],['FPC-B02','NG'],['FPC-A01','NG'],['FPC-B02','PASS']], '=COUNTIFS(A2:A6,"FPC-A01",B2:B6,"NG")','2','Đếm Model FPC-A01 có trạng thái NG','Hai dòng cùng thỏa hai điều kiện.'],
+AVERAGEIF:[['Model','Số lượng'],[['FPC-A01',100],['FPC-B02',80],['FPC-A01',140],['FPC-A01',120],['FPC-B02',90]], '=AVERAGEIF(A2:A6,"FPC-A01",B2:B6)','120','Trung bình số lượng Model FPC-A01','(100 + 140 + 120) / 3 = 120.'],
+LEFT:[['Mã sản phẩm','Ba ký tự đầu'],[['FPC-A01',''],['FPC-B02',''],['QC-120','']], '=LEFT(A2,3)','FPC','A2 = FPC-A01; lấy ba ký tự đầu','Ba ký tự đầu tiên là FPC.'],
+RIGHT:[['Mã sản phẩm','Bốn ký tự cuối'],[['FPC-A0125',''],['FPC-B0290','']], '=RIGHT(A2,4)','0125','A2 = FPC-A0125; lấy bốn ký tự cuối','Bốn ký tự cuối là 0125; kết quả văn bản giữ số 0 đầu.'],
+LEN:[['Nội dung','Số ký tự'],[['FPC-A01',''],['PASS',''],['QC TEAM','']], '=LEN(A2)','7','A2 = FPC-A01','Chuỗi FPC-A01 có 7 ký tự, tính cả dấu gạch ngang.'],
+TRIM:[['Dữ liệu gốc'],[['  FPC-A01   '],[' QC TEAM ']], '=TRIM(A2)','FPC-A01','A2 có khoảng trắng thừa đầu và cuối','TRIM loại bỏ khoảng trắng thừa.'],
+XLOOKUP:[['Mã cần tìm','Mã nhân viên','Tên'],[['NV002','NV001','Lan'],['','NV002','Minh'],['','','Huy']], '=XLOOKUP(A2,B2:B4,C2:C4,"Không tìm thấy")','Minh','Tìm NV002 trong B2:B4 và trả tên ở C2:C4','NV002 ở dòng thứ hai của vùng tra cứu; tên tương ứng là Minh.'],
+VLOOKUP:[['Mã hàng','Tên hàng','Đơn giá'],[['SP001','Băng dính',12000],['SP002','Tem nhãn',8500],['SP003','Túi PE',1500]], '=VLOOKUP("SP002",A2:C4,2,FALSE)','Tem nhãn','Tìm SP002 ở cột đầu, trả về cột thứ hai; khớp chính xác','SP002 khớp dòng thứ hai; cột thứ hai là Tem nhãn.'],
+INDEX:[['Vị trí','Tên nhân viên'],[[1,'Lan'],[2,'Minh'],[3,'Huy']], '=INDEX(B2:B4,2)','Minh','Lấy phần tử thứ hai trong B2:B4','Phần tử thứ hai là Minh.'],
+MATCH:[['Mã hàng','Vị trí'],[['SP001',''],['SP002',''],['SP003','']], '=MATCH("SP002",A2:A4,0)','2','Tìm SP002 với kiểu khớp chính xác 0','SP002 là phần tử thứ hai trong vùng.']
+});
 const nested={
 'IF + AND':{headers:['Số lượng','Trạng thái'],rows:[[125,'PASS'],[90,'PASS'],[130,'NG']],formula:'=IF(AND(A2>=100,B2="PASS"),"Đạt","Kiểm tra")',result:'Đạt',input:'A2=125; B2=PASS',explain:'125 đạt ngưỡng 100 và trạng thái PASS nên kết quả Đạt.'},
 'IF + OR':{headers:['Kiểm tra A','Kiểm tra B'],rows:[['PASS','NG'],['PASS','PASS']],formula:'=IF(OR(A2="NG",B2="NG"),"Cảnh báo","Bình thường")',result:'Cảnh báo',input:'A2=PASS; B2=NG',explain:'Có ít nhất một cột là NG nên trả về Cảnh báo.'},
