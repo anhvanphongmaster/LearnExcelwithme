@@ -207,8 +207,25 @@ function openLessonGuide(lessonKey){
     <div style="display:flex;justify-content:flex-end;margin-top:18px"><button type="button" data-guide-close style="padding:10px 18px;border:1px solid #48a8c5;border-radius:10px;background:#0b6685;color:white;font-weight:700">Đóng</button></div>
   </div>`;
   modal.hidden=false;
-  modal.querySelectorAll("[data-guide-close]").forEach(b=>b.addEventListener("click",()=>{modal.hidden=true}));
-  modal.onclick=e=>{if(e.target===modal)modal.hidden=true};
+  modal.style.display="flex";
+  modal.style.pointerEvents="auto";
+  modal.style.touchAction="manipulation";
+  if(modal._guideCloseHandler){
+    modal.removeEventListener("click",modal._guideCloseHandler,true);
+    modal.removeEventListener("touchend",modal._guideTouchHandler,true);
+  }
+  const closeGuide=()=>{modal.remove();};
+  modal._guideCloseHandler=e=>{
+    const close=e.target?.closest?.("[data-guide-close]");
+    if(close){e.preventDefault();e.stopPropagation();closeGuide();return;}
+    if(e.target===modal){e.preventDefault();closeGuide();}
+  };
+  modal._guideTouchHandler=e=>{
+    const close=e.target?.closest?.("[data-guide-close]");
+    if(close){e.preventDefault();e.stopPropagation();closeGuide();}
+  };
+  modal.addEventListener("click",modal._guideCloseHandler,true);
+  modal.addEventListener("touchend",modal._guideTouchHandler,true);
 }
 function renderLessons(){
   const grid=$("pgLessonGrid");if(!grid)return;
