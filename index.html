@@ -629,6 +629,7 @@ body.avp-learning-open{overflow:hidden!important}
  <section class="lower-grid">
   <article class="panel quick-tools"><header class="panel-heading"><span class="panel-symbol">ϟ</span><h2>Công cụ nhanh</h2></header><div class="quick-grid">
 <a href="excel-handbook.html"><b>▤</b>Xử lý<br>dữ liệu</a><a href="workbook-library.html"><b>▥</b>Tạo<br>báo cáo</a><button type="button" id="openCodeHubShortcut"><b>⚙</b>Giải đáp<br>lỗi Excel</button>
+<button type="button" class="quick-file-tool-avp" id="quickExcelFileProcessor"><b>▦</b>Xử lý<br>file Excel</button>
   </div></article>
   
  </section>
@@ -1065,4 +1066,59 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 
 
 
+
+<style id="avp-file-processor-entry-style">
+.quick-file-tool-avp{min-width:0;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid #ff7777!important;border-radius:14px!important;background:linear-gradient(145deg,#c92828,#8f151b)!important;color:#fff!important;font:700 12px/1.35 inherit!important;text-align:center;box-shadow:0 7px 20px #a91c2426;cursor:pointer}
+.quick-file-tool-avp b{font-size:22px;color:#fff}
+.quick-file-tool-avp:active{transform:scale(.97)}
+#avpFileProcessorOverlay[hidden]{display:none!important}
+#avpFileProcessorOverlay{position:fixed;inset:0;z-index:18030;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(0,7,5,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .2s ease}
+#avpFileProcessorOverlay.is-open{opacity:1}
+#avpFileProcessorOverlay .fp-window{width:min(620px,100%);height:min(720px,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px));overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);border:1px solid #e65a5a;border-radius:22px;background:#180d0e;box-shadow:0 25px 90px #000b,0 0 35px #d22b2b24;transform:translateY(12px);transition:transform .2s ease}
+#avpFileProcessorOverlay.is-open .fp-window{transform:translateY(0)}
+#avpFileProcessorOverlay .fp-head{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid #693034;background:#2b1013;color:#fff}
+#avpFileProcessorOverlay .fp-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#d52e36;color:white;font-weight:900}
+#avpFileProcessorOverlay .fp-head-copy{min-width:0;flex:1}
+#avpFileProcessorOverlay .fp-head-copy strong{display:block;font-size:16px}
+#avpFileProcessorOverlay .fp-head-copy small{display:block;margin-top:3px;color:#d7aeb0;font-size:10px;letter-spacing:.7px}
+#avpFileProcessorOverlay .fp-close{width:38px;height:38px;border:1px solid #814448;border-radius:11px;background:#40191d;color:white;font-size:23px}
+#avpFileProcessorOverlay .fp-content{min-height:0;overflow:auto;padding:20px 17px;color:#f8eeee;background:#180d0e}
+#avpFileProcessorOverlay .fp-content h2{margin:0 0 7px;color:#fff;font-size:23px}
+#avpFileProcessorOverlay .fp-intro{margin:0 0 20px;color:#d4bfc0;font-size:13px;line-height:1.55}
+#avpFileProcessorOverlay .fp-upload{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;border:1.5px dashed #e65a5a;border-radius:16px;background:#291316;text-align:center}
+#avpFileProcessorOverlay .fp-upload-icon{font-size:34px;color:#ff7777}
+#avpFileProcessorOverlay .fp-upload strong{color:#fff;font-size:16px}
+#avpFileProcessorOverlay .fp-upload span{color:#d9bfc0;font-size:12px}
+#avpFileProcessorOverlay .fp-choose{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 19px;border:1px solid #ff7777;border-radius:10px;background:#c92832;color:white;font-weight:800;font-size:14px}
+#avpFileProcessorOverlay .fp-file{margin-top:12px;padding:12px;border:1px solid #754044;border-radius:11px;background:#251114;color:#f7e8e8;font-size:13px;overflow-wrap:anywhere}
+#avpFileProcessorOverlay .fp-file[hidden]{display:none}
+#avpFileProcessorOverlay .fp-privacy{margin-top:16px;padding:14px;border:1px solid #754044;border-radius:13px;background:#241114}
+#avpFileProcessorOverlay .fp-privacy strong{display:block;margin-bottom:6px;color:#ff9999;font-size:13px}
+#avpFileProcessorOverlay .fp-privacy p{margin:0;color:#e0c9ca;font-size:12px;line-height:1.6}
+#avpFileProcessorOverlay .fp-privacy p+p{margin-top:5px}
+@media(max-width:480px){#avpFileProcessorOverlay{padding:calc(env(safe-area-inset-top) + 6px) 6px calc(env(safe-area-inset-bottom) + 6px)}#avpFileProcessorOverlay .fp-window{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);border-radius:19px}#avpFileProcessorOverlay .fp-content{padding:18px 14px}}
+</style>
+<div id="avpFileProcessorOverlay" hidden aria-hidden="true">
+ <section class="fp-window" role="dialog" aria-modal="true" aria-labelledby="avpFileProcessorTitle">
+  <header class="fp-head"><span class="fp-mark">AVP</span><span class="fp-head-copy"><strong id="avpFileProcessorTitle">Xử lý file Excel</strong><small>LEARNEXCELWITHME · FILE WORKSPACE</small></span><button class="fp-close" id="avpFileProcessorClose" type="button" aria-label="Đóng">×</button></header>
+  <main class="fp-content">
+   <h2>Chọn file để bắt đầu</h2>
+   <p class="fp-intro">Tải lên một tệp Excel. Sau khi chọn file, các bước tiếp theo sẽ được mở ngay trong không gian làm việc này.</p>
+   <div class="fp-upload"><div class="fp-upload-icon">▦</div><strong>Chưa có file Excel</strong><span>Hỗ trợ định dạng .xlsx, .xls và .csv</span><label class="fp-choose" for="avpExcelFileInput">Chọn file Excel</label><input id="avpExcelFileInput" type="file" accept=".xlsx,.xls,.csv" hidden></div>
+   <div class="fp-file" id="avpExcelChosenFile" hidden></div>
+   <section class="fp-privacy"><strong>🔒 Quyền riêng tư — Không thu thập dữ liệu</strong><p>Tính năng này không gửi tệp hoặc nội dung bên trong tệp lên máy chủ. File được chọn để xử lý trực tiếp trên trình duyệt của bạn.</p><p>Website không thu thập dữ liệu từ nội dung file Excel. Bạn có thể đóng cửa sổ để kết thúc phiên làm việc.</p></section>
+  </main>
+ </section>
+</div>
+<script id="avp-file-processor-entry-controller">
+(()=>{'use strict';
+ const trigger=document.getElementById('quickExcelFileProcessor'),overlay=document.getElementById('avpFileProcessorOverlay'),close=document.getElementById('avpFileProcessorClose'),input=document.getElementById('avpExcelFileInput'),fileInfo=document.getElementById('avpExcelChosenFile');
+ if(!trigger||!overlay||!close||!input||!fileInfo)return;
+ function open(){overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';requestAnimationFrame(()=>overlay.classList.add('is-open'));close.focus({preventScroll:true});}
+ function shut(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>{overlay.hidden=true;trigger.focus({preventScroll:true});},210);}
+ trigger.addEventListener('click',open);close.addEventListener('click',shut);overlay.addEventListener('click',e=>{if(e.target===overlay)shut();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)shut();});
+ input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f){fileInfo.hidden=true;fileInfo.textContent='';return;}fileInfo.hidden=false;fileInfo.textContent='Đã chọn: '+f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';});
+})();
+</script>
 </body></html>
