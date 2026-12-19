@@ -1176,7 +1176,7 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
       <button type="button" class="fp-function" data-function="merge-columns"><span class="fp-function-icon">⇢</span><span><b>Gộp cột</b><small>Nối nhiều cột theo thứ tự và dấu phân cách.</small></span></button>
       <button type="button" class="fp-function" data-function="transpose"><span class="fp-function-icon">⤢</span><span><b>Chuyển hàng thành cột</b><small>Hoán đổi hàng và cột trong vùng dữ liệu.</small></span></button>
       <button type="button" class="fp-function" data-function="convert-type"><span class="fp-function-icon">№</span><span><b>Chuyển đổi kiểu dữ liệu</b><small>Chuyển văn bản, số và ngày tháng.</small></span></button>
-      <button type="button" class="fp-function" data-function="add-index"><span class="fp-function-icon">#</span><span><b>Đánh số thứ tự</b><small>Tạo số thứ tự cho các dòng được chọn.</small></span></button>
+      
       <button type="button" class="fp-function" data-function="add-formula"><span class="fp-function-icon">ƒ</span><span><b>Thêm cột công thức</b><small>Tạo cột mới bằng công thức do người dùng nhập.</small></span></button>
      </div></section>
      <section class="fp-function-group"><h3>03 · Lọc và sắp xếp</h3><div class="fp-functions">
@@ -1207,7 +1207,13 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
       <button type="button" class="fp-function" data-function="merge-sheets"><span class="fp-function-icon">▧</span><span><b>Gộp các sheet trong file</b><small>Nối dữ liệu từ các sheet cùng cấu trúc.</small></span></button>
       <button type="button" class="fp-function" data-function="manage-sheets"><span class="fp-function-icon">▣</span><span><b>Quản lý sheet</b><small>Đổi tên, sao chép, xóa và sắp xếp sheet.</small></span></button>
      </div></section>
-     <section class="fp-function-group"><h3>07 · Xuất dữ liệu</h3><div class="fp-functions">
+     <section class="fp-function-group"><h3>07 · Tự động hóa thao tác</h3><div class="fp-functions">
+      <button type="button" class="fp-function" data-function="auto-number"><span class="fp-function-icon">#</span><span><b>Đánh số thứ tự tự động</b><small>Chọn số bắt đầu, bước nhảy và tự bỏ qua dòng trống.</small></span></button>
+      <button type="button" class="fp-function" data-function="group-number"><span class="fp-function-icon">↻</span><span><b>Đánh số lại theo từng nhóm</b><small>Tự bắt đầu lại từ 1 khi giá trị nhóm thay đổi.</small></span></button>
+      <button type="button" class="fp-function" data-function="fill-formula"><span class="fp-function-icon">ƒ</span><span><b>Điền công thức đến cuối dữ liệu</b><small>Tự xác định dòng cuối và điền công thức xuống.</small></span></button>
+      <button type="button" class="fp-function" data-function="auto-convert"><span class="fp-function-icon">⇄</span><span><b>Nhận diện và chuyển kiểu dữ liệu</b><small>Phát hiện số hoặc ngày đang lưu dạng văn bản.</small></span></button>
+     </div></section>
+     <section class="fp-function-group"><h3>08 · Xuất dữ liệu</h3><div class="fp-functions">
       <button type="button" class="fp-function" data-function="export-csv"><span class="fp-function-icon">↓</span><span><b>Xuất sheet thành CSV</b><small>Lưu sheet đang chọn thành tệp CSV.</small></span></button>
      </div></section>
     </div>
