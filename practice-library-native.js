@@ -63,13 +63,44 @@ function detailView(){
  if(f==='tiktok'){const T=window.AVPTikTok;html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách video</button><span class="formula-eyebrow">TIKTOK PRACTICE</span><h2>'+esc(n)+'</h2><p>'+esc(x.description||'Video hướng dẫn ngắn và file thực hành đi kèm.')+'</p><section class="avp-workbook-panel"><h3>VIDEO HƯỚNG DẪN</h3><a class="avp-reference-open" href="'+esc(T?.videoUrl(x.tiktok_url)||'#')+'" target="_blank" rel="noopener">▶ Xem video TikTok</a></section><section class="avp-workbook-panel"><h3>FILE THỰC HÀNH</h3><p>'+esc(x.file_name||'File thực hành đi kèm')+'</p><button type="button" class="avp-reference-open" id="practiceTiktokDownload" data-id="'+esc(x.id)+'">↓ Tải file thực hành</button><p id="practiceDownloadNotice" hidden></p></section></article>'}
  else if(f==='youtube'){const parts=arr(x.parts).filter(p=>p&&p.is_active!==false&&p.status!=='draft'&&p.status!=='archived').sort((a,b)=>(a.sort_order??a.part_number??0)-(b.sort_order??b.part_number??0));const resources=arr(x.resources).filter(r=>r&&r.is_active!==false&&safeUrl(r.url));html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách project</button><span class="formula-eyebrow">YOUTUBE PROJECT</span><h2>'+esc(n)+'</h2><p>'+esc(x.summary||'Project thực hành theo từng phần.')+'</p><div class="avp-workbook-meta"><span>'+parts.length+' phần</span><span>'+resources.length+' tài nguyên</span></div><h3>CÁC PHẦN THỰC HÀNH</h3>'+parts.map((p,i)=>'<section class="avp-workbook-panel"><span class="formula-eyebrow">PHẦN '+String(p.part_number||i+1).padStart(2,'0')+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description||'')+'</p>'+(safeUrl(p.video_url)?'<a class="avp-reference-open" href="'+esc(p.video_url)+'" target="_blank" rel="noopener">▶ Xem YouTube</a>':'<span>Video đang cập nhật</span>')+'</section>').join('')+(resources.length?'<h3>TÀI NGUYÊN PROJECT</h3>'+resources.map(r=>'<p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.label||r.type||'Tài nguyên')+'</a></p>').join(''):'')+'</article>'}
  else if(f==='homework'){const guide=safeUrl(x.guide_video_url),file=safeUrl(x.file_url),sol=safeUrl(x.solution_video_url);html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách bài tập</button><span class="formula-eyebrow">HOMEWORK · BÀI '+String(x.order_no||1).padStart(2,'0')+'</span><h2>'+esc(n)+'</h2><section class="avp-workbook-panel"><h3>TÀI NGUYÊN</h3>'+(guide?'<p><a class="avp-reference-open" href="'+esc(guide)+'" target="_blank" rel="noopener">▶ Video hướng dẫn</a></p>':'<p>Video hướng dẫn: chưa có</p>')+(file?'<p><a class="avp-reference-open" href="'+esc(file)+'" download>↓ Tải file bài tập</a></p>':'<p>File bài tập: chưa có</p>')+(sol?'<p><a class="avp-reference-open" href="'+esc(sol)+'" target="_blank" rel="noopener">▶ Video giải bài</a></p>':'<p>Video giải bài: chưa có</p>')+'</section><section class="avp-workbook-panel"><h3>GỢI Ý</h3><p>'+esc(x.hint1||'Chưa có gợi ý 1.')+'</p><p>'+esc(x.hint2||'Chưa có gợi ý 2.')+'</p></section></article>'}
- else if(f==='grader'){const spec=x.spec||{},input=spec.input||[];html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách bài tự chấm</button><span class="formula-eyebrow">AUTO GRADING · '+esc(x.difficulty||'')+'</span><h2>'+esc(n)+'</h2><p>'+esc(x.description||'')+'</p><section class="avp-workbook-panel"><h3>YÊU CẦU BÀI TẬP</h3><p>'+esc(x.description||'')+'</p></section>'+(input.length?'<section class="avp-workbook-panel"><h3>DỮ LIỆU ĐẦU VÀO</h3>'+matrix(input)+'</section>':'')+'<section class="avp-workbook-panel"><h3>TIÊU CHÍ CHẤM ĐIỂM</h3><ul>'+arr(x.rules).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section><p class="avp-reference-disclosure">Đây là phần hướng dẫn và dữ liệu bài tập. Chưa giả lập kết quả chấm khi chưa nộp file qua bộ chấm tự động.</p></article>'}
+ else if(f==='grader'){
+  html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách bài tự chấm</button><span class="formula-eyebrow">AUTO GRADING</span><h2>Bài tập tự chấm</h2><p>Khôi phục bộ chấm tự động nguyên bản trong cửa sổ Thực hành.</p><div id="avpGraderMount" class="avp-grader-mount"><p>Đang tải bộ chấm cũ…</p></div></article>';
+}
  else if(f==='guides'){html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách hướng dẫn</button><span class="formula-eyebrow">PRACTICE GUIDE</span><h2>'+esc(n)+'</h2><p>'+esc(x.objective||'')+'</p><section class="avp-workbook-panel"><h3>CÁC BƯỚC THỰC HIỆN</h3><ol>'+arr(x.steps).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol></section><section class="avp-workbook-panel"><h3>LỖI CẦN TRÁNH</h3><ul>'+arr(x.pitfalls).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section><section class="avp-workbook-panel"><h3>KIỂM TRA KẾT QUẢ</h3><ul>'+arr(x.checks).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section></article>'}
  else {html='<article class="avp-knowledge-article"><button class="avp-knowledge-back" data-pback>‹ Danh sách module</button><span class="formula-eyebrow">PROFESSIONAL TRACK</span><h2>'+esc(n)+'</h2><section class="avp-workbook-panel"><h3>TRỌNG TÂM</h3><p>'+esc(x.focus||'')+'</p></section><section class="avp-workbook-panel"><h3>KỸ NĂNG</h3><p>'+esc(x.skills||'')+'</p></section><section class="avp-workbook-panel"><h3>ĐẦU RA</h3><p>'+esc(x.output||'')+'</p></section></article>'}
  app.innerHTML=html+detailActions(n,x.description||x.objective||x.focus||'');
+ if(f==='grader')mountLegacyGrader();
  app.querySelector('[data-pback]')?.addEventListener('click',()=>view('list'));
  bindDetailActions(n,x.description||x.objective||x.focus||'');
  $('practiceTiktokDownload')?.addEventListener('click',e=>{const b=e.currentTarget,note=$('practiceDownloadNotice');if(window.AVPTikTok?.download)window.AVPTikTok.download(b.dataset.id,b,note);else{note.hidden=false;note.textContent='Chức năng tải file chưa sẵn sàng.'}})
+}
+let graderMounted=false,graderLoading=false;
+async function loadScriptOnce(src,key){
+ if(document.querySelector('script[data-avp-dynamic="'+key+'"]'))return;
+ await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.dataset.avpDynamic=key;el.onload=resolve;el.onerror=()=>reject(Error('Không tải được '+src));document.body.appendChild(el)});
+}
+function loadStyleOnce(href,key){
+ if(document.querySelector('link[data-avp-dynamic="'+key+'"]'))return;
+ const el=document.createElement('link');el.rel='stylesheet';el.href=href;el.dataset.avpDynamic=key;document.head.appendChild(el);
+}
+async function mountLegacyGrader(){
+ const host=$('avpGraderMount');if(!host||graderLoading)return;
+ graderLoading=true;
+ try{
+  loadStyleOnce('practice-grader.css?v=20261030-folders1','grader-css');
+  loadStyleOnce('practice-roll.css?v=20260901-autoflow4','grader-roll-css');
+  const response=await fetch('practice-grader.html',{cache:'no-store'});
+  if(!response.ok)throw Error('Không đọc được giao diện bài tự chấm cũ ('+response.status+').');
+  const source=await response.text();
+  const doc=new DOMParser().parseFromString(source,'text/html');
+  const workspace=doc.querySelector('.pw-workspace');
+  if(!workspace)throw Error('Không tìm thấy vùng bài tập trong giao diện cũ.');
+  host.innerHTML=workspace.innerHTML;
+  await loadScriptOnce('practice-roll.js?v=20260901-rollfix3','grader-roll');
+  await loadScriptOnce('practice-grader.js?v=20261030-folders1','grader-engine');
+  graderMounted=true;
+ }catch(e){host.innerHTML='<p class="avp-knowledge-empty">'+esc(e.message||e)+'</p>'}
+ finally{graderLoading=false}
 }
 function render(){if(state.view==='groups')groupsView();else if(state.view==='list')listView();else if(state.view==='detail')detailView()}
 async function openFlow(f){state.flow=f;state.group='';state.current='';state.query='';show();app.hidden=false;grid.hidden=true;back.hidden=false;app.innerHTML='<div class="avp-knowledge-empty">Đang tải nội dung thực hành…</div>';try{if(f==='tiktok')await loadRpc('tiktok','tiktok_catalog_v1');if(f==='youtube')await loadRpc('youtube','youtube_projects_public');if(f==='homework')await loadRpc('homework','homework_public_v1');view('groups')}catch(e){app.innerHTML='<div class="avp-knowledge-empty">Không tải được dữ liệu: '+esc(e.message||e)+'<p>Dữ liệu sẽ được tải lại khi bạn thử lại.</p><button type="button" class="avp-knowledge-back" id="practiceRetry">Thử lại</button></div>';$('practiceRetry')?.addEventListener('click',()=>openFlow(f))}}
