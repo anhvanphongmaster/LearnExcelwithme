@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#041812"><meta name="description" content="Hồ sơ, thành tích cá nhân và bộ sưu tập học tập trên Anh Văn Phòng.">
 <title>Tài khoản của tôi | Anh Văn Phòng</title>
-<link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="avp-core.css"><link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2"><link rel="stylesheet" href="account-hub.css?v=20261219-app1">
+<link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="avp-core.css"><link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2"><link rel="stylesheet" href="account-hub.css?v=20261220-app2">
 </head>
 <body class="account-hub-page avp-account-fixed">
 <div class="account-app">
@@ -35,13 +35,6 @@
 <div class="collection-grid" id="accountCollection"><div class="account-empty">Chưa tìm thấy nội dung đã lưu.</div></div>
 </section>
 </main></div>
-<script src="supabase-config.js"></script><script defer src="simple-nav.js?v=20261101-map6"></script><script type="module" src="supabase-auth.js?v=20261003-reviewcooldown1"></script><script defer src="account-hub.js?v=20261109-guest-login2"></script>
-<script>
-(()=>{const app=document.querySelector('.account-app'),toggle=document.getElementById('sidebarToggle'),backdrop=document.getElementById('sidebarBackdrop'),close=document.getElementById('sidebarClose'),search=document.getElementById('sidebarSearch'),sidebar=document.getElementById('siteSidebar');
-const setOpen=open=>{app.classList.toggle('sidebar-open',open);toggle.setAttribute('aria-expanded',String(open));document.body.classList.toggle('sidebar-lock',open)};
-toggle.addEventListener('click',()=>setOpen(!app.classList.contains('sidebar-open')));close.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}});
-sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
-search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('vi');sidebar.querySelectorAll('.sidebar-group a').forEach(a=>a.hidden=q&&!a.textContent.toLocaleLowerCase('vi').includes(q));sidebar.querySelectorAll('.sidebar-group').forEach(g=>g.hidden=!Array.from(g.querySelectorAll('a')).some(a=>!a.hidden))});
-})();
-</script>
+<script src="supabase-config.js"></script><script defer src="simple-nav.js?v=20261220-sidebar1"></script><script type="module" src="supabase-auth.js?v=20261003-reviewcooldown1"></script><script defer src="account-hub.js?v=20261109-guest-login2"></script>
+
 </body></html>
