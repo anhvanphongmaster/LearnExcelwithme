@@ -422,6 +422,34 @@ body.avp-learning-open{overflow:hidden!important}
 .avp-reference-note{margin-top:10px!important;padding:10px;border-radius:10px;background:#2a203b;color:#cfc0df!important;font-size:11px!important}
 .avp-reference-disclosure{margin:12px 0;padding:11px 12px;border:1px solid #76549c;border-radius:12px;color:#d7c6e8;font-size:10px;line-height:1.65}
 
+
+/* Homepage practice hub — green system matching the learning block */
+.feature-grid .avp-practice-trigger{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.feature-grid .avp-practice-trigger.feature.blue,.feature-grid .avp-practice-trigger{background:linear-gradient(145deg,#07583e,#063a2c 75%,#052b22)!important;border-color:#178c60!important;box-shadow:inset 0 1px #ffffff12,0 0 24px #10b98112!important}
+.feature-grid .avp-practice-trigger .feature-icon{color:#4af0a4!important}
+.feature-grid .avp-practice-trigger:focus-visible{outline:2px solid #65f0b0;outline-offset:3px}
+#avpPracticeOverlay[hidden]{display:none!important}
+#avpPracticeOverlay{position:fixed;inset:0;z-index:18100;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px);background:rgba(0,8,6,.64);backdrop-filter:blur(13px) saturate(.72);-webkit-backdrop-filter:blur(13px) saturate(.72);opacity:0;transition:opacity .22s ease}
+#avpPracticeOverlay.is-open{opacity:1}
+.avp-practice-window{width:min(620px,100%);max-height:min(760px,90dvh);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);border:1px solid rgba(74,222,148,.42);border-radius:26px;background:linear-gradient(150deg,#082f25f7,#031b16fc);box-shadow:0 28px 100px #000b,0 0 55px #10b98120;transform:translateY(16px) scale(.97);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+#avpPracticeOverlay.is-open .avp-practice-window{transform:translateY(0) scale(1)}
+.avp-practice-head{display:flex;align-items:center;gap:12px;padding:18px 19px 14px;border-bottom:1px solid #ffffff16}
+.avp-practice-head small{display:block;color:#79eab0;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.avp-practice-head h2{margin:5px 0 0;color:#f1fff7;font-size:clamp(19px,4vw,25px);line-height:1.2}
+.avp-practice-head p{margin:5px 0 0;color:#a9c9ba;font-size:11px;line-height:1.45}
+.avp-practice-close{margin-left:auto;width:40px;height:40px;flex:none;border:1px solid #ffffff25;border-radius:50%;background:#ffffff0b;color:#effff6;font-size:24px;cursor:pointer}
+.avp-practice-content{min-height:0;overflow:auto;padding:17px 18px 20px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.avp-practice-intro{margin:0 0 15px;color:#b4d4c4;font-size:11px;line-height:1.6}
+.avp-practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,19px) 10px}
+.avp-practice-item{min-width:0;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:10px 7px 12px;border:1px solid #2b936c75;border-radius:17px;background:linear-gradient(155deg,#0b4935,#073426 75%,#062b21);color:#effff6;text-align:center;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px #ffffff12,0 8px 18px #0002;transition:transform .18s,border-color .18s,background .18s}
+.avp-practice-item:hover,.avp-practice-item:focus-visible{transform:translateY(-2px);border-color:#55dfa0;background:linear-gradient(155deg,#10583f,#083b2b);outline:none}
+.avp-practice-icon{width:clamp(58px,15vw,76px);height:clamp(58px,15vw,76px);display:grid;place-items:center;border:1px solid #ffffff2b;border-radius:19px;background:linear-gradient(145deg,#13734e,#08452f);box-shadow:inset 0 1px #ffffff20,0 8px 20px #0004;color:#b5ffd7;font-size:clamp(25px,7vw,34px);line-height:1}
+.avp-practice-item strong{max-width:100%;color:#f3fff8;font-size:clamp(10px,2.8vw,12px);line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.avp-practice-item small{max-width:100%;color:#a7cbb8;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+.avp-practice-item em{margin-top:auto;color:#6ee7a8;font-size:9px;font-style:normal;font-weight:800;line-height:1.4}
+.avp-practice-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 13px;padding:7px 11px;border:1px solid #ffffff25;border-radius:20px;background:#ffffff09;color:#c8e8d8;font-size:11px;cursor:pointer}
+@media(max-width:420px){.avp-practice-content{padding:15px 13px}.avp-practice-grid{gap:12px 8px}.avp-practice-item{min-height:145px;padding:9px 5px 11px}.avp-practice-item small{font-size:8px}}
+
 </style></head>
 <body class="avp-new-home">
 <div class="app-shell">
@@ -471,7 +499,7 @@ body.avp-learning-open{overflow:hidden!important}
  <section class="feature-grid">
   <a class="feature green" href="practice-video.html"><span class="feature-icon">♧</span><h2>Học Excel</h2><p>Lộ trình bài bản, dễ theo dõi</p><span class="arrow">›</span></a>
   <a class="feature violet" href="excel-library.html" id="avpLibraryOpen"><span class="feature-icon">▱</span><h2>Thư viện</h2><p>Kiến thức, hàm, phím tắt<br>và tài liệu Excel</p><span class="arrow">›</span></a>
-  <a class="feature blue" href="excel-handbook.html"><span class="feature-icon">▦</span><h2>Ứng dụng Excel</h2><p>Giải quyết công việc<br>thực tế</p><span class="arrow">›</span></a>
+  <button class="feature blue avp-practice-trigger" type="button" id="avpPracticeOpen"><span class="feature-icon">▦</span><h2>Thực hành</h2><p>Thực hành Excel qua bài tập<br>và tình huống thực tế</p><span class="arrow">›</span></button>
   <a class="feature amber" href="workbook-library.html"><span class="feature-icon">▥</span><h2>Mẫu báo cáo</h2><p>Dashboard, KPI, báo cáo<br>chuyên nghiệp</p><span class="arrow">›</span></a>
  </section>
  <section class="lower-grid">
@@ -485,6 +513,37 @@ body.avp-learning-open{overflow:hidden!important}
 </div>
 
 <div id="avpLearningOverlay" hidden aria-hidden="true"><section class="avp-learning-window" role="dialog" aria-modal="true" aria-labelledby="avpLearningTitle"><header class="avp-learning-head"><div><small>LEARNEXCELWITHME · THƯ VIỆN HỌC TẬP</small><h2 id="avpLearningTitle">Học Excel</h2></div><button type="button" class="avp-learning-close" id="avpLearningClose" aria-label="Đóng">×</button></header><div class="avp-learning-content" id="avpLearningContent"><p class="avp-learning-intro">Chọn một chương để mở thư mục bài học.</p><div class="avp-learning-grid" id="avpLearningGrid"></div></div></section></div>
+
+<div id="avpPracticeOverlay" hidden aria-hidden="true">
+ <section class="avp-practice-window" role="dialog" aria-modal="true" aria-labelledby="avpPracticeTitle">
+  <header class="avp-practice-head">
+   <div><small>LEARNEXCELWITHME · PRACTICE CENTER</small><h2 id="avpPracticeTitle">Thực hành Excel</h2><p id="avpPracticeSubtitle">Chọn một luồng thực hành để bắt đầu.</p></div>
+   <button type="button" class="avp-practice-close" id="avpPracticeClose" aria-label="Đóng">×</button>
+  </header>
+  <div class="avp-practice-content">
+   <p class="avp-practice-intro" id="avpPracticeIntro">Mỗi luồng có cách học và mục tiêu riêng. Chọn theo nhu cầu hiện tại của bạn.</p>
+   <div class="avp-practice-grid" id="avpPracticeGrid">
+    <a class="avp-practice-item" href="practice-tiktok.html"><span class="avp-practice-icon">▶</span><strong>Video ngắn</strong><small>Luyện nhanh một kỹ thuật Excel.</small><em>01 · Kho bài TikTok ↗</em></a>
+    <a class="avp-practice-item" href="practice-youtube.html"><span class="avp-practice-icon">▣</span><strong>Project thực tế</strong><small>Thực hành theo dự án từng bước.</small><em>02 · Project YouTube ↗</em></a>
+    <a class="avp-practice-item" href="homework.html"><span class="avp-practice-icon">✎</span><strong>Bài tập củng cố</strong><small>Luyện lại kiến thức vừa học.</small><em>03 · Bài tập về nhà ↗</em></a>
+    <a class="avp-practice-item" href="practice-grader.html"><span class="avp-practice-icon">✓</span><strong>Tự đánh giá</strong><small>Nộp bài và kiểm tra kết quả.</small><em>04 · Bài tập tự chấm ↗</em></a>
+    <a class="avp-practice-item" href="professional-access.html?intro=1"><span class="avp-practice-icon">◆</span><strong>Thực hành chuyên sâu</strong><small>Rèn kỹ năng qua case nghiệp vụ.</small><em>05 · Lộ trình chuyên nghiệp ↗</em></a>
+    <button class="avp-practice-item" type="button" id="avpPracticeNeeds"><span class="avp-practice-icon">▤</span><strong>Theo nhu cầu công việc</strong><small>Chọn dữ liệu, báo cáo, công thức hoặc sửa lỗi.</small><em>06 · Thư mục công việc ›</em></button>
+   </div>
+   <div class="avp-practice-folder" id="avpPracticeFolder" hidden>
+    <button type="button" class="avp-practice-back" id="avpPracticeBack">‹ Tất cả luồng thực hành</button>
+    <div class="avp-practice-grid">
+     <a class="avp-practice-item" href="practice-guides.html?topic=data"><span class="avp-practice-icon">▤</span><strong>Xử lý dữ liệu</strong><small>Lọc, làm sạch, chuẩn hóa và đối soát.</small><em>Mở hướng dẫn ↗</em></a>
+     <a class="avp-practice-item" href="practice-youtube.html?topic=report"><span class="avp-practice-icon">▥</span><strong>Báo cáo & phân tích</strong><small>PivotTable, KPI và Dashboard.</small><em>Mở project ↗</em></a>
+     <a class="avp-practice-item" href="practice-guides.html?topic=formula"><span class="avp-practice-icon">ƒx</span><strong>Công thức & hàm</strong><small>Chọn hàm theo tình huống cần giải quyết.</small><em>Tra cứu hướng dẫn ↗</em></a>
+     <a class="avp-practice-item" href="practice-youtube.html?topic=automation"><span class="avp-practice-icon">↻</span><strong>Tự động hóa</strong><small>Giảm thao tác lặp lại bằng Excel.</small><em>Mở project ↗</em></a>
+     <a class="avp-practice-item" href="practice-guides.html?topic=troubleshoot"><span class="avp-practice-icon">⌕</span><strong>Tìm & sửa lỗi Excel</strong><small>Bắt đầu từ triệu chứng và nguyên nhân.</small><em>Mở hướng dẫn ↗</em></a>
+     <a class="avp-practice-item" href="practice-guides.html"><span class="avp-practice-icon">?</span><strong>Hướng dẫn thực hành</strong><small>Cách tiếp cận và lỗi thường gặp.</small><em>Tra cứu ↗</em></a>
+    </div>
+   </div>
+  </div>
+ </section>
+</div>
 <div id="avpLibraryOverlay" hidden aria-hidden="true"><section class="avp-library-window avp-library-window-app" role="dialog" aria-modal="true" aria-labelledby="avpLibraryTitle"><header class="avp-library-head avp-library-app-head"><button type="button" class="avp-library-back" id="avpLibraryBack" aria-label="Quay lại" hidden>‹</button><div><small>LEARNEXCELWITHME · EXCEL LIBRARY</small><h2 id="avpLibraryTitle">Thư viện Excel</h2><p id="avpLibrarySubtitle">Chọn kho nội dung bạn muốn tra cứu.</p></div><button type="button" class="avp-library-close" id="avpLibraryClose" aria-label="Đóng">×</button></header><div class="avp-library-app-content"><div class="avp-library-grid" id="avpLibraryGrid"><a class="avp-library-card" data-library="knowledge" href="excel-knowledge-library.html"><span class="avp-library-card-icon">📘</span><span class="avp-library-card-copy"><b>Kiến thức Excel</b><small>8 nhóm kiến thức và các bài học.</small></span><em>›</em></a><a class="avp-library-card" data-library="formula" href="index.html?openFormulaLibrary=1"><span class="avp-library-card-icon">ƒ</span><span class="avp-library-card-copy"><b>Thư viện hàm Excel</b><small>Nhóm hàm, bài học và ví dụ.</small></span></a><button type="button" class="avp-library-card" data-library="shortcut"><span class="avp-library-card-icon">⌨</span><span class="avp-library-card-copy"><b>Phím tắt Excel</b><small>Nhóm thao tác, ví dụ và tiến độ học.</small></span><em>›</em></button><button type="button" class="avp-library-card" data-library="format"><span class="avp-library-card-icon">▦</span><span class="avp-library-card-copy"><b>Định dạng & dữ liệu</b><small>Nhóm chủ đề, ví dụ và tiến độ học.</small></span><em>›</em></button><button type="button" class="avp-library-card" data-library="operation"><span class="avp-library-card-icon">⚙</span><span class="avp-library-card-copy"><b>Hướng dẫn thao tác</b><small>Quy trình thực tế, ví dụ và tiến độ học.</small></span><em>›</em></button><button type="button" class="avp-library-card" data-library="workbook"><span class="avp-library-card-icon">▤</span><span class="avp-library-card-copy"><b>Kho Workbook</b><small>File thực hành, dữ liệu mẫu và dự án Excel.</small></span><em>›</em></button><button type="button" class="avp-library-card" data-library="reference"><span class="avp-library-card-icon">▱</span><span class="avp-library-card-copy"><b>Tài liệu tham khảo</b><small>Nguồn chính thức, tài liệu học và sách đọc thêm.</small></span><em>›</em></button></div><div id="avpKnowledgeApp" class="avp-knowledge-app" hidden></div></div></section></div>
 <script src="excel-knowledge-library-data.js"></script>
 <script src="excel-data-format-library-data.js"></script>
@@ -870,4 +929,16 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 })();
 </script>
 <script defer src="avp-interaction.js?v=20261219-ripple1"></script>
+
+<script>
+(()=>{'use strict';
+const overlay=document.getElementById('avpPracticeOverlay'),trigger=document.getElementById('avpPracticeOpen'),closeBtn=document.getElementById('avpPracticeClose'),needs=document.getElementById('avpPracticeNeeds'),folder=document.getElementById('avpPracticeFolder'),grid=document.getElementById('avpPracticeGrid'),back=document.getElementById('avpPracticeBack'),title=document.getElementById('avpPracticeTitle'),subtitle=document.getElementById('avpPracticeSubtitle'),intro=document.getElementById('avpPracticeIntro');
+if(!overlay||!trigger||!closeBtn||!grid)return;
+function open(){folder.hidden=true;grid.hidden=false;title.textContent='Thực hành Excel';subtitle.textContent='Chọn một luồng thực hành để bắt đầu.';intro.hidden=false;overlay.hidden=false;document.body.classList.add('avp-practice-open');requestAnimationFrame(()=>overlay.classList.add('is-open'));overlay.setAttribute('aria-hidden','false');closeBtn.focus();}
+function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-practice-open');setTimeout(()=>{overlay.hidden=true;},220);}
+function openNeeds(){grid.hidden=true;folder.hidden=false;intro.hidden=true;title.textContent='Thư mục công việc';subtitle.textContent='Chọn nhóm công việc bạn muốn thực hành.';folder.scrollIntoView({block:'start'});}
+trigger.addEventListener('click',open);closeBtn.addEventListener('click',close);needs?.addEventListener('click',openNeeds);back?.addEventListener('click',()=>{folder.hidden=true;grid.hidden=false;intro.hidden=false;title.textContent='Thực hành Excel';subtitle.textContent='Chọn một luồng thực hành để bắt đầu.';});
+overlay.addEventListener('click',e=>{if(e.target===overlay)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden){if(!folder.hidden){folder.hidden=true;grid.hidden=false;intro.hidden=false;title.textContent='Thực hành Excel';subtitle.textContent='Chọn một luồng thực hành để bắt đầu.';}else close();}});
+})();
+</script>
 </body></html>
