@@ -160,7 +160,7 @@
     $("stopArena").addEventListener("click",()=>{if(S.running)end("Bạn đã dừng lượt chơi.");else setup()});$("pauseArena").addEventListener("click",togglePause);
     $("boardTopic").addEventListener("change",e=>board(e.target.value));
     $("refreshBoard").addEventListener("click",()=>board());
-    document.addEventListener("keydown",e=>{if(!S.running||S.locked)return;const k=e.key.toLowerCase();const i=k==="a"?0:k==="b"?1:k==="c"?2:k==="d"?3:-1;if(i>=0){e.preventDefault();choose(i)}});
+    document.addEventListener("keydown",e=>{if(!S.running||e.repeat)return;const k=e.key;if(S.locked&&(k==="Escape"||k===" "||k==="Spacebar")){e.preventDefault();e.stopPropagation();skipExplanation();return}if(S.locked)return;const target=e.target;if(target?.matches?.("input,textarea,select,[contenteditable=true]"))return;const key=k.toLowerCase();const i=key==="a"?0:key==="b"?1:key==="c"?2:key==="d"?3:-1;if(i>=0){e.preventDefault();choose(i)}});
     document.addEventListener("visibilitychange",()=>{if(S.mode!=="rank"||!S.running||S.locked||S.paused)return;if(document.hidden){S.hiddenAt=performance.now();stopAnim()}else if(S.hiddenAt){S.start+=performance.now()-S.hiddenAt;S.hiddenAt=0;S.raf=requestAnimationFrame(anim)}});
     window.addEventListener("resize",fitReviewContent);window.addEventListener("pagehide",stopAnim,{once:true});
   }
