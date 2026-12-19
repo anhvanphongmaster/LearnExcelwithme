@@ -344,3 +344,29 @@ body.avp-new-home .welcome-copy{
  }
  body.avp-new-home .welcome-copy{transform:none}
 }
+
+
+/* V4 — anchor greeting to the top of the hero; previous centered alignment caused the blank band */
+body.avp-new-home .dashboard>.welcome{
+ align-items:flex-start!important;
+}
+body.avp-new-home .dashboard>.welcome>.welcome-copy{
+ align-self:flex-start!important;
+ margin-top:clamp(8px,2.2vh,24px)!important;
+ transform:none!important;
+}
+@media(orientation:portrait) and (max-width:760px){
+ body.avp-new-home .dashboard>.welcome{
+  align-items:flex-start!important;
+  padding-top:0!important;
+ }
+ body.avp-new-home .dashboard>.welcome>.welcome-copy{
+  margin-top:clamp(8px,1.5vh,16px)!important;
+  max-width:76%!important;
+ }
+}
+@media(orientation:landscape) and (max-height:600px){
+ body.avp-new-home .dashboard>.welcome>.welcome-copy{
+  margin-top:4px!important;
+ }
+}
