@@ -64,7 +64,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB002",
       "group": "foundation",
-      "file": "downloads/downloads/workbook-3-lop-thuc-hanh.xlsx",
+      "file": "downloads/workbook-3-lop-thuc-hanh.xlsx",
       "title": "Workbook 3 lớp",
       "summary": "Bài thực hành tổng hợp nhiều lớp dữ liệu.",
       "level": "Cơ bản",
@@ -80,7 +80,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB003",
       "group": "foundation",
-      "file": "downloads/downloads/excel-table-thuc-hanh.xlsx",
+      "file": "downloads/excel-table-thuc-hanh.xlsx",
       "title": "Excel Table",
       "summary": "Tạo và quản lý bảng dữ liệu có cấu trúc.",
       "level": "Cơ bản",
@@ -96,7 +96,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB004",
       "group": "foundation",
-      "file": "downloads/downloads/phim-tat-thuc-hanh.xlsx",
+      "file": "downloads/phim-tat-thuc-hanh.xlsx",
       "title": "Phím tắt Excel",
       "summary": "Luyện thao tác nhanh bằng bàn phím.",
       "level": "Cơ bản",
@@ -128,7 +128,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB006",
       "group": "formula",
-      "file": "downloads/downloads/cong-thuc-co-ban-thuc-hanh.xlsx",
+      "file": "downloads/cong-thuc-co-ban-thuc-hanh.xlsx",
       "title": "Công thức cơ bản",
       "summary": "SUM, AVERAGE và các thao tác tính toán.",
       "level": "Cơ bản",
@@ -144,7 +144,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB007",
       "group": "formula",
-      "file": "downloads/downloads/if-countif-sumif-thuc-hanh.xlsx",
+      "file": "downloads/if-countif-sumif-thuc-hanh.xlsx",
       "title": "IF, COUNTIF, SUMIF",
       "summary": "Tính toán có điều kiện và tổng hợp dữ liệu.",
       "level": "Cơ bản",
@@ -160,7 +160,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB008",
       "group": "formula",
-      "file": "downloads/downloads/vlookup-xlookup-thuc-hanh.xlsx",
+      "file": "downloads/vlookup-xlookup-thuc-hanh.xlsx",
       "title": "VLOOKUP và XLOOKUP",
       "summary": "Tra cứu và đối chiếu dữ liệu.",
       "level": "Trung cấp",
@@ -176,7 +176,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB009",
       "group": "formula",
-      "file": "downloads/downloads/xu-ly-text-thuc-hanh.xlsx",
+      "file": "downloads/xu-ly-text-thuc-hanh.xlsx",
       "title": "Xử lý văn bản",
       "summary": "Tách, nối và chuẩn hóa chuỗi.",
       "level": "Cơ bản",
@@ -192,7 +192,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB010",
       "group": "formula",
-      "file": "downloads/downloads/ngay-gio-thuc-hanh.xlsx",
+      "file": "downloads/ngay-gio-thuc-hanh.xlsx",
       "title": "Ngày và thời gian",
       "summary": "Nhập, tính và định dạng ngày giờ.",
       "level": "Cơ bản",
@@ -304,7 +304,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB017",
       "group": "input",
-      "file": "downloads/downloads/conditional-formatting-qc-thuc-hanh.xlsx",
+      "file": "downloads/conditional-formatting-qc-thuc-hanh.xlsx",
       "title": "Conditional Formatting QC",
       "summary": "Định dạng có điều kiện theo tình huống kiểm soát chất lượng.",
       "level": "Trung cấp",
@@ -704,7 +704,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB042",
       "group": "clean",
-      "file": "downloads/downloads/filter-sort-thuc-hanh.xlsx",
+      "file": "downloads/filter-sort-thuc-hanh.xlsx",
       "title": "Filter và Sort",
       "summary": "Lọc và sắp xếp bảng dữ liệu.",
       "level": "Cơ bản",
@@ -720,7 +720,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB043",
       "group": "clean",
-      "file": "downloads/downloads/find-replace-thuc-hanh.xlsx",
+      "file": "downloads/find-replace-thuc-hanh.xlsx",
       "title": "Find và Replace",
       "summary": "Tìm kiếm và thay thế nội dung.",
       "level": "Cơ bản",
@@ -1008,7 +1008,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB061",
       "group": "report",
-      "file": "downloads/downloads/pivot-thuc-hanh.xlsx",
+      "file": "downloads/pivot-thuc-hanh.xlsx",
       "title": "PivotTable",
       "summary": "Tổng hợp và phân tích dữ liệu.",
       "level": "Trung cấp",
@@ -1024,7 +1024,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB062",
       "group": "report",
-      "file": "downloads/downloads/kpi-cards-thuc-hanh.xlsx",
+      "file": "downloads/kpi-cards-thuc-hanh.xlsx",
       "title": "KPI Cards",
       "summary": "Xây dựng thẻ chỉ số báo cáo.",
       "level": "Trung cấp",
@@ -1040,7 +1040,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB063",
       "group": "report",
-      "file": "downloads/downloads/pareto-thuc-hanh.xlsx",
+      "file": "downloads/pareto-thuc-hanh.xlsx",
       "title": "Pareto",
       "summary": "Phân tích nhóm nguyên nhân chính.",
       "level": "Trung cấp",
@@ -1056,7 +1056,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB064",
       "group": "report",
-      "file": "downloads/downloads/slicer-timeline-thuc-hanh.xlsx",
+      "file": "downloads/slicer-timeline-thuc-hanh.xlsx",
       "title": "Slicer và Timeline",
       "summary": "Lọc báo cáo theo điều kiện và thời gian.",
       "level": "Trung cấp",
@@ -1072,7 +1072,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB065",
       "group": "report",
-      "file": "downloads/downloads/bao-cao-qc.xlsx",
+      "file": "downloads/bao-cao-qc.xlsx",
       "title": "Báo cáo QC",
       "summary": "Workbook báo cáo chất lượng.",
       "level": "Trung cấp",
@@ -1084,38 +1084,6 @@ window.AVP_WORKBOOK_LIBRARY={
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
       "size": 0
-    },
-    {
-      "id": "WB066",
-      "group": "report",
-      "file": "downloads/video-practice/fmt_18_pivot_format.xlsx",
-      "title": "Định dạng báo cáo Pivot",
-      "summary": "Thực hành trình bày kết quả PivotTable.",
-      "level": "Trung cấp",
-      "purpose": "Thực hành trình bày kết quả PivotTable.",
-      "steps": [
-        "Tải workbook về thiết bị và mở bằng Microsoft Excel.",
-        "Đọc tên sheet và phần ghi chú trong file trước khi nhập dữ liệu.",
-        "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
-        "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
-      ],
-      "size": 7089
-    },
-    {
-      "id": "WB067",
-      "group": "report",
-      "file": "downloads/video-practice/fmt_19_dashboard_layout.xlsx",
-      "title": "Bố cục Dashboard",
-      "summary": "Thực hành bố trí thành phần dashboard.",
-      "level": "Trung cấp",
-      "purpose": "Thực hành bố trí thành phần dashboard.",
-      "steps": [
-        "Tải workbook về thiết bị và mở bằng Microsoft Excel.",
-        "Đọc tên sheet và phần ghi chú trong file trước khi nhập dữ liệu.",
-        "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
-        "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
-      ],
-      "size": 7697
     },
     {
       "id": "WB068",
@@ -1216,7 +1184,7 @@ window.AVP_WORKBOOK_LIBRARY={
     {
       "id": "WB074",
       "group": "powerquery",
-      "file": "downloads/downloads/pq-refresh-staging-thuc-hanh.xlsx",
+      "file": "downloads/pq-refresh-staging-thuc-hanh.xlsx",
       "title": "Power Query Refresh",
       "summary": "Thực hành làm mới dữ liệu.",
       "level": "Trung cấp",
@@ -1404,54 +1372,6 @@ window.AVP_WORKBOOK_LIBRARY={
         "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
       ],
       "size": 11100
-    },
-    {
-      "id": "WB086",
-      "group": "projects",
-      "file": "downloads/youtube-practice/Du_An_Sales_Du_Lieu_Tho.xlsx",
-      "title": "Sales Project – dữ liệu nguồn",
-      "summary": "Dữ liệu đầu vào cho quy trình dự án Sales.",
-      "level": "Trung cấp",
-      "purpose": "Dữ liệu đầu vào cho quy trình dự án Sales.",
-      "steps": [
-        "Tải workbook về thiết bị và mở bằng Microsoft Excel.",
-        "Đọc tên sheet và phần ghi chú trong file trước khi nhập dữ liệu.",
-        "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
-        "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
-      ],
-      "size": 1147157
-    },
-    {
-      "id": "WB087",
-      "group": "projects",
-      "file": "downloads/youtube-practice/Du_An_Sales_Sach.xlsx",
-      "title": "Sales Project – dữ liệu đầu ra",
-      "summary": "Dữ liệu sạch dùng để đối chiếu kết quả dự án Sales.",
-      "level": "Trung cấp",
-      "purpose": "Dữ liệu sạch dùng để đối chiếu kết quả dự án Sales.",
-      "steps": [
-        "Tải workbook về thiết bị và mở bằng Microsoft Excel.",
-        "Đọc tên sheet và phần ghi chú trong file trước khi nhập dữ liệu.",
-        "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
-        "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
-      ],
-      "size": 2255412
-    },
-    {
-      "id": "WB088",
-      "group": "projects",
-      "file": "downloads/downloads/workbook-3-lop-thuc-hanh.xlsx",
-      "title": "Thực hành dữ liệu ba lớp",
-      "summary": "Workbook tổng hợp để luyện quy trình xử lý dữ liệu.",
-      "level": "Cơ bản",
-      "purpose": "Workbook tổng hợp để luyện quy trình xử lý dữ liệu.",
-      "steps": [
-        "Tải workbook về thiết bị và mở bằng Microsoft Excel.",
-        "Đọc tên sheet và phần ghi chú trong file trước khi nhập dữ liệu.",
-        "Thực hiện bài tập trên bản sao để giữ nguyên dữ liệu gốc.",
-        "Kiểm tra kết quả và lưu lại workbook sau khi hoàn thành."
-      ],
-      "size": 0
     }
   ]
 };
