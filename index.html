@@ -496,7 +496,86 @@ body.avp-learning-open{overflow:hidden!important}
 #avpPracticeGrid .avp-library-card em{display:none}
 @media(max-width:460px){#avpPracticeOverlay .avp-library-window{width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none}#avpPracticeOverlay .avp-library-app-content{overflow:auto}#avpPracticeGrid.avp-library-grid{gap:22px 5px;padding:18px 2px 24px}#avpPracticeGrid .avp-library-card-icon{width:66px;height:66px;border-radius:19px;font-size:27px}}
 
-</style></head>
+</style><style id="avpPracticeBlueInnerTheme">
+/* Practice flow inner screens: blue palette matching the blue Applications block.
+   Scoped above the legacy global purple knowledge-library overrides. */
+#avpPracticeOverlay #avpPracticeApp,
+#avpPracticeOverlay #avpPracticeApp.avp-knowledge-app{
+ background:linear-gradient(145deg,#063d53 0%,#042f46 52%,#022538 100%)!important;
+ background-color:#042f46!important;
+ color:#eafaff!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-back,
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-filter button{
+ border:1px solid #35b9d8!important;
+ background:linear-gradient(145deg,#07536d,#043c56)!important;
+ color:#dffaff!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-filter button.active{
+ border-color:#8cecff!important;
+ background:linear-gradient(135deg,#087f9e,#07506f)!important;
+ color:#fff!important;
+ box-shadow:0 0 0 1px #53d9f055,0 0 14px #00b8d533!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-category,
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-topic{
+ border:1px solid #2699b8!important;
+ background:linear-gradient(145deg,#07516a,#04364f)!important;
+ color:#f2fcff!important;
+ box-shadow:inset 0 1px 0 #ffffff12,0 6px 16px #001b2a44!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-category .ico,
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-category em,
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-topic em{color:#8cecff!important}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-category small,
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-topic small{color:#b9e5f0!important}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-topic .num{
+ background:#087b99!important;color:#f0fcff!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-topic.is-complete{
+ background:linear-gradient(145deg,#087b83,#075466)!important;border-color:#58d8d0!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-article h3{color:#8cecff!important}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-article p{color:#e2f6fb!important}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-article .example,
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-question{
+ border-color:#2589a7!important;background:#073d55!important;color:#eafaff!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-options button{
+ border-color:#278eac!important;background:#07516a!important;color:#f2fcff!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-options button.correct{
+ border-color:#8cecff!important;background:#087b99!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-feedback{color:#b9eafa!important}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-actions button{
+ border:1px solid #51cbe5!important;
+ background:linear-gradient(135deg,#087d9d,#04516e)!important;
+ color:#f2fcff!important;font-weight:800!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-actions button:first-child{
+ background:linear-gradient(135deg,#0795ad,#08627f)!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-learning-intro,
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-empty{color:#b9e5f0!important}
+#avpPracticeOverlay #avpPracticeApp .avp-workbook-panel,
+#avpPracticeOverlay #avpPracticeApp .formula-lesson-intro,
+#avpPracticeOverlay #avpPracticeApp .formula-workbook,
+#avpPracticeOverlay #avpPracticeApp .formula-result{
+ border-color:#2589a7!important;
+ background:linear-gradient(145deg,#07445c,#05344b)!important;
+ color:#eafaff!important;
+}
+#avpPracticeOverlay #avpPracticeApp .formula-eyebrow{color:#8cecff!important}
+#avpPracticeOverlay #avpPracticeApp .formula-when{
+ background:#08617b!important;color:#eafaff!important;
+}
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-actions button.is-complete,
+#avpPracticeOverlay #avpPracticeApp .avp-knowledge-actions button.is-saved{
+ border-color:#7ce4d2!important;background:#075d62!important;color:#effffc!important;
+}
+</style>
+</head>
 <body class="avp-new-home">
 <div class="app-shell">
 <header class="topbar">
