@@ -552,7 +552,7 @@ document.addEventListener("DOMContentLoaded",function(){
   function mountAvpFooter(){
     try{
       var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-      if(page==='intro.html')return;
+      if(page==='intro.html'||page==='auth.html')return;
       var footer=document.querySelector('footer.site-footer, .site-footer')||document.createElement('footer');
       footer.classList.add('site-footer','avp-global-footer');
       footer.setAttribute('aria-label','Thông tin pháp lý');
