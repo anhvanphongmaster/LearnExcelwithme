@@ -132,6 +132,25 @@ function injectGraderStyles(){
 #avpPracticeApp .avp-native-dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #avpPracticeApp .avp-native-dialog-actions button{padding:10px 13px;border:1px solid #60c7dc;border-radius:10px;background:#08718e;color:white}
 @media(max-width:480px){#avpPracticeApp .avp-native-panel{padding:12px}#avpPracticeApp .avp-native-topic-grid{gap:7px}}
+#avpPracticeApp .avp-native-lesson-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0}
+#avpPracticeApp .avp-native-lesson-list>.pg-card{position:relative!important;inset:auto!important;transform:none!important;left:auto!important;top:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:15px!important;overflow:visible!important;box-sizing:border-box!important;opacity:1!important;visibility:visible!important}
+#avpPracticeApp .avp-native-lesson-list .pg-card-main{display:flex!important;gap:10px;min-width:0}
+#avpPracticeApp .avp-native-lesson-list .pg-card-copy{min-width:0;overflow-wrap:anywhere}
+#avpPracticeApp .avp-native-lesson-list .pg-card h3{font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+#avpPracticeApp .avp-native-lesson-list .pg-card p{font-size:13px;overflow-wrap:anywhere}
+#avpPracticeApp .avp-native-lesson-list .pg-card-rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+#avpPracticeApp .avp-native-lesson-list .pg-card-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#avpPracticeApp .avp-native-lesson-list .pg-card-btn{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#avpPracticeApp .avp-native-lesson-list .pg-file-submit{display:flex;align-items:center;justify-content:center;position:relative;min-height:40px}
+#avpPracticeApp .avp-native-lesson-list .pg-file-submit input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#avpPracticeApp .avp-native-lesson-list .pg-card-foot{overflow-wrap:anywhere}
+#avpPracticeApp .avp-roll-hint{margin:10px 2px 0;color:#9bcbd8;font-size:11px}
+@media(max-width:480px){
+ #avpPracticeApp .avp-native-lesson-list>.pg-card{padding:13px!important}
+ #avpPracticeApp .avp-native-lesson-list .pg-card-main{display:block!important}
+ #avpPracticeApp .avp-native-lesson-list .pg-card-rules{grid-template-columns:minmax(0,1fr)}
+ #avpPracticeApp .avp-native-lesson-list .pg-card-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 `;document.head.appendChild(st);
 }
 async function loadScriptOnce(src,key){
