@@ -108,11 +108,25 @@
   function togglePause(){if(!S.running)return;if(!S.paused){S.paused=true;S.pausedAt=performance.now();if(S.raf)stopAnim();if(S.advanceTimer){S.advanceRemaining=Math.max(0,S.advanceDeadline-performance.now());clearAdvance()}$("pauseArena").textContent="Tiếp tục";$("pauseArena").setAttribute("aria-pressed","true");$("pauseArena").classList.add("is-paused");$("arenaPauseStatus").hidden=false;$("arenaPauseStatus").textContent="ĐANG TẠM DỪNG · Bạn có thể xem lại nội dung.";return}const elapsed=performance.now()-S.pausedAt;S.paused=false;S.start+=elapsed;S.pausedAt=0;$("pauseArena").textContent="Tạm dừng";$("pauseArena").setAttribute("aria-pressed","false");$("pauseArena").classList.remove("is-paused");$("arenaPauseStatus").hidden=true;if(S.locked)scheduleAdvance(S.advanceRemaining);else if(S.mode==="rank")S.raf=requestAnimationFrame(anim)}
   function fitReviewContent(){const box=$("arenaFeedback");if(!box||!$("arenaGame").classList.contains("arena-review-mode"))return;box.style.fontSize="15px";box.style.lineHeight="1.65"}
   function skipExplanation(){if(!S.running||!S.locked)return;clearAdvance();if(S.paused){S.paused=false;S.pausedAt=0;$("pauseArena").textContent="Tạm dừng";$("pauseArena").setAttribute("aria-pressed","false");$("pauseArena").classList.remove("is-paused");$("arenaPauseStatus").hidden=true}if(S.lives<=0)offerBorrow();else render(pick())}
-  function offerBorrow(){
+  async function offerBorrow(){
     if(!S.running||S.mode!=="rank")return end("Hết 3 mạng.");
     clearAdvance();stopAnim();S.locked=true;
     const remaining=Math.max(0,3-S.borrowedLives);
-    if(!remaining)return end("Đã dùng hết 3 mạng ứng.");
+    if(!remaining){
+      await end("Đã dùng hết 3 mạng ứng.");
+      let seconds=3;
+      const notice=document.createElement("p");
+      notice.className="arena-auto-lobby-countdown";
+      notice.textContent="Tự động về sảnh sau 3 giây…";
+      $("arenaFeedback").appendChild(notice);
+      const timer=setInterval(()=>{
+        seconds--;
+        if(seconds>0){notice.textContent=`Tự động về sảnh sau ${seconds} giây…`;return}
+        clearInterval(timer);
+        setup();
+      },1000);
+      return;
+    }
     $("arenaGame").classList.add("arena-review-mode");
     const penalty=S.borrowedLives*10;
     const buttons=Array.from({length:remaining},(_,i)=>i+1).map(n=>`<button type="button" class="arena-borrow-choice" data-borrow="${n}">Ứng ${n} mạng <small>Giảm ${(S.borrowedLives+n)*10}% điểm từ câu đúng tiếp theo</small></button>`).join("");

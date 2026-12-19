@@ -373,3 +373,5 @@ body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-heigh
 .arena-borrow-choice small{font-size:10px;font-weight:600;line-height:1.4}
 .arena-return-lobby{min-height:36px;padding:0 15px;border:1px solid #8b929b;border-radius:7px;background:#fff;color:#45505d;font-size:12px;font-weight:750;cursor:pointer}
 @media(max-width:600px){.arena-borrow-actions{display:grid;grid-template-columns:1fr}.arena-borrow-choice{width:100%;box-sizing:border-box}}
+
+.arena-auto-lobby-countdown{margin:14px 0 0;font-size:13px;font-weight:750;color:#8b5e13}
