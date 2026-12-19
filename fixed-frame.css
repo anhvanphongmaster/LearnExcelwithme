@@ -16,7 +16,7 @@ body.avp-fixed-auth{height:100svh;max-height:100svh;display:flex;flex-direction:
 body.avp-fixed-auth .top-simple-nav{flex:0 0 auto}
 body.avp-fixed-auth .auth-page{flex:1 1 auto;min-height:0;height:100%;padding:clamp(12px,3vh,28px) 18px;overflow:hidden}
 body.avp-fixed-auth .auth-shell{width:min(980px,100%);max-height:100%;min-height:0;overflow:hidden}
-body.avp-fixed-auth .auth-side,body.avp-fixed-auth .auth-panel{min-width:0;overflow:auto;overscroll-behavior:contain}
+body.avp-fixed-auth .auth-side,body.avp-fixed-auth .auth-panel{min-width:0;overflow:visible}
 body.avp-fixed-auth .auth-side{padding:clamp(18px,3vw,38px)}
 body.avp-fixed-auth .auth-side h1{font-size:clamp(25px,3vw,38px)}
 body.avp-fixed-auth .auth-panel{padding:clamp(18px,3vw,32px)}
