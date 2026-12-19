@@ -264,3 +264,26 @@ body.arena-playing .question-panel{position:relative;flex:1 0 auto;width:100%;ma
 body.arena-playing .arena-feedback{font-size:14px;line-height:1.8}body.arena-playing .arena-learn-note{line-height:1.9}
 @media(max-width:700px){body.arena-playing .game-topbar{padding:8px 12px}body.arena-playing .game-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.arena-playing .race-stage{padding:8px 10px}body.arena-playing .question-panel{padding:16px 14px 22px}body.arena-playing .question-progress{margin:-16px -14px 14px}body.arena-playing .arena-feedback{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.arena-shake,.arena-celebration,.arena-celebration:before,.arena-celebration i{animation:none!important}}
+/* Arena: fixed viewport with an independently scrollable question area */
+.game-actions{display:flex;align-items:center;gap:8px}
+body.arena-playing #arenaGame{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+body.arena-playing .game-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;box-sizing:border-box}
+body.arena-playing .game-context{min-width:0;flex:1}
+body.arena-playing .game-actions{flex:0 0 auto}
+body.arena-playing #pauseArena{border:1px solid #cbd8e8;border-radius:7px;padding:8px 12px;color:#245b91;background:#f2f7fd}
+body.arena-playing #pauseArena.is-paused{background:#fff3d8;border-color:#e8c46c;color:#805600}
+body.arena-playing #stopArena{white-space:nowrap}
+body.arena-playing .arena-pause-status{flex:0 0 auto;padding:9px 16px;text-align:center;background:#fff4d8;color:#805600;font-size:12px;font-weight:800;letter-spacing:.04em;border-bottom:1px solid #f0dfb4}
+body.arena-playing .question-panel{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.arena-feedback-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}
+.arena-review-button{min-height:34px;padding:0 13px;border:1px solid currentColor;border-radius:7px;background:#fff;color:inherit;font-size:11px;font-weight:750;cursor:pointer}
+.arena-countdown{font-size:11px;font-weight:650;opacity:.78}
+body.arena-playing .arena-feedback{overflow-wrap:anywhere}
+@media(max-width:700px){
+ body.arena-playing .game-topbar{min-height:48px;gap:7px;padding:7px 9px}
+ body.arena-playing .game-context{font-size:11px}
+ body.arena-playing #pauseArena,body.arena-playing #stopArena{padding:7px 8px;font-size:10px}
+ body.arena-playing .arena-pause-status{padding:7px 10px;font-size:10px}
+ body.arena-playing .question-panel{scrollbar-width:thin}
+ .arena-feedback-actions{gap:8px}
+}
