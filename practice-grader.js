@@ -98,8 +98,8 @@ function renderTopicTabs(){
   if(!stage)return;
   stage.innerHTML=ROLL_TOPICS.map(([id,icon,label],i)=>{
     const count=lessons().filter(l=>l.topic===id).length;
-    return `<button type="button" class="pg-iphone-folder${id===currentTopic?" active":""}" data-topic-roll="${id}" aria-label="Mở chủ đề ${label}">
-      <span class="pg-iphone-folder-icon">${icon}</span><strong>${label}</strong><small>${count} bài tự chấm</small>
+    return `<button type="button" class="avp-knowledge-category${id===currentTopic?" is-active":""}" data-topic-roll="${id}" aria-label="Mở chủ đề ${label}">
+      <span class="ico">${icon}</span><strong>${label}</strong><small>Chủ đề thực hành Excel</small><em>${count} bài tập　›</em>
     </button>`;
   }).join("");
   stage.querySelectorAll("[data-topic-roll]").forEach(card=>card.addEventListener("click",()=>{
@@ -158,29 +158,21 @@ function card(l){
     actions=`<div class="pg-card-soon-note">Bài này chưa mở để nộp.</div>`;
   }
 
-  return `<article class="pg-card pg-card-v9 ${locked?"is-done":active?"is-open":"is-soon"}" data-lesson-card="${esc(l.key)}">
-    <div class="pg-card-topline">
-      <div class="pg-card-index">#${num}</div>
-      <div class="pg-card-badges">
-        <span class="pg-difficulty ${esc(l.difficulty)}">${DIFF_LABEL[l.difficulty]||l.difficulty}</span>
-        ${status}
-      </div>
-    </div>
-    <div class="pg-card-main">
-      <div class="pg-card-copy">
-        <span class="pg-card-topic">${esc(l.topicLabel||"Bài tập")}</span>
-        <h3>${esc(l.title)}</h3>
-        <p>${esc(l.description||"")}</p>
-      </div>
+  return `<article class="avp-knowledge-topic pg-card pg-card-v9 ${locked?"is-done":active?"is-open":"is-soon"}" data-lesson-card="${esc(l.key)}">
+    <span class="num">${num}</span>
+    <div class="pg-card-copy">
+      <div class="pg-card-badges"><span class="pg-difficulty ${esc(l.difficulty)}">${DIFF_LABEL[l.difficulty]||l.difficulty}</span> ${status}</div>
+      <strong>${esc(l.title)}</strong>
+      <small class="pg-card-topic">${esc(l.topicLabel||"Bài tập")} · ${Number(l.maxScore)||100} điểm</small>
+      <p>${esc(l.description||"")}</p>
+      ${rules?`<div class="pg-card-rules">${rules}</div>`:""}
       ${score}
-    </div>
-    ${rules?`<div class="pg-card-rules">${rules}</div>`:""}
-    ${actions}
-    <div class="pg-card-foot">
-      <span>${locked
+      ${actions}
+      <small class="pg-card-foot">${locked
         ? (appealStatus==="pending"?"Yêu cầu chấm lại đang chờ Admin xử lý":appealStatus==="approved"?"Admin đã duyệt và chấm lại":appealStatus==="rejected"?"Admin đã kiểm tra và giữ nguyên điểm":"Bài đã khóa · Có thể báo chấm sai nếu cần")
-        : active?"Tải nhiều lần · Nộp chính thức 1 lần":"Đang chuẩn bị rule chấm"}</span>
+        : active?"Tải nhiều lần · Nộp chính thức 1 lần":"Đang chuẩn bị rule chấm"}</small>
     </div>
+    <em aria-hidden="true"> </em>
   </article>`;
 }
 function renderLessons(){
