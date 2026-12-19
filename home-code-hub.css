@@ -180,3 +180,29 @@ body.avp-codehub-lock{overflow:hidden}
 .avp-tool-library-footnote{margin:12px 2px;color:#789d85;font-size:10.5px}
 body.avp-tool-library-lock{overflow:hidden}
 @media(max-width:700px){.avp-tool-library{padding:0}.avp-tool-library-window{height:100dvh;border-radius:0;border-left:0;border-right:0}.avp-tool-library-head{padding:calc(17px + env(safe-area-inset-top)) 16px 15px}.avp-tool-library-toolbar{padding:11px 13px;flex-wrap:wrap}.avp-tool-library-toolbar input{flex-basis:100%}.avp-tool-library-body{padding:13px 12px calc(20px + env(safe-area-inset-bottom))}.avp-tool-library-card{grid-template-columns:36px minmax(0,1fr) auto;gap:10px;padding:13px}.avp-tool-library-number{width:34px;height:34px}.avp-tool-library-card-copy strong{font-size:13px}.avp-tool-library-card-copy small{font-size:11px}.avp-tool-library-card-arrow{font-size:0}.avp-tool-library-card-arrow b{font-size:22px}.avp-tool-library-detail-top{padding:17px}}
+
+
+/* Kho Tool: use the homepage amber/gold accent, not a separate green identity */
+.avp-tool-library-window{border-color:#9a742e;background:#071d15;box-shadow:0 28px 90px #0009,0 0 0 1px rgba(218,173,83,.12)}
+.avp-tool-library-head{background:linear-gradient(120deg,#173323,#10271c);border-bottom-color:rgba(218,173,83,.34)}
+.avp-tool-library-head span,.avp-tool-library-detail-top>span{color:#e6bd69}
+.avp-tool-library-head>button{border-color:#a27a35;background:#3a2b12;color:#ffe6a8}
+.avp-tool-library-toolbar{background:#0b2419;border-bottom-color:rgba(218,173,83,.28)}
+.avp-tool-library-toolbar input{border-color:#80622e}
+.avp-tool-library-toolbar input:focus{outline:2px solid rgba(218,173,83,.2);border-color:#e0b653}
+.avp-tool-library-toolbar select{border-color:#8b6a31;background:#302611;color:#ffe8b5}
+.avp-tool-library-card{border-color:#71572a;background:linear-gradient(115deg,#1d3524,#10251a)}
+.avp-tool-library-card:hover{border-color:#e0b653}
+.avp-tool-library-number{background:#4b3918;color:#ffe4a1}
+.avp-tool-library-card-copy>span{color:#c6aa70}
+.avp-tool-library-card-arrow{color:#f0ca76}
+.avp-tool-library-loading,.avp-tool-library-empty{border-color:#8a6b34;background:#182b1e;color:#e1c98f}
+.avp-tool-library-back{border-color:#947033;background:#342912;color:#ffe4a1}
+.avp-tool-library-detail-top{border-color:#87672f;background:radial-gradient(circle at 90% 0,rgba(218,173,83,.16),transparent 45%),#14291c}
+.avp-tool-library-meta span{border-color:#80632e;background:#332a17;color:#f0d18c}
+.avp-tool-library-description{border-color:#70562b;background:#10251a}
+.avp-tool-library-description h4{color:#e9c16c}
+.avp-tool-library-detail-actions a,.avp-tool-library-detail-actions button{border-color:#a17a31;background:#3b2d13;color:#ffe6a8}
+.avp-tool-library-detail-actions button{background:#bd8c2f;color:#171307}
+.avp-tool-library-footnote{color:#c5ae79}
+@media(hover:hover){.avp-tool-library-detail-actions button:hover{background:#d9aa4d}}
