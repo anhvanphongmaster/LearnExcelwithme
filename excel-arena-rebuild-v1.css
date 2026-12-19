@@ -316,3 +316,37 @@ body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-heigh
 body.arena-playing #arenaGame.arena-review-mode .arena-continue-button:hover{filter:brightness(1.15)}
 body.arena-playing #arenaGame.arena-review-mode .arena-continue-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:600px){body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-height:32px;padding:0 12px}}
+
+
+/* Explanation as a focused modal: keep the game visible behind a soft dim layer. */
+body.arena-playing #arenaGame.arena-review-mode::after{
+  content:"";position:fixed;inset:0;z-index:20;pointer-events:none;
+  background:rgba(18,29,43,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)
+}
+body.arena-playing #arenaGame.arena-review-mode .game-stats,
+body.arena-playing #arenaGame.arena-review-mode .race-stage{display:grid!important}
+body.arena-playing #arenaGame.arena-review-mode .race-stage{display:block!important}
+body.arena-playing #arenaGame.arena-review-mode .question-panel{
+  display:block;flex:1 1 auto;min-height:0;height:auto;overflow:visible;
+  padding:19px clamp(16px,3.2vw,34px) 22px
+}
+body.arena-playing #arenaGame.arena-review-mode .question-progress,
+body.arena-playing #arenaGame.arena-review-mode .question-meta,
+body.arena-playing #arenaGame.arena-review-mode #questionPrompt,
+body.arena-playing #arenaGame.arena-review-mode #answerGrid,
+body.arena-playing #arenaGame.arena-review-mode #questionHint{display:block!important;visibility:visible}
+body.arena-playing #arenaGame.arena-review-mode #arenaFeedback{
+  position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:block;width:min(760px,calc(100vw - 32px));max-width:760px;
+  max-height:min(76dvh,680px);overflow-y:auto;overscroll-behavior:contain;
+  box-sizing:border-box;margin:0;padding:clamp(18px,3vw,30px);
+  border-radius:14px;box-shadow:0 22px 70px rgba(10,22,38,.28);
+  font-size:15px;line-height:1.65;scrollbar-width:thin
+}
+body.arena-playing #arenaGame.arena-review-mode .arena-learn-note{line-height:1.7}
+body.arena-playing #arenaGame.arena-review-mode .arena-feedback-actions{position:sticky;bottom:-1px;padding-top:12px;background:inherit}
+body.arena-playing #arenaGame.arena-review-mode .arena-continue-button{min-height:38px}
+@media(max-width:600px){
+ body.arena-playing #arenaGame.arena-review-mode #arenaFeedback{width:calc(100vw - 24px);max-height:78dvh;padding:17px;font-size:14px}
+ body.arena-playing #arenaGame.arena-review-mode .arena-feedback-actions{gap:7px}
+}
