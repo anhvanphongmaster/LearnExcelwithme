@@ -13,15 +13,48 @@
 <link rel="stylesheet" href="homepage-layout-final.css?v=2">
 <script src="supabase-config.js?v=20261031-chat-consistency1"></script>
 <script type="module" src="supabase-auth.js?v=20261031-chat-consistency1"></script>
-</head>
+<style>
+.profile-menu[hidden],.profile-backdrop[hidden]{display:none!important}
+.profile-menu{position:fixed;z-index:1600;top:calc(64px + env(safe-area-inset-top));right:clamp(12px,2vw,28px);width:min(340px,calc(100vw - 24px));padding:12px;background:rgba(5,27,22,.98);border:1px solid rgba(111,220,177,.25);border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.48),0 0 28px rgba(0,220,130,.08);backdrop-filter:blur(22px);color:#f2fff9}
+.profile-menu-user{display:flex;align-items:center;gap:12px;padding:10px 9px 14px}
+.profile-menu-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#17d98b,#08734d);font-size:19px;font-weight:800;color:#fff;flex:none}
+.profile-menu-user strong,.profile-menu-user small{display:block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-menu-user strong{font-size:14px}.profile-menu-user small{margin-top:4px;color:#a9c7bb;font-size:12px}
+.profile-menu-divider{height:1px;background:rgba(185,235,214,.13);margin:4px 2px 8px}
+.profile-menu>a,.profile-menu>button{width:100%;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 10px;border:0;border-radius:11px;background:transparent;color:#eafff5;text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+.profile-menu>a:hover,.profile-menu>button:hover{background:rgba(42,205,135,.12)}
+.profile-menu>a>span:first-child,.profile-menu>button>span{width:26px;text-align:center;color:#6ceab0;font-size:19px;flex:none}
+.profile-menu>a>span:nth-child(2){min-width:0;flex:1}
+.profile-menu>a strong,.profile-menu>a small{display:block}
+.profile-menu>a strong,.profile-menu>button strong{font-size:13px;font-weight:650}
+.profile-menu>a small{margin-top:3px;color:#9bb9ad;font-size:11px}
+.profile-menu>a>b{color:#83b9a0;font-size:20px;font-weight:400}
+.profile-menu>button{color:#ffb4b4}
+.profile-menu>button>span{color:#ff9292}
+.profile-menu-version{text-align:center;color:#668579;font-size:10px;margin:8px 0 2px}
+.profile-backdrop{position:fixed;inset:0;z-index:1550;background:transparent}
+@media(max-width:600px){.profile-menu{top:calc(58px + env(safe-area-inset-top));right:10px;width:min(320px,calc(100vw - 20px));}}
+</style></head>
 <body class="avp-new-home">
 <div class="app-shell">
 <header class="topbar">
  <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ẩn hoặc hiện thanh điều hướng" aria-expanded="true">☰</button>
  <a class="brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
  <label class="global-search"><span>⌕</span><input id="avpDashSearch" type="search" placeholder="Tìm bài học, file mẫu, công cụ..." autocomplete="off"><kbd>Ctrl + K</kbd></label>
- <div class="top-actions"><button class="icon-btn notification" aria-label="Thông báo" type="button">♧<i></i></button><a class="icon-btn" href="contact.html" aria-label="Trợ giúp">?</a><button class="profile" type="button"><span class="avatar">T</span><strong class="profile-name">Tài khoản</strong><span>⌄</span></button></div>
+ <div class="top-actions"><button class="icon-btn notification" aria-label="Thông báo" type="button">♧<i></i></button><a class="icon-btn" href="contact.html" aria-label="Trợ giúp">?</a><button class="profile" id="profileToggle" type="button" aria-label="Mở menu tài khoản" aria-expanded="false" aria-controls="profileMenu"><span class="avatar">T</span><strong class="profile-name">Tài khoản</strong><span>⌄</span></button></div>
 </header>
+<div class="profile-backdrop" id="profileBackdrop" hidden></div>
+<section class="profile-menu" id="profileMenu" aria-label="Menu tài khoản" hidden>
+ <div class="profile-menu-user"><span class="profile-menu-avatar" id="profileMenuAvatar">T</span><div><strong class="profile-menu-name" id="profileMenuName">Tài khoản</strong><small id="profileMenuEmail">Đang đăng nhập</small></div></div>
+ <div class="profile-menu-divider"></div>
+ <a href="account.html"><span>◉</span><span><strong>Hồ sơ cá nhân</strong><small>Thông tin và bảo mật tài khoản</small></span><b>›</b></a>
+ <a href="practice-video.html"><span>▤</span><span><strong>Tiến độ học tập</strong><small>Theo dõi quá trình học Excel</small></span><b>›</b></a>
+ <a href="workbook-library.html"><span>♡</span><span><strong>Nội dung đã lưu</strong><small>Các tài liệu bạn quan tâm</small></span><b>›</b></a>
+ <a href="contact.html"><span>?</span><span><strong>Trợ giúp & hỗ trợ</strong><small>Liên hệ khi cần hỗ trợ</small></span><b>›</b></a>
+ <div class="profile-menu-divider"></div>
+ <button type="button" id="profileSignOut"><span>↪</span><strong>Đăng xuất</strong></button>
+ <p class="profile-menu-version">LearnExcelwithme · AVP</p>
+</section>
 <aside class="sidebar">
  <nav class="primary-nav" aria-label="Điều hướng">
   <a class="active" href="index.html"><span>⌂</span>Trang chủ</a>
@@ -66,7 +99,7 @@
  <div class="avp-codehub-backdrop"></div><section class="avp-codehub-dialog"><header class="avp-codehub-head"><div><span class="avp-codehub-kicker">⌨ Excel Code Hub</span><h2 id="avpCodeHubTitle">Code thực dụng cho Excel &amp; Automation</h2><p>Chọn code, xem cách dùng và sao chép.</p></div><button type="button" class="avp-codehub-close" id="avpCodeHubClose">×</button></header><div class="avp-codehub-toolbar"><input class="avp-codehub-search" id="avpCodeHubSearch" type="search" placeholder="Tìm: gộp file, audit header, PDF, backup..."><div class="avp-codehub-filters"><button type="button" class="avp-codehub-filter is-active" data-code-filter="all">Tất cả</button><button type="button" class="avp-codehub-filter" data-code-filter="Python">Python</button><button type="button" class="avp-codehub-filter" data-code-filter="VBA">VBA</button><button type="button" class="avp-codehub-filter" data-code-filter="Power Query">Power Query</button></div><span class="avp-codehub-count" id="avpCodeHubCount"></span></div><div class="avp-codehub-list" id="avpCodeHubList"></div></section>
 </div>
 <script>
-(async function(){const url='auth.html?mode=login&next='+encodeURIComponent('index.html');const deadline=Date.now()+8000;while(!window.avpSupabase&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));if(!window.avpSupabase){location.replace(url);return;}try{const {data,error}=await window.avpSupabase.auth.getSession();if(error||!data?.session?.user)location.replace(url);else{const u=data.session.user,n=u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'bạn';document.querySelector('.profile-name').textContent=n;document.querySelector('.greeting-name').textContent=n+'!';document.querySelector('.avatar').textContent=n.trim().charAt(0).toUpperCase();}}catch(_){location.replace(url);}})();
+(async function(){const url='auth.html?mode=login&next='+encodeURIComponent('index.html');const deadline=Date.now()+8000;while(!window.avpSupabase&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));if(!window.avpSupabase){location.replace(url);return;}try{const {data,error}=await window.avpSupabase.auth.getSession();if(error||!data?.session?.user)location.replace(url);else{const u=data.session.user,n=u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'bạn',initial=n.trim().charAt(0).toUpperCase();document.querySelector('.profile-name').textContent=n;document.querySelector('.greeting-name').textContent=n+'!';document.querySelector('.avatar').textContent=initial;document.getElementById('profileMenuName').textContent=n;document.getElementById('profileMenuAvatar').textContent=initial;document.getElementById('profileMenuEmail').textContent=u.email||'Tài khoản LearnExcelwithme';}}catch(_){location.replace(url);}})();
 </script>
 <script defer src="analytics-tracker.js"></script><script defer src="avp-core.js?v=20261031-chat-consistency1"></script><script defer src="cloud-sync-v11.js"></script><script defer src="home-code-hub.js?v=20260906-codehub13"></script>
 <script>
@@ -81,6 +114,15 @@
    backdrop.setAttribute('aria-hidden',String(!open));
  };
  setOpen(false);
+
+ const profileToggle=document.getElementById('profileToggle'),profileMenu=document.getElementById('profileMenu'),profileBackdrop=document.getElementById('profileBackdrop');
+ const closeProfile=()=>{profileMenu.hidden=true;profileBackdrop.hidden=true;profileToggle.setAttribute('aria-expanded','false');};
+ const openProfile=()=>{profileMenu.hidden=false;profileBackdrop.hidden=false;profileToggle.setAttribute('aria-expanded','true');};
+ profileToggle.addEventListener('click',e=>{e.stopPropagation();profileMenu.hidden?openProfile():closeProfile();});
+ profileBackdrop.addEventListener('click',closeProfile);
+ profileMenu.addEventListener('click',e=>{if(e.target.closest('a'))closeProfile();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile();});
+ document.getElementById('profileSignOut').addEventListener('click',async()=>{const b=document.getElementById('profileSignOut');b.disabled=true;b.querySelector('strong').textContent='Đang đăng xuất...';try{if(!window.avpSupabase)throw new Error('Không kết nối được phiên đăng nhập');const {error}=await window.avpSupabase.auth.signOut();if(error)throw error;location.replace('auth.html?mode=login');}catch(err){b.disabled=false;b.querySelector('strong').textContent='Đăng xuất';alert('Không thể đăng xuất. Vui lòng thử lại.');}});
  toggle.addEventListener('click',e=>{e.stopPropagation();setOpen(!shell.classList.contains('sidebar-open'));});
  backdrop.addEventListener('click',()=>setOpen(false));
  sidebar.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});
