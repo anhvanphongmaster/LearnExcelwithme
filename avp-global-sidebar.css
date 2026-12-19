@@ -1,0 +1,14 @@
+/* AVP GLOBAL SIDEBAR — visual language of the homepage sidebar */
+.avp-global-sidebar-trigger{position:fixed;z-index:13030;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(108,223,185,.22);border-radius:13px;background:#0b3028;color:#8bffc0;font-size:22px;cursor:pointer;touch-action:manipulation}
+.avp-global-sidebar{position:fixed!important;z-index:13020!important;left:0!important;top:0!important;bottom:0!important;width:min(286px,82vw)!important;height:auto!important;padding:calc(env(safe-area-inset-top,0px) + 76px) 14px max(14px,env(safe-area-inset-bottom,0px))!important;display:flex!important;flex-direction:column!important;gap:8px!important;overflow-x:hidden!important;overflow-y:auto!important;border-right:1px solid rgba(108,223,185,.18)!important;background:linear-gradient(180deg,rgba(5,31,28,.98),rgba(3,22,20,.99))!important;box-shadow:16px 0 40px #0008!important;transform:translateX(-105%)!important;transition:transform .24s ease!important;pointer-events:none!important;overscroll-behavior:contain}
+.avp-global-sidebar.is-open{transform:translateX(0)!important;pointer-events:auto!important}
+.avp-global-sidebar .primary-nav,.avp-global-sidebar .secondary-nav{display:flex!important;flex-direction:column!important;gap:clamp(4px,.8vh,9px)!important}
+.avp-global-sidebar .primary-nav>a,.avp-global-sidebar .primary-nav>button,.avp-global-sidebar .secondary-nav>a{display:flex!important;align-items:center!important;min-height:clamp(38px,6vh,48px)!important;flex:0 0 auto!important;padding:8px 11px!important;gap:12px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#d8eee3!important;text-align:left!important;text-decoration:none!important;font:600 13px 'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important;white-space:normal!important;cursor:pointer!important}
+.avp-global-sidebar a{color:#d8eee3!important;text-decoration:none!important}
+.avp-global-sidebar a:hover,.avp-global-sidebar a.active{background:rgba(42,205,135,.12)!important;color:#8bffc0!important}
+.avp-global-sidebar a span{width:22px!important;flex:0 0 22px!important;color:#8bffc0!important;font-size:19px!important;text-align:center}
+.avp-global-sidebar .side-divider{height:1px!important;flex:none!important;margin:9px 4px!important;background:rgba(108,223,185,.18)!important}
+.avp-global-sidebar-backdrop{position:fixed;z-index:13010;inset:0;background:rgba(0,8,6,.62);backdrop-filter:blur(2px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
+.avp-global-sidebar-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto}
+body.avp-global-sidebar-open{overflow:hidden!important;touch-action:none}
+@media(prefers-reduced-motion:reduce){.avp-global-sidebar,.avp-global-sidebar-backdrop{transition:none!important}}
