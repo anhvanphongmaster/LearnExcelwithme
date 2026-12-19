@@ -3,7 +3,10 @@ const nav=document.querySelector("#main-nav");
 const pageLabel=document.querySelector("#page-label");
 const sidebar=document.querySelector("#sidebar");
 const scrim=document.querySelector("#mobile-scrim");
-const root=document.documentElement;\nconst shell=document.querySelector(".app-shell");\nconst menuToggle=document.querySelector("#menu-toggle");\nconst initialPrefs={sidebarCollapsed:false,zoom:100};
+const root=document.documentElement;
+const shell=document.querySelector(".app-shell");
+const menuToggle=document.querySelector("#menu-toggle");
+const initialPrefs={sidebarCollapsed:false,zoom:100};
 const defaults={language:"vi",theme:"light",layout:"auto"};
 let prefs={...defaults,...initialPrefs};
 try{prefs={...defaults,...JSON.parse(localStorage.getItem("avp-preferences")||"{}")}}catch{}
