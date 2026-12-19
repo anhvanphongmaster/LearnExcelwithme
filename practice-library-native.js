@@ -23,15 +23,16 @@ function proDomains(){return window.AVPProfessionalTrackData?.domains||{}}
 function groups(){
  const f=state.flow;
  if(f==='tiktok'){
-  const d=state.data.tiktok||{},ls=arr(d.lessons).filter(x=>window.AVPTikTok?.videoUrl(x.tiktok_url));
-  const ts=arr(d.topics),topicById=new Map(ts.map(t=>[String(t.id),t]));
-  const groups=folders.map(g=>({...g,items:ls.filter(l=>{const t=topicById.get(String(l.topic_id));const hay=[t?.title,t?.description,l.title,l.description].filter(Boolean).join(' ');return g.re.test(hay)})}));
-  const assigned=new Set(groups.flatMap(g=>g.items.map(l=>String(l.id))));
-  const other=ls.filter(l=>!assigned.has(String(l.id)));
-  if(other.length)groups.push({id:'other',name:'Nội dung khác',icon:'▤',desc:'Các bài chưa thuộc nhóm chủ đề phía trên',items:other});
-  return groups.filter(g=>g.items.length);
-}
- if(f==='youtube')return [{id:'projects',name:'Project đang phát hành',icon:'▣',desc:'Mỗi project gồm các phần thực hành và tài nguyên.',items:arr(state.data.youtube)}];
+  const d=state.data.tiktok||{},lessons=arr(d.lessons),topics=arr(d.topics);
+  return topics.map(t=>({
+   id:String(t.id),
+   name:t.title||t.name||'Chủ đề',
+   icon:'▶',
+   desc:t.description||'Danh sách bài TikTok được quản lý trong Admin.',
+   items:lessons.filter(l=>String(l.topic_id)===String(t.id))
+  })).filter(g=>g.items.length);
+ }
+ if(f==='youtube')return [{id:'projects',name:'Danh sách project',icon:'▣',desc:'Project và các phần được quản lý trong Admin.',items:arr(state.data.youtube)}];
  if(f==='homework'){const a=arr(state.data.homework);return [...new Set(a.map(x=>String(x.topic||'Khác').trim()))].map(n=>({id:n,name:n,icon:'✎',desc:'Bài tập và video giải theo chủ đề.',items:a.filter(x=>String(x.topic||'Khác').trim()===n)}))}
  if(f==='grader'){const a=graderRows(),ns=[...new Set(a.map(x=>x.topicLabel||x.topic||'Khác'))];return ns.map(n=>({id:n,name:n,icon:'✓',desc:'Bài thực hành có tiêu chí chấm điểm.',items:a.filter(x=>(x.topicLabel||x.topic||'Khác')===n)}))}
  if(f==='guides'){const a=guideRows(),ns=[...new Set(a.map(x=>x.topicLabel||x.topic||'Khác'))];return ns.map(n=>({id:n,name:n,icon:'?',desc:'Hướng dẫn thao tác, lưu ý và bước kiểm tra.',items:a.filter(x=>(x.topicLabel||x.topic||'Khác')===n)}))}
