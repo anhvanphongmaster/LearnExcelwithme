@@ -431,8 +431,6 @@
 
     const parentRoutes = {
       "excel-handbook.html": ["index.html", "Trang chủ"],
-      "certificate.html": ["learning-coach.html", "Bài học hôm nay"],
-      "formula-finder.html": ["tools-center.html", "Công cụ"],
       "tools-center.html": ["index.html", "Trang chủ"],
       "qc-dashboard.html": ["tools-center.html", "Công cụ"],
       "excel-mobile.html": ["tools-center.html", "Công cụ"],
