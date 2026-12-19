@@ -9,21 +9,8 @@
 <body class="account-hub-page avp-account-fixed">
 <div class="account-app">
 <header class="account-topbar">
- <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Mở thanh điều hướng" aria-expanded="false">☰</button>
  <a class="brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
 </header>
-<aside class="sidebar" id="siteSidebar">
- <div class="sidebar-brand"><img src="avp-logo.svg" alt=""><div><strong>Anh Văn Phòng</strong><small>LEARN EXCEL WITH ME</small></div><button type="button" id="sidebarClose" aria-label="Đóng điều hướng">×</button></div>
- <label class="sidebar-search"><span>⌕</span><input id="sidebarSearch" type="search" placeholder="Tìm bài học, công cụ, công thức..."><kbd>⌘ K</kbd></label>
- <div class="sidebar-scroll">
-  <div class="sidebar-group"><h3>TỔNG QUAN</h3><a href="index.html"><span>⌂</span>Trang chủ</a><a href="learning-roadmap.html"><span>▱</span>Lộ trình học</a></div>
-  <div class="sidebar-group"><h3>HỌC TẬP</h3><a href="practice-video.html"><span>▤</span>Học Excel · 12 chương</a><a href="excel-handbook.html"><span>▥</span>Thư viện kiến thức</a><a href="formula-library.html"><span>▥</span>Thư viện công thức</a><a href="excel-shortcuts.html"><span>▥</span>Phím tắt Excel</a><a href="excel-dictionary.html"><span>▥</span>Từ điển Excel</a></div>
-  <div class="sidebar-group"><h3>THỰC HÀNH</h3><a href="practice-video.html"><span>⊳</span>Khu thực hành</a><a href="excel-doctor.html"><span>⊳</span>Bài tập Excel</a><a href="excel-doctor.html"><span>⊳</span>Bài tập tự chấm</a><a href="excel-arena.html"><span>⊳</span>Excel Arena</a></div>
-  <div class="sidebar-group"><h3>KHÁM PHÁ</h3><a href="tools-center.html"><span>⚒</span>Trung tâm công cụ</a><a href="workbook-library.html"><span>⚒</span>Kho Tool</a></div>
-  <div class="sidebar-group"><h3>TRỢ GIÚP</h3><a href="contact.html"><span>?</span>Trợ giúp & hỗ trợ</a><a class="active" href="account.html"><span>◉</span>Hồ sơ cá nhân</a></div>
- </div>
-</aside>
-<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 <main class="account-shell">
 <header class="account-heading"><div><span class="account-eyebrow">KHÔNG GIAN CÁ NHÂN</span><h1>Tài khoản của tôi</h1><p>Hồ sơ, thành tích và những nội dung bạn đã lưu trên hành trình học tập.</p></div></header>
 <section class="account-identity">
@@ -48,7 +35,7 @@
 <div class="collection-grid" id="accountCollection"><div class="account-empty">Chưa tìm thấy nội dung đã lưu.</div></div>
 </section>
 </main></div>
-<script src="supabase-config.js"></script><script type="module" src="supabase-auth.js?v=20261003-reviewcooldown1"></script><script defer src="account-hub.js?v=20261109-guest-login2"></script>
+<script src="supabase-config.js"></script><script defer src="simple-nav.js?v=20261101-map6"></script><script type="module" src="supabase-auth.js?v=20261003-reviewcooldown1"></script><script defer src="account-hub.js?v=20261109-guest-login2"></script>
 <script>
 (()=>{const app=document.querySelector('.account-app'),toggle=document.getElementById('sidebarToggle'),backdrop=document.getElementById('sidebarBackdrop'),close=document.getElementById('sidebarClose'),search=document.getElementById('sidebarSearch'),sidebar=document.getElementById('siteSidebar');
 const setOpen=open=>{app.classList.toggle('sidebar-open',open);toggle.setAttribute('aria-expanded',String(open));document.body.classList.toggle('sidebar-lock',open)};
