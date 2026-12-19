@@ -313,3 +313,37 @@ body{background:#03130f!important;min-height:100%;overscroll-behavior:none}
  .today-progress{height:2px}
  .today>small{font-size:5px}
 }
+
+/* V6: pin the app to the actual device viewport; allocate every mobile section explicitly */
+html,body{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#03130f!important}
+.app-shell{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+@media(max-width:760px) and (orientation:portrait){
+ .topbar{position:absolute!important;top:env(safe-area-inset-top,0px)!important;left:0!important;right:0!important;height:48px!important;min-height:48px!important;padding:0 8px!important}
+ .sidebar{top:calc(env(safe-area-inset-top,0px) + 48px)!important;bottom:0!important}
+ .dashboard{position:absolute!important;left:0!important;right:0!important;top:calc(env(safe-area-inset-top,0px) + 48px)!important;bottom:0!important;height:auto!important;padding:5px 7px max(5px,env(safe-area-inset-bottom,0px))!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0, .72fr) minmax(0, .88fr) minmax(0, 1.4fr)!important;gap:5px!important;overflow:hidden!important}
+ .welcome,.feature-grid,.lower-grid{min-height:0!important;min-width:0!important;height:auto!important;max-height:none!important}
+ .welcome{overflow:hidden!important}
+ .feature-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+ .lower-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important}
+ .roadmap{grid-column:1/-1!important;grid-row:1!important}
+ .quick-tools{grid-column:1!important;grid-row:2!important}
+ .today{grid-column:2!important;grid-row:2!important}
+ .roadmap,.quick-tools,.today{min-height:0!important;max-height:100%!important;overflow:hidden!important}
+ .roadmap{display:flex!important;flex-direction:column!important}
+ .course-meta{margin-top:auto!important}
+ .quick-tools,.today{display:flex!important;flex-direction:column!important}
+ .quick-grid{min-height:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+ .today label{min-height:0!important;flex:1 1 0!important}
+ .today-progress{flex:0 0 3px!important;margin-top:auto!important}
+ .visual-stage{max-height:100%!important}
+}
+@media(max-width:760px) and (orientation:landscape){
+ .topbar{top:env(safe-area-inset-top,0px)!important;height:40px!important;min-height:40px!important}
+ .sidebar{top:calc(env(safe-area-inset-top,0px) + 40px)!important}
+ .dashboard{top:calc(env(safe-area-inset-top,0px) + 40px)!important;bottom:0!important;padding:3px 5px max(3px,env(safe-area-inset-bottom,0px))!important;grid-template-rows:minmax(0,.9fr) minmax(0,.55fr) minmax(0,1fr)!important;gap:3px!important}
+ .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important}
+ .lower-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+ .roadmap{grid-column:1!important;grid-row:1!important}
+ .quick-tools{grid-column:2!important;grid-row:1!important}
+ .today{grid-column:3!important;grid-row:1!important}
+}
