@@ -209,3 +209,30 @@ body.avp-tool-library-lock{overflow:hidden}
 
 /* Respect native hidden state: never leave list cards visible behind a selected tool. */
 .avp-tool-library [hidden]{display:none!important}
+
+
+/* Original AVP download confirmation flow, adapted to the native Tool Library */
+.avp-tool-download-modal{position:fixed;inset:0;z-index:100020;background:rgba(0,0,0,.76);display:grid;place-items:center;padding:20px;overflow:auto}
+.avp-tool-download-modal[hidden]{display:none!important}
+.avp-tool-download-panel{position:relative;width:min(100%,480px);padding:30px 24px 26px;border:1px solid #b98b35;border-radius:22px;background:linear-gradient(145deg,#183526,#091c14);color:#f1f6ed;box-shadow:0 24px 80px #000b}
+.avp-tool-download-close{position:absolute;right:14px;top:12px;width:38px;height:38px;border:1px solid #99702d;border-radius:50%;background:#392b15;color:#f3ce7c;font-size:25px}
+.avp-tool-download-kicker{display:block;color:#efc36d;font-size:11px;font-weight:800;letter-spacing:.16em;margin:0 45px 14px 0}
+.avp-tool-download-panel h3{font-size:25px;line-height:1.2;margin:0 36px 22px 0}
+.avp-tool-download-question{font-size:17px;line-height:1.55;color:#d4e2d7}
+.avp-tool-download-actions{display:flex;gap:10px;margin:22px 0 16px}
+.avp-tool-download-actions button,.avp-tool-download-pass button,.avp-tool-download-skip,.avp-tool-download-body button{border:1px solid #bd8c36;border-radius:12px;padding:13px 16px;background:#bd8c36;color:#171307;font-weight:800}
+.avp-tool-download-actions button+button{background:#352a17;color:#f4d38c}
+.avp-tool-download-note{font-size:13px;line-height:1.55;color:#a9c2b1}
+.avp-tool-download-thanks{text-align:center}
+.avp-tool-download-check{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 12px;border-radius:50%;background:#bd8c36;color:#172014;font-size:28px;font-weight:900}
+.avp-tool-download-thanks h4{font-size:21px;margin:0 0 10px}
+.avp-tool-download-thanks p{color:#c4d5c9;line-height:1.5}
+.avp-tool-download-pass{margin:18px 0;padding:15px;border:1px solid #8e6a30;border-radius:14px;background:#0a2017;text-align:left}
+.avp-tool-download-pass small{display:block;color:#e7bd68;font-weight:800;letter-spacing:.12em;margin-bottom:9px}
+.avp-tool-download-pass>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.avp-tool-download-pass code{font-size:17px;color:#fff0c4;overflow-wrap:anywhere}
+.avp-tool-download-pass button{padding:8px 13px}
+.avp-tool-download-count strong{color:#f0c66f;font-size:21px}
+.avp-tool-download-skip{width:100%;margin-top:8px}
+.avp-tool-download-wait{padding:22px 0;color:#d6e2d9;text-align:center;line-height:1.5}
+@media(max-width:420px){.avp-tool-download-panel{padding:27px 19px 22px}.avp-tool-download-actions{flex-direction:column}.avp-tool-download-actions button{width:100%}}
