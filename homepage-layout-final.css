@@ -426,3 +426,68 @@ body.avp-new-home .feature p{font-size:clamp(9px,.78vw,11px)!important;line-heig
 @media(prefers-reduced-motion:reduce){
  body.avp-new-home .live-pulse,body.avp-new-home .hero-marquee-track{animation:none!important}
 }
+
+ 
+/* AVP HERO — cinematic motion treatment (CSS-only, no external media dependency) */
+body.avp-new-home .welcome{
+ isolation:isolate!important;
+ background:
+  radial-gradient(ellipse at 78% 48%,rgba(25,220,151,.19),transparent 34%),
+  radial-gradient(ellipse at 94% 12%,rgba(57,112,255,.16),transparent 31%),
+  linear-gradient(112deg,rgba(4,20,24,.98),rgba(5,31,34,.94) 48%,rgba(8,23,39,.97))!important;
+ border:1px solid rgba(100,239,188,.18)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.055),0 18px 55px rgba(0,0,0,.18)!important;
+}
+body.avp-new-home .welcome:before{
+ content:"";position:absolute;inset:-35%;z-index:0;pointer-events:none;
+ background:
+  repeating-linear-gradient(116deg,transparent 0 46px,rgba(100,240,190,.045) 47px,transparent 48px 92px),
+  radial-gradient(circle at 72% 50%,rgba(63,255,177,.16) 0 1px,transparent 2px);
+ background-size:auto,34px 34px;
+ mask-image:linear-gradient(90deg,transparent 5%,#000 55%,#000);
+ animation:avpHeroDrift 24s linear infinite;
+}
+body.avp-new-home .welcome:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ width:clamp(230px,36vw,520px);aspect-ratio:1;right:2%;top:50%;
+ transform:translateY(-50%);border-radius:50%;
+ border:1px solid rgba(89,255,188,.17);
+ box-shadow:0 0 0 24px rgba(89,255,188,.025),0 0 0 58px rgba(89,255,188,.018),inset 0 0 55px rgba(89,255,188,.08);
+ animation:avpHeroOrbit 32s linear infinite;
+}
+body.avp-new-home .welcome-copy,body.avp-new-home .visual-stage{z-index:2!important}
+body.avp-new-home .visual-stage:before{
+ content:"";position:absolute;inset:5%;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0 38%,rgba(67,255,177,.25) 45%,transparent 53% 78%,rgba(85,155,255,.24) 86%,transparent 94%);
+ filter:blur(1px);animation:avpHeroOrbit 18s linear infinite;
+}
+body.avp-new-home .visual-stage:after{
+ content:"";position:absolute;inset:15%;border-radius:50%;
+ border:1px solid rgba(123,255,203,.28);
+ box-shadow:0 0 35px rgba(57,255,173,.12),inset 0 0 28px rgba(57,255,173,.1);
+ animation:avpHeroBreathe 5s ease-in-out infinite;
+}
+body.avp-new-home .sheet{
+ background:linear-gradient(145deg,rgba(18,49,48,.92),rgba(7,23,34,.92))!important;
+ border:1px solid rgba(130,255,207,.3)!important;
+ box-shadow:0 25px 75px rgba(0,0,0,.38),0 0 36px rgba(42,255,166,.12)!important;
+ animation:avpHeroFloat 7s ease-in-out infinite!important;
+}
+body.avp-new-home .float-icon{animation:avpHeroFloat 5s ease-in-out infinite!important}
+body.avp-new-home .float-icon.bars{animation-delay:-2.5s!important}
+body.avp-new-home .hero-live{filter:drop-shadow(0 5px 18px rgba(44,226,150,.08))}
+body.avp-new-home .live-line{background:linear-gradient(90deg,#48f4a899,rgba(78,151,255,.45),transparent)!important}
+@keyframes avpHeroDrift{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(2%,2%,0)}}
+@keyframes avpHeroOrbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes avpHeroBreathe{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.06);opacity:1}}
+@keyframes avpHeroFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@media(orientation:portrait) and (max-width:760px){
+ body.avp-new-home .welcome:after{width:72vw;right:-27%;top:34%;opacity:.7}
+ body.avp-new-home .welcome:before{mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}
+ body.avp-new-home .visual-stage:after{inset:8%}
+}
+@media(prefers-reduced-motion:reduce){
+ body.avp-new-home .welcome:before,body.avp-new-home .welcome:after,
+ body.avp-new-home .visual-stage:before,body.avp-new-home .visual-stage:after,
+ body.avp-new-home .sheet,body.avp-new-home .float-icon{animation:none!important}
+}
