@@ -308,7 +308,30 @@ body.avp-learning-open{overflow:hidden!important}
 .avp-shortcut-tools button.primary{background:#75439d;color:white}
 
 </style><link id="avpInteractionStyles" rel="stylesheet" href="avp-interaction.css?v=20261219-ripple1">
-<style>.avp-formula-code{display:flex;align-items:center;gap:8px;margin-top:8px;padding:12px;border:1px solid #7957a7;border-radius:12px;background:#261a3b}.avp-formula-code code{min-width:0;flex:1;color:#f1e8ff;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.avp-formula-code button{flex:none;padding:8px 10px;border:1px solid #8d68b5;border-radius:9px;background:#54327a;color:#fff;font-size:11px;font-weight:800}</style></head>
+<style>.avp-formula-code{display:flex;align-items:center;gap:8px;margin-top:8px;padding:12px;border:1px solid #7957a7;border-radius:12px;background:#261a3b}.avp-formula-code code{min-width:0;flex:1;color:#f1e8ff;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.avp-formula-code button{flex:none;padding:8px 10px;border:1px solid #8d68b5;border-radius:9px;background:#54327a;color:#fff;font-size:11px;font-weight:800}/* Reference library — shared native Excel Library frame */
+.avp-reference-view{min-width:0;color:#f4edff}
+.avp-reference-view .avp-reference-topic{display:grid!important;grid-template-columns:34px minmax(0,1fr) 14px!important;align-items:center!important;column-gap:11px!important;width:100%!important;min-width:0!important;min-height:76px!important;height:auto!important;box-sizing:border-box!important;padding:12px 13px!important;text-align:left!important;white-space:normal!important}
+.avp-reference-view .avp-reference-topic .num{display:flex!important;align-items:center!important;justify-content:center!important;width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;box-sizing:border-box!important;white-space:nowrap!important;line-height:1!important;font-size:11px!important}
+.avp-reference-view .avp-reference-topic>span:nth-child(2){display:block!important;min-width:0!important;width:100%!important;overflow:hidden!important;text-align:left!important}
+.avp-reference-view .avp-reference-topic strong,.avp-reference-view .avp-reference-topic small{display:block!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.4!important}
+.avp-reference-view .avp-reference-topic small{margin-top:4px!important}
+.avp-reference-view .avp-reference-topic>em{justify-self:end!important;white-space:nowrap!important}
+.avp-reference-hero{margin:12px 0;padding:17px;border:1px solid #76549c;border-radius:17px;background:linear-gradient(145deg,#302047,#1c1530)}
+.avp-reference-hero h2{margin:5px 0 8px;color:#fff;font-size:21px;line-height:1.35}
+.avp-reference-hero p{margin:0;color:#d0c2df;font-size:12px;line-height:1.7}
+.avp-reference-panel{margin:12px 0;padding:14px;border:1px solid #57416e;border-radius:15px;background:#1e172e;min-width:0}
+.avp-reference-panel h3{margin:0 0 9px;color:#d9b8ff;font-size:12px;letter-spacing:.04em}
+.avp-reference-panel p{margin:0;color:#eee5fa;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.avp-reference-link{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #654b7e;border-radius:12px;background:#281d3a}
+.avp-reference-link>span:first-child{font-size:21px;flex:none}
+.avp-reference-link>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.avp-reference-link b{font-size:11px;overflow-wrap:anywhere}
+.avp-reference-link small{font-size:10px;color:#c2b2d6;overflow-wrap:anywhere}
+.avp-reference-open{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 13px;border:1px solid #a67bd2;border-radius:10px;background:#58318a;color:#fff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}
+.avp-reference-note{margin-top:10px!important;padding:10px;border-radius:10px;background:#2a203b;color:#cfc0df!important;font-size:11px!important}
+.avp-reference-disclosure{margin:12px 0;padding:11px 12px;border:1px solid #76549c;border-radius:12px;color:#d7c6e8;font-size:10px;line-height:1.65}
+
+</style></head>
 <body class="avp-new-home">
 <div class="app-shell">
 <header class="topbar">
@@ -715,29 +738,6 @@ function workbookDetail(){
  app.querySelector('#workbookNext').addEventListener('click',()=>{if(index<workbookItems.length-1){workbookState.current=workbookItems[index+1].id;workbookDetail()}});
 }
 function renderWorkbook(){if(state.view==='workbook-groups')workbookGroups();else if(state.view==='workbook-list')workbookList();else if(state.view==='workbook-detail')workbookDetail()}
-
-/* Reference library — shared native Excel Library frame */
-.avp-reference-view{min-width:0;color:#f4edff}
-.avp-reference-view .avp-reference-topic{display:grid!important;grid-template-columns:34px minmax(0,1fr) 14px!important;align-items:center!important;column-gap:11px!important;width:100%!important;min-width:0!important;min-height:76px!important;height:auto!important;box-sizing:border-box!important;padding:12px 13px!important;text-align:left!important;white-space:normal!important}
-.avp-reference-view .avp-reference-topic .num{display:flex!important;align-items:center!important;justify-content:center!important;width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;box-sizing:border-box!important;white-space:nowrap!important;line-height:1!important;font-size:11px!important}
-.avp-reference-view .avp-reference-topic>span:nth-child(2){display:block!important;min-width:0!important;width:100%!important;overflow:hidden!important;text-align:left!important}
-.avp-reference-view .avp-reference-topic strong,.avp-reference-view .avp-reference-topic small{display:block!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.4!important}
-.avp-reference-view .avp-reference-topic small{margin-top:4px!important}
-.avp-reference-view .avp-reference-topic>em{justify-self:end!important;white-space:nowrap!important}
-.avp-reference-hero{margin:12px 0;padding:17px;border:1px solid #76549c;border-radius:17px;background:linear-gradient(145deg,#302047,#1c1530)}
-.avp-reference-hero h2{margin:5px 0 8px;color:#fff;font-size:21px;line-height:1.35}
-.avp-reference-hero p{margin:0;color:#d0c2df;font-size:12px;line-height:1.7}
-.avp-reference-panel{margin:12px 0;padding:14px;border:1px solid #57416e;border-radius:15px;background:#1e172e;min-width:0}
-.avp-reference-panel h3{margin:0 0 9px;color:#d9b8ff;font-size:12px;letter-spacing:.04em}
-.avp-reference-panel p{margin:0;color:#eee5fa;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
-.avp-reference-link{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #654b7e;border-radius:12px;background:#281d3a}
-.avp-reference-link>span:first-child{font-size:21px;flex:none}
-.avp-reference-link>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
-.avp-reference-link b{font-size:11px;overflow-wrap:anywhere}
-.avp-reference-link small{font-size:10px;color:#c2b2d6;overflow-wrap:anywhere}
-.avp-reference-open{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 13px;border:1px solid #a67bd2;border-radius:10px;background:#58318a;color:#fff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}
-.avp-reference-note{margin-top:10px!important;padding:10px;border-radius:10px;background:#2a203b;color:#cfc0df!important;font-size:11px!important}
-.avp-reference-disclosure{margin:12px 0;padding:11px 12px;border:1px solid #76549c;border-radius:12px;color:#d7c6e8;font-size:10px;line-height:1.65}
 
 const referenceLibrary=window.AVP_REFERENCE_LIBRARY||{categories:[],items:[]},referenceCategories=Array.isArray(referenceLibrary.categories)?referenceLibrary.categories:[],referenceItems=Array.isArray(referenceLibrary.items)?referenceLibrary.items:[];
 const referenceState={category:'all',query:'',level:'Tất cả',status:'all',current:null};
