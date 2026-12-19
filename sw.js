@@ -1,7 +1,7 @@
-const CACHE="learnexcel-assets-v20261109-account-action-fix";
+const CACHE="learnexcel-assets-v20261219-home-rebuild";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css","./avp-hover-lift.css",
-  "./home-ui-owner-v1.css","./simple-nav.js","./site-navigation-v2.js","./site-navigation-v2.css","./avp-global-preferences-v1.css","./avp-theme-system-v1.css","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./home-effects.js","./global-search.js",
+  "./simple-nav.js","./site-navigation-v2.js","./site-navigation-v2.css","./avp-global-preferences-v1.css","./avp-theme-system-v1.css","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./home-effects.js","./global-search.js",
   "./site-runtime-cache-v1.js","./site-auth-cache-v1.js","./analytics-tracker.js","./daily-header-badge-v1.js","./learning-chapter-analytics-v1.js"
 ];
 
@@ -56,7 +56,7 @@ async function injectGlobalHeader(req,res){
   try{
     const url=new URL(req.url);
     const page=(url.pathname.split("/").pop()||"index.html").toLowerCase();
-    if(page==="admin.html")return res;
+    if(page==="admin.html"||page==="index.html")return res;
     const type=res.headers.get("content-type")||"";
     if(!type.includes("text/html"))return res;
     let html=await res.text();
