@@ -35,6 +35,47 @@ html[data-avp-display-mode="desktop"] .sc-shell{width:1120px;max-width:none;marg
 html[data-avp-display-mode="mobile"] .sc-shell{width:calc(100% - 22px);margin:14px auto 48px}html[data-avp-display-mode="mobile"] .sc-topgrid{grid-template-columns:1fr}html[data-avp-display-mode="mobile"] .sc-grid{grid-template-columns:1fr}
 @media(max-width:760px){.sc-shell{width:calc(100% - 22px);margin:14px auto 48px}.sc-topgrid{grid-template-columns:1fr}.sc-feature,.sc-section{padding:15px}.sc-grid{grid-template-columns:1fr}.sc-overview{grid-template-columns:1fr 1fr}.sc-options{grid-template-columns:1fr}.sc-feature h2,.sc-section h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.sc-progress span{transition:none}}
+ 
+/* AVP dark workbook library skin */
+:root{--sc-green:#b98af5;--sc-deep:#f5edff;--sc-ink:#f5edff;--sc-muted:#c3b5d4;--sc-line:#49345f;--sc-bg:#071711}
+body{background:#061711;color:#f5edff}
+.sc-shell{width:min(760px,calc(100% - 24px));margin:18px auto 40px;padding:0 0 22px;border:1px solid #60477b;border-radius:26px;background:#171126;box-shadow:0 18px 60px #0007;overflow:hidden}
+.sc-crumb{margin:15px 18px 12px;color:#c5a8ed}
+.sc-hero{margin:0 10px;padding:22px 18px;border:1px solid #62467e;border-radius:20px;background:linear-gradient(145deg,#29183f,#1b1730 72%);box-shadow:none}
+.sc-kicker{background:#3a2555;color:#d9baff}
+.sc-hero h1,.sc-section h2,.sc-feature h2{color:#f8f1ff}
+.sc-hero p,.sc-feature p,.sc-section-head p{color:#c4b6d3}
+.sc-stats span{background:#241a36;border-color:#513b68;color:#d8c2f0}
+.sc-level-card.basic,.sc-level-card.advanced{background:#251b38;border-color:#59416e;color:#e5d4fa}
+.sc-level-card.basic i span{background:#a66ae0}.sc-level-card.advanced i span{background:#7d76d9}
+.sc-topgrid{grid-template-columns:1fr;gap:10px;margin:10px}
+.sc-feature,.sc-section{padding:16px;border:1px solid #59416e;border-radius:19px;background:#1d1630;box-shadow:none}
+.sc-badge{background:#392450;color:#d9baff}
+.sc-counter{color:#bba9cf}
+.sc-key-display{background:#100d1c;color:#e2c7ff;border:1px solid #674b88}
+.sc-btn{background:#2a203d;border-color:#62477a;color:#eadbfa}
+.sc-btn.primary{background:#7644a0;border-color:#9666be;color:#fff}
+.sc-progress{background:#352746}.sc-progress span{background:#b47be8}
+.sc-question{color:#f3eaff!important}.sc-option{background:#251c37;border-color:#59436e;color:#eadcf8}
+.sc-option.correct{background:#203c32;border-color:#4b9a78;color:#b8f0d1}.sc-option.wrong{background:#49252f;border-color:#b65b70;color:#ffd2dc}
+.sc-feedback{background:#251d35;color:#d0c0df}
+.sc-search{background:#120e1e;border-color:#5a426f;color:#f6edff}
+.sc-level-tabs button,.sc-category-tabs button{background:#251b37;border-color:#59436e;color:#d5c5e6}
+.sc-level-tabs button.active[data-level="Cơ bản"],.sc-level-tabs button.active[data-level="Nâng cao"],.sc-level-tabs button.active[data-level="Tất cả"],.sc-category-tabs button.active{background:#75439d;border-color:#9c6cc0;color:#fff}
+.sc-card{background:#21182f;border-color:#57406c}
+.sc-card[data-level="Cơ bản"]{--level:#d4a8ff;--tint:#3b2851}.sc-card[data-level="Nâng cao"]{--level:#aaa7ff;--tint:#302d55}
+.sc-card h3{color:#f1e5ff}.sc-card p{color:#c7b8d7}.sc-card code{background:#120e1e;color:#e5caff;border:1px solid #49365e}
+.sc-card-foot small{color:#b7a6ca}.sc-copy{background:#30213f;border-color:#664b80;color:#e7d5fa}
+.sc-note{background:#2d2534;border-color:#6b5b77;color:#e1d2ee}
+.sc-footer{color:#a99ab9}
+.sc-personal-detail{margin-top:11px;padding:12px;border:1px solid #59436e;border-radius:12px;background:#191326;color:#dfd2ed;font-size:11px;line-height:1.65}
+.sc-personal-detail b{display:block;margin-bottom:5px;color:#d9b3ff;font-size:10px;letter-spacing:.06em}
+.sc-personal-detail p{margin:0;color:#ded2eb}
+.sc-filter-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 2px}
+.sc-filter-tabs button{padding:8px 11px;border:1px solid #59436e;border-radius:99px;background:#251b37;color:#d5c5e6;font-size:10px;font-weight:800}
+.sc-filter-tabs button.active{background:#75439d;border-color:#9c6cc0;color:#fff}
+@media(max-width:760px){.sc-shell{width:calc(100% - 20px);margin:12px auto 30px}.sc-topgrid{grid-template-columns:1fr}.sc-grid{grid-template-columns:1fr}.sc-feature,.sc-section{padding:14px}.sc-overview{grid-template-columns:1fr 1fr}}
+
 </style>
 <link rel="stylesheet" href="avp-design-system.css?v=1" data-avp-design-system>\n</head>
 <body>
@@ -47,7 +88,7 @@ html[data-avp-display-mode="mobile"] .sc-shell{width:calc(100% - 22px);margin:14
 <article class="sc-feature"><div class="sc-head"><span class="sc-badge">PHÍM TẮT ĐỀ XUẤT</span><span class="sc-counter" id="scRecommendCount">01 / 69</span></div><h2 id="scRecommendName">Đang tải...</h2><p id="scRecommendDescription"></p><div class="sc-key-display" id="scRecommendKey"></div><p id="scRecommendScenario"></p><div class="sc-actions"><button class="sc-btn" id="scCopyRecommend">Sao chép phím tắt</button><span class="sc-counter">Tự đổi sau 5 giây</span></div><div class="sc-progress"><span id="scRecommendProgress"></span></div><p id="scRecommendNote">Danh sách được xáo trộn, không lặp trước khi đi hết lượt.</p></article>
 <article class="sc-feature"><div class="sc-head"><span class="sc-badge">LUYỆN TẬP PHÍM TẮT</span><span class="sc-counter" id="scQuestionProgress">0 / 69 câu đúng</span></div><h2 id="scQuestionTitle">Câu hỏi đang tải...</h2><p class="sc-question" id="scQuestionText"></p><div class="sc-options" id="scOptions"></div><div class="sc-feedback" id="scFeedback" aria-live="polite">Chọn một đáp án để kiểm tra.</div><div class="sc-actions"><button class="sc-btn primary" id="scNextQuestion" disabled>Câu tiếp theo →</button><span class="sc-counter" id="scQuestionCount">Câu 01 / 69</span></div><div class="sc-progress"><span id="scQuestionBar"></span></div><p id="scQuestionNote">Câu hỏi đi từ Cơ bản đến Nâng cao. Trả lời sai không làm tăng tiến độ.</p></article>
 </section>
-<section class="sc-section"><div class="sc-section-head"><div><h2>Tra cứu toàn bộ phím tắt</h2><p>Tìm theo tổ hợp phím, thao tác hoặc tình huống sử dụng.</p></div><span class="sc-counter" id="scResultCount">69 phím tắt</span></div><input class="sc-search" id="scSearch" type="search" placeholder="Ví dụ: Ctrl + Shift + L, lọc dữ liệu, xuống dòng..." autocomplete="off"><div class="sc-level-tabs" id="scLevelTabs"><button class="active" data-level="Tất cả">Tất cả</button><button data-level="Cơ bản">Cơ bản</button><button data-level="Nâng cao">Nâng cao</button></div><div class="sc-category-tabs" id="scCategoryTabs"></div><div class="sc-results"><span id="scVisible">Đang tải...</span><span>Chọn Sao chép để lấy tổ hợp phím</span></div><div class="sc-grid" id="scGrid"></div><div class="sc-note"><b>Lưu ý tương thích:</b> Danh mục ưu tiên Excel Desktop trên Windows. Một số phím có thể khác theo phiên bản, bàn phím, cài đặt hệ điều hành hoặc trạng thái đang chỉnh sửa ô. Các phím chức năng F2, F4, F9 có thể cần giữ Fn trên một số laptop. Tổ hợp Ctrl + Shift + 0 có thể bị Windows chặn. Ribbon KeyTips dạng Alt theo từng phiên bản không đưa vào danh mục vì dễ sai khác.</div></section>
+<section class="sc-section"><div class="sc-section-head"><div><h2>Tra cứu toàn bộ phím tắt</h2><p>Tìm theo tổ hợp phím, thao tác hoặc tình huống sử dụng.</p></div><span class="sc-counter" id="scResultCount">69 phím tắt</span></div><input class="sc-search" id="scSearch" type="search" placeholder="Ví dụ: Ctrl + Shift + L, lọc dữ liệu, xuống dòng..." autocomplete="off"><div class="sc-level-tabs" id="scLevelTabs"><button class="active" data-level="Tất cả">Tất cả</button><button data-level="Cơ bản">Cơ bản</button><button data-level="Nâng cao">Nâng cao</button></div><div class="sc-filter-tabs" id="scPersonalTabs"><button class="active" data-personal="all">Tất cả</button><button data-personal="saved">★ Đã lưu</button><button data-personal="learned">✓ Đã đọc / luyện tập</button></div><div class="sc-category-tabs" id="scCategoryTabs"></div><div class="sc-results"><span id="scVisible">Đang tải...</span><span>Chọn Sao chép để lấy tổ hợp phím</span></div><div class="sc-grid" id="scGrid"></div><div class="sc-note"><b>Lưu ý tương thích:</b> Danh mục ưu tiên Excel Desktop trên Windows. Một số phím có thể khác theo phiên bản, bàn phím, cài đặt hệ điều hành hoặc trạng thái đang chỉnh sửa ô. Các phím chức năng F2, F4, F9 có thể cần giữ Fn trên một số laptop. Tổ hợp Ctrl + Shift + 0 có thể bị Windows chặn. Ribbon KeyTips dạng Alt theo từng phiên bản không đưa vào danh mục vì dễ sai khác.</div></section>
 
 </main>
 <script src="excel-shortcut-library-data.js"></script>
@@ -56,7 +97,7 @@ html[data-avp-display-mode="mobile"] .sc-shell{width:calc(100% - 22px);margin:14
 'use strict';
 const bank=window.AVP_SHORTCUT_BANK||[],questions=window.AVP_SHORTCUT_QUESTIONS||[];
 const $=id=>document.getElementById(id),KEY='avp_shortcut_library_v1';
-const state={recommendOrder:[],recommendPos:0,questionPos:0,completed:[],completedAllTime:[],answeredAllTime:[],answered:false,level:'Tất cả',category:'Tất cả',query:''};
+const state={recommendOrder:[],recommendPos:0,questionPos:0,completed:[],completedAllTime:[],answeredAllTime:[],answered:false,level:'Tất cả',category:'Tất cả',personalFilter:'all',query:''};
 function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({recommendOrder:state.recommendOrder,recommendPos:state.recommendPos,questionPos:state.questionPos,completed:state.completed,completedAllTime:state.completedAllTime,answeredAllTime:state.answeredAllTime}));}catch(e){}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');if(Array.isArray(x.recommendOrder)&&x.recommendOrder.length===bank.length)state.recommendOrder=x.recommendOrder;if(state.recommendOrder.length)state.recommendPos=Math.min(Number(x.recommendPos)||0,bank.length-1);state.questionPos=Math.min(Number(x.questionPos)||0,questions.length);if(Array.isArray(x.completed))state.completed=x.completed.filter(id=>questions.some(q=>q.id===id));if(Array.isArray(x.completedAllTime))state.completedAllTime=x.completedAllTime.filter(id=>questions.some(q=>q.id===id));else state.completedAllTime=state.completed.slice();if(Array.isArray(x.answeredAllTime))state.answeredAllTime=x.answeredAllTime.filter(id=>questions.some(q=>q.id===id));else state.answeredAllTime=state.completedAllTime.slice();}catch(e){}if(!state.recommendOrder.length)state.recommendOrder=shuffle(bank.map(x=>x.id));save();}
@@ -78,11 +119,71 @@ function renderQuestion(){state.answered=false;$('scOptions').innerHTML='';if(st
 function answer(i,button){if(state.answered)return;const x=questions[state.questionPos];state.answered=true;if(!state.answeredAllTime.includes(x.id))state.answeredAllTime.push(x.id);[...$('scOptions').children].forEach((b,j)=>{b.disabled=true;if(options[j].correct)b.classList.add('correct');});if(options[i].correct){button.classList.add('correct');if(!state.completed.includes(x.id))state.completed.push(x.id);if(!state.completedAllTime.includes(x.id))state.completedAllTime.push(x.id);state.questionPos++;$('scFeedback').textContent='Chính xác. '+x.explanation;}else{$('scFeedback').textContent='Chưa đúng. '+x.explanation+' Đáp án đúng đã được đánh dấu.';button.classList.add('wrong');}$('scNextQuestion').disabled=false;save();updateQuestionProgress();}
 function nextQuestion(){if($('scNextQuestion').disabled)return;if(state.questionPos>=questions.length){state.questionPos=0;state.completed=[];$('scQuestionNote').textContent='Lượt mới bắt đầu lại từ Cơ bản.';save();}renderQuestion();}
 function renderCategories(){const eligible=bank.filter(x=>state.level==='Tất cả'||x.level===state.level);const cats=['Tất cả',...new Set(eligible.map(x=>x.category))];if(!cats.includes(state.category))state.category='Tất cả';$('scCategoryTabs').innerHTML='';cats.forEach(cat=>{const b=document.createElement('button');b.type='button';b.dataset.category=cat;b.textContent=cat+' ('+(cat==='Tất cả'?eligible.length:eligible.filter(x=>x.category===cat).length)+')';b.classList.toggle('active',state.category===cat);$('scCategoryTabs').appendChild(b);});}
-function renderGrid(){const q=state.query.toLocaleLowerCase('vi');const items=bank.filter(x=>(state.level==='Tất cả'||x.level===state.level)&&(state.category==='Tất cả'||x.category===state.category)&&(!q||(x.key+' '+x.name+' '+x.description+' '+x.category).toLocaleLowerCase('vi').includes(q)));$('scGrid').innerHTML='';$('scResultCount').textContent=items.length+' / '+bank.length+' phím tắt';$('scVisible').textContent='Đang hiển thị '+items.length+' phím tắt';if(!items.length){$('scGrid').innerHTML='<div class="sc-empty">Không tìm thấy phím tắt phù hợp.</div>';return;}items.forEach((x,i)=>{const card=document.createElement('article');card.className='sc-card';card.dataset.level=x.level;const top=document.createElement('div');top.className='sc-card-top';const h=document.createElement('h3');h.textContent=x.id+'. '+x.name;const tag=document.createElement('span');tag.className='sc-tag';tag.textContent=x.level;top.append(h,tag);const p=document.createElement('p');p.textContent=x.description;const code=document.createElement('code');code.textContent=x.key;const foot=document.createElement('div');foot.className='sc-card-foot';const small=document.createElement('small');small.textContent=x.category+' · Excel Windows';const btn=document.createElement('button');btn.type='button';btn.className='sc-copy';btn.textContent='Sao chép';btn.addEventListener('click',()=>copy(x.key,btn));foot.append(small,btn);card.append(top,p,code,foot);personalActions(card,x);$('scGrid').appendChild(card);});}
+function escHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function exampleFor(x){
+const k=x.key;
+const custom={
+'Ctrl+C':{use:'Chọn ô A2 hoặc vùng A2:B5, nhấn Ctrl+C. Chọn ô đích rồi nhấn Ctrl+V.',result:'Nội dung và định dạng được sao chép sang vị trí mới; dữ liệu gốc vẫn giữ nguyên.'},
+'Ctrl+X':{use:'Chọn vùng A2:B5, nhấn Ctrl+X, chọn ô D2 rồi nhấn Ctrl+V.',result:'Vùng dữ liệu được chuyển sang vị trí mới thay vì tạo bản sao.'},
+'Ctrl+V':{use:'Sau khi sao chép hoặc cắt dữ liệu, chọn ô đích và nhấn Ctrl+V.',result:'Nội dung trong Clipboard được dán vào ô hoặc vùng đích.'},
+'Ctrl+Z':{use:'Ví dụ vừa xóa nhầm nội dung ô C5, nhấn Ctrl+Z ngay.',result:'Thao tác vừa thực hiện được hoàn tác; nội dung C5 được khôi phục nếu thao tác đó còn trong lịch sử hoàn tác.'},
+'Ctrl+Y':{use:'Sau khi nhấn Ctrl+Z để hoàn tác, nhấn Ctrl+Y.',result:'Thao tác vừa hoàn tác được thực hiện lại.'},
+'Ctrl+S':{use:'Sau khi sửa dữ liệu trong workbook, nhấn Ctrl+S.',result:'Excel lưu các thay đổi vào tệp hiện tại. Với tệp mới chưa đặt tên, Excel có thể yêu cầu chọn nơi lưu.'},
+'Ctrl+F':{use:'Nhấn Ctrl+F, nhập mã LOT-2026-015 rồi chọn Find Next.',result:'Excel tìm ô chứa nội dung khớp trong phạm vi tìm kiếm.'},
+'Ctrl+H':{use:'Nhấn Ctrl+H, nhập nội dung cần tìm và nội dung thay thế; kiểm tra phạm vi trước khi Replace All.',result:'Các nội dung khớp được thay thế theo lựa chọn; nên kiểm tra dữ liệu trước khi thay hàng loạt.'},
+'F2':{use:'Chọn ô C2 đang có công thức hoặc nội dung, nhấn F2.',result:'Con trỏ chuyển vào chế độ chỉnh sửa nội dung ngay trong ô.'},
+'Delete':{use:'Chọn ô D2:D10 rồi nhấn Delete.',result:'Nội dung ô bị xóa nhưng định dạng ô thường vẫn được giữ.'},
+'Alt+Enter':{use:'Nhấp đúp ô A2, đặt con trỏ tại vị trí muốn ngắt dòng rồi nhấn Alt+Enter.',result:'Nội dung được xuống dòng bên trong cùng một ô, không chuyển sang ô khác.'},
+'Ctrl+;':{use:'Chọn ô A2 rồi nhấn Ctrl+;.',result:'Ngày hiện tại được chèn thành giá trị tĩnh, không tự thay đổi vào ngày hôm sau.'},
+'Ctrl+Shift+;':{use:'Chọn ô B2 rồi nhấn Ctrl+Shift+;.',result:'Giờ hiện tại được chèn thành giá trị tĩnh tại thời điểm nhấn phím.'},
+'Ctrl+1':{use:'Chọn vùng C2:C20 rồi nhấn Ctrl+1; chọn Number, Date hoặc định dạng phù hợp.',result:'Hộp thoại Format Cells mở ra để thay đổi định dạng số, căn lề, font, viền và các thuộc tính ô.'},
+'Ctrl+T':{use:'Đặt con trỏ trong bảng dữ liệu A1:D20 rồi nhấn Ctrl+T; xác nhận vùng và tùy chọn My table has headers.',result:'Vùng dữ liệu được chuyển thành Excel Table có bộ lọc và khả năng mở rộng khi thêm dòng.'},
+'Ctrl+Shift+L':{use:'Chọn một ô trong bảng dữ liệu có tiêu đề rồi nhấn Ctrl+Shift+L.',result:'Các nút lọc được bật hoặc tắt ở hàng tiêu đề.'},
+'Ctrl+Home':{use:'Đang ở ô M250, nhấn Ctrl+Home.',result:'Con trỏ di chuyển về đầu worksheet, thường là ô A1.'},
+'Ctrl+End':{use:'Đang ở ô A1, nhấn Ctrl+End.',result:'Con trỏ đến ô cuối cùng trong vùng Excel nhận diện đã được sử dụng; ô này có thể xa dữ liệu thực tế nếu từng định dạng vùng lớn.'},
+'Ctrl+Arrow':{use:'Đặt con trỏ ở A2 trong một cột dữ liệu liên tục, nhấn Ctrl+↓.',result:'Con trỏ nhảy đến mép vùng dữ liệu theo hướng mũi tên; vùng có ô trống sẽ làm thay đổi điểm dừng.'},
+'Ctrl+Shift+L':{use:'Chọn ô tiêu đề của bảng dữ liệu rồi nhấn Ctrl+Shift+L.',result:'Mỗi tiêu đề có nút lọc để lọc hoặc sắp xếp dữ liệu.'},
+'Ctrl+D':{use:'Nhập công thức ở C2, chọn C2:C10 rồi nhấn Ctrl+D.',result:'Nội dung ô trên cùng được điền xuống các ô còn lại; tham chiếu tương đối trong công thức tự điều chỉnh.'},
+'Ctrl+R':{use:'Nhập giá trị hoặc công thức ở B2, chọn B2:E2 rồi nhấn Ctrl+R.',result:'Nội dung ô ngoài cùng bên trái được điền sang các ô bên phải.'},
+'Ctrl+Enter':{use:'Chọn đồng thời A2:A10, nhập PASS rồi nhấn Ctrl+Enter.',result:'Giá trị PASS được điền vào toàn bộ vùng đang chọn.'},
+'Ctrl+PageUp':{use:'Đang ở Sheet2, nhấn Ctrl+PageUp.',result:'Chuyển sang worksheet liền trước trong workbook.'},
+'Ctrl+PageDown':{use:'Đang ở Sheet1, nhấn Ctrl+PageDown.',result:'Chuyển sang worksheet liền sau trong workbook.'},
+'Shift+F11':{use:'Đang mở workbook, nhấn Shift+F11.',result:'Một worksheet mới được chèn vào workbook.'},
+'Alt+F1':{use:'Chọn vùng dữ liệu gồm tiêu đề và số liệu, nhấn Alt+F1.',result:'Excel tạo biểu đồ nhúng ngay trên worksheet hiện tại.'},
+'F11':{use:'Chọn vùng dữ liệu rồi nhấn F11.',result:'Excel tạo một chart sheet riêng chứa biểu đồ.'},
+'Ctrl+G':{use:'Nhấn Ctrl+G, nhập H250 rồi nhấn Enter.',result:'Con trỏ chuyển thẳng đến ô H250.'},
+'Alt+F8':{use:'Nhấn Alt+F8 khi workbook có macro.',result:'Hộp thoại Macro mở ra để chọn và chạy macro có sẵn.'},
+'Alt+F11':{use:'Nhấn Alt+F11 trong Excel Desktop.',result:'Visual Basic Editor mở ra để xem hoặc chỉnh sửa mã VBA.'}
+};
+if(custom[k])return custom[k];
+const c=x.category;
+const templates={
+'Định dạng':{use:'Chọn vùng ô cần định dạng, sau đó nhấn '+k+'.',result:x.description+' Kiểm tra lại hiển thị của dữ liệu; giá trị gốc thường không đổi, chỉ cách trình bày thay đổi.'},
+'Điều hướng':{use:'Đặt con trỏ tại một ô bất kỳ trong worksheet, sau đó nhấn '+k+'.',result:x.description+' Vị trí ô đang hoạt động thay đổi theo hướng hoặc phạm vi của phím tắt.'},
+'Chọn dữ liệu':{use:'Đặt con trỏ trong bảng dữ liệu, sau đó nhấn '+k+'.',result:x.description+' Vùng chọn được mở rộng hoặc thay đổi; hãy quan sát đường viền vùng chọn trước khi thao tác tiếp.'},
+'Sheet':{use:'Mở workbook có ít nhất hai worksheet, sau đó nhấn '+k+'.',result:x.description},
+'Hàng & cột':{use:'Chọn hàng hoặc cột liên quan trong worksheet, sau đó nhấn '+k+'.',result:x.description+' Dữ liệu không bị xóa; nếu ẩn nhầm, dùng thao tác hiện lại để khôi phục.'},
+'Biểu đồ':{use:'Chọn bảng dữ liệu có hàng tiêu đề và số liệu, sau đó nhấn '+k+'.',result:x.description+' Kiểm tra lại chuỗi dữ liệu và loại biểu đồ Excel tự chọn.'},
+'Nhập liệu':{use:'Chọn ô cần nhập dữ liệu rồi nhấn '+k+'.',result:x.description+' Giá trị được chèn vào ô hiện tại theo dạng mà Excel hỗ trợ.'},
+'Workbook':{use:'Đang mở Excel Desktop, nhấn '+k+' và xác nhận nếu Excel hiển thị hộp thoại.',result:x.description},
+'Tìm kiếm':{use:'Mở worksheet có dữ liệu, nhấn '+k+' rồi nhập từ khóa hoặc nội dung cần xử lý.',result:x.description},
+'Chỉnh sửa':{use:'Chọn ô hoặc vùng dữ liệu cần thao tác, nhấn '+k+'.',result:x.description},
+'Dữ liệu':{use:'Chọn một ô trong vùng dữ liệu có tiêu đề, sau đó nhấn '+k+'.',result:x.description+' Kiểm tra vùng dữ liệu được Excel nhận diện trước khi tiếp tục.'},
+'Tự động hóa':{use:'Mở workbook phù hợp, nhấn '+k+' trong Excel Desktop.',result:x.description+' Chỉ chạy macro hoặc mã từ nguồn đáng tin cậy.'},
+'Công thức':{use:'Mở worksheet đang có công thức, nhấn '+k+'.',result:x.description},
+'Điền dữ liệu':{use:'Chọn vùng đích có ô nguồn phù hợp rồi nhấn '+k+'.',result:x.description+' Kiểm tra ô nguồn và vùng đích trước khi điền hàng loạt.'}
+};
+return templates[c]||{use:'Đặt con trỏ hoặc chọn vùng dữ liệu phù hợp với thao tác, sau đó nhấn '+k+'.',result:x.description};
+}
+function renderGrid(){const q=state.query.toLocaleLowerCase('vi');const p=personal();const items=bank.filter(x=>(state.level==='Tất cả'||x.level===state.level)&&(state.category==='Tất cả'||x.category===state.category)&&(state.personalFilter==='all'||(state.personalFilter==='saved'?p.saved.includes(String(x.id)):p.learned.includes(String(x.id))))&&(!q||(x.key+' '+x.name+' '+x.description+' '+x.category).toLocaleLowerCase('vi').includes(q)));$('scGrid').innerHTML='';$('scResultCount').textContent=items.length+' / '+bank.length+' phím tắt';$('scVisible').textContent='Đang hiển thị '+items.length+' phím tắt';if(!items.length){$('scGrid').innerHTML='<div class="sc-empty">Không tìm thấy phím tắt phù hợp.</div>';return;}items.forEach((x,i)=>{const card=document.createElement('article');card.className='sc-card';card.dataset.level=x.level;const top=document.createElement('div');top.className='sc-card-top';const h=document.createElement('h3');h.textContent=x.id+'. '+x.name;const tag=document.createElement('span');tag.className='sc-tag';tag.textContent=x.level;top.append(h,tag);const p=document.createElement('p');p.textContent=x.description;const code=document.createElement('code');code.textContent=x.key;const foot=document.createElement('div');foot.className='sc-card-foot';const small=document.createElement('small');small.textContent=x.category+' · Excel Windows';const btn=document.createElement('button');btn.type='button';btn.className='sc-copy';btn.textContent='Sao chép';btn.addEventListener('click',()=>copy(x.key,btn));foot.append(small,btn);card.append(top,p,code,foot);
+const detail=document.createElement('div');detail.className='sc-personal-detail';
+const ex=exampleFor(x);detail.innerHTML='<b>CÁCH DÙNG</b><p>'+escHtml(ex.use)+'</p><b style="margin-top:9px">VÍ DỤ VÀ KẾT QUẢ</b><p>'+escHtml(ex.result)+'</p>';
+card.appendChild(detail);personalActions(card,x);$('scGrid').appendChild(card);});}
 $('scCopyRecommend').addEventListener('click',()=>copy(recommendation().key,$('scCopyRecommend')));$('scNextQuestion').addEventListener('click',nextQuestion);
 $('scSearch').addEventListener('input',e=>{state.query=e.target.value;renderGrid();});
 $('scLevelTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-level]');if(!b)return;state.level=b.dataset.level;state.category='Tất cả';document.querySelectorAll('#scLevelTabs button').forEach(x=>x.classList.toggle('active',x===b));renderCategories();renderGrid();});
 $('scCategoryTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;state.category=b.dataset.category;renderCategories();renderGrid();});
+$('scPersonalTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-personal]');if(!b)return;state.personalFilter=b.dataset.personal;document.querySelectorAll('#scPersonalTabs button').forEach(x=>x.classList.toggle('active',x===b));renderGrid();});
 if(!bank.length||questions.length!==bank.length){$('scRecommendName').textContent='Không tải được dữ liệu phím tắt';return;}
 const basic=bank.filter(x=>x.level==='Cơ bản').length,advanced=bank.length-basic;
 $('scTotal').textContent=bank.length+' phím tắt đã tuyển chọn';$('scBasicCount').textContent=basic;$('scAdvancedCount').textContent=advanced;$('scBasicBar').style.width=(basic/bank.length*100)+'%';$('scAdvancedBar').style.width=(advanced/bank.length*100)+'%';
