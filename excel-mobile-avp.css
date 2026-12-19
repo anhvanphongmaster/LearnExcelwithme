@@ -494,3 +494,21 @@ body.avp-excel-file-app .avp-file-footer{display:none!important}
  body.avp-excel-file-app .mobile-excel-hero p{font-size:13px!important}
  body.avp-excel-file-app .mobile-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* EMBED MODE: Excel workspace is hosted inside the homepage app overlay. */
+html:has(body.avp-excel-embed),body.avp-excel-embed{
+ width:100%!important;height:100%!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+ margin:0!important;overflow:hidden!important;background:#03130f!important
+}
+body.avp-excel-embed{position:fixed!important;inset:0!important}
+body.avp-excel-embed .avp-file-header,
+body.avp-excel-embed .avp-file-footer{display:none!important}
+body.avp-excel-embed .mobile-excel-page{
+ position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:100%!important;margin:0!important;
+ padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ -webkit-overflow-scrolling:touch!important
+}
+body.avp-excel-embed .mobile-excel-hero{margin-top:8px!important}
+body.avp-excel-embed .mobile-excel-workspace{margin-top:10px!important}
