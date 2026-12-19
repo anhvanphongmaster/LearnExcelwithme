@@ -1,24 +1,14 @@
 {
-  "name": "Learn Excel with Anh Van Phong",
-  "short_name": "Learn Excel",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/LearnExcelwithme/",
+  "name": "LearnExcelwithme",
+  "short_name": "LearnExcel",
+  "description": "Học Excel · Ứng dụng · Hiệu quả",
+  "lang": "vi",
+  "start_url": "/LearnExcelwithme/index.html",
+  "scope": "/LearnExcelwithme/",
   "display": "standalone",
-  "background_color": "#f4f7f5",
-  "theme_color": "#217346",
-  "description": "Học Excel thực hành: công thức, phím tắt, PivotTable, Power Query và QC Dashboard.",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "orientation": "any",
+  "background_color": "#03130f",
+  "theme_color": "#03130f",
+  "icons": [{"src":"avp-logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
