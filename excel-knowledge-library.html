@@ -180,6 +180,9 @@ $('klPrevious').addEventListener('click',()=>{const i=bank.findIndex(x=>x.id===s
 $('klNext').addEventListener('click',()=>{const i=bank.findIndex(x=>x.id===state.current);if(i<bank.length-1)openArticle(bank[i+1].id);});
 $('klClose').addEventListener('click',close);$('klModal').addEventListener('click',e=>{if(e.target===$('klModal'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 $('klTotal').textContent=bank.length;$('klCategoryCount').textContent=categories.length+' nhóm';render();
+const launchParams=new URLSearchParams(window.location.search);
+const launchId=launchParams.get('open');
+if(launchId){const target=bank.find(x=>x.id===launchId);if(target){openArticle(target.id);}else{console.warn('Không tìm thấy bài học được yêu cầu:',launchId);}}
 })();
 </script>
 <script defer src="simple-nav.js?v=20261102-footerbar3"></script>
