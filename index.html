@@ -1110,6 +1110,11 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 #avpFileProcessorOverlay .fp-selection-note{margin-top:13px;padding:11px 12px;border:1px solid #594044;border-radius:10px;background:#211719;color:#d4c3c4;font-size:12px;line-height:1.5}
 #avpFileProcessorOverlay .fp-selection-note strong{color:#e2b4b8}
 @media(max-width:480px){#avpFileProcessorOverlay{padding:calc(env(safe-area-inset-top) + 6px) 6px calc(env(safe-area-inset-bottom) + 6px)}#avpFileProcessorOverlay .fp-window{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);border-radius:19px}#avpFileProcessorOverlay .fp-content{padding:18px 14px}}
+
+#avpFileProcessorOverlay .fp-function-groups{display:grid;gap:22px}
+#avpFileProcessorOverlay .fp-function-group h3{margin:0 0 10px;color:#e3c6c8;font-size:13px;font-weight:750;letter-spacing:.02em}
+#avpFileProcessorOverlay .fp-function-group .fp-functions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:520px){#avpFileProcessorOverlay .fp-function-group .fp-functions{grid-template-columns:1fr}}
 </style>
 <div id="avpFileProcessorOverlay" hidden aria-hidden="true">
  <section class="fp-window" role="dialog" aria-modal="true" aria-labelledby="avpFileProcessorTitle">
@@ -1126,25 +1131,55 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
     <div class="fp-stage-head"><button class="fp-back" id="fpBackToUpload" type="button">← Đổi file</button><div class="fp-stage-file" id="fpStageFileName"></div></div>
     <h2>Chọn chức năng xử lý</h2>
     <p class="fp-intro">Chọn đúng thao tác cần thực hiện. Mỗi chức năng sẽ có phần thiết lập riêng ở bước tiếp theo.</p>
-    <div class="fp-functions" id="fpFunctionList">
-     <button type="button" class="fp-function" data-function="remove-duplicates"><span class="fp-function-icon">◎</span><span><b>Xóa dòng trùng lặp</b><small>Loại bỏ bản ghi trùng theo cột được chọn.</small></span></button>
-     <button type="button" class="fp-function" data-function="remove-blanks"><span class="fp-function-icon">□</span><span><b>Xử lý dòng trống</b><small>Xóa hoặc lọc các dòng không có dữ liệu.</small></span></button>
-     <button type="button" class="fp-function" data-function="trim-clean"><span class="fp-function-icon">✦</span><span><b>Làm sạch văn bản</b><small>Xóa khoảng trắng thừa và ký tự không in.</small></span></button>
-     <button type="button" class="fp-function" data-function="find-replace"><span class="fp-function-icon">⌕</span><span><b>Tìm và thay thế</b><small>Thay nội dung trong vùng hoặc cột được chọn.</small></span></button>
-     <button type="button" class="fp-function" data-function="filter-rows"><span class="fp-function-icon">▽</span><span><b>Lọc dòng dữ liệu</b><small>Giữ hoặc loại dòng theo điều kiện.</small></span></button>
-     <button type="button" class="fp-function" data-function="sort-data"><span class="fp-function-icon">↕</span><span><b>Sắp xếp dữ liệu</b><small>Sắp xếp tăng, giảm hoặc theo nhiều khóa.</small></span></button>
-     <button type="button" class="fp-function" data-function="select-columns"><span class="fp-function-icon">▥</span><span><b>Chọn và sắp xếp cột</b><small>Giữ, bỏ hoặc đổi thứ tự các cột.</small></span></button>
-     <button type="button" class="fp-function" data-function="split-column"><span class="fp-function-icon">⫶</span><span><b>Tách cột</b><small>Tách nội dung theo dấu phân cách hoặc vị trí.</small></span></button>
-     <button type="button" class="fp-function" data-function="merge-columns"><span class="fp-function-icon">⇢</span><span><b>Gộp cột</b><small>Nối nội dung nhiều cột theo thứ tự.</small></span></button>
-     <button type="button" class="fp-function" data-function="normalize"><span class="fp-function-icon">▦</span><span><b>Chuẩn hóa dữ liệu</b><small>Chuẩn hóa ngày tháng, số và chữ hoa thường.</small></span></button>
-     <button type="button" class="fp-function" data-function="split-sheet"><span class="fp-function-icon">▤</span><span><b>Tách sheet theo điều kiện</b><small>Tạo sheet riêng theo giá trị của một cột.</small></span></button>
-     <button type="button" class="fp-function" data-function="merge-sheets"><span class="fp-function-icon">▧</span><span><b>Gộp nhiều sheet</b><small>Nối dữ liệu nhiều sheet cùng cấu trúc.</small></span></button>
-     <button type="button" class="fp-function" data-function="combine-files"><span class="fp-function-icon">▣</span><span><b>Gộp nhiều file</b><small>Kết hợp dữ liệu từ nhiều tệp Excel.</small></span></button>
-     <button type="button" class="fp-function" data-function="transpose"><span class="fp-function-icon">⤢</span><span><b>Chuyển hàng thành cột</b><small>Hoán đổi hướng dữ liệu hàng và cột.</small></span></button>
-     <button type="button" class="fp-function" data-function="group-summary"><span class="fp-function-icon">Σ</span><span><b>Nhóm và tổng hợp</b><small>Tổng, đếm, trung bình theo nhóm.</small></span></button>
-     <button type="button" class="fp-function" data-function="pivot-report"><span class="fp-function-icon">▥</span><span><b>Tạo bảng tổng hợp</b><small>Tổng hợp dữ liệu theo trường hàng và giá trị.</small></span></button>
-     <button type="button" class="fp-function" data-function="compare-files"><span class="fp-function-icon">⇄</span><span><b>So sánh dữ liệu</b><small>Đối chiếu hai vùng hoặc hai danh sách.</small></span></button>
-     <button type="button" class="fp-function" data-function="export-csv"><span class="fp-function-icon">↓</span><span><b>Xuất CSV</b><small>Lưu sheet hoặc dữ liệu đã xử lý thành CSV.</small></span></button>
+    <div class="fp-function-groups" id="fpFunctionList">
+     <section class="fp-function-group"><h3>01 · Làm sạch dữ liệu</h3><div class="fp-functions">
+      <button type="button" class="fp-function" data-function="remove-duplicates"><span class="fp-function-icon">◎</span><span><b>Xóa dòng trùng lặp</b><small>Kiểm tra trùng theo toàn bộ dòng hoặc cột chọn.</small></span></button>
+      <button type="button" class="fp-function" data-function="remove-blank-rows"><span class="fp-function-icon">□</span><span><b>Xóa dòng trống</b><small>Loại dòng không có dữ liệu trong phạm vi chọn.</small></span></button>
+      <button type="button" class="fp-function" data-function="remove-blank-columns"><span class="fp-function-icon">▥</span><span><b>Xóa cột trống</b><small>Loại cột không chứa dữ liệu.</small></span></button>
+      <button type="button" class="fp-function" data-function="trim-clean"><span class="fp-function-icon">✦</span><span><b>Làm sạch văn bản</b><small>Xử lý khoảng trắng thừa và ký tự không in.</small></span></button>
+      <button type="button" class="fp-function" data-function="fill-down"><span class="fp-function-icon">↓</span><span><b>Điền dữ liệu xuống</b><small>Fill Down các ô trống theo giá trị phía trên.</small></span></button>
+      <button type="button" class="fp-function" data-function="fill-up"><span class="fp-function-icon">↑</span><span><b>Điền dữ liệu lên</b><small>Fill Up các ô trống theo giá trị phía dưới.</small></span></button>
+      <button type="button" class="fp-function" data-function="change-case"><span class="fp-function-icon">Aa</span><span><b>Đổi kiểu chữ</b><small>Chữ hoa, chữ thường hoặc viết hoa đầu từ.</small></span></button>
+     </div></section>
+     <section class="fp-function-group"><h3>02 · Biến đổi dữ liệu</h3><div class="fp-functions">
+      <button type="button" class="fp-function" data-function="split-column"><span class="fp-function-icon">⫶</span><span><b>Tách cột</b><small>Tách theo dấu phân cách hoặc vị trí ký tự.</small></span></button>
+      <button type="button" class="fp-function" data-function="merge-columns"><span class="fp-function-icon">⇢</span><span><b>Gộp cột</b><small>Nối nhiều cột theo thứ tự và dấu phân cách.</small></span></button>
+      <button type="button" class="fp-function" data-function="transpose"><span class="fp-function-icon">⤢</span><span><b>Chuyển hàng thành cột</b><small>Hoán đổi hàng và cột trong vùng dữ liệu.</small></span></button>
+      <button type="button" class="fp-function" data-function="convert-type"><span class="fp-function-icon">№</span><span><b>Chuyển đổi kiểu dữ liệu</b><small>Chuyển văn bản, số và ngày tháng.</small></span></button>
+      <button type="button" class="fp-function" data-function="add-index"><span class="fp-function-icon">#</span><span><b>Đánh số thứ tự</b><small>Tạo số thứ tự cho các dòng được chọn.</small></span></button>
+      <button type="button" class="fp-function" data-function="add-formula"><span class="fp-function-icon">ƒ</span><span><b>Thêm cột công thức</b><small>Tạo cột mới bằng công thức do người dùng nhập.</small></span></button>
+     </div></section>
+     <section class="fp-function-group"><h3>03 · Lọc và sắp xếp</h3><div class="fp-functions">
+      <button type="button" class="fp-function" data-function="filter-rows"><span class="fp-function-icon">▽</span><span><b>Lọc dữ liệu</b><small>Lọc theo văn bản, số, ngày hoặc điều kiện.</small></span></button>
+      <button type="button" class="fp-function" data-function="sort-data"><span class="fp-function-icon">↕</span><span><b>Sắp xếp dữ liệu</b><small>Sắp xếp một hoặc nhiều cấp.</small></span></button>
+      <button type="button" class="fp-function" data-function="unique-values"><span class="fp-function-icon">◇</span><span><b>Lấy giá trị duy nhất</b><small>Trích danh sách không trùng lặp.</small></span></button>
+      <button type="button" class="fp-function" data-function="select-columns"><span class="fp-function-icon">▥</span><span><b>Chọn và sắp xếp cột</b><small>Giữ, bỏ hoặc đổi thứ tự cột.</small></span></button>
+     </div></section>
+     <section class="fp-function-group"><h3>04 · Tô màu và định dạng</h3><div class="fp-functions">
+      <button type="button" class="fp-function" data-function="color-duplicates"><span class="fp-function-icon">●</span><span><b>Tô màu dữ liệu trùng</b><small>Tô ô hoặc dòng có giá trị trùng.</small></span></button>
+      <button type="button" class="fp-function" data-function="color-conditions"><span class="fp-function-icon">◉</span><span><b>Tô màu theo điều kiện</b><small>Định dạng theo giá trị hoặc quy tắc.</small></span></button>
+      <button type="button" class="fp-function" data-function="color-scale"><span class="fp-function-icon">▥</span><span><b>Tô màu theo thang giá trị</b><small>Heatmap và Color Scales.</small></span></button>
+      <button type="button" class="fp-function" data-function="color-entire-row"><span class="fp-function-icon">▤</span><span><b>Tô màu cả dòng</b><small>Dựa trên điều kiện của một cột.</small></span></button>
+      <button type="button" class="fp-function" data-function="banded-rows"><span class="fp-function-icon">▦</span><span><b>Tô màu xen kẽ dòng</b><small>Phân biệt dòng chẵn và lẻ.</small></span></button>
+      <button type="button" class="fp-function" data-function="data-bars-icons"><span class="fp-function-icon">▰</span><span><b>Thanh dữ liệu và biểu tượng</b><small>Data Bars và Icon Sets.</small></span></button>
+      <button type="button" class="fp-function" data-function="highlight-errors"><span class="fp-function-icon">!</span><span><b>Đánh dấu ô trống và ô lỗi</b><small>Phát hiện ô trống hoặc giá trị lỗi.</small></span></button>
+      <button type="button" class="fp-function" data-function="format-cells"><span class="fp-function-icon">Aa</span><span><b>Định dạng ô và bảng</b><small>Màu chữ, màu nền, đường viền, căn lề và số.</small></span></button>
+     </div></section>
+     <section class="fp-function-group"><h3>05 · Thống kê và đối chiếu trong cùng file</h3><div class="fp-functions">
+      <button type="button" class="fp-function" data-function="calculate-summary"><span class="fp-function-icon">Σ</span><span><b>Thống kê dữ liệu</b><small>Đếm, tổng, trung bình, lớn nhất và nhỏ nhất.</small></span></button>
+      <button type="button" class="fp-function" data-function="group-summary"><span class="fp-function-icon">▤</span><span><b>Nhóm và tổng hợp</b><small>Tổng hợp theo một hoặc nhiều trường.</small></span></button>
+      <button type="button" class="fp-function" data-function="pivot-report"><span class="fp-function-icon">▦</span><span><b>Tạo bảng tổng hợp</b><small>Tạo báo cáo tổng hợp từ dữ liệu đã chọn.</small></span></button>
+      <button type="button" class="fp-function" data-function="compare-sheets"><span class="fp-function-icon">⇄</span><span><b>So sánh hai sheet</b><small>Đối chiếu dữ liệu giữa các sheet trong file.</small></span></button>
+      <button type="button" class="fp-function" data-function="find-missing"><span class="fp-function-icon">⌕</span><span><b>Tìm dữ liệu thiếu hoặc khác</b><small>Đối chiếu hai vùng trong cùng workbook.</small></span></button>
+     </div></section>
+     <section class="fp-function-group"><h3>06 · Quản lý sheet</h3><div class="fp-functions">
+      <button type="button" class="fp-function" data-function="split-sheet"><span class="fp-function-icon">▤</span><span><b>Tách sheet theo điều kiện</b><small>Tạo sheet riêng theo giá trị của một cột.</small></span></button>
+      <button type="button" class="fp-function" data-function="merge-sheets"><span class="fp-function-icon">▧</span><span><b>Gộp các sheet trong file</b><small>Nối dữ liệu từ các sheet cùng cấu trúc.</small></span></button>
+      <button type="button" class="fp-function" data-function="manage-sheets"><span class="fp-function-icon">▣</span><span><b>Quản lý sheet</b><small>Đổi tên, sao chép, xóa và sắp xếp sheet.</small></span></button>
+     </div></section>
+     <section class="fp-function-group"><h3>07 · Xuất dữ liệu</h3><div class="fp-functions">
+      <button type="button" class="fp-function" data-function="export-csv"><span class="fp-function-icon">↓</span><span><b>Xuất sheet thành CSV</b><small>Lưu sheet đang chọn thành tệp CSV.</small></span></button>
+     </div></section>
     </div>
     <div class="fp-selection-note" id="fpSelectionNote">Chưa chọn chức năng.</div>
    </section>
@@ -1165,7 +1200,7 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)shut();});
  back.addEventListener('click',showUpload);
  input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f){fileInfo.hidden=true;fileInfo.textContent='';return;}fileInfo.hidden=false;fileInfo.textContent='Đã chọn: '+f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';stageFile.textContent=f.name;uploadStage.hidden=true;functionStage.hidden=false;});
- list.addEventListener('click',e=>{const btn=e.target.closest('.fp-function');if(!btn)return;list.querySelectorAll('.fp-function').forEach(x=>x.classList.toggle('selected',x===btn));selectedFunction=btn.dataset.function;note.innerHTML='<strong>Đã chọn:</strong> '+btn.querySelector('b').textContent+'. Bước tiếp theo sẽ cấu hình thao tác này.';});
+ list.addEventListener('click',e=>{const btn=e.target.closest('.fp-function');if(!btn)return;list.querySelectorAll('.fp-function').forEach(x=>x.classList.toggle('selected',x===btn));selectedFunction=btn.dataset.function;note.textContent='Đã chọn: '+btn.querySelector('b').textContent+'. Bước tiếp theo sẽ cấu hình thao tác này.';});
 })();
 </script>
 </body></html>
