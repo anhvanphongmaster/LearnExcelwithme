@@ -78,3 +78,97 @@
 
 /* Signed-out account action */
 .account-login{border:1px solid #dcebe1;background:#eaf5ed;color:#216b40;border-radius:11px;padding:10px 15px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.account-login:hover{background:#dff0e4}.account-logout:disabled{opacity:.65;cursor:wait}
+
+
+/* AVP unified app frame: fixed viewport, dark emerald interface, no page zoom/scroll. */
+html,body.account-hub-page{width:100%;height:100%;min-height:0;margin:0;overflow:hidden!important;overscroll-behavior:none}
+body.account-hub-page{height:100dvh;max-height:100dvh;background:#031711;color:#effff7;color-scheme:dark}
+body.account-hub-page .top-simple-nav{height:62px;min-height:62px;box-sizing:border-box;padding:0 clamp(14px,2.4vw,34px);display:flex;align-items:center;justify-content:flex-end;background:#03130f;border-bottom:1px solid rgba(120,230,183,.18);position:relative;z-index:5}
+body.account-hub-page .top-simple-links{display:flex;align-items:center;gap:clamp(14px,2.5vw,34px);height:100%}
+body.account-hub-page .top-simple-links>a{color:#d9f3e7;text-decoration:none;font-size:13px;font-weight:650}
+body.account-hub-page .top-simple-links>a:hover{color:#55eaa5}
+body.account-hub-page .top-mobile-toggle{display:none}
+body.account-hub-page .account-shell{box-sizing:border-box;width:min(1440px,100%);height:calc(100dvh - 62px);max-width:none;margin:0 auto;padding:clamp(12px,2vh,24px) clamp(14px,2.5vw,36px);display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:clamp(8px,1.5vh,16px);overflow:hidden}
+body.account-hub-page .account-heading{margin:0;align-items:center;min-width:0}
+body.account-hub-page .account-heading h1{font-size:clamp(20px,2.2vw,30px);margin:3px 0;color:#f3fff9;letter-spacing:-.7px}
+body.account-hub-page .account-heading p{font-size:clamp(11px,1vw,13px);color:#a9c8ba;line-height:1.35}
+body.account-hub-page .account-eyebrow{font-size:9px;letter-spacing:2px;color:#61e7a8}
+body.account-hub-page .account-home-link{color:#65e9aa;font-size:12px}
+body.account-hub-page .account-identity{box-sizing:border-box;min-height:0!important;padding:clamp(9px,1.5vh,16px)!important;grid-template-columns:clamp(48px,5vw,68px) minmax(130px,.75fr) minmax(280px,1.7fr)!important;gap:clamp(10px,1.5vw,20px)!important;background:linear-gradient(120deg,rgba(9,54,39,.88),rgba(5,29,23,.94))!important;border:1px solid rgba(99,221,167,.25)!important;border-radius:16px!important;box-shadow:0 8px 30px rgba(0,0,0,.18)!important}
+body.account-hub-page .account-avatar{width:clamp(48px,5vw,68px)!important;height:clamp(48px,5vw,68px)!important;background:linear-gradient(145deg,#16d98a,#08734d)!important;color:white!important}
+body.account-hub-page .account-identity-copy{min-width:0}
+body.account-hub-page .account-identity-copy h2{font-size:clamp(14px,1.4vw,19px);color:#f0fff7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.account-hub-page .account-identity-copy p{font-size:11px;color:#a8c9ba;overflow:hidden;text-overflow:ellipsis}
+body.account-hub-page .account-status{background:rgba(49,205,129,.13);color:#75efb0}
+body.account-hub-page .account-identity-tools{min-width:0}
+body.account-hub-page .account-identity-tools .avatar-editor{background:rgba(3,23,17,.52)!important;border:1px solid rgba(115,219,171,.16)!important;padding:8px 10px!important}
+body.account-hub-page .avatar-editor-heading{margin-bottom:6px!important}
+body.account-hub-page .avatar-editor-heading h3{color:#eafff3}
+body.account-hub-page .avatar-editor-heading p,body.account-hub-page .avatar-upload-hint{color:#9bbcad}
+body.account-hub-page .avatar-upload-button{background:rgba(47,190,121,.18);color:#75eeb0}
+body.account-hub-page .account-identity-tools .avatar-presets{grid-template-columns:repeat(10,minmax(0,1fr))!important;grid-auto-rows:clamp(27px,4vh,38px)!important;gap:4px!important}
+body.account-hub-page .account-identity-tools .avatar-preset{width:clamp(26px,3vw,36px)!important;height:clamp(26px,3vw,36px)!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;background:#0b2b20!important;border-color:rgba(132,220,180,.22)!important;color:#eafff3!important}
+body.account-hub-page .account-identity-tools .avatar-preset.is-selected{background:#0e6945!important;border-color:#5be9a6!important}
+body.account-hub-page .account-identity-tools .avatar-preset:not(.avatar-upload-tile){font-size:clamp(15px,1.5vw,20px)!important}
+body.account-hub-page .account-identity-tools .avatar-upload-hint{display:none}
+body.account-hub-page .account-identity-tools .account-login,body.account-hub-page .account-identity-tools .account-logout{background:transparent!important;border-color:rgba(255,145,145,.35)!important;color:#ffaaaa!important}
+body.account-hub-page .account-tabs{margin:0!important;padding:0 8px!important;gap:8px!important;border-bottom:1px solid rgba(134,218,178,.2)!important;overflow:hidden}
+body.account-hub-page .account-tab{padding:10px 14px!important;color:#9ebcaf!important;font-size:12px}
+body.account-hub-page .account-tab.is-active{color:#70efb0!important;border-color:#37d88d!important}
+body.account-hub-page .account-panel{box-sizing:border-box;min-height:0;overflow:hidden!important;padding:clamp(12px,2vh,22px)!important;background:linear-gradient(145deg,rgba(8,38,29,.96),rgba(4,24,18,.98))!important;border:1px solid rgba(116,218,173,.2)!important;border-radius:16px!important;color:#eafff3}
+body.account-hub-page .account-section-head{margin:0 0 12px!important;padding:0!important}
+body.account-hub-page .account-section-head h2{font-size:clamp(15px,1.5vw,20px);color:#f0fff7}
+body.account-hub-page .account-section-head p{font-size:11px;color:#9ebcaf}
+body.account-hub-page .account-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:none;padding:0!important}
+body.account-hub-page .account-form label{color:#c6e1d3;font-size:11px}
+body.account-hub-page .account-form input{min-height:38px;box-sizing:border-box;background:#071f17;border-color:rgba(133,215,176,.24);color:#f2fff8;font-size:13px}
+body.account-hub-page .account-form input:disabled{background:#0b281e;color:#9bbcad}
+body.account-hub-page .account-actions{margin-top:12px;min-height:34px;padding:0!important}
+body.account-hub-page .account-actions button{padding:9px 15px;background:#0e9c61;font-size:12px}
+body.account-hub-page .account-actions span{font-size:11px;color:#75eab0}
+body.account-hub-page .account-note{margin:10px 0 0!important;padding:10px 12px;background:rgba(42,136,91,.12);color:#a8c7b8;font-size:10px;line-height:1.4}
+body.account-hub-page .account-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0!important}
+body.account-hub-page .account-stats article,body.account-hub-page .account-activity-item,body.account-hub-page .collection-card{background:#08251b;border-color:rgba(126,211,171,.2);color:#edfff5;padding:12px}
+body.account-hub-page .account-stats strong{font-size:clamp(20px,2.5vw,30px);color:#70e9aa}
+body.account-hub-page .account-stats span,body.account-hub-page .account-activity-item small,body.account-hub-page .collection-card small{color:#9ebcaf;font-size:10px}
+body.account-hub-page .account-subsection{margin-top:14px}
+body.account-hub-page .account-subsection h3{font-size:13px;color:#eafff3}
+body.account-hub-page .account-empty{background:#08251b;border-color:rgba(126,211,171,.25);color:#a8c7b8;padding:14px;font-size:11px}
+body.account-hub-page .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0!important}
+body.account-hub-page .avp-nav-v2-foot,body.account-hub-page footer,body.account-hub-page .site-footer,body.account-hub-page [class*="legal"],body.account-hub-page [id*="legal"]{display:none!important}
+@media(max-width:800px){
+ body.account-hub-page .top-simple-nav{height:54px;min-height:54px;padding:0 14px}
+ body.account-hub-page .account-shell{height:calc(100dvh - 54px);padding:10px 12px;gap:8px}
+ body.account-hub-page .account-heading h1{font-size:20px}
+ body.account-hub-page .account-identity{grid-template-columns:48px minmax(0,1fr)!important}
+ body.account-hub-page .account-identity-tools{grid-column:1/-1!important}
+ body.account-hub-page .account-identity-tools .avatar-presets{grid-template-columns:repeat(10,minmax(0,1fr))!important;grid-auto-rows:28px!important}
+ body.account-hub-page .account-identity-tools .avatar-preset{width:26px!important;height:26px!important}
+}
+@media(max-height:520px){
+ body.account-hub-page .top-simple-nav{height:44px;min-height:44px}
+ body.account-hub-page .account-shell{height:calc(100dvh - 44px);padding:6px 14px;gap:5px}
+ body.account-hub-page .account-heading{display:none}
+ body.account-hub-page .account-identity{grid-template-columns:42px minmax(120px,.6fr) minmax(250px,1.5fr)!important;padding:6px 9px!important}
+ body.account-hub-page .account-avatar{width:40px!important;height:40px!important}
+ body.account-hub-page .account-identity-tools .avatar-editor{padding:4px 7px!important}
+ body.account-hub-page .account-identity-tools .avatar-editor-heading p,body.account-hub-page .account-identity-tools .avatar-upload-hint{display:none}
+ body.account-hub-page .account-identity-tools .avatar-editor-heading{margin:0!important}
+ body.account-hub-page .account-identity-tools .avatar-editor-heading h3{font-size:10px}
+ body.account-hub-page .account-identity-tools .avatar-presets{grid-auto-rows:23px!important;gap:2px!important}
+ body.account-hub-page .account-identity-tools .avatar-preset{width:22px!important;height:22px!important}
+ body.account-hub-page .account-tabs{min-height:34px}
+ body.account-hub-page .account-tab{padding:7px 10px!important;font-size:10px}
+ body.account-hub-page .account-panel{padding:8px 12px!important}
+ body.account-hub-page .account-section-head{margin-bottom:6px!important}
+ body.account-hub-page .account-note{display:none}
+}
+@media(max-width:560px) and (orientation:portrait){
+ body.account-hub-page .account-identity{grid-template-columns:44px minmax(0,1fr)!important}
+ body.account-hub-page .account-identity-tools .avatar-presets{grid-template-columns:repeat(10,minmax(0,1fr))!important}
+ body.account-hub-page .account-form{grid-template-columns:1fr}
+ body.account-hub-page .account-stats{gap:6px}
+ body.account-hub-page .account-stats article{padding:9px}
+ body.account-hub-page .account-stats span{font-size:9px}
+ body.account-hub-page .collection-grid{grid-template-columns:1fr}
+}
