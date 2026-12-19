@@ -80,6 +80,26 @@
 body.avp-learning-open{overflow:hidden!important}
 @media(max-width:420px){.avp-learning-window{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 22px);border-radius:23px}.avp-learning-content{padding:13px}.avp-learning-head{padding:15px}.avp-learning-grid{gap:9px 6px}}
 @media(max-height:520px) and (orientation:landscape){.avp-learning-window{max-height:94dvh}.avp-learning-head{padding:9px 14px}.avp-learning-content{padding:10px 14px}.avp-learning-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.avp-learning-icon{width:48px;height:48px;border-radius:13px;font-size:23px}.avp-learning-app{gap:4px;padding:4px}.avp-learning-app strong{font-size:9px}}
+
+#avpLibraryOverlay[hidden]{display:none!important}
+#avpLibraryOverlay{position:fixed;inset:0;z-index:18001;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px);background:rgba(0,8,6,.62);backdrop-filter:blur(14px) saturate(.72);-webkit-backdrop-filter:blur(14px) saturate(.72);opacity:0;transition:opacity .22s ease}
+#avpLibraryOverlay.is-open{opacity:1}
+.avp-library-window{width:min(620px,100%);max-height:min(760px,90dvh);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);border:1px solid rgba(174,125,255,.42);border-radius:26px;background:linear-gradient(150deg,rgba(39,20,65,.98),rgba(12,17,34,.99));box-shadow:0 28px 100px #000b,0 0 55px #9a5cff20;transform:translateY(16px) scale(.97);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+#avpLibraryOverlay.is-open .avp-library-window{transform:translateY(0) scale(1)}
+.avp-library-head{display:flex;align-items:center;gap:12px;padding:18px 19px 14px;border-bottom:1px solid #ffffff16}
+.avp-library-head small{display:block;color:#c4a0ff;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.avp-library-head h2{margin:5px 0 3px;color:#fff;font-size:clamp(20px,4vw,25px)}
+.avp-library-head p{margin:0;color:#c6bad9;font-size:11px}
+.avp-library-close{margin-left:auto;width:38px;height:38px;flex:none;border:1px solid #ffffff25;border-radius:50%;background:#ffffff0b;color:#fff;font-size:24px;cursor:pointer}
+.avp-library-content{min-height:0;overflow:auto;padding:16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.avp-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.avp-library-card{min-width:0;min-height:90px;display:flex;align-items:center;gap:11px;padding:13px;border:1px solid #ffffff1b;border-radius:15px;background:linear-gradient(145deg,#281d43,#172238);color:#fff;text-decoration:none;transition:border-color .18s,background .18s,transform .18s}
+.avp-library-card:hover,.avp-library-card:focus-visible{border-color:#b58aff;background:linear-gradient(145deg,#38245b,#1b2a43);transform:translateY(-2px);outline:none}
+.avp-library-card-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #c29aff45;border-radius:13px;background:linear-gradient(145deg,#6840a0,#34245a);color:#e7d4ff;font-size:20px}
+.avp-library-card-copy{display:grid;gap:5px;min-width:0;flex:1}.avp-library-card-copy b{font-size:12px;line-height:1.3}.avp-library-card-copy small{color:#c3b5d6;font-size:9px;line-height:1.45}.avp-library-card em{font-style:normal;color:#d0b2ff;font-size:20px}
+@media(max-width:460px){.avp-library-window{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 22px);border-radius:23px}.avp-library-content{padding:12px}.avp-library-grid{grid-template-columns:1fr;gap:8px}.avp-library-card{min-height:76px;padding:10px}.avp-library-card-icon{width:38px;height:38px}}
+@media(max-height:520px) and (orientation:landscape){.avp-library-window{max-height:94dvh}.avp-library-head{padding:9px 14px}.avp-library-content{padding:9px 14px}.avp-library-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.avp-library-card{min-height:64px;padding:8px}.avp-library-card-icon{width:32px;height:32px}}
+
 </style><link id="avpInteractionStyles" rel="stylesheet" href="avp-interaction.css?v=20261219-ripple1">
 </head>
 <body class="avp-new-home">
@@ -129,7 +149,7 @@ body.avp-learning-open{overflow:hidden!important}
  </section>
  <section class="feature-grid">
   <a class="feature green" href="practice-video.html"><span class="feature-icon">♧</span><h2>Học Excel</h2><p>Lộ trình bài bản, dễ theo dõi</p><span class="arrow">›</span></a>
-  <a class="feature violet" href="tai-lieu-tham-khao.html"><span class="feature-icon">▱</span><h2>Thư viện file</h2><p>File mẫu, template<br>sẵn dùng</p><span class="arrow">›</span></a>
+  <a class="feature violet" href="excel-library.html" id="avpLibraryOpen"><span class="feature-icon">▱</span><h2>Thư viện</h2><p>Kiến thức, hàm, phím tắt<br>và tài liệu Excel</p><span class="arrow">›</span></a>
   <a class="feature blue" href="excel-handbook.html"><span class="feature-icon">▦</span><h2>Ứng dụng Excel</h2><p>Giải quyết công việc<br>thực tế</p><span class="arrow">›</span></a>
   <a class="feature amber" href="workbook-library.html"><span class="feature-icon">▥</span><h2>Mẫu báo cáo</h2><p>Dashboard, KPI, báo cáo<br>chuyên nghiệp</p><span class="arrow">›</span></a>
  </section>
@@ -144,6 +164,7 @@ body.avp-learning-open{overflow:hidden!important}
 </div>
 
 <div id="avpLearningOverlay" hidden aria-hidden="true"><section class="avp-learning-window" role="dialog" aria-modal="true" aria-labelledby="avpLearningTitle"><header class="avp-learning-head"><div><small>LEARNEXCELWITHME · THƯ VIỆN HỌC TẬP</small><h2 id="avpLearningTitle">Học Excel</h2></div><button type="button" class="avp-learning-close" id="avpLearningClose" aria-label="Đóng">×</button></header><div class="avp-learning-content" id="avpLearningContent"><p class="avp-learning-intro">Chọn một chương để mở thư mục bài học.</p><div class="avp-learning-grid" id="avpLearningGrid"></div></div></section></div>
+<div id="avpLibraryOverlay" hidden aria-hidden="true"><section class="avp-library-window" role="dialog" aria-modal="true" aria-labelledby="avpLibraryTitle"><header class="avp-library-head"><div><small>LEARNEXCELWITHME · EXCEL LIBRARY</small><h2 id="avpLibraryTitle">Thư viện Excel</h2><p>Chọn kho nội dung bạn muốn tra cứu.</p></div><button type="button" class="avp-library-close" id="avpLibraryClose" aria-label="Đóng">×</button></header><div class="avp-library-content"><div class="avp-library-grid"><a class="avp-library-card" href="excel-knowledge-library.html"><span class="avp-library-card-icon">📘</span><span class="avp-library-card-copy"><b>Kiến thức Excel</b><small>Nguyên lý, khái niệm và cách sử dụng.</small></span><em>›</em></a><a class="avp-library-card" href="excel-library.html"><span class="avp-library-card-icon">ƒ</span><span class="avp-library-card-copy"><b>Thư viện hàm Excel</b><small>Tra cứu cú pháp, ví dụ và ứng dụng hàm.</small></span><em>›</em></a><a class="avp-library-card" href="excel-shortcut-library.html"><span class="avp-library-card-icon">⌨</span><span class="avp-library-card-copy"><b>Phím tắt Excel</b><small>Tra cứu tổ hợp phím và thao tác nhanh.</small></span><em>›</em></a><a class="avp-library-card" href="excel-data-format-library.html"><span class="avp-library-card-icon">▦</span><span class="avp-library-card-copy"><b>Định dạng & dữ liệu</b><small>Kiểu dữ liệu, định dạng và chuẩn hóa.</small></span><em>›</em></a><a class="avp-library-card" href="excel-operation-library.html"><span class="avp-library-card-icon">⚙</span><span class="avp-library-card-copy"><b>Hướng dẫn thao tác</b><small>Quy trình thao tác Excel theo tình huống.</small></span><em>›</em></a><a class="avp-library-card" href="workbook-library.html"><span class="avp-library-card-icon">▤</span><span class="avp-library-card-copy"><b>Kho Workbook</b><small>File mẫu và workbook thực hành.</small></span><em>›</em></a><a class="avp-library-card" href="tai-lieu-tham-khao.html"><span class="avp-library-card-icon">▱</span><span class="avp-library-card-copy"><b>Tài liệu tham khảo</b><small>Sách và tài liệu học Excel bổ sung.</small></span><em>›</em></a></div></div></section></div>
 <script src="excel-knowledge-library-data.js"></script>
 <script src="excel-data-format-library-data.js"></script>
 <script src="excel-formula-library-data.js"></script>
@@ -245,6 +266,9 @@ let activeChapter='';function open(){showLibrary();overlay.hidden=false;document
 function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-learning-open');setTimeout(()=>{overlay.hidden=true;showLibrary()},220);}
 document.querySelector('.feature.green')?.addEventListener('click',e=>{e.preventDefault();open()});document.getElementById('avpLearningClose').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay){if(title.textContent!=='Học Excel'&&activeChapter){if(content.querySelector('.avp-learning-detail'))showChapter(activeChapter);else showLibrary();}else close();return;}const ch=e.target.closest('[data-chapter]');if(ch)showChapter(ch.dataset.chapter);const le=e.target.closest('[data-lesson]');if(le)showLesson(le.dataset.lesson);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
 })();
+</script>
+<script>
+(()=>{const overlay=document.getElementById('avpLibraryOverlay'),trigger=document.getElementById('avpLibraryOpen'),closeBtn=document.getElementById('avpLibraryClose');if(!overlay||!trigger||!closeBtn)return;let timer;function open(e){if(e)e.preventDefault();clearTimeout(timer);overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.classList.add('avp-learning-open');requestAnimationFrame(()=>overlay.classList.add('is-open'));}function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-learning-open');timer=setTimeout(()=>overlay.hidden=true,220);}trigger.addEventListener('click',open);closeBtn.addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});})();
 </script>
 <script defer src="avp-interaction.js?v=20261219-ripple1"></script>
 </body></html>
