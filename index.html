@@ -101,6 +101,7 @@ body.avp-learning-open{overflow:hidden!important}
 @media(max-height:520px) and (orientation:landscape){.avp-library-window{max-height:94dvh}.avp-library-head{padding:9px 14px}.avp-library-content{padding:9px 14px}.avp-library-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.avp-library-card{min-height:64px;padding:8px}.avp-library-card-icon{width:32px;height:32px}}
 
 </style><link id="avpInteractionStyles" rel="stylesheet" href="avp-interaction.css?v=20261219-ripple1">
+<link rel="stylesheet" href="avp-library-fill.css?v=1">
 </head>
 <body class="avp-new-home">
 <div class="app-shell">
@@ -271,4 +272,5 @@ document.querySelector('.feature.green')?.addEventListener('click',e=>{e.prevent
 (()=>{const overlay=document.getElementById('avpLibraryOverlay'),trigger=document.getElementById('avpLibraryOpen'),closeBtn=document.getElementById('avpLibraryClose');if(!overlay||!trigger||!closeBtn)return;let timer;function open(e){if(e)e.preventDefault();clearTimeout(timer);overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.classList.add('avp-learning-open');requestAnimationFrame(()=>overlay.classList.add('is-open'));}function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-learning-open');timer=setTimeout(()=>overlay.hidden=true,220);}trigger.addEventListener('click',open);closeBtn.addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});})();
 </script>
 <script defer src="avp-interaction.js?v=20261219-ripple1"></script>
+<script src="avp-library-fill.js?v=1"></script>
 </body></html>
