@@ -398,6 +398,15 @@ body.avp-learning-open{overflow:hidden!important}
 .avp-shortcut-tools button{padding:9px 12px;border:1px solid #76549c;border-radius:10px;background:#302044;color:#eadbfa;font-size:11px;font-weight:800}
 .avp-shortcut-tools button.primary{background:#75439d;color:white}
 
+
+/* Function catalog search */
+#avpFileProcessorOverlay .fp-search{position:relative;margin:18px 0 22px}
+#avpFileProcessorOverlay .fp-search input{width:100%;min-height:48px;box-sizing:border-box;padding:0 44px 0 16px;border:1px solid #65484b;border-radius:13px;background:#241a1c;color:#fff0f0;font:inherit;font-size:15px;outline:none}
+#avpFileProcessorOverlay .fp-search input::placeholder{color:#bba8aa}
+#avpFileProcessorOverlay .fp-search input:focus{border-color:#c38b90;box-shadow:0 0 0 2px #c38b9033}
+#avpFileProcessorOverlay .fp-search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#d8b9bc;pointer-events:none;font-size:20px}
+#avpFileProcessorOverlay .fp-search-meta{margin:8px 2px 0;color:#bba8aa;font-size:12px}
+#avpFileProcessorOverlay .fp-search-empty{padding:22px 16px;border:1px dashed #65484b;border-radius:13px;color:#d5c3c5;text-align:center;font-size:14px}
 </style><link id="avpInteractionStyles" rel="stylesheet" href="avp-interaction.css?v=20261219-ripple1">
 <style>.avp-formula-code{display:flex;align-items:center;gap:8px;margin-top:8px;padding:12px;border:1px solid #7957a7;border-radius:12px;background:#261a3b}.avp-formula-code code{min-width:0;flex:1;color:#f1e8ff;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.avp-formula-code button{flex:none;padding:8px 10px;border:1px solid #8d68b5;border-radius:9px;background:#54327a;color:#fff;font-size:11px;font-weight:800}/* Reference library — shared native Excel Library frame */
 .avp-reference-view{min-width:0;color:#f4edff}
@@ -1149,6 +1158,8 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
     <div class="fp-stage-head"><button class="fp-back" id="fpBackToUpload" type="button">← Đổi file</button><div class="fp-stage-file" id="fpStageFileName"></div></div>
     <h2>Chọn chức năng xử lý</h2>
     <p class="fp-intro">Chọn đúng thao tác cần thực hiện. Mỗi chức năng sẽ có phần thiết lập riêng ở bước tiếp theo.</p>
+    <div class="fp-search"><input id="fpFunctionSearch" type="search" placeholder="Tìm chức năng… ví dụ: trùng lặp, tô màu, lọc dữ liệu" autocomplete="off" aria-label="Tìm chức năng xử lý"><span class="fp-search-icon">⌕</span><div class="fp-search-meta" id="fpSearchMeta" aria-live="polite">Có thể tìm bằng tên hoặc từ khóa gần đúng.</div></div>
+    <div class="fp-search-empty" id="fpSearchEmpty" hidden>Không tìm thấy chức năng phù hợp. Thử từ khóa ngắn hơn nhé.</div>
     <div class="fp-function-groups" id="fpFunctionList">
      <section class="fp-function-group"><h3>01 · Làm sạch dữ liệu</h3><div class="fp-functions">
       <button type="button" class="fp-function" data-function="remove-duplicates"><span class="fp-function-icon">◎</span><span><b>Xóa dòng trùng lặp</b><small>Kiểm tra trùng theo toàn bộ dòng hoặc cột chọn.</small></span></button>
@@ -1208,6 +1219,7 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 <script id="avp-file-processor-entry-controller">
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
+ const searchInput=$('fpFunctionSearch'),searchMeta=$('fpSearchMeta'),searchEmpty=$('fpSearchEmpty');
  const trigger=$('quickExcelFileProcessor'),overlay=$('avpFileProcessorOverlay'),close=$('avpFileProcessorClose'),input=$('avpExcelFileInput'),fileInfo=$('avpExcelChosenFile');
  const uploadStage=$('fpUploadStage'),sheetStage=$('fpSheetStage'),functionStage=$('fpFunctionStage'),stageFile=$('fpStageFileName'),sheetFile=$('fpSheetFileName'),back=$('fpBackToUpload'),backSheets=$('fpBackToUploadFromSheets'),note=$('fpSelectionNote'),list=$('fpFunctionList'),sheetList=$('fpSheetList'),sheetNote=$('fpSheetNote'),continueBtn=$('fpContinueToFunctions');
  if(!trigger||!overlay||!close||!input||!fileInfo||!uploadStage||!sheetStage||!functionStage||!back||!backSheets||!note||!list||!sheetList||!continueBtn)return;
@@ -1227,6 +1239,11 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
   catch(err){sheetList.textContent=err.message||'Không thể đọc file này.';sheetNote.textContent='Không thể tiếp tục khi chưa đọc được danh sách sheet.';continueBtn.disabled=true;}}
  );
  continueBtn.addEventListener('click',()=>{if(!selectedSheet)return;sheetStage.hidden=true;functionStage.hidden=false;stageFile.textContent='Sheet: '+selectedSheet;});
+
+ function normalizeSearch(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();}
+ function nearWord(a,b){if(!a||!b)return false;if(a.includes(b)||b.includes(a))return true;if(Math.abs(a.length-b.length)>2||Math.min(a.length,b.length)<4)return false;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}return prev[b.length]<=Math.max(1,Math.floor(Math.min(a.length,b.length)*0.25));}
+ function filterFunctions(){if(!searchInput)return;const q=normalizeSearch(searchInput.value),terms=q.split(/\\s+/).filter(Boolean);let shown=0;list.querySelectorAll('.fp-function-group').forEach(group=>{let inGroup=0;group.querySelectorAll('.fp-function').forEach(btn=>{const hay=normalizeSearch(btn.innerText+' '+btn.dataset.function),words=hay.split(' ');const match=!terms.length||terms.every(t=>words.some(w=>nearWord(w,t))||hay.includes(t));btn.hidden=!match;if(match){shown++;inGroup++;}});group.hidden=inGroup===0;});searchEmpty.hidden=shown!==0;searchMeta.textContent=q?(shown+' chức năng phù hợp'):'Có thể tìm bằng tên hoặc từ khóa gần đúng.';}
+ if(searchInput)searchInput.addEventListener('input',filterFunctions);
  list.addEventListener('click',e=>{const btn=e.target.closest('.fp-function');if(!btn)return;list.querySelectorAll('.fp-function').forEach(x=>x.classList.toggle('selected',x===btn));selectedFunction=btn.dataset.function;note.textContent='Đã chọn: '+btn.querySelector('b').textContent+'. Bước tiếp theo sẽ cấu hình thao tác trên sheet “'+selectedSheet+'”.';});
 })();
 </script>
