@@ -67,7 +67,7 @@
 .kl-quiz{margin-top:18px;padding:21px;border:1px solid #dce9df;border-radius:17px;background:#f4faf6}.kl-quiz h3{margin:0 0 10px;color:#204a33;font-size:17px}.kl-quiz p{margin:0 0 14px;color:#40594a;font-size:14px;line-height:1.65}
 .kl-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kl-option{min-height:48px;padding:12px;border:1px solid #dce8df;border-radius:11px;background:#fff;color:#31513e;text-align:left;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.kl-option:disabled{cursor:default}.kl-option.correct{border-color:#31a66c;background:#e9f8ef;color:#126b3e}.kl-option.wrong{border-color:#df7777;background:#fff0f0;color:#a43a3a}
 .kl-feedback{min-height:28px;margin-top:12px;color:#64746a;font-size:13px;line-height:1.6}
-.kl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.kl-button{min-height:44px;padding:0 16px;border:1px solid #dbe7df;border-radius:11px;background:#fff;color:#31533e;font:inherit;font-size:13px;font-weight:850;cursor:pointer}.kl-button.primary{border-color:var(--kl-green);background:var(--kl-green);color:#fff}.kl-button:disabled{opacity:.45;cursor:not-allowed}
+.kl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.kl-button{min-height:44px;padding:0 16px;border:1px solid #dbe7df;border-radius:11px;background:#fff;color:#31533e;font:inherit;font-size:13px;font-weight:850;cursor:pointer}.kl-button.primary{border-color:var(--kl-green);background:var(--kl-green);color:#fff}.kl-button.kl-save-button{border-color:#b58a25;background:#fff5cf;color:#8b2020}.kl-button.kl-save-button.is-saved{border-color:#8b5bd6;background:#552c83;color:#fff}.kl-button.primary.is-complete{border-color:#7042a7;background:#552c83;color:#fff}.kl-button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:1000px){.kl-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.kl-hero{grid-template-columns:1fr}.kl-hero-aside{max-width:none}}
 @media(max-width:700px){.kl-page{width:calc(100% - 24px);margin:16px auto 48px}.kl-hero{padding:23px 19px;border-radius:20px;gap:20px}.kl-hero h1{font-size:34px}.kl-hero p{font-size:14px}.kl-hero-aside{padding:18px}.kl-big-count{font-size:38px}.kl-toolbar{padding:15px}.kl-searchline{grid-template-columns:1fr}.kl-search,.kl-reset{min-height:48px}.kl-filterrow{display:block;margin-top:17px}.kl-filtername{display:block;padding:0 0 9px}.kl-pills{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}.kl-pill{flex:0 0 auto;min-height:42px;padding:0 14px}.kl-section-head{align-items:start;margin:26px 0 13px}.kl-section-head h2{font-size:23px}.kl-section-head p{font-size:12px}.kl-categories,.kl-topic-grid{grid-template-columns:1fr}.kl-category{min-height:0;padding:17px}.kl-category p{min-height:0}.kl-results{padding:16px}.kl-results-head{align-items:start}.kl-results-head h2{font-size:21px}.kl-topic{min-height:76px;padding:12px}.kl-modal{padding:9px}.kl-reader{padding:20px 15px;border-radius:18px}.kl-article-section{padding:15px}.kl-options{grid-template-columns:1fr}}
 html[data-avp-display-mode=desktop] .kl-page{width:min(1240px,calc(100% - 48px));margin:30px auto 76px}
@@ -106,7 +106,7 @@ html[data-avp-display-mode=mobile] .kl-categories,html[data-avp-display-mode=mob
 <section class="kl-article-section"><h3>Tình huống văn phòng</h3><p id="klScenario"></p></section>
 <section class="kl-article-section"><h3>Điểm dễ hiểu sai</h3><p id="klMisconception"></p></section>
 <section class="kl-quiz"><h3>Kiểm tra nhanh</h3><p id="klQuestion"></p><div class="kl-options" id="klOptions"></div><div class="kl-feedback" id="klFeedback" aria-live="polite"></div></section>
-<div class="kl-actions"><button class="kl-button primary" id="klComplete" type="button">Đánh dấu đã học</button><button class="kl-button" id="klPrevious" type="button">← Bài trước</button><button class="kl-button" id="klNext" type="button">Bài tiếp theo →</button></div>
+<div class="kl-actions"><button class="kl-button primary" id="klComplete" type="button">Đánh dấu đã học</button><button class="kl-button kl-save-button" id="klSave" type="button">☆ Lưu để xem lại</button><button class="kl-button" id="klPrevious" type="button">← Bài trước</button><button class="kl-button" id="klNext" type="button">Bài tiếp theo →</button></div>
 </article>
 </div>
 <script src="excel-knowledge-library-data.js"></script>
@@ -117,7 +117,7 @@ const bank=Array.isArray(window.AVP_KNOWLEDGE_BANK)?window.AVP_KNOWLEDGE_BANK:[]
 const categories=Array.isArray(window.AVP_KNOWLEDGE_CATEGORIES)?window.AVP_KNOWLEDGE_CATEGORIES:[];
 const $=id=>document.getElementById(id),KEY='avp_excel_knowledge_progress_v2';
 const state={category:'all',level:'Tất cả',status:'all',query:'',completed:[],current:null,answered:false};
-const SAVE_KEY='avp_knowledge_personal_v1';function savedIds(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+const SAVE_KEY='avp_saved_content_v1';function savedItems(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}function isSaved(id){return savedItems().some(x=>x&&x.id==='knowledge-'+id)}function persistSaved(items){try{localStorage.setItem(SAVE_KEY,JSON.stringify(items));return true}catch(e){alert('Không thể lưu nội dung trên thiết bị này.');return false}}
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(Array.isArray(saved.completed))state.completed=saved.completed.filter(id=>bank.some(x=>x.id===id));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({completed:state.completed}));}catch(e){}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -141,7 +141,7 @@ function openArticle(id){
  $('klConcept').textContent=x.concept;$('klPrinciple').textContent=x.principle;$('klExample').textContent=x.example;$('klScenario').textContent=x.scenario;$('klMisconception').textContent=x.misconception;$('klQuestion').textContent=x.question;$('klFeedback').textContent='Chọn một đáp án để kiểm tra.';
  const opts=quizOptions(x);$('klOptions').innerHTML=opts.map((o,i)=>'<button class="kl-option" data-index="'+i+'" type="button">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('');
  $('klOptions').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>checkAnswer(Number(b.dataset.index))));
- $('klComplete').textContent=state.completed.includes(id)?'Đã hoàn thành ✓':'Đánh dấu đã học';const save=document.createElement('button');save.type='button';save.className='kl-save-personal';save.textContent=savedIds().includes(id)?'★ Đã lưu vào Bộ sưu tập':'☆ Lưu để học lại';save.addEventListener('click',()=>{const a=savedIds(),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);try{localStorage.setItem(SAVE_KEY,JSON.stringify(a))}catch(e){}save.textContent=a.includes(id)?'★ Đã lưu vào Bộ sưu tập':'☆ Lưu để học lại'});$('klArticleMeta').appendChild(save);const i=bank.findIndex(t=>t.id===id);$('klPrevious').disabled=i===0;$('klNext').disabled=i===bank.length-1;
+ syncActionButtons();const i=bank.findIndex(t=>t.id===id);$('klPrevious').disabled=i===0;$('klNext').disabled=i===bank.length-1;
  $('klModal').classList.add('open');document.body.style.overflow='hidden';$('klClose').focus();
 }
 function checkAnswer(index){if(state.answered)return;const x=bank.find(t=>t.id===state.current);if(!x)return;state.answered=true;const opts=quizOptions(x),buttons=[...$('klOptions').querySelectorAll('button')];buttons.forEach((b,i)=>{b.disabled=true;if(opts[i]===String(x.answer))b.classList.add('correct');else if(i===index)b.classList.add('wrong');});$('klFeedback').textContent=opts[index]===String(x.answer)?'Chính xác. Bạn đã nắm được ý chính của bài.':'Chưa chính xác. Đáp án đúng đã được đánh dấu. Hãy đọc lại phần nguyên lý.';
@@ -152,7 +152,26 @@ $('klSearch').addEventListener('input',e=>{state.query=e.target.value.trim().toL
 $('klLevels').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(!b)return;state.level=b.dataset.level;setActive('klLevels','[data-level]',b);render();});
 $('klStatuses').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(!b)return;state.status=b.dataset.status;setActive('klStatuses','[data-status]',b);render();});
 $('klReset').addEventListener('click',()=>{state.category='all';state.level='Tất cả';state.status='all';state.query='';$('klSearch').value='';setActive('klLevels','[data-level]',$('klLevels').querySelector('[data-level="Tất cả"]'));setActive('klStatuses','[data-status]',$('klStatuses').querySelector('[data-status="all"]'));render();});
-$('klComplete').addEventListener('click',()=>{if(!state.current)return;if(!state.completed.includes(state.current))state.completed.push(state.current);save();render();$('klComplete').textContent='Đã hoàn thành ✓';});
+function syncActionButtons(){
+ const done=state.completed.includes(state.current),saved=isSaved(state.current);
+ $('klComplete').textContent=done?'✓ Đã đánh dấu đọc':'Đánh dấu đã học';
+ $('klComplete').classList.toggle('is-complete',done);
+ $('klSave').textContent=saved?'★ Đã lưu · Bấm để bỏ lưu':'☆ Lưu để xem lại';
+ $('klSave').classList.toggle('is-saved',saved);
+}
+$('klComplete').addEventListener('click',()=>{
+ if(!state.current)return;const i=state.completed.indexOf(state.current);
+ if(i>=0){if(!window.confirm('Bỏ đánh dấu đã học bài này? Tiến độ hoàn thành sẽ bị hủy.'))return;state.completed.splice(i,1);}
+ else state.completed.push(state.current);
+ save();render();syncActionButtons();
+});
+$('klSave').addEventListener('click',()=>{
+ if(!state.current)return;const x=bank.find(t=>t.id===state.current);if(!x)return;
+ const items=savedItems(),key='knowledge-'+x.id,i=items.findIndex(v=>v&&v.id===key);
+ if(i>=0){if(!window.confirm('Bỏ lưu bài này khỏi Nội dung đã lưu?'))return;items.splice(i,1);}
+ else items.push({id:key,type:'knowledge',title:x.title,description:x.category+' · '+x.level,url:'excel-knowledge-library.html?open='+encodeURIComponent(x.id),sourceId:x.id});
+ if(persistSaved(items))syncActionButtons();
+});
 $('klPrevious').addEventListener('click',()=>{const i=bank.findIndex(x=>x.id===state.current);if(i>0)openArticle(bank[i-1].id);});
 $('klNext').addEventListener('click',()=>{const i=bank.findIndex(x=>x.id===state.current);if(i<bank.length-1)openArticle(bank[i+1].id);});
 $('klClose').addEventListener('click',close);$('klModal').addEventListener('click',e=>{if(e.target===$('klModal'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
@@ -163,6 +182,6 @@ $('klTotal').textContent=bank.length;$('klCategoryCount').textContent=categories
 <script defer src="avp-display-mode.js?v=2"></script>
 <script defer src="global-search.js?v=20261031-search-index5"></script>
 <footer class="site-footer"><p class="site-footer-brand">© 2026 - Learn Excel with Anh Văn Phòng</p><p class="site-footer-sub">Excel · Data · Reporting</p><div class="site-footer-legal"><a href="terms.html">Điều khoản</a><a href="privacy.html">Quyền riêng tư</a><a href="disclaimer.html">Tuyên bố pháp lý</a><a href="open-source.html">Mã nguồn mở</a></div></footer>
-<script>(function(){try{var q=new URLSearchParams(location.search).get('q'),el=document.getElementById('klSearch');if(q&&el){el.value=q;el.dispatchEvent(new Event('input',{bubbles:true}));}}catch(e){}})();</script>
+<script>(function(){try{var p=new URLSearchParams(location.search),q=p.get('q'),id=p.get('open'),el=document.getElementById('klSearch');if(q&&el){el.value=q;el.dispatchEvent(new Event('input',{bubbles:true}));}if(id){var go=function(){var search=document.getElementById('klSearch');var target=[].slice.call(document.querySelectorAll('#klTopics [data-id]')).find(function(b){return b.dataset.id===id});if(!target&&search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));target=[].slice.call(document.querySelectorAll('#klTopics [data-id]')).find(function(b){return b.dataset.id===id});}if(target)target.click();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go();}}catch(e){}})();</script>
 </body>
 </html>
