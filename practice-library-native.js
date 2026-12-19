@@ -152,6 +152,31 @@ function injectGraderStyles(){
 #avpPracticeApp .avp-native-lesson-list .pg-card-score{background:#0b2d44;border-color:#35758f}
 #avpPracticeApp .avp-native-lesson-list .pg-card-score small{color:#a8cbd7}
 #avpPracticeApp .avp-native-lesson-list .pg-card-score strong{color:#8de8f5}
+/* Shared library component contract: grader folders and rows use the same visual primitives as every other flow. */
+#avpPracticeApp .avp-native-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#avpPracticeApp .avp-native-topic-grid .avp-knowledge-category{min-width:0;min-height:112px;text-align:left;border:1px solid #ffffff24;border-radius:13px;background:linear-gradient(145deg,#0c3024,#092219);color:#effff5;padding:13px;display:flex;flex-direction:column;gap:7px}
+#avpPracticeApp .avp-native-topic-grid .avp-knowledge-category .ico{font-size:19px;color:#83eab0}
+#avpPracticeApp .avp-native-topic-grid .avp-knowledge-category strong{font-size:12px;line-height:1.35}
+#avpPracticeApp .avp-native-topic-grid .avp-knowledge-category small{font-size:9px;color:#8fb6a0;line-height:1.45}
+#avpPracticeApp .avp-native-topic-grid .avp-knowledge-category em{margin-top:auto;font-style:normal;font-size:9px;color:#77dba4}
+#avpPracticeApp .avp-native-lesson-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%;min-width:0}
+#avpPracticeApp .avp-native-lesson-list>.avp-knowledge-topic.pg-card{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px!important;box-sizing:border-box!important;display:flex!important;align-items:flex-start!important;gap:10px!important;border:1px solid #ffffff18!important;border-radius:13px!important;background:linear-gradient(145deg,#0c3024,#092219)!important;color:#effff5!important;box-shadow:none!important;opacity:1!important;visibility:visible!important;text-align:left}
+#avpPracticeApp .avp-native-lesson-list .pg-card>.num{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:9px;background:#104b34;color:#9cf1bd;font-size:10px;font-weight:800}
+#avpPracticeApp .avp-native-lesson-list .pg-card-copy{display:grid;gap:6px;min-width:0;flex:1}
+#avpPracticeApp .avp-native-lesson-list .pg-card-copy>strong{font-size:13px;line-height:1.4;color:#effff5}
+#avpPracticeApp .avp-native-lesson-list .pg-card-copy>small{font-size:9px;color:#8fb6a0;line-height:1.45}
+#avpPracticeApp .avp-native-lesson-list .pg-card-copy>p{font-size:11px;color:#d0e7d8;line-height:1.6;overflow-wrap:anywhere}
+#avpPracticeApp .avp-native-lesson-list .pg-card-badges{display:flex;gap:6px;flex-wrap:wrap}
+#avpPracticeApp .avp-native-lesson-list .pg-card-rules{display:flex;flex-wrap:wrap;gap:5px}
+#avpPracticeApp .avp-native-lesson-list .pg-card-rules span{font-size:9px;padding:4px 7px;border-radius:7px;background:#ffffff08;border:1px solid #ffffff18;color:#cde6d6}
+#avpPracticeApp .avp-native-lesson-list .pg-card-score{padding:8px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff08}
+#avpPracticeApp .avp-native-lesson-list .pg-card-actions{display:flex;flex-wrap:wrap;gap:6px}
+#avpPracticeApp .avp-native-lesson-list .pg-card-btn{min-height:34px;padding:7px 10px;border:1px solid #ffffff22;border-radius:9px;background:#104b34;color:#effff5;font-size:10px}
+#avpPracticeApp .avp-native-lesson-list .pg-card-foot{font-size:9px;color:#8fb6a0;line-height:1.5}
+#avpPracticeApp .avp-native-lesson-list .pg-file-submit{position:relative;display:inline-flex;align-items:center;justify-content:center}
+#avpPracticeApp .avp-native-lesson-list .pg-file-submit input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#avpPracticeApp .avp-native-grader .avp-native-panel{border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(145deg,#0c3024,#092219);box-shadow:none}
+@media(max-width:480px){#avpPracticeApp .avp-native-lesson-list>.avp-knowledge-topic.pg-card{padding:10px!important}#avpPracticeApp .avp-native-lesson-list .pg-card-copy{gap:5px}}
 #avpPracticeApp .avp-native-lesson-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0}
 #avpPracticeApp .avp-native-lesson-list>.pg-card{position:relative!important;inset:auto!important;transform:none!important;left:auto!important;top:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:15px!important;overflow:visible!important;box-sizing:border-box!important;opacity:1!important;visibility:visible!important}
 #avpPracticeApp .avp-native-lesson-list .pg-card-main{display:flex!important;gap:10px;min-width:0}
