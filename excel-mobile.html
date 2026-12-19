@@ -1119,64 +1119,92 @@ window.addEventListener("load", function(){
 
 
 
-<style id="avp-excel-flow-v1">
-body.avp-excel-embed .mobile-excel-page{height:100dvh;min-height:0;overflow:hidden;padding:0!important}
+<style id="avp-excel-flow-v2">
+body.avp-excel-embed .mobile-excel-page{height:100dvh;min-height:0;overflow:hidden;padding:0!important;background:#071710!important;color:#edf7f0!important}
 body.avp-excel-embed .mobile-excel-hero{display:none!important}
-#avpExcelFlow{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);color:#eef8f1}
-#avpExcelFlow .flow-head{padding:14px 16px;background:#071d15;border-bottom:1px solid #244536}
-#avpExcelFlow .flow-title{font-size:19px;font-weight:850}
-#avpExcelFlow .flow-sub{font-size:11px;color:#a9c5b5;margin-top:4px}
-#avpExcelFlow .flow-body{overflow:auto;min-height:0;padding:14px}
+body.avp-excel-embed .back-to-top,body.avp-excel-embed #backToTop,body.avp-excel-embed .scroll-top,body.avp-excel-embed .scroll-to-top{display:none!important}
+#avpExcelFlow{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#071710;color:#edf7f0;font:inherit}
+#avpExcelFlow *{box-sizing:border-box}
+#avpExcelFlow .flow-head{padding:13px 16px;background:#0b2419;border-bottom:1px solid #214b36}
+#avpExcelFlow .flow-title{font-size:18px;line-height:1.25;font-weight:800;color:#f2fbf5}
+#avpExcelFlow .flow-sub{font-size:12px;color:#a9c6b4;margin-top:4px}
+#avpExcelFlow .flow-body{overflow:auto;min-height:0;padding:14px;background:#071710}
 #avpExcelFlow .flow-pane[hidden]{display:none!important}
-#avpExcelFlow .flow-back{border:1px solid #365847;border-radius:9px;background:#102b20;color:#e9f8ef;padding:9px 12px;margin-bottom:12px}
-#avpExcelFlow .flow-pane>h2{font-size:15px;margin:2px 0 12px}
-#avpExcelFlow .flow-actions{display:flex;gap:8px;margin-top:14px}
-#avpExcelFlow .flow-actions button{flex:1;min-height:44px;border:1px solid #e66aa5;border-radius:10px;background:#e66aa5;color:#260f1b;font-weight:800}
-#avpExcelFlow .flow-actions .secondary{background:#102b20;color:#eef8f1;border-color:#365847}
-#avpExcelFlow .mobile-preview-shell{max-height:none!important;overflow:auto!important}
+#avpExcelFlow .flow-pane>h2{font-size:16px;line-height:1.35;color:#eff9f2;margin:3px 0 14px;font-weight:800}
+#avpExcelFlow .flow-back{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;margin:0 0 14px;border:1px solid #315c45;border-radius:9px;background:#102b1e;color:#e9f6ed;font-size:13px;font-weight:700}
+#avpExcelFlow .mobile-excel-step{display:none!important}
+#avpExcelFlow .mobile-upload-zone{display:flex;min-height:150px;align-items:center;justify-content:center;flex-direction:column;border:1.5px dashed #35b879;border-radius:14px;background:#0c261a;color:#f1fbf4;text-align:center}
+#avpExcelFlow .mobile-upload-zone strong{color:#f1fbf4;font-size:15px}
+#avpExcelFlow .mobile-upload-zone small{color:#a8c8b4}
+#avpExcelFlow .mobile-privacy-note{margin-top:12px;padding:12px;border:1px solid #254b37;border-radius:11px;background:#0b2117;color:#b9d1c2}
+#avpExcelFlow .mobile-privacy-note strong{color:#eaf6ee}
+#avpExcelFlow .mobile-file-info,#avpExcelFlow .mobile-performance-bar,#avpExcelFlow .mobile-sheet-row{margin-top:10px;background:#0b2117!important;border:1px solid #254b37!important;color:#eaf6ee!important}
+#avpExcelFlow .mobile-tool-search-wrap{margin-bottom:12px}
+#avpExcelFlow .mobile-tool-search{width:100%;min-height:42px;background:#0d2419!important;color:#f1fbf4!important;border:1px solid #315c45!important;border-radius:10px}
+#avpExcelFlow .mobile-tool-categories{display:flex;gap:7px;overflow-x:auto;margin-bottom:12px}
+#avpExcelFlow .mobile-tool-category{flex:0 0 auto;min-height:36px;padding:7px 11px;border:1px solid #315c45!important;border-radius:9px;background:#10271b!important;color:#cfe4d6!important;font-size:12px}
+#avpExcelFlow .mobile-tool-category.active{background:#145d3a!important;border-color:#39bd7c!important;color:#fff!important}
+#avpExcelFlow .mobile-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#avpExcelFlow .mobile-tool{min-height:88px;padding:12px!important;border:1px solid #2d5941!important;border-radius:12px!important;background:#0c2418!important;color:#eff9f2!important;text-align:left}
+#avpExcelFlow .mobile-tool strong{display:block;color:#f2fbf5!important;font-size:13px}
+#avpExcelFlow .mobile-tool small{display:block;color:#a9c7b5!important;font-size:11px;margin-top:4px}
+#avpExcelFlow .mobile-tool.active{border-color:#39bd7c!important;background:#123b27!important}
+#avpExcelFlow .mobile-tools-toggle-wrap{margin-top:10px}
+#avpExcelFlow .mobile-tools-toggle{width:100%;min-height:40px;border:1px solid #315c45;border-radius:9px;background:#102b1e;color:#d9eee1}
+#avpExcelFlow #mobileToolSettings{margin-top:0;padding:0;border:0;background:transparent;box-shadow:none}
+#avpExcelFlow .tool-settings-panel{display:none!important;margin:0!important;padding:14px!important;border:1px solid #2b5940!important;border-radius:13px!important;background:#0c2418!important;color:#edf7f0!important;box-shadow:none!important}
+#avpExcelFlow .tool-settings-panel.active{display:block!important}
+#avpExcelFlow .tool-settings-panel h3{color:#f1fbf4!important;font-size:16px;margin:0 0 9px}
+#avpExcelFlow .tool-settings-panel p,#avpExcelFlow .tool-settings-panel small{color:#b4cdbc!important}
+#avpExcelFlow .tool-settings-panel label{display:block;margin:12px 0 6px;color:#d7e9dd!important;font-size:12px;font-weight:700}
+#avpExcelFlow .tool-settings-panel select,#avpExcelFlow .tool-settings-panel input,#avpExcelFlow .tool-settings-panel textarea{width:100%;min-height:42px;padding:9px 11px;border:1px solid #426b53!important;border-radius:9px!important;background:#071710!important;color:#f3fbf5!important;font-size:14px}
+#avpExcelFlow .mobile-report-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#avpExcelFlow .report-preset,#avpExcelFlow .mobile-report-detect{min-height:42px;padding:9px;border:1px solid #41664f!important;border-radius:10px!important;background:#102b1e!important;color:#eaf6ee!important;font-size:13px;font-weight:700}
+#avpExcelFlow .report-preset.active{background:#145d3a!important;border-color:#43c783!important;color:#fff!important}
+#avpExcelFlow .mobile-report-detect{width:100%;background:#14633d!important;border-color:#35b879!important;color:#fff!important}
+#avpExcelFlow .mobile-process-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
+#avpExcelFlow .mobile-btn{min-height:44px;border-radius:10px!important;font-weight:800}
+#avpExcelFlow .mobile-btn.primary{background:#16834f!important;border:1px solid #35b879!important;color:#fff!important}
+#avpExcelFlow .mobile-btn.undo{background:#102b1e!important;border:1px solid #315c45!important;color:#d8eadf!important}
+#avpExcelFlow .mobile-process-message,#avpExcelFlow .mobile-safe-hint{color:#b9d1c2!important}
+#avpExcelFlow .mobile-data-search-wrap{margin-bottom:9px}
+#avpExcelFlow .mobile-preview-shell{max-height:none!important;overflow:auto!important;background:#0b2117!important;border:1px solid #315c45!important;border-radius:11px}
 #avpExcelFlow .mobile-preview-scroll{max-height:none!important;overflow:auto!important}
 #avpExcelFlow #mobilePreviewTable{width:max-content;min-width:100%}
-#avpExcelFlow #mobilePreviewTable th{position:sticky;top:0;z-index:2}
+#avpExcelFlow #mobilePreviewTable th{position:sticky;top:0;z-index:2;background:#145d3a!important;color:#fff!important}
+#avpExcelFlow #mobilePreviewTable td{background:#0b2117!important;color:#e7f3eb!important}
+#avpExcelFlow #mobilePreviewTable tr:nth-child(even) td{background:#10291d!important}
+#avpExcelFlow .mobile-result-grid{display:none!important}
+#avpExcelFlow .mobile-warning{margin-top:12px;color:#a9c6b4}
+#avpExcelFlow .flow-actions{display:flex;gap:8px;margin-top:12px}
+#avpExcelFlow .flow-actions button{flex:1;min-height:44px;padding:9px;border:1px solid #36b879;border-radius:10px;background:#16834f;color:#fff;font-weight:800}
+#avpExcelFlow .flow-actions .secondary{background:#102b1e;border-color:#315c45;color:#eaf6ee}
+@media(max-width:380px){#avpExcelFlow .mobile-tools-grid{grid-template-columns:1fr}#avpExcelFlow .flow-actions{flex-direction:column}}
 </style>
-<script id="avp-excel-flow-controller">
+<script id="avp-excel-flow-controller-v2">
 document.addEventListener('DOMContentLoaded',()=>{
  const page=document.querySelector('.mobile-excel-page'),ws=page?.querySelector('.mobile-excel-workspace');
  if(!page||!ws||document.getElementById('avpExcelFlow'))return;
  const flow=document.createElement('section');flow.id='avpExcelFlow';
  flow.innerHTML='<header class="flow-head"><div class="flow-title" id="avpFlowTitle">Tải file Excel</div><div class="flow-sub" id="avpFlowSub">Chọn file để bắt đầu.</div></header><div class="flow-body"><section class="flow-pane" data-step="upload"><h2>01 · Tải file Excel</h2><div id="flowUpload"></div></section><section class="flow-pane" data-step="tools" hidden><button class="flow-back" data-back="upload">← Đổi file</button><h2>02 · Chọn công cụ</h2><div id="flowTools"></div></section><section class="flow-pane" data-step="config" hidden><button class="flow-back" data-back="tools">← Danh sách công cụ</button><h2 id="flowConfigTitle">03 · Cấu hình</h2><div id="flowConfig"></div><div id="flowProcess"></div></section><section class="flow-pane" data-step="preview" hidden><button class="flow-back" data-back="config">← Cấu hình</button><h2>04 · Kết quả</h2><div id="flowPreview"></div><div class="flow-actions"><button class="secondary" id="flowMore">Tiếp tục dùng công cụ khác</button><button id="flowSave">Lưu file Excel</button></div></section></div>';
- const body=flow.querySelector('.flow-body');
- const panes={upload:flow.querySelector('[data-step=upload]'),tools:flow.querySelector('[data-step=tools]'),config:flow.querySelector('[data-step=config]'),preview:flow.querySelector('[data-step=preview]')};
+ const body=flow.querySelector('.flow-body');const panes=Object.fromEntries(['upload','tools','config','preview'].map(k=>[k,flow.querySelector('[data-step='+k+']')]));
  ws.replaceWith(flow);
  const find=s=>ws.querySelector(s)||page.querySelector(s)||document.querySelector(s);
  const move=(s,t)=>{const e=find(s);if(e)t.appendChild(e);return e;};
  const up=flow.querySelector('#flowUpload'),tl=flow.querySelector('#flowTools'),cf=flow.querySelector('#flowConfig'),pr=flow.querySelector('#flowPreview'),proc=flow.querySelector('#flowProcess');
- ['.mobile-excel-step:not(.preview-step)','.mobile-upload-zone','.mobile-privacy-note','#mobileFileInfo','#mobilePerformanceBar','.mobile-sheet-row'].forEach(s=>move(s,up));
+ ['.mobile-upload-zone','.mobile-privacy-note','#mobileFileInfo','#mobilePerformanceBar','.mobile-sheet-row'].forEach(s=>move(s,up));
  ['.mobile-tool-search-wrap','.mobile-tool-categories','.mobile-tools-toggle-wrap','.mobile-tools-grid'].forEach(s=>move(s,tl));
- const settings=move('#mobileToolSettings',cf);
- move('.mobile-process-actions',proc);move('#mobileProcessMessage',proc);move('.mobile-safe-hint',proc);
- ['.mobile-excel-step.preview-step','.mobile-data-search-wrap','#mobileDataSearchInfo','.mobile-preview-shell'].forEach(s=>move(s,pr));
- const result=move('.mobile-result-grid',pr);move('.mobile-warning',pr);
- const undo=proc.querySelector('#mobileUndoBtn');
- const headTitle=flow.querySelector('#avpFlowTitle'),headSub=flow.querySelector('#avpFlowSub');
- const copy={upload:['Tải file Excel','Chọn file từ thiết bị.'],tools:['Thư viện công cụ','Chọn thao tác cần thực hiện.'],config:['Cấu hình xử lý','Thiết lập các thông số rồi chạy công cụ.'],preview:['Kết quả xem trước','Kiểm tra và chỉnh sửa dữ liệu trước khi lưu.']};
- let step='upload';
- function show(s){step=s;Object.entries(panes).forEach(([k,p])=>p.hidden=k!==s);headTitle.textContent=copy[s][0];headSub.textContent=copy[s][1];body.scrollTop=0;}
- flow.addEventListener('click',e=>{
-  const back=e.target.closest('[data-back]');if(back){show(back.dataset.back);return;}
-  if(e.target.closest('#flowMore')){show('tools');return;}
-  if(e.target.closest('#flowSave')){document.getElementById('mobileDownloadBtn')?.click();return;}
- });
- tl.addEventListener('click',e=>{const b=e.target.closest('.mobile-tool');if(!b)return;flow.querySelector('#flowConfigTitle').textContent='03 · '+(b.querySelector('strong')?.textContent||'Cấu hình');setTimeout(()=>show('config'),0);});
- document.getElementById('mobileExcelFile')?.addEventListener('change',()=>{
-  const input=document.getElementById('mobileExcelFile');
-  const check=()=>{if(input?.files?.length&&document.getElementById('mobileSheetSelect')?.options?.length){show('tools');return;}if(input?.files?.length)setTimeout(check,250);};
-  setTimeout(check,250);
- });
- document.getElementById('mobileProcessBtn')?.addEventListener('click',()=>{
-  const msg=document.getElementById('mobileProcessMessage');
-  const check=()=>{if(msg?.textContent&&(/thành công|hoàn tất|đã chạy/i).test(msg.textContent)){show('preview');return;}if(document.getElementById('mobileDownloadBtn')?.disabled===false){show('preview');return;}if(document.querySelector('.mobile-excel-page.is-processing'))setTimeout(check,250);};
-  setTimeout(check,300);
- });
+ move('#mobileToolSettings',cf);move('.mobile-process-actions',proc);move('#mobileProcessMessage',proc);move('.mobile-safe-hint',proc);
+ ['.mobile-data-search-wrap','#mobileDataSearchInfo','.mobile-preview-shell'].forEach(s=>move(s,pr));
+ move('.mobile-result-grid',pr);move('.mobile-warning',pr);
+ const title=flow.querySelector('#avpFlowTitle'),sub=flow.querySelector('#avpFlowSub');
+ const labels={upload:['Tải file Excel','Chọn file từ thiết bị.'],tools:['Chọn công cụ','Một danh sách thao tác, không có mục thừa.'],config:['Cấu hình xử lý','Chọn thông số cần thiết rồi chạy.'],preview:['Kết quả','Kiểm tra dữ liệu và lưu file.']};
+ let current='upload';
+ function show(k){current=k;Object.entries(panes).forEach(([n,p])=>p.hidden=n!==k);title.textContent=labels[k][0];sub.textContent=labels[k][1];body.scrollTop=0;}
+ flow.addEventListener('click',e=>{const back=e.target.closest('[data-back]');if(back){show(back.dataset.back);return;}if(e.target.closest('#flowMore')){show('tools');return;}if(e.target.closest('#flowSave'))document.getElementById('mobileDownloadBtn')?.click();});
+ tl.addEventListener('click',e=>{const btn=e.target.closest('.mobile-tool');if(!btn)return;const name=btn.querySelector('strong')?.textContent||'Công cụ';flow.querySelector('#flowConfigTitle').textContent=name;requestAnimationFrame(()=>show('config'));});
+ document.getElementById('mobileExcelFile')?.addEventListener('change',()=>{const input=document.getElementById('mobileExcelFile');const wait=()=>{if(!input?.files?.length)return;if(document.getElementById('mobileSheetSelect')?.options?.length){show('tools');return;}setTimeout(wait,300);};setTimeout(wait,300);});
+ document.getElementById('mobileProcessBtn')?.addEventListener('click',()=>{const wait=()=>{const m=document.getElementById('mobileProcessMessage');if((m?.textContent||'').match(/thành công|hoàn tất|đã chạy/i)||document.getElementById('mobileDownloadBtn')?.disabled===false){show('preview');return;}if(document.querySelector('.mobile-excel-page.is-processing'))setTimeout(wait,300);};setTimeout(wait,350);});
  show('upload');
 });
 </script>
