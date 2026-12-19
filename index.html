@@ -99,7 +99,32 @@
  <div class="avp-codehub-backdrop"></div><section class="avp-codehub-dialog"><header class="avp-codehub-head"><div><span class="avp-codehub-kicker">⌨ Excel Code Hub</span><h2 id="avpCodeHubTitle">Code thực dụng cho Excel &amp; Automation</h2><p>Chọn code, xem cách dùng và sao chép.</p></div><button type="button" class="avp-codehub-close" id="avpCodeHubClose">×</button></header><div class="avp-codehub-toolbar"><input class="avp-codehub-search" id="avpCodeHubSearch" type="search" placeholder="Tìm: gộp file, audit header, PDF, backup..."><div class="avp-codehub-filters"><button type="button" class="avp-codehub-filter is-active" data-code-filter="all">Tất cả</button><button type="button" class="avp-codehub-filter" data-code-filter="Python">Python</button><button type="button" class="avp-codehub-filter" data-code-filter="VBA">VBA</button><button type="button" class="avp-codehub-filter" data-code-filter="Power Query">Power Query</button></div><span class="avp-codehub-count" id="avpCodeHubCount"></span></div><div class="avp-codehub-list" id="avpCodeHubList"></div></section>
 </div>
 <script>
-(async function(){const url='auth.html?mode=login&next='+encodeURIComponent('index.html');const deadline=Date.now()+8000;while(!window.avpSupabase&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));if(!window.avpSupabase){location.replace(url);return;}try{const {data,error}=await window.avpSupabase.auth.getSession();if(error||!data?.session?.user)location.replace(url);else{const u=data.session.user,n=u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'bạn',initial=n.trim().charAt(0).toUpperCase();document.querySelector('.profile-name').textContent=n;document.querySelector('.greeting-name').textContent=n+'!';document.querySelector('.avatar').textContent=initial;document.getElementById('profileMenuName').textContent=n;document.getElementById('profileMenuAvatar').textContent=initial;document.getElementById('profileMenuEmail').textContent=u.email||'Tài khoản LearnExcelwithme';}}catch(_){location.replace(url);}})();
+(async function(){
+ const url='auth.html?mode=login&next='+encodeURIComponent('index.html'),deadline=Date.now()+8000;
+ while(!window.avpSupabase&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));
+ if(!window.avpSupabase){location.replace(url);return;}
+ try{
+  const {data,error}=await window.avpSupabase.auth.getSession();if(error||!data?.session?.user){location.replace(url);return;}
+  const u=data.session.user,n=u.user_metadata?.display_name||u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'bạn';
+  const initial=Array.from(n.trim())[0]?.toLocaleUpperCase('vi-VN')||'A';
+  document.querySelector('.profile-name').textContent=n;document.querySelector('.greeting-name').textContent=n+'!';
+  document.getElementById('profileMenuName').textContent=n;document.getElementById('profileMenuEmail').textContent=u.email||'Tài khoản LearnExcelwithme';
+  const setAvatar=(node,value)=>{node.replaceChildren();if(value instanceof HTMLImageElement){node.append(value);return;}node.textContent=value;};
+  const apply=async()=>{
+   let choice=u.user_metadata?.avatar_choice||'initial',avatarPath='initial';
+   try{const {data:p,error:pe}=await window.avpSupabase.rpc('community_user_profile_get',{p_user_id:u.id});if(!pe){const row=Array.isArray(p)?p[0]:p;avatarPath=row?.avatar_path||'initial';}}catch(_){}
+   const makeImg=(src)=>{const im=document.createElement('img');im.src=src;im.alt='Ảnh đại diện';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%;display:block';return im;};
+   let selected=choice==='initial'?'':choice;
+   if(avatarPath&&avatarPath!=='initial'&&!avatarPath.startsWith('emoji:')){
+    const {data:pub}=window.avpSupabase.storage.from('community-avatars').getPublicUrl(avatarPath);if(pub?.publicUrl)selected=pub.publicUrl;
+   }else if(avatarPath.startsWith('emoji:'))selected=avatarPath.slice(6);
+   const small=document.querySelector('.avatar'),large=document.getElementById('profileMenuAvatar');
+   if(selected&&/^https?:/.test(selected)){setAvatar(small,makeImg(selected));setAvatar(large,makeImg(selected));}
+   else{setAvatar(small,selected||initial);setAvatar(large,selected||initial);}
+  };
+  await apply();
+ }catch(_){location.replace(url);}
+})();
 </script>
 <script defer src="analytics-tracker.js"></script><script defer src="avp-core.js?v=20261031-chat-consistency1"></script><script defer src="cloud-sync-v11.js"></script><script defer src="home-code-hub.js?v=20260906-codehub13"></script>
 <script>
@@ -135,5 +160,5 @@
  function update(){const n=checks.filter(x=>x.checked).length;if(count)count.textContent=n+' / 3 hoàn thành';if(bar)bar.style.width=(n/3*100)+'%';}
  checks.forEach(x=>x.addEventListener('change',update));update();
 })();
-</script>>
+</script>
 </body></html>
