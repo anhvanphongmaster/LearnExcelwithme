@@ -181,7 +181,7 @@ html,body{height:100%;overflow:hidden}
 }
 
 .rotate-prompt{display:none}
-@media(max-width:720px) and (orientation:portrait){
+@media(pointer:coarse) and (orientation:portrait){
  :root[data-layout="desktop"] .rotate-prompt{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;background:var(--canvas);color:var(--ink)}
  :root[data-layout="desktop"] .app-shell,:root[data-layout="desktop"] .mobile-scrim{visibility:hidden}
  :root[data-layout="desktop"] .rotate-prompt h1{max-width:340px;margin:18px 0 8px;font:800 25px/1.2 Manrope,sans-serif;letter-spacing:-.05em}
@@ -191,7 +191,7 @@ html,body{height:100%;overflow:hidden}
  :root[data-layout="desktop"] .rotate-hint{margin-top:14px;color:var(--brand);font-size:12px;font-weight:700}
  :root[data-layout="desktop"] #return-mobile{margin-top:22px;padding:11px 16px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-weight:700}
 }
-@media(max-width:720px) and (orientation:landscape){
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
  :root[data-layout="desktop"] .sidebar{width:220px;transform:none;box-shadow:none;padding:14px 12px}
  :root[data-layout="desktop"] .brand{padding-bottom:16px}
  :root[data-layout="desktop"] .brand-mark{width:32px;height:32px}
