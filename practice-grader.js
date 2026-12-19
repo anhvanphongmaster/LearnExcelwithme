@@ -16,20 +16,22 @@ function selectedTopicLabel(){
   return ROLL_TOPICS.find(x=>x[0]===currentTopic)?.[2]||"Chủ đề tự chấm";
 }
 function openTopicLessons(){
-  const picker=$("pgTopicPicker"),frame=$("pgLessonFrame"),board=$("pgBoardSection");
+  const picker=$("pgTopicPicker"),frame=$("pgLessonFrame"),board=$("pgBoardSection"),progress=$("pgProgressPanel");
   if(picker)picker.hidden=true;
   if(frame)frame.hidden=false;
   if(board)board.hidden=true;
+  if(progress)progress.hidden=true;
   const title=$("pgLessonTopicTitle");
   if(title)title.textContent=`${selectedTopicLabel()} · Chọn bài để tải file và nộp`;
   renderLessons();resetLessonScroll();
   requestAnimationFrame(()=>frame?.scrollIntoView({behavior:"smooth",block:"start"}));
 }
 function returnToTopicPicker(){
-  const picker=$("pgTopicPicker"),frame=$("pgLessonFrame"),board=$("pgBoardSection");
+  const picker=$("pgTopicPicker"),frame=$("pgLessonFrame"),board=$("pgBoardSection"),progress=$("pgProgressPanel");
   if(frame)frame.hidden=true;
   if(picker)picker.hidden=false;
   if(board)board.hidden=false;
+  if(progress)progress.hidden=false;
   const root=$("pgTopicRoll");
   const idx=Math.max(0,ROLL_TOPICS.findIndex(x=>x[0]===currentTopic));
   setTimeout(()=>root?._avpPracticeRoll?.go(idx),0);
