@@ -72,7 +72,7 @@ function detailView(){
  bindDetailActions(n,x.description||x.objective||x.focus||'');
  $('practiceTiktokDownload')?.addEventListener('click',e=>{const b=e.currentTarget,note=$('practiceDownloadNotice');if(window.AVPTikTok?.download)window.AVPTikTok.download(b.dataset.id,b,note);else{note.hidden=false;note.textContent='Chức năng tải file chưa sẵn sàng.'}})
 }
-let graderMounted=false,graderLoading=false;
+let graderReady=false,graderLoading=false;
 function graderShell(){
  return '<section class="avp-native-grader">'+
  '<div class="avp-native-grader-intro"><span class="avp-native-kicker">EXCEL PRACTICE · AUTO GRADING</span><h2>Bài tập tự chấm</h2><p>Chọn chủ đề để xem toàn bộ bài tập cũ. Mỗi bài có file mẫu, hướng dẫn và bộ tiêu chí chấm riêng.</p></div>'+
@@ -134,7 +134,7 @@ function injectGraderStyles(){
 @media(max-width:480px){#avpPracticeApp .avp-native-panel{padding:12px}#avpPracticeApp .avp-native-topic-grid{gap:7px}}
 `;document.head.appendChild(st);
 }
-async function mountLegacyGrader(){
+async function mountNativeGrader(){
  const host=$('avpGraderMount');if(!host||graderLoading)return;
  graderLoading=true;
  try{
@@ -144,12 +144,12 @@ async function mountLegacyGrader(){
   const loaded=!!document.querySelector('script[data-avp-dynamic="grader-engine"]');
   await loadScriptOnce('practice-grader.js?v=20261030-folders1','grader-engine');
   if(loaded)window.AVPPracticeGraderInit?.();
-  graderMounted=true;
+  graderReady=true;
  }catch(e){host.innerHTML='<p class="avp-knowledge-empty">'+esc(e.message||e)+'</p>'}
  finally{graderLoading=false}
 }
 function render(){if(state.view==='groups')groupsView();else if(state.view==='list')listView();else if(state.view==='detail')detailView()}
-async function openFlow(f){state.flow=f;state.group='';state.current='';state.query='';show();app.hidden=false;grid.hidden=true;back.hidden=false;if(f==='grader'){state.view='grader';header('Bài tập tự chấm','Thư viện chủ đề và bài tập');app.innerHTML='<div id="avpGraderMount"></div>';await mountLegacyGrader();return}app.innerHTML='<div class="avp-knowledge-empty">Đang tải nội dung thực hành…</div>';try{if(f==='tiktok')await loadRpc('tiktok','tiktok_catalog_v1');if(f==='youtube')await loadRpc('youtube','youtube_projects_public');if(f==='homework')await loadRpc('homework','homework_public_v1');view('groups')}catch(e){app.innerHTML='<div class="avp-knowledge-empty">Không tải được dữ liệu: '+esc(e.message||e)+'<p>Dữ liệu sẽ được tải lại khi bạn thử lại.</p><button type="button" class="avp-knowledge-back" id="practiceRetry">Thử lại</button></div>';$('practiceRetry')?.addEventListener('click',()=>openFlow(f))}}
+async function openFlow(f){state.flow=f;state.group='';state.current='';state.query='';show();app.hidden=false;grid.hidden=true;back.hidden=false;if(f==='grader'){state.view='grader';header('Bài tập tự chấm','Thư viện chủ đề và bài tập');app.innerHTML='<div id="avpGraderMount"></div>';await mountNativeGrader();return}app.innerHTML='<div class="avp-knowledge-empty">Đang tải nội dung thực hành…</div>';try{if(f==='tiktok')await loadRpc('tiktok','tiktok_catalog_v1');if(f==='youtube')await loadRpc('youtube','youtube_projects_public');if(f==='homework')await loadRpc('homework','homework_public_v1');view('groups')}catch(e){app.innerHTML='<div class="avp-knowledge-empty">Không tải được dữ liệu: '+esc(e.message||e)+'<p>Dữ liệu sẽ được tải lại khi bạn thử lại.</p><button type="button" class="avp-knowledge-back" id="practiceRetry">Thử lại</button></div>';$('practiceRetry')?.addEventListener('click',()=>openFlow(f))}}
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-practice-flow]');if(b)openFlow(b.dataset.practiceFlow)});
 back.addEventListener('click',backOne);close.addEventListener('click',hide);trigger?.addEventListener('click',show);
 overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});
