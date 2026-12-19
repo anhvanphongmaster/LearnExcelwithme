@@ -179,6 +179,37 @@ function card(l){
     <em aria-hidden="true"> </em>
   </article>`;
 }
+function openLessonGuide(lessonKey){
+  const guides=Array.isArray(window.AVP_PRACTICE_GUIDES)?window.AVP_PRACTICE_GUIDES:[];
+  const guide=guides.find(x=>String(x.lessonKey)===String(lessonKey));
+  const lesson=lessons().find(x=>String(x.key)===String(lessonKey));
+  if(!lesson)return;
+  let modal=document.getElementById("pgNativeGuideModal");
+  if(!modal){
+    modal=document.createElement("div");
+    modal.id="pgNativeGuideModal";
+    modal.className="pg-native-guide-modal";
+    modal.style.cssText="position:fixed;inset:0;z-index:100500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,12,20,.78);";
+    document.body.appendChild(modal);
+  }
+  const section=(title,items)=>Array.isArray(items)&&items.length?`<section style="margin-top:16px"><h4 style="margin:0 0 8px;color:#8de8f5;font-size:14px">${title}</h4><ol style="margin:0;padding-left:22px;display:grid;gap:8px">${items.map(x=>`<li style="line-height:1.55">${esc(x)}</li>`).join("")}</ol></section>`:"";
+  modal.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="pgNativeGuideTitle" style="width:min(100%,620px);max-height:85vh;overflow:auto;border:1px solid #39a9c9;border-radius:18px;background:linear-gradient(160deg,#0c4058,#082a40);color:#effaff;box-shadow:0 20px 60px #0009;padding:20px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+      <div><small style="letter-spacing:2px;color:#86dced;font-weight:800">HƯỚNG DẪN THỰC HÀNH</small><h3 id="pgNativeGuideTitle" style="margin:8px 0;font-size:21px">${esc(guide?.title||lesson.title)}</h3></div>
+      <button type="button" data-guide-close aria-label="Đóng hướng dẫn" style="flex:none;width:38px;height:38px;border:1px solid #5aaac2;border-radius:50%;background:#0b617e;color:white;font-size:23px">×</button>
+    </div>
+    <p style="line-height:1.6;color:#c8e5ee">${esc(guide?.objective||lesson.description||"Chưa có mục tiêu hướng dẫn cho bài này.")}</p>
+    ${section("CÁC BƯỚC THỰC HIỆN",guide?.steps)}
+    ${section("LỖI CẦN TRÁNH",guide?.pitfalls)}
+    ${section("TỰ KIỂM TRA KẾT QUẢ",guide?.checks)}
+    ${guide?.note?`<p style="margin:16px 0 0;padding:12px;border-radius:10px;background:#ffffff0c;color:#b9d9e4;line-height:1.55">${esc(guide.note)}</p>`:""}
+    ${!guide?`<p style="color:#ffd28a">Bài này chưa có nội dung hướng dẫn riêng trong thư viện dữ liệu.</p>`:""}
+    <div style="display:flex;justify-content:flex-end;margin-top:18px"><button type="button" data-guide-close style="padding:10px 18px;border:1px solid #48a8c5;border-radius:10px;background:#0b6685;color:white;font-weight:700">Đóng</button></div>
+  </div>`;
+  modal.hidden=false;
+  modal.querySelectorAll("[data-guide-close]").forEach(b=>b.addEventListener("click",()=>{modal.hidden=true}));
+  modal.onclick=e=>{if(e.target===modal)modal.hidden=true};
+}
 function renderLessons(){
   const grid=$("pgLessonGrid");if(!grid)return;
   const list=filteredLessons();
@@ -192,7 +223,7 @@ function renderLessons(){
   scope.querySelectorAll("[data-submit]").forEach(i=>{i.onchange=e=>{const f=e.target.files?.[0],lessonKey=i.dataset.submit,l=lessons().find(x=>x.key===lessonKey);if(l&&f)onFilePicked(l,f);e.target.value="";};});
   scope.querySelectorAll(".pg-file-submit").forEach(label=>{label.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.matches("input")){e.preventDefault();label.querySelector('input[type="file"]')?.click();}});label.setAttribute("tabindex","0");label.setAttribute("role","button");});
   scope.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{const l=lessons().find(x=>x.key===b.dataset.review);if(l)showStoredReview(l)});
-  scope.querySelectorAll("[data-guide-open]").forEach(b=>b.onclick=()=>window.AVPPracticeGuides?.open(b.dataset.guideOpen));
+  scope.querySelectorAll("[data-guide-open]").forEach(b=>b.onclick=()=>openLessonGuide(b.dataset.guideOpen));
   scope.querySelectorAll("[data-visibility]").forEach(b=>b.onclick=()=>{const l=lessons().find(x=>x.key===b.dataset.visibility);if(l)toggleResultVisibility(l)});
   scope.querySelectorAll("[data-appeal]").forEach(b=>b.onclick=()=>{const l=lessons().find(x=>x.key===b.dataset.appeal);if(l)openAppeal(l)});
 
