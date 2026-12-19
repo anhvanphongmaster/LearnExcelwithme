@@ -186,8 +186,8 @@ function card(l){
 function renderLessons(){
   const grid=$("pgLessonGrid");if(!grid)return;
   const list=filteredLessons();
-  const cards=list.length?list.map(l=>card(l).replace('<article ','<article data-practice-roll-card ')).join(""):`<article class="pg-card pg-coming" data-practice-roll-card><h3>Không có bài phù hợp</h3></article>`;
-  grid.innerHTML=`<div class="avp-practice-roll lesson-roll" id="pgLessonRoll" data-practice-roll data-roll-kind="lesson" tabindex="0"><div class="avp-roll-stage" data-practice-roll-stage>${cards}</div><div class="avp-roll-dots" data-practice-roll-dots></div></div><p class="avp-roll-hint">${list.length} bài trong chủ đề · kéo / vuốt / lăn để chuyển bài</p>`;
+  const cards=list.length?list.map(l=>card(l)).join(""):`<article class="pg-card pg-coming"><h3>Không có bài phù hợp</h3></article>`;
+  grid.innerHTML=`<div class="avp-native-lesson-list">${cards}</div><p class="avp-roll-hint">${list.length} bài tập · cuộn để xem toàn bộ danh sách</p>`;
   const active=lessons().filter(x=>x.isActive).length;
   const submitted=[...submissionCache.values()].filter(x=>x?.submitted).length;
   if($("pgEngineSummary"))$("pgEngineSummary").textContent=`${active}/${lessons().length} bài đang mở · ${submitted} bài đã nộp`;
@@ -199,7 +199,7 @@ function renderLessons(){
   scope.querySelectorAll("[data-guide-open]").forEach(b=>b.onclick=()=>window.AVPPracticeGuides?.open(b.dataset.guideOpen));
   scope.querySelectorAll("[data-visibility]").forEach(b=>b.onclick=()=>{const l=lessons().find(x=>x.key===b.dataset.visibility);if(l)toggleResultVisibility(l)});
   scope.querySelectorAll("[data-appeal]").forEach(b=>b.onclick=()=>{const l=lessons().find(x=>x.key===b.dataset.appeal);if(l)openAppeal(l)});
-  window.AVPPracticeRoll?.initAll(grid);
+
 }
 
 async function loadSubmissionStates(){
