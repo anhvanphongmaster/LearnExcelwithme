@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b20">
+<title>Nội dung đã lưu | LearnExcelwithme</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="simple-nav.css">
+<link rel="stylesheet" href="auth.css">
+<link rel="stylesheet" href="avp-core.css">
+<link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2">
+<style>
+:root{color-scheme:dark;--p:#a979e8;--p2:#7544ad;--bg:#100b20;--panel:#211633;--line:#62468a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 80% 0%,#44266a55,transparent 42%),#0c0917;color:#f7f0ff;font-family:Inter,system-ui,sans-serif}
+.saved-page{width:min(1060px,calc(100% - 28px));margin:22px auto 60px}
+.saved-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.saved-back{width:42px;height:42px;flex:none;border:1px solid #7654a8;border-radius:13px;background:#24183b;color:#fff;font-size:22px;cursor:pointer}
+.saved-hero{padding:24px;border:1px solid #694995;border-radius:22px;background:linear-gradient(135deg,#2d1b47,#191127 70%);box-shadow:0 14px 38px #0005}
+.saved-kicker{font-size:10px;letter-spacing:.17em;font-weight:900;color:#d4b5fa}.saved-hero h1{margin:8px 0 6px;font-size:clamp(25px,4vw,38px);letter-spacing:-.035em}.saved-hero p{margin:0;color:#c9b9dc;font-size:13px;line-height:1.6}
+.saved-summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.saved-stat{padding:8px 11px;border:1px solid #7958a0;border-radius:10px;background:#ffffff0a;color:#e9d9ff;font-size:11px}
+.saved-tools{display:flex;gap:9px;margin:18px 0 12px;flex-wrap:wrap}.saved-search{flex:1;min-width:190px;height:44px;padding:0 14px;border:1px solid #604582;border-radius:12px;background:#1c142b;color:#fff;font:inherit;font-size:13px;outline-color:#bd91f3}.saved-search::placeholder{color:#a998bd}
+.saved-filters{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.saved-filters button{flex:none;padding:9px 13px;border:1px solid #62468a;border-radius:30px;background:#211633;color:#d9c7ef;font-size:11px;cursor:pointer}.saved-filters button.active{background:#7141a7;border-color:#c29af1;color:#fff;box-shadow:0 0 15px #9b63e744}
+.saved-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.saved-item{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid #604582;border-radius:15px;background:linear-gradient(145deg,#2b1d40,#1c142b)}.saved-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#56317f;color:#f1ddff;font-size:19px}.saved-copy{min-width:0;flex:1}.saved-copy strong{display:block;font-size:13px;line-height:1.4}.saved-copy small{display:block;margin-top:5px;color:#c2afd9;font-size:10px;line-height:1.4}.saved-actions{display:flex;gap:6px;flex:none}.saved-actions button,.saved-actions a{padding:8px 9px;border:1px solid #8060a6;border-radius:9px;background:#3b2655;color:#fff;text-decoration:none;font-size:10px;cursor:pointer}.saved-actions button{background:#261a38}
+.saved-empty{grid-column:1/-1;padding:34px 18px;border:1px dashed #76569c;border-radius:18px;background:#1c142b;text-align:center}.saved-empty .heart{font-size:34px;color:#c59bf3}.saved-empty h2{margin:9px 0;font-size:17px}.saved-empty p{max-width:440px;margin:0 auto 16px;color:#bba9d1;font-size:12px;line-height:1.6}.saved-empty a{display:inline-block;padding:10px 15px;border-radius:10px;background:#7544ad;color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+.saved-count{margin:0 0 12px;color:#bba9d1;font-size:11px}
+@media(max-width:600px){.saved-page{width:calc(100% - 20px);margin:14px auto 30px}.saved-hero{padding:19px}.saved-list{grid-template-columns:1fr}.saved-item{padding:12px}.saved-actions{flex-direction:column}.saved-actions button,.saved-actions a{text-align:center}}
+</style>
+</head>
+<body>
+<script src="avp-ui-system.js?v=20261002-ui1"></script>
+<nav class="top-simple-nav" aria-label="Điều hướng chính"><div class="top-simple-links"><a href="index.html">Trang chủ</a><a href="practice-video.html">Học Excel</a><a href="excel-handbook.html">Ứng dụng</a><a href="tai-lieu-tham-khao.html">Thư viện</a><span class="auth-nav-slot"></span></div></nav>
+<main class="saved-page">
+<div class="saved-head"><button class="saved-back" onclick="location.href='index.html'" aria-label="Về trang chủ">‹</button><div><div class="saved-kicker">LEARNEXCELWITHME · PERSONAL LIBRARY</div><div style="font-size:12px;color:#bba9d1;margin-top:4px">Không gian nội dung cá nhân</div></div></div>
+<section class="saved-hero"><div class="saved-kicker">YOUR SAVED CONTENT</div><h1>Nội dung đã lưu</h1><p>Tập hợp những nội dung em muốn xem lại. Bài học, hàm Excel, phím tắt, video và tài liệu sẽ được phân loại tại đây.</p><div class="saved-summary" id="savedSummary"></div></section>
+<div class="saved-tools"><input class="saved-search" id="savedSearch" type="search" placeholder="Tìm trong nội dung đã lưu…" autocomplete="off"></div>
+<div class="saved-filters" id="savedFilters"></div>
+<p class="saved-count" id="savedCount"></p>
+<section class="saved-list" id="savedList" aria-live="polite"></section>
+</main>
+<script>
+(()=>{'use strict';
+const KEY='avp_saved_content_v1';
+const types=[['all','Tất cả','✦'],['knowledge','Bài học kiến thức','▤'],['formula','Hàm Excel','ƒ'],['shortcut','Phím tắt','⌨'],['video','Video bài học','▶'],['operation','Hướng dẫn thao tác','⚙'],['workbook','Workbook','▧'],['reference','Tài liệu','▱']];
+const icons={knowledge:'▤',formula:'ƒ',shortcut:'⌨',video:'▶',operation:'⚙',workbook:'▧',reference:'▱'};
+let items=[],filter='all',query='';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(v)?v.filter(x=>x&&x.id&&x.type):[]}catch(e){items=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){alert('Không thể lưu thay đổi trên thiết bị này.');}}
+function render(){const counts=Object.fromEntries(types.slice(1).map(t=>[t[0],items.filter(x=>x.type===t[0]).length]));$('savedSummary').innerHTML='<span class="saved-stat">Tổng cộng <b>'+items.length+'</b> mục</span>'+types.slice(1).filter(t=>counts[t[0]]).map(t=>'<span class="saved-stat">'+t[1]+' <b>'+counts[t[0]]+'</b></span>').join('');$('savedFilters').innerHTML=types.map(t=>'<button data-filter="'+t[0]+'" class="'+(filter===t[0]?'active':'')+'">'+t[2]+' '+t[1]+(t[0]!=='all'?' · '+(counts[t[0]]||0):'')+'</button>').join('');const q=query.toLocaleLowerCase('vi');const visible=items.filter(x=>(filter==='all'||x.type===filter)&&(!q||(x.title+' '+(x.description||'')).toLocaleLowerCase('vi').includes(q)));$('savedCount').textContent='Đang hiển thị '+visible.length+' / '+items.length+' nội dung';$('savedList').innerHTML=visible.length?visible.map(x=>'<article class="saved-item"><div class="saved-icon">'+(icons[x.type]||'♡')+'</div><div class="saved-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(types.find(t=>t[0]===x.type)?.[1]||'Nội dung')+(x.description?' · '+esc(x.description):'')+'</small></div><div class="saved-actions">'+(x.url?'<a href="'+esc(x.url)+'">Mở</a>':'')+'<button data-remove="'+esc(x.id)+'">Bỏ lưu</button></div></article>').join(''):'<div class="saved-empty"><div class="heart">♡</div><h2>'+(items.length?'Không tìm thấy nội dung':'Chưa có nội dung nào được lưu')+'</h2><p>'+(items.length?'Thử từ khóa khác hoặc chọn nhóm nội dung khác.':'Khi gặp bài học, hàm Excel, phím tắt hoặc video hữu ích, nhấn nút Lưu. Nội dung sẽ xuất hiện tại đây.')+'</p><a href="index.html">Khám phá thư viện Excel</a></div>';}
+$('savedFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;render()});
+$('savedList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;items=items.filter(x=>String(x.id)!==b.dataset.remove);save();render()});
+$('savedSearch').addEventListener('input',e=>{query=e.target.value;render()});
+load();render();
+})();
+</script>
+<script src="auth.js"></script>
+</body></html>
