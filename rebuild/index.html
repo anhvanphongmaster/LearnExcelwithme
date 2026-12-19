@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Không gian học tập và công cụ Excel của Anh Văn Phòng.">
+  <title>Anh Văn Phòng — LearnExcelwithme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <a class="brand" href="#home" aria-label="Anh Văn Phòng - Trang chủ">
+        <span class="brand-mark">AVP</span>
+        <span class="brand-copy"><strong>Anh Văn Phòng</strong><small>LEARNEXCELWITHME</small></span>
+      </a>
+      <div class="sidebar-label">KHÔNG GIAN LÀM VIỆC</div>
+      <nav class="nav-list" id="main-nav">
+        <a class="nav-link is-active" href="#home" data-route="home"><span class="nav-icon">⌂</span><span>Tổng quan</span></a>
+        <a class="nav-link" href="#learning" data-route="learning"><span class="nav-icon">▤</span><span>Học tập</span></a>
+        <a class="nav-link" href="#practice" data-route="practice"><span class="nav-icon">✳</span><span>Luyện tập</span></a>
+        <a class="nav-link" href="#library" data-route="library"><span class="nav-icon">▧</span><span>Thư viện Excel</span></a>
+        <a class="nav-link" href="#tools" data-route="tools"><span class="nav-icon">⌘</span><span>Công cụ</span></a>
+        <a class="nav-link" href="#arena" data-route="arena"><span class="nav-icon">◈</span><span>Excel Arena</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-dot"></span><span><strong>Bản dựng mới</strong><small>Đang phát triển song song</small></span></div>
+        <div class="sidebar-foot">© 2026 Anh Văn Phòng</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Mở điều hướng" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>AVP PLATFORM</span><i>/</i><strong id="page-label">Tổng quan</strong></div>
+        <div class="top-actions">
+          <span class="environment-tag">PREVIEW</span>
+          <button class="profile-button" type="button" aria-label="Tài khoản bản xem trước"><span class="profile-avatar">AV</span><span class="profile-name">Khách xem trước</span></button>
+        </div>
+      </header>
+
+      <section class="page-content" id="app" aria-live="polite">
+        <div class="loading-state">Đang tải giao diện…</div>
+      </section>
+      <footer class="page-footer"><span>Anh Văn Phòng</span><span>Học đúng trọng tâm. Làm việc hiệu quả hơn.</span></footer>
+    </main>
+  </div>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
