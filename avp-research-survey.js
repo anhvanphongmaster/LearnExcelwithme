@@ -9,7 +9,7 @@
   let activeUserId=null;
   const dismissedKey=uid=>'avp_research_survey_dismissed_user_v1:'+String(uid||'');
   function wasDismissed(uid){try{return !!uid&&localStorage.getItem(dismissedKey(uid))==='1'}catch(_){return false}}
-  function closeSurvey(){const root=$('avpResearchSurvey');if(root)root.hidden=true;unlockPage();if(activeUserId){try{localStorage.setItem(dismissedKey(activeUserId),'1')}catch(_){}}}
+  function closeSurvey(){const root=$('avpResearchSurvey');if(root)root.hidden=true;unlockPage();if(activeUserId){try{localStorage.setItem(dismissedKey(activeUserId),'1')}catch(_){}waitForClient().then(client=>client?.rpc?.('avp_research_survey_dismiss')).catch(()=>{});}}
   function showDone(){const form=$('avpResearchSurveyForm'),success=$('avpResearchSurveySuccess');if(form)form.hidden=true;if(success)success.hidden=false;const close=$('avpResearchSurveyClose');if(close)close.setAttribute('aria-label','Đóng thông báo hoàn tất')}
   async function openSurvey({manual=false}={}){
     const root=$('avpResearchSurvey');if(!root)return;
@@ -23,9 +23,9 @@
       activeUserId=user.id;
       const {data,error}=await client.rpc('avp_research_survey_status');if(error)throw error;
       if(data?.has_submission){root.hidden=true;unlockPage();return}
-      // A dismissed invitation stays dismissed for this account on this browser.
+      // A dismissed invitation is stored server-side per account, so it stays dismissed across devices.
       // The sidebar action remains available for a deliberate manual reopen.
-      if(!manual&&wasDismissed(user.id))return;
+      if(!manual&&(data?.has_dismissed||wasDismissed(user.id)))return;
       root.hidden=false;document.body.classList.add('avp-survey-open');document.documentElement.classList.add('avp-survey-open');
       $('avpResearchSurveyForm').hidden=false;$('avpResearchSurveySuccess').hidden=true;status('',false);
     }catch(e){
