@@ -393,3 +393,42 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
   .arena-panel .rank{padding-left:4px!important}
   .arena-panel .rank strong{font-size:10px!important}
 }
+
+
+/* DESKTOP OVERFLOW FIX — keep formula donut and Arena medal inside their cards. */
+@media (min-width:1101px){
+  .formula-content{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    align-items:center!important;
+    padding:4px 12px 8px!important;
+    overflow:hidden!important;
+  }
+  .formula-content .donut{
+    width:clamp(150px,11vw,190px)!important;
+    max-width:100%!important;
+    flex:none!important;
+  }
+  .formula-content .donut:after{inset:16px!important}
+  .arena-content{
+    grid-template-columns:clamp(96px,8vw,116px) minmax(0,1fr) 76px!important;
+    align-items:center!important;
+    gap:7px!important;
+    padding:5px 12px 3px!important;
+    overflow:hidden!important;
+  }
+  .arena-content .medal{
+    width:clamp(92px,6.7vw,112px)!important;
+    height:auto!important;
+    aspect-ratio:1!important;
+    min-width:0!important;
+  }
+  .arena-content .arena-copy strong{
+    font-size:clamp(36px,3vw,48px)!important;
+    line-height:1!important;
+  }
+  .arena-panel .arena-note{
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+}
