@@ -50,7 +50,7 @@ body.avp-new-home .board-list li .rank,body.avp-new-home .board-list li .level{c
 body.avp-new-home .board-list li .score{color:#6df4a8}
 body.avp-new-home .board-list li.is-me{background:#0d4933}
 body.avp-new-home .arena-footer{grid-column:1/-1;grid-row:4;padding:0;color:#789b8a;font-size:8px;text-align:right}
-body.avp-new-home .game-panel{grid-column:1/-1;grid-row:3;display:flex;flex-direction:column}
+body.avp-new-home .game-panel{grid-column:1/-1;grid-row:3;display:flex;flex-direction:column}body.avp-new-home.arena-playing #arenaBoard{display:none!important}
 body.avp-new-home .game-topbar{flex:0 0 auto;min-height:38px;padding:6px 12px;border-bottom:1px solid #6ae3bf30;background:#06231e}
 body.avp-new-home .text-button{color:#b5d6c5;font-size:10px}
 body.avp-new-home .game-context strong{color:#f3fff8;font-size:11px}
