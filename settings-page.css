@@ -129,3 +129,41 @@ body.avp-settings-page [id*="legal-footer"]{display:none!important}
  .settings-feedback{margin-top:0;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.settings-view.is-active{animation:none!important}}
+
+
+/* SPA EMBED MODE — hide the home dashboard and paint the settings workspace. */
+.dashboard[hidden],
+[data-avp-app-outlet][hidden]{display:none!important}
+.avp-spa-outlet:not([hidden]){
+  display:block!important;
+  width:100%;
+  min-height:calc(100dvh - 80px);
+  color:var(--st-text);
+  background:
+    radial-gradient(ellipse at 72% 14%,rgba(12,119,78,.18),transparent 42%),
+    radial-gradient(ellipse at 12% 90%,rgba(8,80,57,.12),transparent 38%),
+    #03130f;
+  overflow:hidden;
+}
+.avp-spa-settings.settings-main{
+  width:min(1160px,calc(100% - 112px));
+  height:calc(100dvh - 80px);
+  min-height:0;
+  margin:0 auto;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:16px;
+  overflow:hidden;
+  background:transparent;
+}
+@media(max-width:700px){
+ .avp-spa-outlet:not([hidden]){min-height:calc(100dvh - 64px)}
+ .avp-spa-settings.settings-main{
+   width:calc(100% - 24px);
+   height:calc(100dvh - 64px);
+   gap:10px;
+   padding:8px 0 10px;
+ }
+}
