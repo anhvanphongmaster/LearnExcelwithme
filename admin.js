@@ -213,6 +213,15 @@
       theme.dataset.avpAdminThemeFinal = '1';
       document.head.appendChild(theme);
     }
+
+    // Last-mile audit overrides cover legacy module classes missed by the unified theme.
+    if (!document.querySelector('link[data-avp-admin-theme-audit]')) {
+      const audit = document.createElement('link');
+      audit.rel = 'stylesheet';
+      audit.href = 'admin-theme-audit.css?v=20261220-audit5';
+      audit.dataset.avpAdminThemeAudit = '1';
+      document.head.appendChild(audit);
+    }
   }
 
   function bindAdminGuards() {
