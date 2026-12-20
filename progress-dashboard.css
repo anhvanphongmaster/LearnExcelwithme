@@ -432,3 +432,30 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
     text-overflow:ellipsis!important;
   }
 }
+
+
+/* FORMULA LEGEND + PRACTICE SCORE READABILITY — desktop and tablet */
+@media (min-width:651px){
+  .formula-content{
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+    align-items:center!important;
+    padding:5px 12px 8px!important;
+    gap:4px!important;
+  }
+  .formula-content .donut{width:clamp(138px,10vw,168px)!important}
+  .formula-content .donut:after{inset:15px!important}
+  .formula-content .legend{
+    align-content:center!important;
+    justify-content:center!important;
+    gap:3px!important;
+    padding:3px 0!important;
+    overflow:hidden!important;
+  }
+  .formula-content .legend-row{min-height:17px!important;gap:5px!important}
+  .formula-content .legend-row span,
+  .formula-content .legend-row b{
+    font-size:clamp(10px,.72vw,11px)!important;
+    line-height:1.12!important;
+  }
+  .practice-panel .chart{padding:5px 15px 4px!important}
+}
