@@ -6,47 +6,22 @@
   const AVP_EMBEDDED=(function(){try{return new URLSearchParams(location.search).get('embed')==='1'||window.self!==window.top;}catch(e){return window.self!==window.top;}})();
   if(AVP_EMBEDDED){document.documentElement.classList.add('avp-embedded-frame','avp-embedded-youtube');}
 
-  const IGNORE=new Set(['auth.html','admin.html','privacy.html','terms.html','disclaimer.html','open-source.html','lienhe.html','gioithieu.html']);
+  const IGNORE=new Set(['auth.html','admin.html','privacy.html','terms.html','disclaimer.html','open-source.html','lienhe.html']);
   const page=location.pathname.split('/').pop()||'index.html';
   const title=(document.querySelector('h1')?.textContent||document.title.split('|')[0]||page).trim();
 
   /* One read-only page context shared by Robot / AI / Admin chat. */
   const AVP_PAGE_META={
     'index.html':['Trang chủ','Trang chủ','home'],
-    'skill-map.html':['Khu học','Skill Map','map'],
-    'learning-path.html':['Khu học','Lộ trình học','learning'],
-    'master-learning.html':['Khu học','Master Learning','learning'],
-    'my-learning.html':['Khu học','Học tập của tôi','learning'],
-    'excel.html':['Khu học','Excel cơ bản','learning'],
-    'filtersort.html':['Khu học','Filter & Sort','learning'],
-    'pivottable.html':['Khu học','PivotTable','learning'],
-    'bieudopareto.html':['Khu học','Biểu đồ Pareto','learning'],
-    'baocaoexcel.html':['Khu học','Báo cáo Excel / QC','learning'],
-    'excel-nang-cao.html':['Khu học','Excel nâng cao','learning'],
-    'power-query-course.html':['Khu học','Power Query','learning'],
-    'power-pivot-dax.html':['Khu học','Power Pivot & DAX','learning'],
-    'dashboard-dong.html':['Khu học','Dashboard động','learning'],
-    'solver-whatif.html':['Khu học','What-If & Solver','learning'],
-    'vba-macro.html':['Khu học','VBA / Macro','learning'],
-    'phimtatexcel.html':['Kho tra cứu','Phím tắt Excel','reference'],
-    'congthucexcel.html':['Kho tra cứu','Công thức Excel','reference'],
-    'excel-dictionary.html':['Kho tra cứu','Từ điển Excel','reference'],
-    'excel-handbook.html':['Kho tra cứu','Excel Handbook','reference'],
-    'practice-video.html':['Khu bài tập','Khu bài tập','practice'],
     'practice-tiktok.html':['Khu bài tập','TikTok Practice','practice'],
     'practice-youtube.html':['Khu bài tập','YouTube Practice','practice'],
     'practice-grader.html':['Khu bài tập','Bài tập tự chấm','practice'],
     'practice-guides.html':['Khu bài tập','Hướng dẫn thực hành','practice'],
-    'practice-lab.html':['Khu bài tập','Practice Lab','practice'],
     'excel-race.html':['Thử thách','Excel Race','game'],
     'professional-access.html':['Professional Track','Điều kiện truy cập','professional'],
     'professional-track.html':['Professional Track','Khu bài tập Professional','professional'],
     'tools-center.html':['Công cụ',title,'tools'],
     'tools-library.html':['Công cụ','Kho Tool','tools'],
-    'formula-finder.html':['Công cụ',title,'tools'],
-    'excel-doctor.html':['Công cụ',title,'tools'],
-    'qc-dashboard.html':['Công cụ',title,'tools'],
-    'excel-mobile.html':['Công cụ',title,'tools']
   };
   const avpMeta=AVP_PAGE_META[page]||['Learn Excel',title,'general'];
   const pageContext=Object.freeze({
