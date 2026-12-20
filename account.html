@@ -35,14 +35,40 @@
 <div class="account-section-head"><div><h2>Bộ sưu tập học tập</h2><p>Ba chỉ số kiến thức đã ghi nhận trong thư viện học tập.</p></div></div>
 <div class="account-stats collection-stats" id="accountCollection"><article><strong>—</strong><span>Đang đồng bộ</span></article></div>
 </section>
-<section class="account-panel" id="panel-settings">
-<div class="account-section-head"><div><h2>Tùy chỉnh trải nghiệm</h2><p>Các tùy chọn này được lưu trên trình duyệt hiện tại.</p></div></div>
-<div class="avp-settings-list">
-<label class="avp-setting-row"><span><strong>Làm mờ nút Sidebar</strong><small>Nút menu dịu xuống sau 5 giây không thao tác.</small></span><input id="prefSidebarDim" type="checkbox" checked><i aria-hidden="true"></i></label>
-<label class="avp-setting-row"><span><strong>Giảm chuyển động</strong><small>Hạn chế hiệu ứng chuyển cảnh và hoạt ảnh trên các trang.</small></span><input id="prefReduceMotion" type="checkbox"><i aria-hidden="true"></i></label>
-</div>
-<div class="account-actions"><button id="savePreferences" type="button">Lưu cài đặt</button><span id="preferencesFeedback" role="status"></span></div>
-<div class="account-note">Màu sắc thương hiệu hiện được giữ cố định để bảo đảm độ tương phản và tính nhất quán giữa các khu vực. Chưa bật tùy chọn đổi màu toàn website vì nhiều trang đang dùng bảng màu chức năng riêng.</div>
+<section class="account-panel account-settings-panel" id="panel-settings">
+ <div class="settings-page-head">
+  <div><span class="settings-kicker">WORKSPACE PREFERENCES</span><h2>Cài đặt</h2><p>Tùy chỉnh cách LearnExcelwithme hiển thị và hoạt động trên thiết bị này.</p></div>
+  <span class="settings-save-state" id="preferencesFeedback" role="status"><i></i> Tự động lưu</span>
+ </div>
+ <div class="settings-layout">
+  <nav class="settings-nav" aria-label="Danh mục cài đặt">
+   <button class="settings-nav-item is-active" type="button" data-settings-view="appearance"><span>◐</span><span><b>Giao diện</b><small>Hiển thị và chuyển động</small></span><em>›</em></button>
+   <button class="settings-nav-item" type="button" data-settings-view="system"><span>⚙</span><span><b>Hệ thống</b><small>Thiết lập và khôi phục</small></span><em>›</em></button>
+  </nav>
+  <div class="settings-content">
+   <section class="settings-view is-active" id="settings-view-appearance">
+    <div class="settings-view-heading"><div><span>01 / APPEARANCE</span><h3>Giao diện & hiển thị</h3><p>Thay đổi có hiệu lực ngay, không cần tải lại trang.</p></div><span class="settings-view-icon">◈</span></div>
+    <div class="settings-group">
+     <div class="settings-group-title">Điều hướng</div>
+     <label class="settings-option"><span class="settings-option-icon">☰</span><span class="settings-option-copy"><b>Làm mờ nút Sidebar</b><small>Nút menu giảm độ nổi bật sau 5 giây không thao tác. Tự sáng lại khi tương tác.</small></span><span class="settings-switch"><input id="prefSidebarDim" type="checkbox"><i></i></span></label>
+    </div>
+    <div class="settings-group">
+     <div class="settings-group-title">Trải nghiệm</div>
+     <label class="settings-option"><span class="settings-option-icon">✧</span><span class="settings-option-copy"><b>Giảm chuyển động</b><small>Hạn chế hoạt ảnh và hiệu ứng chuyển cảnh trên toàn website.</small></span><span class="settings-switch"><input id="prefReduceMotion" type="checkbox"><i></i></span></label>
+    </div>
+    <div class="settings-info"><span>ⓘ</span><p>LearnExcelwithme giữ màu thương hiệu và màu chức năng riêng của từng khu vực để bảo đảm độ tương phản. Tùy chỉnh màu toàn website chưa được bật nhằm tránh làm sai giao diện các thư viện và công cụ.</p></div>
+   </section>
+   <section class="settings-view" id="settings-view-system">
+    <div class="settings-view-heading"><div><span>02 / SYSTEM</span><h3>Hệ thống</h3><p>Quản lý các tùy chọn cá nhân trên trình duyệt này.</p></div><span class="settings-view-icon">⚙</span></div>
+    <div class="settings-group">
+     <div class="settings-group-title">Dữ liệu cài đặt</div>
+     <div class="settings-option settings-action-row"><span class="settings-option-icon">↺</span><span class="settings-option-copy"><b>Khôi phục cài đặt mặc định</b><small>Đưa các tùy chỉnh giao diện về trạng thái ban đầu. Không xóa tiến độ học tập hoặc dữ liệu tài khoản.</small></span><button class="settings-reset-button" id="resetPreferences" type="button">Khôi phục</button></div>
+     <div class="settings-option"><span class="settings-option-icon">▣</span><span class="settings-option-copy"><b>Nơi lưu cài đặt</b><small>Trình duyệt hiện tại · Lưu tự động khi thay đổi</small></span><span class="settings-local-badge">LOCAL</span></div>
+    </div>
+    <div class="settings-info"><span>✓</span><p>Các tùy chọn hiện tại không gửi dữ liệu cá nhân lên máy chủ. Khi xóa dữ liệu trình duyệt, cài đặt này có thể bị đặt lại.</p></div>
+   </section>
+  </div>
+ </div>
 </section>
 </main></div>
 <script src="supabase-config.js"></script>
