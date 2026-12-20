@@ -213,7 +213,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 const $=id=>document.getElementById(id);
 let sb=null,user=null,rows=[],subs=[],personalArena=null,learnerProgress={},videoTotal=0;
 const fmt=n=>Number(n||0).toLocaleString('vi-VN');
-const clean=s=>String(s||'').replace(/[<>]/g,'').trim();
+const clean=s=>String(s||'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch])).trim();
 const text=(id,value)=>{if($(id))$(id).textContent=value};
 const pct=n=>Math.max(0,Math.min(100,Number(n)||0));
 const setBar=(id,value)=>{if($(id))$(id).style.width=pct(value)+'%'};
