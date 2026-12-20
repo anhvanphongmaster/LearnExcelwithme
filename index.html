@@ -582,6 +582,10 @@ body.avp-learning-open{overflow:hidden!important}
  border-color:#7ce4d2!important;background:#075d62!important;color:#effffc!important;
 }
 </style>
+<style id="avp-sidebar-feedback-hierarchy">
+.sidebar .primary-nav .sidebar-nav-divider{height:1px;flex:0 0 1px;margin:18px 7px 12px;background:rgba(165,225,199,.22)}
+.sidebar .primary-nav .sidebar-nav-group-label{flex:0 0 auto;margin:0 12px 5px;color:#69cfa5;font:700 9px/1.3 'Be Vietnam Pro','Segoe UI',Arial,sans-serif;letter-spacing:1.7px}
+</style>
 </head>
 <body class="avp-new-home">
 <div class="app-shell">
@@ -606,12 +610,14 @@ body.avp-learning-open{overflow:hidden!important}
 <aside class="sidebar">
  <nav class="primary-nav" aria-label="Điều hướng chính">
   <a class="active" href="index.html"><span>⌂</span>Trang chủ</a>
-  <button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button>
-  <button type="button" id="avpSidebarOpenSurvey"><span>▤</span>Khảo sát ý kiến</button>
   <button type="button" id="avpSidebarOpenAdminChat"><span>✉</span>Chat với Admin</button>
   <button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button>
   <a href="excel-race.html"><span>▦</span>Excel Arena</a>
   <a href="account.html"><span>⚙</span>Cài đặt</a>
+  <div class="sidebar-nav-divider" role="separator"></div>
+  <div class="sidebar-nav-group-label">ĐÓNG GÓP &amp; PHẢN HỒI</div>
+  <button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button>
+  <button type="button" id="avpSidebarOpenSurvey"><span>▤</span>Khảo sát ý kiến</button>
  </nav>
  <div class="side-glow"></div>
 </aside>
