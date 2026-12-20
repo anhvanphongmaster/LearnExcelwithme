@@ -25,8 +25,11 @@ function mount(){
   wrap.appendChild(title);
   const list=document.createElement("div");list.className="avp-admin-nav-list";
   [...g.querySelectorAll("[data-admin-view]")].forEach(btn=>{
-   btn.classList.add("avp-admin-nav-item");btn.insertAdjacentHTML("afterbegin",'<span class="avp-admin-nav-icon" aria-hidden="true">'+(icons[btn.dataset.adminView]||"•")+'</span>');
-   list.appendChild(btn);
+   btn.classList.add("avp-admin-nav-item");
+   const icon=document.createElement("span");icon.className="avp-admin-nav-icon";icon.setAttribute("aria-hidden","true");icon.textContent=icons[btn.dataset.adminView]||"•";
+   const copy=document.createElement("span");copy.className="avp-admin-nav-copy";
+   while(btn.firstChild)copy.appendChild(btn.firstChild);
+   btn.append(icon,copy);list.appendChild(btn);
   });
   wrap.appendChild(list);railScroll.appendChild(wrap);groupWraps.push({title,list,wrap});
  });
