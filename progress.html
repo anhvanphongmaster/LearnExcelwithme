@@ -5,7 +5,7 @@
 <link rel="icon" href="avp-logo.svg"><link rel="stylesheet" href="avp-core.css"><link rel="stylesheet" href="avp-ui-system.css">
 <script src="supabase-config.js"></script><script type="module" src="supabase-auth.js"></script>
 <script defer src="avp-content-state.js"></script><script defer src="excel-knowledge-library-data.js"></script>
-<script defer src="excel-formula-library-data.js"></script><script defer src="excel-shortcut-library-data.js"></script>
+<script defer src="excel-formula-library-data.js"></script><script defer src="excel-shortcut-library-data.js"></script><script defer src="chapter-lesson-procedures-v2.js"></script><script defer src="chapter-lesson-procedures-ch5-12.js"></script>
 <style>
 :root{color-scheme:dark;--line:#27785a77;--txt:#eafff4;--muted:#98b9a8}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#031711;color:var(--txt);font-family:"Be Vietnam Pro",Inter,system-ui,sans-serif}
@@ -41,7 +41,7 @@ main{min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px clamp(1
 <article class="stat"><span class="ico">▣</span><div><small>Bài học đã hoàn thành</small><strong id="lessons">—</strong><em id="lessonsMeta">Đang tải</em></div></article>
 <article class="stat"><span class="ico">ƒx</span><div><small>Công thức đã học</small><strong id="formulas">—</strong><em id="formulasMeta">Đang tải</em></div></article>
 <article class="stat"><span class="ico">⌨</span><div><small>Phím tắt đã học</small><strong id="shortcuts">—</strong><em id="shortcutsMeta">Đang tải</em></div></article>
-<article class="stat"><span class="ico">▷</span><div><small>Video đã xem</small><strong id="videos">—</strong><em id="videosMeta">Chưa ghi nhận</em></div></article>
+<article class="stat"><span class="ico">▷</span><div><small>Video đã mở</small><strong id="videos">—</strong><em id="videosMeta">Chưa ghi nhận</em></div></article>
 <article class="stat"><span class="ico">✓</span><div><small>Điểm bài tập tự chấm</small><strong id="practice">—</strong><em id="practiceMeta">Chưa có bài nộp</em></div></article>
 <article class="stat"><span class="ico">♜</span><div><small>Excel Arena</small><strong id="arenaScore">—</strong><em id="arenaMeta">Chưa có thành tích</em></div></article>
 </section>
@@ -51,7 +51,7 @@ main{min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px clamp(1
 <article class="panel"><div class="ph"><div><small class="eyebrow">THAO TÁC EXCEL</small><h2>Phím tắt đã học</h2></div><a href="excel-shortcut-library.html">Mở thư viện ↗</a></div><div class="shortcuts" id="shortcutBars"><p class="empty">Chưa có dữ liệu</p></div></article>
 </section>
 <section class="grid bottom">
-<article class="panel"><div class="ph"><div><small class="eyebrow">HỌC QUA VIDEO</small><h2>Video và thực hành</h2></div><a href="practice-video.html">Mở thư viện ↗</a></div><div class="row"><span class="ico">▷</span><div><b>Đã xem</b><small id="watchMeta">Chưa ghi nhận lượt xem</small><div class="bar"><i id="watchBar"></i></div></div><strong id="watchCount">0</strong></div><div class="row"><span class="ico">✓</span><div><b>Đã mở file thực hành</b><small id="workMeta">Chưa ghi nhận thao tác</small><div class="bar"><i id="workBar"></i></div></div><strong id="workCount">0</strong></div><p class="note">Theo dõi lượt xem và mở file thực hành từ thời điểm tính năng ghi nhận được bật.</p></article>
+<article class="panel"><div class="ph"><div><small class="eyebrow">HỌC QUA VIDEO</small><h2>Video và thực hành</h2></div><a href="practice-video.html">Mở thư viện ↗</a></div><div class="row"><span class="ico">▷</span><div><b>Đã mở video</b><small id="watchMeta">Chưa ghi nhận lượt mở video</small><div class="bar"><i id="watchBar"></i></div></div><strong id="watchCount">0</strong></div><div class="row"><span class="ico">✓</span><div><b>Bài thực hành đã mở</b><small id="workMeta">Chưa ghi nhận thao tác</small><div class="bar"><i id="workBar"></i></div></div><strong id="workCount">0</strong></div><p class="note">Theo dõi lượt xem và mở file thực hành từ thời điểm tính năng ghi nhận được bật.</p></article>
 <article class="panel"><div class="ph"><div><small class="eyebrow">LUYỆN TẬP CÓ CHẤM ĐIỂM</small><h2>Điểm bài tập tự chấm</h2></div><span id="average">—</span></div><div id="scoreChart" class="chart"><p class="empty">Chưa có bài nộp để vẽ biểu đồ.</p></div><div class="foot"><span id="gradedCount">0 bài đã chấm</span><span id="passedCount">0 bài đạt</span></div></article>
 <article class="panel arena-panel"><div class="ph"><div><small class="eyebrow">THÀNH TÍCH RÈN LUYỆN</small><h2>Excel Arena</h2></div><a href="excel-race.html">Vào Arena ↗</a></div><div class="arena"><span class="medal">✦</span><div><small>Điểm cao nhất · Tổng hợp Excel</small><strong id="bestScore">—</strong><small id="level">Chưa có thành tích</small></div><div class="rank"><small>Thứ hạng</small><strong id="rank">—</strong></div></div><p class="note" id="arenaDetail">Thành tích sẽ xuất hiện khi có dữ liệu xếp hạng.</p></article>
 </section>
@@ -84,10 +84,10 @@ function render(){
  text('videosMeta',videoTotal?Math.min(videoN,videoTotal)+'/'+videoTotal+' video trong thư viện':'Lượt xem được ghi nhận');
  text('practice',avg===null?'—':avg.toLocaleString('vi-VN',{maximumFractionDigits:1})+'/100');text('practiceMeta',scored.length?scored.length+' bài đã có điểm':'Chưa có bài nộp được ghi nhận');
  text('arenaScore',mine?fmt(mine.best_score):'—');text('arenaMeta',mine?'Hạng #'+mine.rank_no+' · cấp '+mine.best_level:'Chưa có thành tích trong bảng Tổng hợp Excel');
- var bank=Array.isArray(window.AVP_KNOWLEDGE_BANK)?window.AVP_KNOWLEDGE_BANK:[],done=new Set(rows.filter(function(x){return x.is_completed&&['knowledge','operation'].includes(x.content_type)}).map(function(x){return String(x.content_id).replace(/^(knowledge|operation)-/,'')}));
- var groups=new Map();bank.forEach(function(x){var k=x.category||'Kiến thức Excel';groups.set(k,(groups.get(k)||[]).concat([x]))});
- var total=0,complete=0,chapterHTML='';Array.from(groups.entries()).slice(0,8).forEach(function(pair,i){var n=pair[1].filter(function(x){return done.has(String(x.id))}).length;total+=pair[1].length;complete+=n;var pct=pair[1].length?Math.round(n/pair[1].length*100):0;chapterHTML+='<div class="chapter"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="name">'+clean(pair[0])+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="pct">'+n+'/'+pair[1].length+'</span></div>'});
- $('chapters').innerHTML=chapterHTML||'<p class="empty">Chưa tải được danh mục bài học.</p>';text('chapterSummary',complete+'/'+total+' bài đã ghi nhận');
+ var lessons=[].concat(window.AVP_LESSON_PROCEDURES_V2||[],window.AVP_LESSON_PROCEDURES_CH5_12||[]),done=new Set(rows.filter(function(x){return x.is_completed&&x.content_type==='operation'}).map(function(x){return String(x.content_id).replace(/^operation-/,'')}));
+ var groups=new Map();lessons.forEach(function(x){var m=String(x.id||'').match(/^C(\\d+)L/);if(!m)return;var k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat([x]))});
+ var total=0,complete=0,chapterHTML='';Array.from(groups.entries()).sort(function(a,b){return a[0]-b[0]}).forEach(function(pair){var n=pair[1].filter(function(x){return done.has(String(x.id))}).length;total+=pair[1].length;complete+=n;var pct=pair[1].length?Math.round(n/pair[1].length*100):0;chapterHTML+='<div class="chapter"><span class="num">'+String(pair[0]).padStart(2,'0')+'</span><span class="name">Chương '+pair[0]+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="pct">'+n+'/'+pair[1].length+'</span></div>'});
+ $('chapters').innerHTML=chapterHTML||'<p class="empty">Chưa tải được danh mục chương học.</p>';text('chapterSummary',complete+'/'+total+' bài đã ghi nhận');
  var fb=Array.isArray(window.AVP_FORMULA_BANK)?window.AVP_FORMULA_BANK:[],nb=Array.isArray(window.AVP_NESTED_BANK)?window.AVP_NESTED_BANK:[],all=fb.concat(nb),fGroups=new Map();
  all.forEach(function(x){var k=x.level||x.category||'Khác';fGroups.set(k,(fGroups.get(k)||0)+1)});
  var fDone=new Set(types('formula').map(function(x){return String(x.content_id).replace(/^formula-/,'')})),fhtml='',colors=['#25e89a','#25c8d8','#8b7cff','#f0c45b','#f08ab6'];
