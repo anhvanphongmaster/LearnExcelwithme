@@ -52,7 +52,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.82fr);
  grid-template-rows:minmax(0,1fr);gap:10px;min-width:0;min-height:0;
 }
-.panel-grid.secondary{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)}
+.panel-grid.secondary-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)}
 .panel{
  display:flex;flex-direction:column;min-width:0;min-height:0;width:100%;height:100%;
  overflow:hidden;border:1px solid var(--line);border-radius:17px;
@@ -194,7 +194,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 @media(max-width:1100px) and (min-width:651px){
  #progress-app{padding-left:12px!important;padding-right:12px!important}
  .dashboard{grid-template-rows:52px minmax(0,1.08fr) minmax(0,.88fr) minmax(100px,.42fr);gap:8px}
- .panel-grid,.panel-grid.secondary{gap:8px}
+ .panel-grid,.panel-grid.secondary-grid{gap:8px}
  .panel-head{padding:10px 11px 6px}
  .chapter-list{padding:4px 9px 8px;gap:4px 7px}
  .chapter{grid-template-columns:22px minmax(0,1fr) minmax(24px,.7fr) 31px;gap:4px}
@@ -212,10 +212,10 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  .panel-grid>.chapter-panel{grid-column:1/-1;grid-row:1}
  .panel-grid>.formula-panel{grid-column:1;grid-row:2}
  .panel-grid>.shortcut-panel{grid-column:2;grid-row:2}
- .panel-grid.secondary{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(78px,.48fr);gap:6px}
- .panel-grid.secondary>.video-panel{grid-column:1;grid-row:1}
- .panel-grid.secondary>.practice-panel{grid-column:2;grid-row:1}
- .panel-grid.secondary>.arena-panel{grid-column:1/-1;grid-row:2}
+ .panel-grid.secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(78px,.48fr);gap:6px}
+ .panel-grid.secondary-grid>.video-panel{grid-column:1;grid-row:1}
+ .panel-grid.secondary-grid>.practice-panel{grid-column:2;grid-row:1}
+ .panel-grid.secondary-grid>.arena-panel{grid-column:1/-1;grid-row:2}
  .panel{border-radius:12px}
  .panel-head{padding:6px 8px 4px;gap:5px}
  .eyebrow{font-size:6px;letter-spacing:1.15px}
@@ -269,7 +269,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  .dashboard-heading{padding-left:62px}
  .heading-icon{width:31px;height:31px;flex-basis:31px}
  .heading-copy h1{font-size:18px}.heading-copy p{font-size:8px}
- .panel-grid,.panel-grid.secondary{gap:6px}
+ .panel-grid,.panel-grid.secondary-grid{gap:6px}
  .panel-head{padding:5px 8px 3px}
  .eyebrow{font-size:6px}.panel-head h2{font-size:9px}
  .chapter-list{padding:2px 7px 5px;gap:2px 5px}
