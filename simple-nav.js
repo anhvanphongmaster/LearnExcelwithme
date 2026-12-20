@@ -486,23 +486,12 @@ document.addEventListener("DOMContentLoaded", function(){
   });
 });
 
-(function(){
-  try{
-    var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
-    if(page && page!=="index.html")return;
-    if(document.getElementById("avpMiniBounceCss"))return;
-    var l=document.createElement("link");
-    l.id="avpMiniBounceCss";
-    l.rel="stylesheet";
-    l.href="home-mini-bounce.css?v=20260831-desk";
-    document.head.appendChild(l);
-  }catch(e){}
-})();
+/* Legacy home-mini-bounce stylesheet loader removed; its asset is retired. */
 
 /* Redirect the retired Skill Map entry to the new daily learning page. */
 document.addEventListener("DOMContentLoaded",function(){
   document.querySelectorAll('.top-simple-links a[data-avp-nav="learn"]').forEach(function(a){
-    a.href="learning-coach.html";
+    a.href="progress.html";
   });
 });
 
