@@ -768,7 +768,7 @@
         el.classList.add("admin-view-enter");
       }
     });
-    document.querySelectorAll(".admin-view-tabs [data-admin-view]").forEach(btn=>{
+    document.querySelectorAll("[data-admin-view]").forEach(btn=>{
       const on=btn.getAttribute("data-admin-view")===view;
       btn.classList.toggle("active",on);
       btn.setAttribute("aria-selected",on?"true":"false");
@@ -795,12 +795,19 @@
     window.dispatchEvent(new CustomEvent("avp:admin-view-change",{detail:{view}}));
   }
   function bindAdminViews(){
-    const buttons=document.querySelectorAll(".admin-view-tabs [data-admin-view], .admin-quick-links [data-admin-view]");
-    buttons.forEach(btn=>{
-      if(btn.dataset.adminBound)return;
-      btn.dataset.adminBound="1";
-      btn.addEventListener("click",()=>setAdminView(btn.getAttribute("data-admin-view"),{scroll:true}));
-    });
+    // Delegated binding: Admin shell moves navigation buttons out of .admin-view-tabs.
+    // Bind at document level so module activation remains functional after the rebuild.
+    if(!document.documentElement.dataset.avpAdminViewDelegated){
+      document.documentElement.dataset.avpAdminViewDelegated="1";
+      document.addEventListener("click",event=>{
+        const btn=event.target.closest("[data-admin-view]");
+        if(!btn)return;
+        const view=btn.getAttribute("data-admin-view");
+        if(["overview","users","race","practice","content","youtube","downloads","tools","engagement","analytics","community","survey","reviews","grader","professional","retention","projects"].includes(view)){
+          setAdminView(view,{scroll:false});
+        }
+      },true);
+    }
     let saved="overview";
     try{saved=localStorage.getItem(ADMIN_VIEW_KEY)||"overview"}catch(e){}
     try{
