@@ -34,6 +34,7 @@ function mount(){
   wrap.appendChild(list);railScroll.appendChild(wrap);groupWraps.push({title,list,wrap});
  });
  const maintenance=$("adminMaintenancePanel");
+ if(maintenance)maintenance.setAttribute("data-admin-section","maintenance");
  const ops=groupWraps.find(x=>/ĐIỀU HÀNH/i.test(x.title.textContent))||groupWraps[0];
  if(maintenance&&ops){
   const b=document.createElement("button");b.type="button";b.dataset.adminView="maintenance";b.className="avp-admin-nav-item";
@@ -74,6 +75,7 @@ function mount(){
  const observer=new MutationObserver(mirror);["kpiRegistered","kpiViews","kpiVisitors","kpiActiveUsers","kpiNewUsers","kpiTodayViews","kpiTodayVisitors","kpiLogins","avpSurveyAdminBadge","adminGraderPendingBadge","adminProfessionalPendingBadge"].forEach(id=>{const el=$(id);if(el)observer.observe(el,{childList:true,subtree:true,characterData:true,attributes:true})});
  function activate(view){
   const target=grouped.get(view)||grouped.get("overview");if(!target)return;
+  target.querySelectorAll("[data-admin-section]").forEach(el=>el.classList.remove("admin-view-hidden"));
   if(activeKey&&host.scrollTop!==undefined)scrollPositions.set(activeKey,host.scrollTop);
   grouped.forEach((node,key)=>{node.classList.toggle("is-active",node===target);node.setAttribute("aria-hidden",String(node!==target))});
   activeKey=view;
