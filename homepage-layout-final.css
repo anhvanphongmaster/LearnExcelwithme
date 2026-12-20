@@ -549,3 +549,40 @@ body.avp-new-home .hero-live{
  body.avp-new-home .welcome:before{inset:-12% -35%!important;mask-image:radial-gradient(ellipse at 62% 40%,#000 25%,transparent 100%)!important}
  body.avp-new-home .welcome:after{width:105vw!important;right:-53%!important;top:31%!important}
 }
+
+
+/* AVP HOME GALAXY — extend the existing hero atmosphere across the entire viewport. */
+body.avp-new-home,
+body.avp-new-home .app-shell{
+ background:
+  radial-gradient(ellipse at 78% 22%,rgba(0,214,145,.22) 0%,rgba(0,125,100,.12) 24%,transparent 54%),
+  radial-gradient(ellipse at 12% 78%,rgba(0,178,130,.18) 0%,rgba(0,92,82,.10) 27%,transparent 58%),
+  radial-gradient(ellipse at 52% 48%,rgba(23,73,116,.12) 0%,transparent 48%),
+  linear-gradient(135deg,#041a19 0%,#03120f 48%,#061b1c 100%)!important;
+}
+body.avp-new-home .app-shell{
+ isolation:isolate!important;
+}
+body.avp-new-home .app-shell::before{
+ content:""!important;position:absolute!important;inset:0!important;
+ z-index:0!important;pointer-events:none!important;opacity:.56!important;
+ background-image:
+  radial-gradient(1px 1px at 8% 16%,rgba(211,255,239,.78) 98%,transparent),
+  radial-gradient(1px 1px at 19% 72%,rgba(154,255,219,.72) 98%,transparent),
+  radial-gradient(1.4px 1.4px at 31% 38%,rgba(224,255,247,.65) 98%,transparent),
+  radial-gradient(1px 1px at 47% 12%,rgba(160,255,223,.72) 98%,transparent),
+  radial-gradient(1px 1px at 63% 81%,rgba(196,255,238,.66) 98%,transparent),
+  radial-gradient(1.3px 1.3px at 78% 57%,rgba(167,255,225,.78) 98%,transparent),
+  radial-gradient(1px 1px at 91% 27%,rgba(218,255,245,.7) 98%,transparent),
+  radial-gradient(1px 1px at 96% 88%,rgba(149,255,215,.65) 98%,transparent),
+  radial-gradient(ellipse at 78% 22%,rgba(31,245,174,.13),transparent 48%),
+  radial-gradient(ellipse at 14% 84%,rgba(0,196,144,.12),transparent 48%)!important;
+ background-size:173px 157px,211px 193px,257px 229px,307px 271px,359px 313px,401px 347px,449px 389px,503px 431px,100% 100%,100% 100%!important;
+ background-repeat:repeat,repeat,repeat,repeat,repeat,repeat,repeat,repeat,no-repeat,no-repeat!important;
+}
+body.avp-new-home .app-shell>.topbar,
+body.avp-new-home .app-shell>.sidebar,
+body.avp-new-home .app-shell>.dashboard{
+ z-index:1!important;
+}
+body.avp-new-home .app-shell>.dashboard{background:transparent!important}
