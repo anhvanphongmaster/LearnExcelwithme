@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="home-code-hub.css?v=20261220-avp-dark14">
 <link rel="stylesheet" href="homepage-layout-final.css?v=5">
 <link rel="stylesheet" href="ai-chat.css?v=20261220-sidebar-chat">
+<link rel="stylesheet" href="avp-chat-galaxy.css?v=20261220-galaxy1">
 <link rel="stylesheet" href="avp-site-review.css?v=1">
 <script src="supabase-config.js?v=20261031-chat-consistency1"></script>
 <script type="module" src="supabase-auth.js?v=20261031-chat-consistency1"></script>
@@ -605,7 +606,7 @@ body.avp-learning-open{overflow:hidden!important}
   <a class="active" href="index.html"><span>⌂</span>Trang chủ</a>
   <button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button>
   <button type="button" id="avpSidebarOpenSurvey"><span>▤</span>Khảo sát ý kiến</button>
-  <a href="lienhe.html?type=chat"><span>✉</span>Chat với Admin</a>
+  <button type="button" id="avpSidebarOpenAdminChat"><span>✉</span>Chat với Admin</button>
   <button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button>
   <a href="account.html"><span>⚙</span>Cài đặt</a>
  </nav>
@@ -1173,9 +1174,32 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 <script defer src="avp-site-review.js?v=1"></script>
 <script defer src="avp-research-survey.js?v=20261220-modalfix"></script>
 <script>
-document.getElementById('avpSidebarOpenAI')?.addEventListener('click',()=>{
- if(window.AVPAIChat?.open) window.AVPAIChat.open();
- else window.addEventListener('load',()=>window.AVPAIChat?.open(),{once:true});
-});
+(()=>{
+ const admin=document.getElementById('avpSidebarOpenAdminChat');
+ const ai=document.getElementById('avpSidebarOpenAI');
+ if(admin&&!admin.dataset.bound){
+  admin.dataset.bound='1';
+  admin.addEventListener('click',()=>{
+   if(typeof window.AVPAdminChatOpen==='function'){window.AVPAdminChatOpen();return;}
+   window.dispatchEvent(new CustomEvent('avp:admin-chat-request-open'));
+   let tries=0;
+   const timer=setInterval(()=>{
+    if(typeof window.AVPAdminChatOpen==='function'){clearInterval(timer);window.AVPAdminChatOpen();}
+    else if(++tries>=80){clearInterval(timer);console.warn('[AVP] Admin chat chưa sẵn sàng.');}
+   },100);
+  });
+ }
+ if(ai&&!ai.dataset.bound){
+  ai.dataset.bound='1';
+  ai.addEventListener('click',()=>{
+   if(window.AVPAIChat?.open){window.AVPAIChat.open();return;}
+   let tries=0;
+   const timer=setInterval(()=>{
+    if(window.AVPAIChat?.open){clearInterval(timer);window.AVPAIChat.open();}
+    else if(++tries>=60)clearInterval(timer);
+   },100);
+  });
+ }
+})();
 </script>
 </body></html>
