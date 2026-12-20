@@ -397,3 +397,253 @@
 ) :is(p,small,label,span,em){
   color:#a9c8ba;
 }
+
+
+/* =========================================================
+   AVP ADMIN — REMAINING LIGHT SURFACES AUDIT
+   Explicitly repairs legacy components whose old stylesheet
+   uses white/pale fills or light hover states.
+   Presentation only: no data or interaction logic changed.
+   ========================================================= */
+#adminDashboard .avp-admin-view{
+  --admin-card:#0b3328;
+  --avp-admin-card:#0b3328;
+  --avp-admin-surface:#0b3328;
+  --avp-admin-line:rgba(111,211,169,.24);
+  --avp-admin-ink:#effff7;
+  --avp-admin-muted:#a9c8ba;
+  color-scheme:dark;
+}
+
+/* Retention dashboard: progress tracks and insight callout */
+#adminDashboard .avp-admin-view :is(
+  .retention-bar-track,
+  .retention-insight,
+  .admin-retention-note,
+  .retention-note
+){
+  background:#0b3529!important;
+  color:#ccebdd!important;
+  border:1px solid rgba(111,211,169,.22)!important;
+}
+#adminDashboard .avp-admin-view .retention-bar-track{
+  background:#173f32!important;
+}
+#adminDashboard .avp-admin-view .retention-bar-track i{
+  background:linear-gradient(90deg,#16885d,#66d7a3)!important;
+}
+#adminDashboard .avp-admin-view .retention-insight{
+  background:linear-gradient(145deg,#123d30,#0b3025)!important;
+  color:#ccebdd!important;
+}
+#adminDashboard .avp-admin-view .retention-bar-row :is(strong,b){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view .retention-bar-row span{
+  color:#a9c8ba!important;
+}
+
+/* Maintenance: status note and all maintenance form surfaces */
+#adminDashboard .avp-admin-view :is(
+  .admin-maintenance-note,
+  .admin-maintenance-grid,
+  .admin-maintenance-field,
+  .admin-maintenance-toggle,
+  .admin-maintenance-preview
+){
+  background:linear-gradient(145deg,#0b3529,#08291f)!important;
+  color:#eafff3!important;
+  border:1px solid rgba(111,211,169,.25)!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-note{
+  padding:12px 15px!important;
+  border-radius:12px!important;
+  color:#bfe8d3!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-field :is(span,small),
+#adminDashboard .avp-admin-view .admin-maintenance-toggle :is(strong,small){
+  color:#c3e2d2!important;
+}
+
+/* User directory: summary cards, table, hover row and badges */
+#adminDashboard .avp-admin-view :is(
+  .admin-users-summary>article,
+  .admin-retention-kpis>article,
+  .admin-learning-kpis>article,
+  .admin-download-kpis>article,
+  .admin-race-kpis>article,
+  .admin-grader-kpis>article,
+  .apt-kpis>article,
+  .att-kpis>article,
+  .avp-survey-admin-kpis>article
+){
+  background:linear-gradient(145deg,#0d3b2e,#092c22)!important;
+  color:#eafff3!important;
+  border:1px solid rgba(111,211,169,.25)!important;
+  box-shadow:none!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-users-summary>article,
+  .admin-retention-kpis>article,
+  .admin-learning-kpis>article,
+  .admin-download-kpis>article,
+  .admin-race-kpis>article,
+  .admin-grader-kpis>article,
+  .apt-kpis>article,
+  .att-kpis>article,
+  .avp-survey-admin-kpis>article
+) :is(small,span,em){
+  color:#a9c8ba!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-users-summary>article,
+  .admin-retention-kpis>article,
+  .admin-learning-kpis>article,
+  .admin-download-kpis>article,
+  .admin-race-kpis>article,
+  .admin-grader-kpis>article,
+  .apt-kpis>article,
+  .att-kpis>article,
+  .avp-survey-admin-kpis>article
+) strong{
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-users-table,
+  .admin-download-table,
+  .admin-practice-table,
+  .admin-race-table,
+  .admin-retention-table
+){
+  background:#08271f!important;
+  color:#eafff3!important;
+  border-color:rgba(111,211,169,.22)!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-users-table tbody tr,
+  .admin-download-table tbody tr,
+  .admin-practice-table tbody tr,
+  .admin-race-table tbody tr,
+  .admin-retention-table tbody tr
+),
+#adminDashboard .avp-admin-view :is(
+  .admin-users-table tbody tr:hover,
+  .admin-download-table tbody tr:hover,
+  .admin-practice-table tbody tr:hover,
+  .admin-race-table tbody tr:hover,
+  .admin-retention-table tbody tr:hover
+){
+  background:#0a3025!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-users-table td,
+  .admin-download-table td,
+  .admin-practice-table td,
+  .admin-race-table td,
+  .admin-retention-table td
+){
+  background:transparent!important;
+  color:#d9f1e4!important;
+  border-color:rgba(111,211,169,.17)!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-users-table th,
+  .admin-download-table th,
+  .admin-practice-table th,
+  .admin-race-table th,
+  .admin-retention-table th
+){
+  background:#104333!important;
+  color:#e4fff0!important;
+}
+#adminDashboard .avp-admin-view .admin-user-identity :is(strong,small,em){
+  color:#d9f1e4!important;
+}
+#adminDashboard .avp-admin-view .admin-user-badge{
+  background:#174b39!important;
+  color:#bff5d9!important;
+  border:1px solid rgba(111,211,169,.25)!important;
+}
+#adminDashboard .avp-admin-view .admin-badge-hidden{
+  background:#34483f!important;
+  color:#d5e4dc!important;
+}
+#adminDashboard .avp-admin-view .admin-badge-admin{
+  background:#473b20!important;
+  color:#ffe6a8!important;
+}
+
+/* Other legacy light editor / form / empty-state components */
+#adminDashboard .avp-admin-view :is(
+  .admin-download-editor,
+  .admin-practice-editor,
+  .admin-users-notice,
+  .admin-maintenance-note,
+  .admin-privacy-note,
+  .admin-mail-list,
+  .admin-mail-item,
+  .admin-mail-read,
+  .admin-tools-panel,
+  .admin-tools-panel article,
+  .admin-grader-config,
+  .admin-grader-performance,
+  .admin-grader-appeals,
+  .apt-panel,
+  .apt-item,
+  .apt-case-form,
+  .apt-catalog-filters,
+  .att-panel,
+  .att-topic-card,
+  .att-lesson-row,
+  .att-editor,
+  .ahw-panel,
+  .ahw-row,
+  .ahw-editor,
+  .admin-practice-manager,
+  .admin-download-manager,
+  .admin-race-manager
+){
+  background:linear-gradient(145deg,#0b3529,#08291f)!important;
+  color:#eafff3!important;
+  border-color:rgba(111,211,169,.24)!important;
+  box-shadow:none!important;
+}
+#adminDashboard .avp-admin-view .admin-users-notice{
+  background:rgba(105,78,24,.22)!important;
+  color:#ffe5a6!important;
+  border-color:rgba(245,190,70,.35)!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-download-editor,
+  .admin-practice-editor,
+  .apt-case-form,
+  .apt-catalog-filters,
+  .att-editor,
+  .ahw-editor
+) :is(h1,h2,h3,h4,strong,b,label,span){
+  color:#eafff3!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-download-editor,
+  .admin-practice-editor,
+  .apt-case-form,
+  .apt-catalog-filters,
+  .att-editor,
+  .ahw-editor
+) :is(p,small,em){
+  color:#a9c8ba!important;
+}
+
+/* Catch remaining legacy inline white fills without touching images. */
+#adminDashboard .avp-admin-view [style*="background:#fff"],
+#adminDashboard .avp-admin-view [style*="background: #fff"],
+#adminDashboard .avp-admin-view [style*="background-color:#fff"],
+#adminDashboard .avp-admin-view [style*="background-color: #fff"],
+#adminDashboard .avp-admin-view [style*="background:white"],
+#adminDashboard .avp-admin-view [style*="background: white"],
+#adminDashboard .avp-admin-view [style*="background-color: white"],
+#adminDashboard .avp-admin-view [style*="background-color: rgb(255"]{
+  background:linear-gradient(145deg,#0b3529,#08291f)!important;
+  color:#eafff3!important;
+  border-color:rgba(111,211,169,.24)!important;
+}
