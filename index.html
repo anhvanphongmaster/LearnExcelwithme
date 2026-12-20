@@ -503,6 +503,59 @@ body.avp-learning-open{overflow:hidden!important}
 #avpPracticeGrid .avp-library-card em{display:none}
 @media(max-width:460px){#avpPracticeOverlay .avp-library-window{width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none}#avpPracticeOverlay .avp-library-app-content{overflow:auto}#avpPracticeGrid.avp-library-grid{gap:22px 5px;padding:18px 2px 24px}#avpPracticeGrid .avp-library-card-icon{width:66px;height:66px;border-radius:19px;font-size:27px}}
 
+
+/* Practice library launcher: center the six flows in the available frame. */
+#avpPracticeOverlay #avpPracticeContent{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+}
+#avpPracticeOverlay #avpPracticeGrid.avp-library-grid{
+ width:100%!important;
+ min-height:100%!important;
+ margin:auto!important;
+ align-content:center!important;
+ justify-content:center!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-rows:min-content!important;
+ gap:28px 12px!important;
+ padding:22px 12px!important;
+}
+#avpPracticeOverlay #avpPracticeGrid [data-practice-flow="pro"]{
+ opacity:.42!important;
+ cursor:not-allowed!important;
+ transform:none!important;
+}
+#avpPracticeOverlay #avpPracticeGrid [data-practice-flow="pro"] .avp-library-card-icon{
+ position:relative!important;
+ filter:grayscale(.65)!important;
+}
+#avpPracticeOverlay #avpPracticeGrid [data-practice-flow="pro"] .avp-library-card-icon::after{
+ content:"🔒";
+ position:absolute;
+ right:-7px;
+ bottom:-5px;
+ width:25px;
+ height:25px;
+ display:grid;
+ place-items:center;
+ border:1px solid #8ac9d6;
+ border-radius:50%;
+ background:#06445b;
+ font-size:12px;
+}
+#avpPracticeOverlay #avpPracticeGrid [data-practice-flow="pro"] .avp-library-card-copy small{
+ color:#a9c3cc!important;
+ font-weight:700!important;
+}
+@media(max-width:460px){
+ #avpPracticeOverlay #avpPracticeContent{display:flex!important}
+ #avpPracticeOverlay #avpPracticeGrid.avp-library-grid{
+  gap:24px 6px!important;
+  padding:16px 4px!important;
+ }
+}
+
 </style><style id="avpPracticeBlueInnerTheme">
 /* Practice flow inner screens: blue palette matching the blue Applications block.
    Scoped above the legacy global purple knowledge-library overrides. */
@@ -661,7 +714,7 @@ body.avp-learning-open{overflow:hidden!important}
     <button type="button" class="avp-library-card" data-practice-flow="youtube"><span class="avp-library-card-icon">▣</span><span class="avp-library-card-copy"><b>Project theo YouTube</b><small>Thực hành theo dự án dài, từng bước.</small></span><em>›</em></button>
     <button type="button" class="avp-library-card" data-practice-flow="homework"><span class="avp-library-card-icon">✎</span><span class="avp-library-card-copy"><b>Bài tập về nhà</b><small>Luyện lại kiến thức và kỹ năng đã học.</small></span><em>›</em></button>
     <button type="button" class="avp-library-card" data-practice-flow="grader"><span class="avp-library-card-icon">✓</span><span class="avp-library-card-copy"><b>Bài tập tự chấm</b><small>Nộp bài, xem kết quả và phần cần cải thiện.</small></span><em>›</em></button>
-    <button type="button" class="avp-library-card" data-practice-flow="pro"><span class="avp-library-card-icon">◆</span><span class="avp-library-card-copy"><b>Lộ trình chuyên nghiệp</b><small>Rèn kỹ năng qua tình huống nghiệp vụ.</small></span><em>›</em></button>
+    <button type="button" class="avp-library-card" data-practice-flow="pro" disabled aria-disabled="true" title="Chức năng đang khóa, chờ xét duyệt quyền truy cập"><span class="avp-library-card-icon">◆</span><span class="avp-library-card-copy"><b>Lộ trình chuyên nghiệp</b><small>Đang khóa · Chờ xét duyệt quyền truy cập.</small></span><em>›</em></button>
     <button type="button" class="avp-library-card" data-practice-flow="guides"><span class="avp-library-card-icon">?</span><span class="avp-library-card-copy"><b>Hướng dẫn thực hành</b><small>Cách tiếp cận, kiến thức cần dùng và lỗi thường gặp.</small></span><em>›</em></button>
    </div>
    <div id="avpPracticeApp" class="avp-knowledge-app" hidden></div>
