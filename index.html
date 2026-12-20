@@ -909,7 +909,7 @@ body.avp-learning-open{overflow:hidden!important}
   <div class="avp-tool-library-body"><div id="avpToolLibraryList" class="avp-tool-library-list"><div class="avp-tool-library-loading">Đang tải thư viện…</div></div><section id="avpToolLibraryDetail" class="avp-tool-library-detail" hidden></section></div>
  </section>
 </div>
-<script defer src="avp-home-tool-library.js?v=20261220-backnav1"></script>
+<script defer src="avp-home-tool-library.js?v=20261220-backnav2"></script>
 <script>
 (()=> {
  const shell=document.querySelector('.app-shell');
@@ -938,9 +938,9 @@ body.avp-learning-open{overflow:hidden!important}
  const s=document.getElementById('avpDashSearch'),cards=[...document.querySelectorAll('.feature')];
  s.addEventListener('input',()=>{const q=s.value.trim().toLocaleLowerCase('vi');cards.forEach(c=>{c.hidden=!!q&&!c.innerText.toLocaleLowerCase('vi').includes(q);});});
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();s.focus();}});
- document.getElementById('openCodeHubShortcut').addEventListener('click',()=>document.getElementById('homeCodeHubOpen').click());
+ document.getElementById('openCodeHubShortcut')?.addEventListener('click',e=>{e.preventDefault();window.AVPToolLibrary?.open();});
  const toolCard=document.getElementById('homeCodeHubCard');
- if(toolCard)toolCard.addEventListener('click',()=>document.getElementById('homeCodeHubOpen')?.click());
+ if(toolCard)toolCard.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(window.AVPToolLibrary?.open)window.AVPToolLibrary.open();else console.error('[AVP] Tool Library chưa được khởi tạo.');});
  const checks=[...document.querySelectorAll('.today input')],count=document.getElementById('todayCount'),bar=document.querySelector('.today-progress i');
  function update(){const n=checks.filter(x=>x.checked).length;if(count)count.textContent=n+' / 3 hoàn thành';if(bar)bar.style.width=(n/3*100)+'%';}
  checks.forEach(x=>x.addEventListener('change',update));update();
