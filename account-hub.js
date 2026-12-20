@@ -63,19 +63,20 @@ async function loadLearningKpis(){
  renderAchievements();renderCollection();
 }
 const PREF_KEY="avp_user_preferences_v1";
-function readPreferences(){try{return{sidebarDim:true,reduceMotion:false,...JSON.parse(localStorage.getItem(PREF_KEY)||"{}")}}catch(_){return{sidebarDim:true,reduceMotion:false}}}
+const DEFAULT_PREFS={sidebarDim:true,reduceMotion:false};
+function readPreferences(){try{return{...DEFAULT_PREFS,...JSON.parse(localStorage.getItem(PREF_KEY)||"{}")}}catch(_){return{...DEFAULT_PREFS}}}
 function applyPreferences(p){document.body.classList.toggle("avp-reduce-motion",!!p.reduceMotion);document.documentElement.dataset.avpSidebarDim=p.sidebarDim===false?"off":"on";}
+function showPreferenceStatus(message,kind="saved"){const node=$("preferencesFeedback");if(!node)return;node.classList.toggle("is-error",kind==="error");node.innerHTML="<i></i>"+message;}
+function savePreferences(next){try{localStorage.setItem(PREF_KEY,JSON.stringify(next));applyPreferences(next);window.dispatchEvent(new CustomEvent("avp:preferences-changed",{detail:next}));showPreferenceStatus("Đã lưu tự động");}catch(_){showPreferenceStatus("Không thể lưu cài đặt","error");}}
+function switchSettingsView(name){document.querySelectorAll(".settings-nav-item").forEach(b=>b.classList.toggle("is-active",b.dataset.settingsView===name));document.querySelectorAll(".settings-view").forEach(v=>v.classList.toggle("is-active",v.id==="settings-view-"+name));}
 function initPreferences(){
- const p=readPreferences();
- const dim=$("prefSidebarDim"),motion=$("prefReduceMotion"),saveButton=$("savePreferences"),feedback=$("preferencesFeedback");
- if(!dim||!motion||!saveButton)return;
+ const p=readPreferences(),dim=$("prefSidebarDim"),motion=$("prefReduceMotion"),reset=$("resetPreferences");
+ if(!dim||!motion)return;
  dim.checked=p.sidebarDim!==false;motion.checked=!!p.reduceMotion;applyPreferences(p);
- saveButton.addEventListener("click",()=>{
-  const next={sidebarDim:dim.checked,reduceMotion:motion.checked};
-  localStorage.setItem(PREF_KEY,JSON.stringify(next));applyPreferences(next);
-  feedback.textContent="Đã lưu trên trình duyệt này.";
-  window.dispatchEvent(new CustomEvent("avp:preferences-changed",{detail:next}));
- });
+ const update=()=>savePreferences({sidebarDim:dim.checked,reduceMotion:motion.checked});
+ dim.addEventListener("change",update);motion.addEventListener("change",update);
+ document.querySelectorAll(".settings-nav-item").forEach(b=>b.addEventListener("click",()=>switchSettingsView(b.dataset.settingsView)));
+ if(reset)reset.addEventListener("click",()=>{dim.checked=DEFAULT_PREFS.sidebarDim;motion.checked=DEFAULT_PREFS.reduceMotion;savePreferences({...DEFAULT_PREFS});switchSettingsView("appearance");});
 }
 async function loadUser(){
  const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
