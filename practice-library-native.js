@@ -10,7 +10,7 @@ function header(h,p){title.textContent=h;subtitle.textContent=p||''}
 function root(){state.flow='';state.view='root';grid.hidden=false;app.hidden=true;back.hidden=true;header('Thực hành Excel','Chọn một luồng thực hành để bắt đầu.')}
 function view(v){state.view=v;grid.hidden=true;app.hidden=false;back.hidden=false;app.scrollTop=0;render()}
 function show(){overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.body.classList.add('avp-practice-library-open');requestAnimationFrame(()=>overlay.classList.add('is-open'))}
-function hide(){if(new URLSearchParams(location.search).get('from')==='saved-content'){location.href='saved-content.html';return}overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-practice-library-open');setTimeout(()=>{overlay.hidden=true;root()},220)}
+function hide(){if(new URLSearchParams(location.search).get('from')==='saved-content'){location.href='saved-content.html';return}overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-practice-library-open');setTimeout(()=>{overlay.hidden=true;root();try{const raw=sessionStorage.getItem('avp_resume_learning_lesson_v1');if(raw){sessionStorage.removeItem('avp_resume_learning_lesson_v1');const saved=JSON.parse(raw);if(typeof window.AVPResumeLearningLesson==='function')window.AVPResumeLearningLesson(saved.id,saved.chapter)}}catch(err){console.warn('[AVP] Không thể khôi phục bài học Excel trước đó.',err)}},220)}
 function backOne(){if(state.view==='grader')root();else if(state.view==='detail')view('list');else if(state.view==='list')view('groups');else if(state.view==='groups')root()}
 function backHtml(t){return '<button class="avp-knowledge-back" type="button" data-pback>‹ '+esc(t)+'</button>'}
 function tile(icon,name,desc,count,id){return '<button class="avp-knowledge-category" type="button" data-pgroup="'+esc(id)+'"><span class="ico">'+esc(icon)+'</span><strong>'+esc(name)+'</strong><small>'+esc(desc)+'</small><em>'+count+' nội dung　›</em></button>'}
@@ -241,7 +241,7 @@ async function openFlow(f){state.flow=f;state.group='';state.current='';state.qu
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-practice-flow]');if(b)openFlow(b.dataset.practiceFlow)});
 back.addEventListener('click',backOne);close.addEventListener('click',hide);trigger?.addEventListener('click',show);
 overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden){e.preventDefault();backOne()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden){e.preventDefault();hide()}});
 root();
 const launch=new URLSearchParams(location.search),launchFlow=launch.get('openPracticeFlow'),launchItem=launch.get('openPracticeItem');
 if(launchFlow&&flowNames[launchFlow])openFlow(launchFlow).then(()=>{for(const g of groups()){const found=arr(g.items).find(x=>String(x.id||x.lessonKey||x.slug||x.title)===String(launchItem));if(found){state.group=g.id;state.current=launchItem;view('detail');break}}});
