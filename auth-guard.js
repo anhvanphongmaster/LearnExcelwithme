@@ -1,6 +1,14 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 (() => {
   "use strict";
+  // Hard exclusion: the login/register page is the destination, never a protected page.
+  // This also protects against a stale loader injecting the guard accidentally.
+  const currentPage = (location.pathname.split("/").pop() || "").toLowerCase();
+  if (currentPage === "auth.html") {
+    document.documentElement.classList.remove("avp-auth-pending");
+    window.AVP_AUTH_GUARD_READY = Promise.resolve(null);
+    return;
+  }
   if (window.__AVP_GLOBAL_AUTH_GUARD__) return;
   window.__AVP_GLOBAL_AUTH_GUARD__ = true;
   const authUrl = new URL("auth.html", import.meta.url);
