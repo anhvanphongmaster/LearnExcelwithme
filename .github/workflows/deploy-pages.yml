@@ -27,6 +27,9 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Inject the shared global navigation into every page
+        run: python3 scripts/inject-global-sidebar.py
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
