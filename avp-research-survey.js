@@ -12,10 +12,12 @@
   function unlockPage(){document.body.classList.remove('avp-survey-open');document.documentElement.classList.remove('avp-survey-open')}
   function closeSurvey(){const root=$('avpResearchSurvey');if(root)root.hidden=true;unlockPage();try{sessionStorage.setItem('avp_research_survey_dismissed_v1','1')}catch(_){}}
   function showDone(){const form=$('avpResearchSurveyForm'),success=$('avpResearchSurveySuccess');if(form)form.hidden=true;if(success)success.hidden=false;const close=$('avpResearchSurveyClose');if(close)close.setAttribute('aria-label','Đóng thông báo hoàn tất')}
+  function openSurvey(){const root=$('avpResearchSurvey');if(!root)return;root.hidden=false;document.body.classList.add('avp-survey-open');document.documentElement.classList.add('avp-survey-open');try{sessionStorage.removeItem('avp_research_survey_dismissed_v1')}catch(_){}if(safeGet(DONE_KEY)==='1')showDone()}
   function status(message,isError){const el=$('avpResearchSurveyStatus');if(!el)return;el.textContent=message||'';el.classList.toggle('error',!!isError)}
   async function waitForClient(){for(let i=0;i<80;i++){const c=window.avpSupabase||window.supabaseClient;if(c?.from)return c;await new Promise(r=>setTimeout(r,100))}return window.avpSupabase||window.supabaseClient||null}
   function init(){
     const root=$('avpResearchSurvey'),form=$('avpResearchSurveyForm');if(!root||!form)return;
+    $('avpSidebarOpenSurvey')?.addEventListener('click',openSurvey);
     if(safeGet(DONE_KEY)==='1'){root.hidden=true;return}
     try{if(sessionStorage.getItem('avp_research_survey_dismissed_v1')==='1')return}catch(_){}
     root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','avpResearchSurveyTitle');
@@ -76,5 +78,6 @@
       catch(error){console.error('[AVP Research Survey]',error);status(error?.message||'Chưa gửi được. Vui lòng thử lại.',true);if(submit){submit.disabled=false;submit.textContent='Gửi câu trả lời'}}
     });
   }
+  window.AVPResearchSurvey={open:openSurvey};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
