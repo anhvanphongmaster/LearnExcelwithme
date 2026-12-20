@@ -171,14 +171,19 @@
 #adminDashboard .avp-admin-view :is(input[type="checkbox"],input[type="radio"]){
   accent-color:#25d995;
 }
-#adminDashboard .avp-admin-view [style*="#fff"],
-#adminDashboard .avp-admin-view [style*="#FFF"],
-#adminDashboard .avp-admin-view [style*="#ffffff"],
-#adminDashboard .avp-admin-view [style*="#FFFFFF"],
+#adminDashboard .avp-admin-view [style*="background:#fff"],
+#adminDashboard .avp-admin-view [style*="background: #fff"],
+#adminDashboard .avp-admin-view [style*="background-color:#fff"],
+#adminDashboard .avp-admin-view [style*="background-color: #fff"],
+#adminDashboard .avp-admin-view [style*="background:#ffffff"],
+#adminDashboard .avp-admin-view [style*="background: #ffffff"],
+#adminDashboard .avp-admin-view [style*="background-color:#ffffff"],
+#adminDashboard .avp-admin-view [style*="background-color: #ffffff"],
 #adminDashboard .avp-admin-view [style*="background:white"],
 #adminDashboard .avp-admin-view [style*="background: white"],
+#adminDashboard .avp-admin-view [style*="background-color:white"],
 #adminDashboard .avp-admin-view [style*="background-color: white"],
-#adminDashboard .avp-admin-view [style*="rgb(255, 255, 255)"]{
+#adminDashboard .avp-admin-view [style*="background-color: rgb(255, 255, 255)"]{
   background:linear-gradient(145deg,#0b3529,#08291f)!important;
   color:#eafff3!important;border-color:var(--avp-border)!important;
 }
