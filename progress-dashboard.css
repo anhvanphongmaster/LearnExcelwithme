@@ -97,18 +97,18 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .chapter-count{text-align:right;color:#a8cfba;font-size:9px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .formula-content{
  flex:1;min-width:0;min-height:0;display:grid;
- grid-template-columns:minmax(108px,.78fr) minmax(0,1.22fr);
- gap:10px;align-items:center;padding:6px 14px 13px;
+ grid-template-columns:minmax(148px,.92fr) minmax(0,1.08fr);
+ gap:5px;align-items:center;padding:6px 12px 13px;
 }
 .donut{
- width:min(100%,132px);aspect-ratio:1;justify-self:center;border-radius:50%;
+ width:min(100%,164px);aspect-ratio:1;justify-self:center;align-self:center;border-radius:50%;
  display:grid;place-items:center;position:relative;
  background:conic-gradient(#24493b 0 100%);
 }
-.donut:after{content:"";position:absolute;inset:15px;border-radius:50%;background:#06281e}
+.donut:after{content:"";position:absolute;inset:18px;border-radius:50%;background:#06281e}
 .donut b{z-index:1;font-size:clamp(22px,2vw,29px);font-weight:800;font-variant-numeric:tabular-nums}
 .legend{display:grid;align-content:center;gap:7px;min-width:0;min-height:0;overflow:hidden}
-.legend-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0}
+.legend-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0}
 .legend-row i{width:8px;height:8px;border-radius:2px;background:var(--swatch)}
 .legend-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c8e6d6;font-size:clamp(8px,.70vw,10px);line-height:1.25}
 .legend-row b{flex:none;color:#f3fff8;font-size:clamp(8px,.72vw,10px);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -198,8 +198,8 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  .panel-head{padding:10px 11px 6px}
  .chapter-list{padding:4px 9px 8px;gap:4px 7px}
  .chapter{grid-template-columns:22px minmax(0,1fr) minmax(24px,.7fr) 31px;gap:4px}
- .formula-content{grid-template-columns:minmax(82px,.72fr) minmax(0,1.28fr);gap:7px;padding:4px 9px 8px}
- .donut{width:min(100%,112px)}
+ .formula-content{grid-template-columns:minmax(112px,.88fr) minmax(0,1.12fr);gap:4px;padding:4px 9px 8px}
+ .donut{width:min(100%,132px)}
 }
 @media(orientation:portrait),(max-width:650px){
  #progress-app{padding:calc(env(safe-area-inset-top,0px) + 7px) 8px calc(env(safe-area-inset-bottom,0px) + 8px)!important}
@@ -226,10 +226,10 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  .chapter-num{width:17px;height:17px;font-size:6px;border-radius:5px}
  .chapter-name,.chapter-count{font-size:6px}
  .bar{height:4px}
- .formula-content{grid-template-columns:44px minmax(0,1fr);gap:4px;padding:2px 5px 5px}
- .donut{width:42px}.donut:after{inset:7px}.donut b{font-size:13px}
- .legend{gap:3px}.legend-row{grid-template-columns:6px minmax(0,1fr) auto;gap:4px}
- .legend-row i{width:6px;height:6px}.legend-row span,.legend-row b{font-size:5px}
+  .formula-content{grid-template-columns:56px minmax(0,1fr);gap:3px;padding:2px 5px 5px}
+ .donut{width:54px}.donut:after{inset:9px}.donut b{font-size:15px}
+ .legend{gap:3px}.legend-row{grid-template-columns:6px minmax(0,1fr) auto;gap:3px}
+ .legend-row i{width:6px;height:6px}.legend-row span,.legend-row b{font-size:6px}
  .shortcut-bars{padding:3px 5px 5px;gap:3px}
  .shortcut-col{grid-template-rows:14px minmax(0,1fr) auto auto;gap:3px}
  .shortcut-col b{font-size:7px}.shortcut-col i{width:17px}
@@ -276,9 +276,9 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  .chapter{grid-template-columns:17px minmax(0,1fr) minmax(18px,.6fr) 22px;gap:3px}
  .chapter-num{width:16px;height:16px;font-size:6px}
  .chapter-name,.chapter-count{font-size:5px}
- .formula-content{grid-template-columns:54px minmax(0,1fr);padding:2px 6px 5px;gap:4px}
- .donut{width:52px}.donut:after{inset:8px}.donut b{font-size:15px}
- .legend{gap:2px}.legend-row{gap:4px}.legend-row span,.legend-row b{font-size:5px}
+ .formula-content{grid-template-columns:60px minmax(0,1fr);padding:2px 6px 5px;gap:3px}
+ .donut{width:58px}.donut:after{inset:9px}.donut b{font-size:16px}
+ .legend{gap:2px}.legend-row{gap:3px}.legend-row span,.legend-row b{font-size:5.5px}
  .shortcut-bars{padding:2px 5px 5px;gap:3px}
  .shortcut-col{grid-template-rows:12px minmax(0,1fr) auto auto;gap:2px}
  .shortcut-col b{font-size:6px}.shortcut-col small,.shortcut-col em{font-size:4.5px}
