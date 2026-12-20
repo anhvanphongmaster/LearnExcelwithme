@@ -43,7 +43,6 @@
     'admin_analytics_trend',
     'admin_analytics_top_tools',
     'admin_analytics_top_pages',
-    'admin_learning_summary',
     'admin_learning_funnel',
     'admin_top_completed_lessons',
     'admin_quiz_difficulty',
