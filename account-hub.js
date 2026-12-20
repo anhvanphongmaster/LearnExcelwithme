@@ -50,7 +50,6 @@ async function loadLearningKpis(){
   const progress=lp.data&&lp.data.progress||{};
   ["avp_formula_library_catalog_v2","avp_shortcut_library_v1"].forEach((key,i)=>{
    let v=progress[key];if(typeof v==="string"){try{v=JSON.parse(v)}catch(_){v=null}}
-   if(Array.isArray(v&&v.completed))(i===0?formulaIds:shortcutIds).forEach(()=>{});
    if(Array.isArray(v&&v.completed))v.completed.forEach(id=>(i===0?formulaIds:shortcutIds).add(String(id)));
   });
  }catch(_){}
