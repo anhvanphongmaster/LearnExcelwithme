@@ -1,4 +1,4 @@
-const CACHE="learnexcel-assets-v20261220-remove-legacy-footer1";
+const CACHE="learnexcel-assets-v20261220-auth-page-no-global-nav1";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css",
   "./simple-nav.js","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./global-search.js",
@@ -56,7 +56,7 @@ async function injectGlobalHeader(req,res){
   try{
     const url=new URL(req.url);
     const page=(url.pathname.split("/").pop()||"index.html").toLowerCase();
-    if(page==="admin.html"||page==="index.html"||page==="excel-race.html")return res;
+    if(page==="admin.html"||page==="index.html"||page==="excel-race.html"||page==="auth.html")return res;
     const type=res.headers.get("content-type")||"";
     if(!type.includes("text/html"))return res;
     let html=await res.text();
