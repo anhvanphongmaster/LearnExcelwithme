@@ -1,0 +1,200 @@
+/* AVP ADMIN THEME AUDIT V5 — repair remaining legacy light surfaces.
+   Loaded after admin-theme-unify.css at runtime. Presentation-only overrides. */
+#adminDashboard .avp-admin-view{
+  --avp-surface:#0b3529;
+  --avp-surface-2:#08291f;
+  --avp-input:#041f18;
+  --avp-border:rgba(111,211,169,.25);
+  --avp-ink:#effff7;
+  --avp-muted:#a9c8ba;
+  color:#eafff3!important;
+  color-scheme:dark;
+}
+
+/* Shared surfaces missed by the previous suffix-based selectors. */
+#adminDashboard .avp-admin-view :is(
+  .avp-acc-compose,.avp-acc-list,.avp-acc-audience,.avp-acc-cert-list,
+  .avp-acc-user-results,.avp-acc-selected-user,.avp-acc-notification,
+  .avp-acc-subhead,.ayt-panel,.ayt-project-row,.ayt-builder,.ayt-item,
+  .ayt-builder-empty,.att-panel,.att-topic-card,.att-lesson-row,.att-editor,
+  .att-file-box,.att-empty,.avp-category-folder-panel,.avp-checkpoint-form,
+  .avp-checkpoint-preview,.avp-analysis-table-wrap,.avp-empty-state,
+  .avp-trend-summary article,.avp-nextcase-list article,
+  .avp-saved-checkpoints,.avp-pane-heading,.avp-analysis-title,
+  .admin-maintenance-grid,.admin-maintenance-field,.admin-maintenance-toggle,
+  .admin-maintenance-preview,.admin-maintenance-note
+){
+  background:linear-gradient(145deg,#0b3529 0%,#08291f 100%)!important;
+  color:#eafff3!important;
+  border-color:var(--avp-border)!important;
+  box-shadow:none!important;
+}
+
+/* Community & notifications. */
+#adminDashboard .avp-admin-view :is(
+  .avp-acc-compose,.avp-acc-list,.avp-acc-audience,.avp-acc-cert-list,
+  .avp-acc-user-results
+){border:1px solid var(--avp-border)!important;border-radius:13px!important}
+#adminDashboard .avp-admin-view .avp-acc-field label,
+#adminDashboard .avp-admin-view .avp-acc-user-picker>label,
+#adminDashboard .avp-admin-view .avp-acc-check,
+#adminDashboard .avp-admin-view .avp-acc-subhead :is(h3,span){
+  color:#c5e5d5!important;
+}
+#adminDashboard .avp-admin-view .avp-acc-notification{
+  border-bottom-color:rgba(111,211,169,.16)!important;
+}
+#adminDashboard .avp-admin-view .avp-acc-notification:hover,
+#adminDashboard .avp-admin-view .avp-acc-notification.active{
+  background:#104333!important;
+}
+#adminDashboard .avp-admin-view .avp-acc-notification p,
+#adminDashboard .avp-admin-view .avp-acc-notification small,
+#adminDashboard .avp-admin-view .avp-acc-user-results small,
+#adminDashboard .avp-admin-view .avp-acc-selected-user small{
+  color:#a9c8ba!important;
+}
+#adminDashboard .avp-admin-view .avp-acc-notification-head span,
+#adminDashboard .avp-admin-view .avp-acc-selected-user{
+  background:#123d30!important;color:#ccebdc!important;
+}
+
+/* YouTube Projects — KPI cards, project rows, chips, builder and editor. */
+#adminDashboard .avp-admin-view :is(.ayt-kpis article,.ayt-project-row,.ayt-builder,
+  .ayt-item,.ayt-builder-empty,.ayt-project-no,.ayt-chip){
+  background:linear-gradient(145deg,#0d3b2e,#092c22)!important;
+  color:#eafff3!important;border:1px solid var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view :is(.ayt-head strong,.ayt-builder-head strong,
+  .ayt-editor-title strong,.ayt-project-copy strong,.ayt-item summary strong,
+  .ayt-kpis strong){color:#effff7!important}
+#adminDashboard .avp-admin-view :is(.ayt-head small,.ayt-builder-head span,
+  .ayt-editor-title span,.ayt-kpis small,.ayt-project-copy small,
+  .ayt-item summary small){color:#a9c8ba!important}
+#adminDashboard .avp-admin-view :is(.ayt-chip,.ayt-project-no){
+  color:#ccebdc!important;background:#123d30!important;
+}
+#adminDashboard .avp-admin-view .ayt-chip.live{
+  color:#8bf0c1!important;background:rgba(22,163,105,.2)!important;
+}
+#adminDashboard .avp-admin-view .ayt-toolbar input,
+#adminDashboard .avp-admin-view .ayt-toolbar select,
+#adminDashboard .avp-admin-view .ayt-form input,
+#adminDashboard .avp-admin-view .ayt-form select,
+#adminDashboard .avp-admin-view .ayt-form textarea,
+#adminDashboard .avp-admin-view .ayt-item-grid input,
+#adminDashboard .avp-admin-view .ayt-item-grid select,
+#adminDashboard .avp-admin-view .ayt-item-grid textarea{
+  background:var(--avp-input)!important;color:var(--avp-ink)!important;
+  border:1px solid var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view .ayt-item summary{background:transparent!important}
+#adminDashboard .avp-admin-view .ayt-editor-actions{border-color:var(--avp-border)!important}
+
+/* TikTok Practice — topic cards, editor, upload and status elements. */
+#adminDashboard .avp-admin-view .att-panel{color:#eafff3!important}
+#adminDashboard .avp-admin-view .att-panel :is(h3,h4,strong,b){color:#effff7!important}
+#adminDashboard .avp-admin-view .att-panel :is(p,small,label){color:#a9c8ba!important}
+#adminDashboard .avp-admin-view :is(.att-kpis article,.att-topic-card,
+  .att-lesson-row,.att-editor,.att-file-box,.att-empty,.att-badge){
+  background:linear-gradient(145deg,#0d3b2e,#092c22)!important;
+  color:#eafff3!important;border:1px solid var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view .att-kpis strong{color:#effff7!important}
+#adminDashboard .avp-admin-view .att-panel :is(input,select,textarea){
+  background:var(--avp-input)!important;color:var(--avp-ink)!important;
+  border:1px solid var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view .att-panel :is(input,select,textarea)::placeholder{
+  color:#789d8c!important;opacity:1!important;
+}
+#adminDashboard .avp-admin-view .att-badge.live{
+  background:rgba(22,163,105,.2)!important;color:#8bf0c1!important;
+}
+#adminDashboard .avp-admin-view .att-panel :is(.att-notice,.att-form-message,.att-action-notice){
+  background:rgba(245,190,70,.12)!important;color:#ffe39a!important;
+  border-color:rgba(245,190,70,.3)!important;
+}
+
+/* Content AVP — keep folder icons colourful, unify all enclosing surfaces. */
+#adminDashboard .avp-admin-view .avp-category-folder-panel{
+  background:linear-gradient(145deg,#0b3529,#08291f)!important;
+  color:#eafff3!important;
+}
+#adminDashboard .avp-admin-view .avp-category-folder-panel :is(h2,strong){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view .avp-category-folder-panel :is(p,small){
+  color:#a9c8ba!important;
+}
+#adminDashboard .avp-admin-view .avp-category-item:hover,
+#adminDashboard .avp-admin-view .avp-category-item:focus-visible{
+  background:rgba(37,217,149,.09)!important;
+  border-color:rgba(111,211,169,.28)!important;
+}
+#adminDashboard .avp-admin-view :is(.avp-analysis-tabs button,.avp-analysis-toolbar button){
+  background:#123d30!important;color:#dff7eb!important;
+  border:1px solid var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view :is(.avp-analysis-tabs button.is-active,.avp-primary-action){
+  background:linear-gradient(135deg,#0d9665,#08734d)!important;color:#fff!important;
+}
+#adminDashboard .avp-admin-view :is(.avp-pane-heading h4,.avp-saved-checkpoints h4,
+  .avp-nextcase-list h4,.avp-trend-summary strong,.avp-metric-grid strong){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view :is(.avp-pane-heading p,.avp-analysis-note,
+  .avp-checkpoint-form small,.avp-nextcase-list p,.avp-metric-grid small,
+  .avp-trend-summary small,.avp-checkpoint-row){
+  color:#a9c8ba!important;
+}
+
+/* Maintenance, forms, controls and every remaining legacy white inline surface. */
+#adminDashboard .avp-admin-view :is(.admin-maintenance-field,.admin-maintenance-toggle,
+  .admin-maintenance-preview,.admin-maintenance-grid,.admin-maintenance-note){
+  border:1px solid var(--avp-border)!important;border-radius:12px!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-field :is(span,strong,label,small),
+#adminDashboard .avp-admin-view .admin-maintenance-toggle :is(span,strong,label,small),
+#adminDashboard .avp-admin-view .admin-maintenance-preview :is(span,strong,p,small){
+  color:#ccebdc!important;
+}
+#adminDashboard .avp-admin-view :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,textarea){
+  background:var(--avp-input)!important;color:var(--avp-ink)!important;
+  border-color:var(--avp-border)!important;box-shadow:none!important;
+  color-scheme:dark;
+}
+#adminDashboard .avp-admin-view :is(input,textarea)::placeholder{
+  color:#789d8c!important;opacity:1!important;
+}
+#adminDashboard .avp-admin-view :is(input[type="checkbox"],input[type="radio"]){
+  accent-color:#25d995;
+}
+#adminDashboard .avp-admin-view [style*="#fff"],
+#adminDashboard .avp-admin-view [style*="#FFF"],
+#adminDashboard .avp-admin-view [style*="#ffffff"],
+#adminDashboard .avp-admin-view [style*="#FFFFFF"],
+#adminDashboard .avp-admin-view [style*="background:white"],
+#adminDashboard .avp-admin-view [style*="background: white"],
+#adminDashboard .avp-admin-view [style*="background-color: white"],
+#adminDashboard .avp-admin-view [style*="rgb(255, 255, 255)"]{
+  background:linear-gradient(145deg,#0b3529,#08291f)!important;
+  color:#eafff3!important;border-color:var(--avp-border)!important;
+}
+/* Preserve semantic danger and warning states. */
+#adminDashboard .avp-admin-view :is(button.danger,.danger){
+  background:#542b2b!important;color:#ffdada!important;
+  border-color:rgba(255,130,130,.35)!important;
+}
+#adminDashboard .avp-admin-view :is(button.primary,button[type="submit"],.primary){
+  background:linear-gradient(135deg,#0d9665,#08734d)!important;color:#fff!important;
+  border-color:#28c98e!important;
+}
+@media(max-width:760px){
+  #adminDashboard .avp-admin-view :is(.avp-acc-compose,.ayt-toolbar,.ayt-form,
+    .att-form-grid,.avp-checkpoint-form){min-width:0!important;max-width:100%!important}
+  #adminDashboard .avp-admin-view :is(.avp-acc-compose,.att-form-grid,
+    .avp-checkpoint-form){grid-template-columns:minmax(0,1fr)!important}
+  #adminDashboard .avp-admin-view .avp-acc-wide{grid-column:1!important}
+}
