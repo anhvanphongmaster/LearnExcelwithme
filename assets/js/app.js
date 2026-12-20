@@ -124,7 +124,7 @@
       body.avp-spa-progress .event small{font-size:11px!important;line-height:1.25!important}
       body.avp-spa-progress .chapter-list{flex:1 1 auto!important;min-height:0!important;align-content:stretch!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;row-gap:8px!important}
       body.avp-spa-progress .formula-content{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;padding:4px 10px 8px!important}
-      body.avp-spa-progress .formula-content .donut{width:min(100%,155px)!important}
+      body.avp-spa-progress .formula-content .donut{width:min(100%,125px)!important}
       body.avp-spa-progress .legend{gap:3px!important}
       body.avp-spa-progress .legend-row span,body.avp-spa-progress .legend-row b{font-size:10px!important;line-height:1.15!important}
       body.avp-spa-progress .video-content{gap:8px!important;padding:4px 12px 8px!important}
