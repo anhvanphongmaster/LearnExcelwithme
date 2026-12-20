@@ -53,6 +53,25 @@ function setOpen(open){
  trigger.innerHTML=open?'<span aria-hidden="true">×</span>':'<span aria-hidden="true">☰</span>';
 }
 trigger.addEventListener("click",()=>setOpen(!document.body.classList.contains("avp-global-sidebar-open")));
+ /* Fade the menu affordance only after five seconds of inactivity. */
+ let idleTimer=0;
+ const clearIdle=()=>{
+  trigger.classList.remove("is-idle");
+  window.clearTimeout(idleTimer);
+  if(!document.body.classList.contains("avp-global-sidebar-open")){
+   idleTimer=window.setTimeout(()=>trigger.classList.add("is-idle"),5000);
+  }
+ };
+ ["pointerdown","pointermove","touchstart","keydown","focusin"].forEach(type=>{
+  window.addEventListener(type,clearIdle,{passive:true});
+ });
+ const idleObserver=new MutationObserver(()=>{
+  if(document.body.classList.contains("avp-global-sidebar-open"))clearIdle();
+  else clearIdle();
+ });
+ idleObserver.observe(document.body,{attributes:true,attributeFilter:["class"]});
+ clearIdle();
+ 
 backdrop.addEventListener("click",()=>setOpen(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
 aside.querySelectorAll("a[data-page]").forEach(a=>{
