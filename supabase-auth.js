@@ -786,8 +786,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function localDone(){
-    // Chỉ đánh dấu hoàn tất khi đã gửi đánh giá; đóng lời mời không đồng nghĩa đã đánh giá.
-    return safeGet(localStorage,KEY_SUB)==='1';
+    // Trạng thái hoàn tất chỉ lấy từ Supabase theo auth.uid(), không tin cờ lưu trên thiết bị.
+    return false;
   }
 
   function inPromptCooldown(){
@@ -796,7 +796,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function markSubmitted(){
-    safeSet(localStorage,KEY_SUB,'1');
+    safeRemove(localStorage,KEY_SUB);
     safeSet(localStorage,KEY_PROMPTED,'1');
     safeSet(localStorage,KEY_ACTIVE,'0');
     safeRemove(localStorage,KEY_THRESHOLD);
@@ -820,12 +820,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   async function hasServerReview(){
-    if(safeGet(localStorage,KEY_SUB)==='1') return true;
     const c=await waitClient();
-    if(!c?.rpc) return null;
+    if(!c?.rpc || !c?.auth?.getUser) return null;
     try{
-      if(c.auth?.getSession){try{await c.auth.getSession()}catch(_){}}
-      const {data,error}=await c.rpc('site_review_status_v2',{p_browser_id:browserId()});
+      const {data:{user},error:userError}=await c.auth.getUser();
+      if(userError) throw userError;
+      if(!user) return true; // Không hiện lời mời đánh giá khi chưa đăng nhập.
+      const {data,error}=await c.rpc('site_review_status_v2',{p_browser_id:null});
       if(error){
         // Cho phép frontend chạy tương thích trước khi SQL V2 được cài.
         console.debug('site_review_status_v2 unavailable',error);
@@ -863,7 +864,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const {data,error}=await c.rpc('submit_site_review',{
         p_rating:rating,
         p_content:content||null,
-        p_browser_id:browserId(),
+        p_browser_id:null,
         p_page_path:location.pathname
       });
       if(error)throw error;
