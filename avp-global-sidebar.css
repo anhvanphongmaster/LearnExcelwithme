@@ -261,3 +261,7 @@ body.avp-home-page body>.topbar>.brand{
 @media(prefers-reduced-motion:reduce){
  .avp-global-menu-toggle{transition:none!important}
 }
+
+/* Global accessibility preference: reduce motion */
+html[data-avp-sidebar-dim="off"] .avp-global-menu-toggle.is-idle{opacity:1!important}
+body.avp-reduce-motion *,body.avp-reduce-motion *:before,body.avp-reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
