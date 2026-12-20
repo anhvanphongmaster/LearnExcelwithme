@@ -9,7 +9,7 @@
   };
   const markup = () => `
     <main class="settings-main avp-spa-settings">
-      <header class="settings-intro"><span class="settings-eyebrow">WORKSPACE PREFERENCES</span><h1>Cài đặt</h1><p>Quản lý giao diện và cách LearnExcelwithme hoạt động trên thiết bị của bạn.</p></header>
+      <header class="settings-intro"><button class="avp-settings-close" type="button" aria-label="Đóng cài đặt" title="Đóng">×</button><span class="settings-eyebrow">WORKSPACE PREFERENCES</span><h1>Cài đặt</h1><p>Quản lý giao diện và cách LearnExcelwithme hoạt động trên thiết bị của bạn.</p></header>
       <div class="settings-layout">
         <nav class="settings-nav" aria-label="Danh mục cài đặt">
           <button class="settings-nav-item is-active" type="button" data-settings-view="appearance"><span>◐</span><span><b>Giao diện</b><small>Hiển thị và chuyển động</small></span><em>›</em></button>
@@ -35,6 +35,7 @@
       <div class="settings-feedback" id="preferencesFeedback" role="status"><i></i> Tự động lưu</div>
     </main>`;
   function mount(root) {
+    root.querySelector(".avp-settings-close")?.addEventListener("click", () => window.AVPRouter?.navigate("/home"));
     const prefs = read(), dim = root.querySelector("#prefSidebarDim"), motion = root.querySelector("#prefReduceMotion");
     if (!dim || !motion) return;
     dim.checked = prefs.sidebarDim !== false; motion.checked = !!prefs.reduceMotion; apply(prefs);
