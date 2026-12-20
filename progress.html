@@ -1,202 +1,300 @@
 <!doctype html>
-<html lang="vi"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#031711"><title>Tiến độ học tập | LearnExcelwithme</title>
-<link rel="icon" href="avp-logo.svg"><link rel="stylesheet" href="avp-core.css"><link rel="stylesheet" href="avp-ui-system.css"><link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-fixed-drawer">
-<script src="supabase-config.js"></script><script type="module" src="supabase-auth.js"></script>
-<script defer src="avp-content-state.js"></script><script defer src="excel-knowledge-library-data.js"></script>
-<script defer src="excel-formula-library-data.js"></script><script defer src="excel-shortcut-library-data.js"></script><script defer src="chapter-lesson-procedures-v2.js"></script><script defer src="chapter-lesson-procedures-ch5-12.js"></script>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#031711">
+<title>Tiến độ học tập | LearnExcelwithme</title>
+<link rel="icon" href="avp-logo.svg">
+<link rel="stylesheet" href="avp-core.css">
+<link rel="stylesheet" href="avp-ui-system.css">
+<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-fixed-drawer">
+<script src="supabase-config.js"></script>
+<script type="module" src="supabase-auth.js"></script>
+<script defer src="avp-content-state.js"></script>
+<script defer src="excel-knowledge-library-data.js"></script>
+<script defer src="excel-formula-library-data.js"></script>
+<script defer src="excel-shortcut-library-data.js"></script>
+<script defer src="chapter-lesson-procedures-v2.js"></script>
+<script defer src="chapter-lesson-procedures-ch5-12.js"></script>
 <style>
-
-:root{color-scheme:dark;--line:#27785a77;--txt:#eafff4;--muted:#98b9a8}
+:root{color-scheme:dark;--bg:#031711;--panel:#062b21;--panel2:#07382a;--line:#26785888;--text:#eafff4;--muted:#9bbdab;--mint:#39e9a1;--mint2:#12b978}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden!important;background:#031711;color:var(--txt);font-family:"Be Vietnam Pro",Inter,system-ui,sans-serif}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 88% 5%,#00e4b32b,transparent 34%),radial-gradient(ellipse at 12% 92%,#00a87928,transparent 38%),radial-gradient(1px 1px at 18% 20%,#b8ffe8 98%,transparent),radial-gradient(1px 1px at 65% 38%,#8efbd4 98%,transparent);background-size:auto,auto,260px 200px,320px 240px;opacity:.9}
-#app{position:fixed!important;inset:0!important;z-index:1;width:100vw!important;height:100vh!important;height:100dvh!important;min-width:0!important;min-height:0!important;padding:0!important;overflow:hidden!important;display:block!important}
-#app>header{display:none!important}
-#app>main{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:12px 20px!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:46px minmax(0,1.12fr) minmax(0,.96fr) minmax(104px,.58fr)!important;gap:9px!important;overflow:hidden!important;scrollbar-width:none!important}
-#app>main>*{width:100%!important;min-width:0!important;min-height:0!important;margin:0!important}
-.page-heading{grid-row:1!important;display:flex!important;align-items:center!important;gap:12px!important;padding-left:58px!important}
-.heading-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid #2bbf8c88;border-radius:12px;background:linear-gradient(145deg,#0a986b,#064b3b);color:#9dffd0;font-size:21px;box-shadow:0 0 18px #00c98920}
-.heading-copy{min-width:0;flex:1}
-.heading-copy h1{margin:0;font-size:clamp(18px,2vw,27px);line-height:1.1;letter-spacing:-.5px}
+html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0;overflow:hidden!important;background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",Inter,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 84% 2%,#00e4b32a,transparent 35%),radial-gradient(ellipse at 10% 100%,#00a87928,transparent 38%),radial-gradient(1px 1px at 18% 20%,#b8ffe8 98%,transparent),radial-gradient(1px 1px at 65% 38%,#8efbd4 98%,transparent);background-size:auto,auto,260px 200px,320px 240px}
+.progress-topbar{position:fixed;z-index:12000;inset:0 0 auto;height:70px;display:flex;align-items:center;gap:12px;padding:0 22px 0 88px;border-bottom:1px solid #7ddcb422;background:#031711ed;backdrop-filter:blur(18px)}
+.progress-brand{display:flex;align-items:center;gap:10px;min-width:220px}
+.progress-brand img{width:40px;height:40px;object-fit:contain;border-radius:12px;box-shadow:0 0 20px #12d78a55}
+.progress-brand strong{display:block;font-size:17px;line-height:1.15;white-space:nowrap}
+.progress-brand small{display:block;margin-top:3px;color:#a4c4b2;font-size:10px}
+.progress-search{height:42px;max-width:710px;flex:1;display:flex;align-items:center;gap:10px;margin:0 auto;padding:0 15px;border:1px solid #9bc9b53d;border-radius:999px;background:#081f1b;color:#d8f6e7}
+.progress-search span{font-size:20px}
+.progress-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:12px}
+.progress-search input::placeholder{color:#9bb5a8}
+.progress-top-actions{display:flex;align-items:center;gap:14px;flex:none;color:#effff7;font-size:20px}
+.progress-top-actions a{color:inherit;text-decoration:none}
+#progress-app{position:fixed;z-index:1;inset:70px 0 0;min-width:0;min-height:0;padding:12px 20px 14px;overflow:hidden}
+.dashboard{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:58px 88px minmax(0,1.2fr) minmax(0,.92fr) minmax(92px,.56fr);gap:10px}
+.dashboard-heading{display:flex;align-items:center;gap:13px;min-width:0}
+.heading-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #2bbf8c88;border-radius:13px;background:linear-gradient(145deg,#0a986b,#064b3b);color:#9dffd0;font-size:22px;box-shadow:0 0 18px #00c98920}
+.heading-copy{flex:1;min-width:0}
+.heading-copy h1{margin:0;font-size:clamp(19px,2vw,27px);line-height:1.1;letter-spacing:-.5px}
 .heading-copy p{margin:4px 0 0;color:#a6c8b6;font-size:clamp(9px,.9vw,12px)}
-.heading-tools{display:flex;align-items:center;gap:8px;flex:none}
-.heading-tools #sync{font-size:9px;color:#93bba6;white-space:nowrap}
-.heading-tools #refresh{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#0b392b;color:#b9ffda;font-size:20px}
-.stat,.panel{min-width:0;min-height:0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#073c2ecc,#041f1acc);box-shadow:inset 0 1px #ffffff08}
-.ico{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#0ca66c,#07563d);color:#c7ffe0;font-size:17px;font-weight:800}
-.stat>div{flex:1;min-width:0;overflow:hidden}
-.stat small,.stat em{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stat small{color:#a9cbbb;font-size:clamp(7px,.72vw,10px)}
-.stat strong{display:block;margin:3px 0;font-size:clamp(16px,1.6vw,22px);line-height:1.05;white-space:nowrap}
-.stat em{font-style:normal;font-size:8px;color:#71d8a7}
-.grid{display:grid!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;margin:0!important;gap:9px!important}
-.grid.top{grid-row:2!important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.82fr)!important;grid-template-rows:minmax(0,1fr)!important}
-.grid.bottom{grid-row:3!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
-.grid.top>.chapter-panel,.grid.bottom>.arena-panel{grid-column:auto!important;grid-row:auto!important}
-.panel{height:100%!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;contain:layout paint!important;backdrop-filter:blur(8px)}
-.ph{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:10px 12px 7px}
-.ph>div{flex:1;min-width:0;overflow:hidden}
-.ph h2{margin:4px 0 0;font-size:clamp(11px,1.08vw,15px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.eyebrow{font-size:8px;letter-spacing:1.5px;font-weight:800;color:#55e7ac}
-.ph a,.ph>span{flex:none;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8fdab3;font-size:9px;text-decoration:none}
-.chapter-list{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));grid-auto-flow:column;gap:5px 8px;padding:4px 12px 10px;overflow:hidden}
-.chapter{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(28px,.85fr) 28px;align-items:center;gap:5px;min-width:0;min-height:0}
-.num{width:22px;height:21px;display:grid;place-items:center;border-radius:8px;background:#0b5c41;color:#b7ffd4;font-size:8px}
-.name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(7px,.7vw,9px)}
-.bar{height:6px;border-radius:20px;background:#24493b;overflow:hidden}
+.heading-tools{display:flex;align-items:center;gap:10px;flex:none}
+#sync{font-size:9px;color:#93bba6;white-space:nowrap}
+#refresh{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#0b392b;color:#b9ffda;font-size:21px;cursor:pointer}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;min-width:0;min-height:0}
+.kpi{display:flex;align-items:center;gap:10px;min-width:0;min-height:0;padding:10px 12px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#073c2ecc,#041f1acc);box-shadow:inset 0 1px #ffffff08;overflow:hidden}
+.kpi-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#0ca66c,#07563d);color:#c7ffe0;font-size:20px;font-weight:800}
+.kpi-copy{flex:1;min-width:0}
+.kpi-copy small,.kpi-copy em{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi-copy small{color:#a9cbbb;font-size:clamp(8px,.72vw,10px)}
+.kpi-copy strong{display:block;margin:4px 0 3px;font-size:clamp(16px,1.55vw,22px);line-height:1.05;white-space:nowrap}
+.kpi-copy em{font-style:normal;font-size:8px;color:#71d8a7}
+.kpi-progress{height:6px;margin-top:6px;border-radius:20px;background:#24493b;overflow:hidden}
+.kpi-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#0cbd79,#55efb1)}
+.kpi-arena .kpi-icon{background:linear-gradient(145deg,#b78a28,#68470d);color:#ffecae}
+.panel-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.82fr);gap:10px;min-width:0;min-height:0}
+.panel-grid.secondary{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)}
+.panel{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#073c2ecc,#041f1acc);box-shadow:inset 0 1px #ffffff08;backdrop-filter:blur(8px)}
+.panel-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:12px 14px 7px}
+.panel-head>div{flex:1;min-width:0;overflow:hidden}
+.eyebrow{font-size:8px;letter-spacing:1.7px;font-weight:800;color:#55e7ac}
+.panel-head h2{margin:5px 0 0;font-size:clamp(12px,1.08vw,15px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel-head a,.panel-head>span{flex:none;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8fdab3;font-size:9px;text-decoration:none}
+.chapter-list{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));grid-auto-flow:column;gap:5px 9px;padding:5px 13px 11px;overflow:hidden}
+.chapter{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(30px,.85fr) 31px;align-items:center;gap:5px;min-width:0;min-height:0}
+.chapter-num{width:23px;height:22px;display:grid;place-items:center;border-radius:8px;background:#0b5c41;color:#b7ffd4;font-size:9px}
+.chapter-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(7px,.7vw,9px)}
+.bar{height:7px;border-radius:20px;background:#24493b;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#0cbd79,#55efb1)}
-.pct{text-align:right;color:#a8cfba;font-size:8px;white-space:nowrap}
-.formulas{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(65px,.72fr) minmax(0,1.28fr);gap:8px;align-items:center;padding:5px 10px 10px}
-.donut{width:min(100%,92px);aspect-ratio:1;justify-self:center;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#28e99b 0 0%,#205542 0)}
-.donut:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#06281e}
-.donut b{z-index:1;font-size:22px}
-.legend{display:grid;gap:5px;min-width:0;overflow:hidden}
+.chapter-count{text-align:right;color:#a8cfba;font-size:8px;white-space:nowrap}
+.formula-content{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(70px,.72fr) minmax(0,1.28fr);gap:8px;align-items:center;padding:5px 12px 12px}
+.donut{width:min(100%,112px);aspect-ratio:1;justify-self:center;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#28e99b 0 0%,#205542 0)}
+.donut:after{content:"";position:absolute;inset:13px;border-radius:50%;background:#06281e}
+.donut b{z-index:1;font-size:25px}
+.legend{display:grid;gap:6px;min-width:0;overflow:hidden}
 .legend div{display:flex;justify-content:space-between;gap:6px;min-width:0;font-size:clamp(7px,.68vw,9px);color:#c8e6d6}
 .legend div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend b{flex:none;color:white}
-.shortcuts{flex:1;min-width:0;min-height:0;height:auto;display:flex;align-items:end;gap:6px;padding:6px 10px 10px}
-.sc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px}
-.sc b{font-size:9px}.sc i{width:28px;max-width:80%;height:var(--h);min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(#4ceead,#087d59)}
-.sc small{font-size:7px;text-align:center;color:#9ebfad;line-height:1.25}
-.row{display:grid;grid-template-columns:28px minmax(0,1fr) 25px;align-items:center;gap:8px;padding:7px 11px}
-.row .ico{width:26px;height:26px;border-radius:50%;font-size:13px}
-.row>div{min-width:0;overflow:hidden}.row b{font-size:9px}.row small{display:block;font-size:7px;color:#9ebfad;margin:2px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.note{margin:0;padding:2px 11px 8px;color:#789c89;font-size:7px;line-height:1.35}
-.chart{flex:1;min-width:0;min-height:0;height:auto;padding:2px 8px}
+.shortcut-bars{flex:1;min-width:0;min-height:0;display:flex;align-items:end;gap:7px;padding:7px 12px 12px}
+.shortcut-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px}
+.shortcut-col b{font-size:10px}.shortcut-col i{width:30px;max-width:80%;height:var(--h);min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(#4ceead,#087d59)}
+.shortcut-col small{font-size:7px;text-align:center;color:#9ebfad;line-height:1.25}
+.video-content{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 12px 10px}
+.metric-row{display:grid;grid-template-columns:30px minmax(0,1fr) 32px;align-items:center;gap:9px;min-width:0}
+.metric-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#0ca66c,#07563d);font-size:14px}
+.metric-copy{min-width:0;overflow:hidden}.metric-copy b{font-size:9px}.metric-copy small{display:block;margin:3px 0 5px;color:#9ebfad;font-size:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metric-row>strong{text-align:right;font-size:16px}
+.metric-row .bar{height:7px}
+.chart{flex:1;min-width:0;min-height:0;height:auto;padding:3px 9px}
 .chart svg{display:block;width:100%;height:100%}
-.foot{flex:none;display:flex;justify-content:space-between;padding:3px 11px 8px;color:#92b9a4;font-size:8px}
-.arena{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:46px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:7px 11px}
-.medal{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#a17b2b,#47320c);border:1px solid #d9b55b88;color:#ffe39a;font-size:23px}
-.arena>div{min-width:0;overflow:hidden}.arena small{display:block;color:#a6c9b7;font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.arena strong{display:block;font-size:clamp(17px,1.8vw,24px);margin:3px 0}
-.rank{border-left:1px solid #ffffff22;padding-left:8px}.rank strong{color:#54edaa}
-.timeline{flex:1;min-width:0;min-height:0;display:flex;gap:0;overflow:hidden;padding:5px 8px 8px}
-.event{flex:1 1 0;min-width:0;max-width:25%;display:flex;gap:7px;padding:5px 8px;border-right:1px solid #ffffff18;overflow:hidden}
-.event i{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:#0b7952;font-style:normal}
-.event>div{flex:1;min-width:0;overflow:hidden}.event b{display:block;font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.event small{display:block;margin-top:3px;font-size:7px;line-height:1.3;color:#8fb7a2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.empty{padding:8px;text-align:center;color:#88ad99;font-size:8px}
-#app>main>section.panel{grid-row:4!important;min-height:0!important}
- #app footer,#app .site-footer,#app .avp-global-footer,#app .avp-footer-inner,#app .site-footer-legal,#app .avp-footer-legal,body>footer,body footer,.global-footer,.legal-footer{display:none!important}
-@media(max-width:760px),(orientation:portrait){
- #app>main{padding:8px 9px!important;grid-template-rows:40px minmax(0,1.2fr) minmax(0,.96fr) 82px!important;gap:7px!important}
- .page-heading{padding-left:51px!important;gap:8px!important}.heading-icon{width:33px;height:33px;font-size:18px}
- .heading-copy h1{font-size:17px}.heading-copy p{font-size:8px}.heading-tools #sync{display:none}.heading-tools #refresh{width:30px;height:30px}
- .grid.top{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.2fr) minmax(0,.8fr)!important}
- .grid.top>.chapter-panel{grid-column:1/-1!important;grid-row:1!important}
- .grid.top>article:nth-child(2){grid-column:1!important;grid-row:2!important}
- .grid.top>article:nth-child(3){grid-column:2!important;grid-row:2!important}
- .grid.bottom{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr) 48px!important}
- .grid.bottom>article:nth-child(1){grid-column:1!important;grid-row:1!important}
- .grid.bottom>article:nth-child(2){grid-column:2!important;grid-row:1!important}
- .grid.bottom>.arena-panel{grid-column:1/-1!important;grid-row:2!important}
- .ph{padding:5px 7px 4px}.ph h2{font-size:9px}.ph .eyebrow{font-size:6px}.ph a,.ph>span{font-size:6px}
- .chapter-list{padding:3px 7px 6px;gap:3px 5px}.chapter{grid-template-columns:17px minmax(0,1fr) minmax(18px,.7fr) 20px;gap:3px}.num{width:17px;height:18px;font-size:7px}.name,.pct{font-size:6px}.bar{height:5px}
- .formulas{grid-template-columns:48px minmax(0,1fr);gap:4px;padding:3px 5px}.donut{width:44px}.donut:after{inset:8px}.donut b{font-size:14px}.legend{gap:3px}.legend div{font-size:5px}
- .shortcuts{padding:3px 5px;gap:2px}.sc b{font-size:7px}.sc small{font-size:5px}
- .row{grid-template-columns:19px minmax(0,1fr) 18px;gap:4px;padding:4px 5px}.row .ico{width:19px;height:19px;font-size:10px}.row b{font-size:6px}.row small,.note{font-size:5px}
- .chart{padding:0 4px}.foot{font-size:6px;padding:2px 6px 5px}
- .arena{grid-template-columns:25px minmax(0,1fr) 35px;padding:2px 6px;gap:4px}.medal{width:23px;height:23px;font-size:13px}.arena strong{font-size:12px}.arena small,.rank small{font-size:5px}.rank{padding-left:5px}
- .timeline{padding:2px 4px 5px}.event{padding:2px 4px;gap:4px}.event i{width:17px;height:17px;font-size:8px}.event b,.event small{font-size:5px}
+.panel-foot{flex:none;display:flex;justify-content:space-between;padding:3px 12px 9px;color:#92b9a4;font-size:8px}
+.arena-content{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;gap:10px;padding:8px 13px}
+.medal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#a17b2b,#47320c);border:1px solid #d9b55b88;color:#ffe39a;font-size:27px}
+.arena-copy{min-width:0;overflow:hidden}.arena-copy small{display:block;color:#a6c9b7;font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arena-copy strong{display:block;font-size:clamp(19px,1.8vw,25px);margin:3px 0}
+.rank{border-left:1px solid #ffffff22;padding-left:10px}.rank strong{color:#54edaa}
+.arena-note{flex:none;margin:0;padding:0 13px 9px;color:#789c89;font-size:7px;line-height:1.35}
+.activity-panel .panel-head{padding-bottom:4px}
+.timeline{flex:1;min-width:0;min-height:0;display:flex;gap:0;overflow:hidden;padding:4px 8px 9px}
+.event{flex:1 1 0;min-width:0;max-width:25%;display:flex;gap:8px;padding:5px 9px;border-right:1px solid #ffffff18;overflow:hidden}
+.event-icon{width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;background:#0b7952;font-style:normal;font-size:14px}
+.event>div{flex:1;min-width:0;overflow:hidden}.event b{display:block;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.event small{display:block;margin-top:4px;font-size:7px;line-height:1.35;color:#8fb7a2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.empty{padding:8px;text-align:center;color:#88ad99;font-size:9px}
+@media(max-width:900px){
+ .progress-topbar{height:60px;padding-left:72px;padding-right:10px;gap:8px}
+ .progress-brand{min-width:0}.progress-brand img{width:34px;height:34px}.progress-brand strong{font-size:13px}.progress-brand small{font-size:8px}
+ .progress-search{height:36px;padding:0 10px}.progress-search input{font-size:10px}
+ .progress-top-actions{gap:7px;font-size:17px}
+ #progress-app{inset:60px 0 0;padding:8px 10px}
+ .dashboard{grid-template-rows:46px 78px minmax(0,1.2fr) minmax(0,.9fr) minmax(78px,.5fr);gap:7px}
+ .kpi-grid,.panel-grid{gap:7px}
+ .kpi{gap:6px;padding:7px}.kpi-icon{width:29px;height:29px;border-radius:9px;font-size:16px}
+ .kpi-copy small{font-size:7px}.kpi-copy strong{font-size:15px}.kpi-copy em{font-size:6px}
+ .panel-head{padding:8px 9px 5px}.panel-head h2{font-size:11px}.panel-head a,.panel-head>span{font-size:7px}
+ .chapter-list{padding:3px 8px 7px;gap:3px 5px}.chapter{grid-template-columns:20px minmax(0,1fr) minmax(22px,.75fr) 25px;gap:4px}
+ .chapter-num{width:19px;height:19px;font-size:7px}.chapter-name,.chapter-count{font-size:6px}
+ .formula-content{grid-template-columns:60px minmax(0,1fr);padding:3px 7px 7px;gap:5px}.donut{width:62px}.donut:after{inset:9px}.donut b{font-size:17px}.legend{gap:4px}.legend div{font-size:6px}
+ .shortcut-bars{padding:4px 6px 8px;gap:3px}.shortcut-col b{font-size:8px}.shortcut-col small{font-size:5px}
+ .video-content{padding:3px 7px 7px;gap:6px}.metric-row{grid-template-columns:22px minmax(0,1fr) 25px;gap:5px}.metric-icon{width:21px;height:21px;font-size:11px}.metric-copy b{font-size:7px}.metric-copy small{font-size:5px}.metric-row>strong{font-size:12px}
+ .chart{padding:1px 4px}.panel-foot{font-size:6px;padding:2px 7px 6px}
+ .arena-content{grid-template-columns:34px minmax(0,1fr) 37px;gap:5px;padding:4px 7px}.medal{width:32px;height:32px;font-size:17px}.arena-copy small,.rank small{font-size:6px}.arena-copy strong{font-size:16px}.rank{padding-left:6px}
+ .arena-note{font-size:5px;padding:0 7px 5px}
+ .timeline{padding:2px 4px 5px}.event{padding:3px 5px;gap:5px}.event-icon{width:20px;height:20px;font-size:10px}.event b{font-size:7px}.event small{font-size:5px}
 }
-@media(max-width:560px) and (max-height:760px){
- #app>main{grid-template-rows:34px minmax(0,1.12fr) minmax(0,.9fr) 62px!important;padding:5px 6px!important;gap:5px!important}
- .grid.bottom{grid-template-rows:minmax(0,1fr) 42px!important}.ph{padding:4px 6px 3px}
- .chapter-list{padding:2px 5px 4px;gap:2px 3px}.chapter{gap:3px}.num{width:16px;height:16px}.name,.pct{font-size:5px}
- .row small,.note{display:none}.arena{padding:2px 5px}.medal{width:21px;height:21px;font-size:12px}
- .timeline{padding:1px 3px}.event{padding:1px 3px}.event small{display:none}
+@media(orientation:portrait),(max-width:650px){
+ .progress-topbar{height:58px;padding-left:67px}
+ .progress-brand img{width:31px;height:31px}.progress-brand strong{font-size:12px}.progress-brand small{font-size:7px}
+ .progress-search{max-width:none;flex:1;height:33px}.progress-search span{font-size:15px}.progress-search input{font-size:9px}
+ .progress-top-actions{display:none}
+ #progress-app{inset:58px 0 0;padding:6px 7px}
+ .dashboard{grid-template-rows:40px 90px minmax(0,1.25fr) minmax(0,.92fr) minmax(68px,.48fr);gap:6px}
+ .dashboard-heading{gap:7px}.heading-icon{width:31px;height:31px;border-radius:9px;font-size:16px}
+ .heading-copy h1{font-size:16px}.heading-copy p{font-size:7px;margin-top:2px}
+ #sync{display:none}#refresh{width:29px;height:29px;font-size:16px}
+ .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5px}
+ .kpi{padding:5px;gap:5px;border-radius:10px}.kpi-icon{width:23px;height:23px;border-radius:7px;font-size:13px}
+ .kpi-copy small{font-size:6px}.kpi-copy strong{font-size:13px;margin:2px 0}.kpi-copy em{font-size:5px}.kpi-progress{height:4px;margin-top:3px}
+ .panel-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.18fr) minmax(0,.82fr);gap:6px}
+ .panel-grid>.chapter-panel{grid-column:1/-1;grid-row:1}
+ .panel-grid>.formula-panel{grid-column:1;grid-row:2}
+ .panel-grid>.shortcut-panel{grid-column:2;grid-row:2}
+ .panel-grid.secondary{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) 48px;gap:6px}
+ .panel-grid.secondary>.video-panel{grid-column:1;grid-row:1}
+ .panel-grid.secondary>.practice-panel{grid-column:2;grid-row:1}
+ .panel-grid.secondary>.arena-panel{grid-column:1/-1;grid-row:2}
+ .panel{border-radius:11px}
+ .panel-head{padding:5px 6px 3px;gap:4px}.eyebrow{font-size:5px;letter-spacing:1px}.panel-head h2{font-size:8px;margin-top:3px}.panel-head a,.panel-head>span{font-size:5px}
+ .chapter-list{padding:2px 6px 5px;gap:2px 5px}.chapter{grid-template-columns:17px minmax(0,1fr) minmax(20px,.65fr) 22px;gap:3px}.chapter-num{width:16px;height:16px;font-size:6px;border-radius:5px}.chapter-name,.chapter-count{font-size:5px}.bar{height:4px}
+ .formula-content{grid-template-columns:42px minmax(0,1fr);gap:3px;padding:2px 4px 5px}.donut{width:40px}.donut:after{inset:6px}.donut b{font-size:12px}.legend{gap:2px}.legend div{font-size:5px}
+ .shortcut-bars{padding:2px 4px 5px;gap:2px}.shortcut-col{gap:2px}.shortcut-col b{font-size:6px}.shortcut-col i{width:16px}.shortcut-col small{font-size:4px}
+ .video-content{padding:2px 5px 4px;gap:4px}.metric-row{grid-template-columns:17px minmax(0,1fr) 20px;gap:3px}.metric-icon{width:16px;height:16px;font-size:8px}.metric-copy b{font-size:5px}.metric-copy small{font-size:4px;margin:1px 0 2px}.metric-row>strong{font-size:9px}.metric-row .bar{height:4px}
+ .chart{padding:0 2px}.panel-foot{font-size:5px;padding:1px 5px 4px}
+ .arena-content{grid-template-columns:22px minmax(0,1fr) 28px;gap:4px;padding:2px 5px}.medal{width:21px;height:21px;font-size:11px}.arena-copy small,.rank small{font-size:5px}.arena-copy strong{font-size:11px;margin:1px 0}.rank{padding-left:4px}
+ .arena-note{display:none}
+ .activity-panel .panel-head{padding:4px 6px 2px}.timeline{padding:1px 3px 3px}.event{padding:2px 3px;gap:3px}.event-icon{width:15px;height:15px;font-size:7px}.event b{font-size:5px}.event small{font-size:4px;margin-top:2px;-webkit-line-clamp:1}
 }
-@media(orientation:landscape) and (max-height:620px) and (min-width:761px){
- #app>main{grid-template-rows:36px minmax(0,1.1fr) minmax(0,.92fr) 76px!important;padding:6px 12px!important;gap:5px!important}
- .page-heading{padding-left:52px!important}.heading-icon{width:30px;height:30px}.heading-copy h1{font-size:17px}
- .ph{padding:6px 8px 4px}.chapter-list{gap:2px 5px;padding:2px 7px 5px}.arena{padding:3px 7px}.medal{width:31px;height:31px;font-size:17px}
+@media(max-width:390px){
+ .progress-brand{gap:5px}.progress-brand img{width:27px;height:27px}.progress-brand strong{font-size:10px}.progress-brand small{font-size:6px}
+ .progress-search{padding:0 6px}.progress-search input{font-size:8px}
+ #progress-app{padding:5px}
+ .dashboard{grid-template-rows:36px 84px minmax(0,1.2fr) minmax(0,.88fr) minmax(62px,.45fr);gap:4px}
+ .kpi{padding:3px;gap:3px}.kpi-icon{width:19px;height:19px;font-size:11px}.kpi-copy small{font-size:5px}.kpi-copy strong{font-size:11px}.kpi-copy em{font-size:4px}
+ .chapter-name,.chapter-count{font-size:4.5px}.chapter{grid-template-columns:15px minmax(0,1fr) minmax(16px,.6fr) 19px;gap:2px}
 }
-
+@media(orientation:landscape) and (max-height:620px){
+ .progress-topbar{height:52px;padding-left:72px}
+ #progress-app{inset:52px 0 0;padding:5px 10px}
+ .dashboard{grid-template-rows:37px 65px minmax(0,1.18fr) minmax(0,.9fr) minmax(66px,.5fr);gap:5px}
+ .heading-icon{width:30px;height:30px}.heading-copy h1{font-size:17px}.heading-copy p{font-size:8px}
+ .kpi{padding:5px 7px}.kpi-icon{width:27px;height:27px}
+ .panel-head{padding:5px 8px 3px}.chapter-list{padding:2px 8px 5px}
+ .formula-content{padding:2px 7px 5px}.arena-content{padding:3px 8px}
+}
 </style>
 </head>
-<body><div id="app">
-<header><div><small>KHÔNG GIAN HỌC TẬP CÁ NHÂN</small><h1>Tiến độ học tập</h1><p>Theo dõi kiến thức, thực hành và thành tích Excel của bạn.</p></div><div style="display:flex;align-items:center;gap:9px"><span id="legacySync">Đang đồng bộ…</span><button id="legacyRefresh" type="button" aria-label="Làm mới">↻</button></div></header>
-<main>
-<section class="page-heading"><span class="heading-icon">▥</span><div class="heading-copy"><h1>Tiến độ học tập</h1><p>Theo dõi quá trình học, thực hành và rèn luyện Excel của bạn.</p></div><div class="heading-tools"><span id="sync">Đang đồng bộ…</span><button id="refresh" type="button" aria-label="Làm mới">↻</button></div></section>
-
-<section class="grid top">
-<article class="panel chapter-panel"><div class="ph"><div><small class="eyebrow">CHƯƠNG TRÌNH HỌC</small><h2>Tiến độ theo chương</h2></div><span id="chapterSummary">Đang tải</span></div><div id="chapters" class="chapter-list"><p class="empty">Đang tải…</p></div></article>
-<article class="panel"><div class="ph"><div><small class="eyebrow">THƯ VIỆN CÔNG THỨC</small><h2>Công thức theo nhóm</h2></div><a href="excel-formula-library.html">Mở thư viện ↗</a></div><div class="formulas"><div class="donut" id="donut"><b id="formulaCount">0</b></div><div class="legend" id="formulaLegend"><p class="empty">Chưa có dữ liệu</p></div></div></article>
-<article class="panel"><div class="ph"><div><small class="eyebrow">THAO TÁC EXCEL</small><h2>Phím tắt đã học</h2></div><a href="excel-shortcut-library.html">Mở thư viện ↗</a></div><div class="shortcuts" id="shortcutBars"><p class="empty">Chưa có dữ liệu</p></div></article>
-</section>
-<section class="grid bottom">
-<article class="panel"><div class="ph"><div><small class="eyebrow">HỌC QUA VIDEO</small><h2>Video và thực hành</h2></div><a href="practice-video.html">Mở thư viện ↗</a></div><div class="row"><span class="ico">▷</span><div><b>Đã mở video</b><small id="watchMeta">Chưa ghi nhận lượt mở video</small><div class="bar"><i id="watchBar"></i></div></div><strong id="watchCount">0</strong></div><div class="row"><span class="ico">✓</span><div><b>Bài thực hành đã mở</b><small id="workMeta">Chưa ghi nhận thao tác</small><div class="bar"><i id="workBar"></i></div></div><strong id="workCount">0</strong></div><p class="note">Theo dõi lượt xem và mở file thực hành từ thời điểm tính năng ghi nhận được bật.</p></article>
-<article class="panel"><div class="ph"><div><small class="eyebrow">LUYỆN TẬP CÓ CHẤM ĐIỂM</small><h2>Điểm bài tập tự chấm</h2></div><span id="average">—</span></div><div id="scoreChart" class="chart"><p class="empty">Chưa có bài nộp để vẽ biểu đồ.</p></div><div class="foot"><span id="gradedCount">0 bài đã chấm</span><span id="passedCount">0 bài đạt</span></div></article>
-<article class="panel arena-panel"><div class="ph"><div><small class="eyebrow">THÀNH TÍCH RÈN LUYỆN</small><h2>Excel Arena</h2></div><a href="excel-race.html">Vào Arena ↗</a></div><div class="arena"><span class="medal">✦</span><div><small>Điểm cao nhất · Tổng hợp Excel</small><strong id="bestScore">—</strong><small id="level">Chưa có thành tích</small></div><div class="rank"><small>Thứ hạng</small><strong id="rank">—</strong></div></div><p class="note" id="arenaDetail">Thành tích sẽ xuất hiện khi có dữ liệu xếp hạng.</p></article>
-</section>
-<section class="panel"><div class="ph"><div><small class="eyebrow">DẤU VẾT HỌC TẬP</small><h2>Hoạt động gần đây</h2></div><span id="activityCount">0 hoạt động</span></div><div id="timeline" class="timeline"><p class="empty">Chưa có hoạt động được ghi nhận.</p></div></section>
-</main></div>
+<body>
+<div class="progress-topbar">
+ <a class="progress-brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
+ <label class="progress-search"><span aria-hidden="true">⌕</span><input id="progressSearch" type="search" placeholder="Tìm bài học, file mẫu, công cụ..." aria-label="Tìm kiếm"></label>
+ <div class="progress-top-actions"><a href="help.html" aria-label="Trợ giúp">?</a><a href="account.html" aria-label="Tài khoản">◉</a></div>
+</div>
+<main id="progress-app">
+ <div class="dashboard">
+  <section class="dashboard-heading">
+   <span class="heading-icon">▥</span>
+   <div class="heading-copy"><h1>Tiến độ học tập</h1><p>Theo dõi quá trình học, thực hành và rèn luyện Excel của bạn.</p></div>
+   <div class="heading-tools"><span id="sync">Đang đồng bộ…</span><button id="refresh" type="button" aria-label="Làm mới">↻</button></div>
+  </section>
+  <section class="kpi-grid" aria-label="Tổng quan tiến độ">
+   <article class="kpi"><span class="kpi-icon">▣</span><div class="kpi-copy"><small>Bài học hoàn thành</small><strong id="kpiLessons">0 / 0</strong><em id="kpiLessonsMeta">Đang đồng bộ</em><div class="kpi-progress"><i id="kpiLessonsBar" style="width:0%"></i></div></div></article>
+   <article class="kpi"><span class="kpi-icon">ƒx</span><div class="kpi-copy"><small>Công thức đã học</small><strong id="kpiFormulas">0 / 0</strong><em id="kpiFormulasMeta">Đang đồng bộ</em><div class="kpi-progress"><i id="kpiFormulasBar" style="width:0%"></i></div></div></article>
+   <article class="kpi"><span class="kpi-icon">▤</span><div class="kpi-copy"><small>Phím tắt đã học</small><strong id="kpiShortcuts">0 / 0</strong><em id="kpiShortcutsMeta">Đang đồng bộ</em><div class="kpi-progress"><i id="kpiShortcutsBar" style="width:0%"></i></div></div></article>
+   <article class="kpi"><span class="kpi-icon">▷</span><div class="kpi-copy"><small>Video đã xem</small><strong id="kpiVideos">0 / 0</strong><em id="kpiVideosMeta">Lượt mở được ghi nhận</em><div class="kpi-progress"><i id="kpiVideosBar" style="width:0%"></i></div></div></article>
+   <article class="kpi"><span class="kpi-icon">✓</span><div class="kpi-copy"><small>Điểm bài tập tự chấm</small><strong id="kpiPractice">—</strong><em id="kpiPracticeMeta">Chưa có bài chấm</em><div class="kpi-progress"><i id="kpiPracticeBar" style="width:0%"></i></div></div></article>
+   <article class="kpi kpi-arena"><span class="kpi-icon">♜</span><div class="kpi-copy"><small>Excel Arena</small><strong id="kpiArena">—</strong><em id="kpiArenaMeta">Chưa có thành tích</em><div class="kpi-progress"><i id="kpiArenaBar" style="width:0%"></i></div></div></article>
+  </section>
+  <section class="panel-grid">
+   <article class="panel chapter-panel"><div class="panel-head"><div><small class="eyebrow">CHƯƠNG TRÌNH HỌC</small><h2>Tiến độ theo chương</h2></div><span id="chapterSummary">Đang tải</span></div><div id="chapters" class="chapter-list"><p class="empty">Đang tải…</p></div></article>
+   <article class="panel formula-panel"><div class="panel-head"><div><small class="eyebrow">THƯ VIỆN CÔNG THỨC</small><h2>Công thức đã học theo nhóm</h2></div><a href="excel-formula-library.html">Xem chi tiết ↗</a></div><div class="formula-content"><div class="donut" id="donut"><b id="formulaCount">0</b></div><div class="legend" id="formulaLegend"><p class="empty">Đang tải…</p></div></div></article>
+   <article class="panel shortcut-panel"><div class="panel-head"><div><small class="eyebrow">THAO TÁC EXCEL</small><h2>Phím tắt đã học</h2></div><a href="excel-shortcut-library.html">Xem chi tiết ↗</a></div><div class="shortcut-bars" id="shortcutBars"><p class="empty">Đang tải…</p></div></article>
+  </section>
+  <section class="panel-grid secondary">
+   <article class="panel video-panel"><div class="panel-head"><div><small class="eyebrow">HỌC QUA VIDEO</small><h2>Video và thực hành</h2></div><a href="practice-video.html">Xem thư viện ↗</a></div><div class="video-content"><div class="metric-row"><span class="metric-icon">▷</span><div class="metric-copy"><b>Đã mở video</b><small id="watchMeta">Lượt mở video được ghi nhận</small><div class="bar"><i id="watchBar" style="width:0%"></i></div></div><strong id="watchCount">0</strong></div><div class="metric-row"><span class="metric-icon">✓</span><div class="metric-copy"><b>Đã mở bài thực hành</b><small id="workMeta">File thực hành từ thư viện video</small><div class="bar"><i id="workBar" style="width:0%"></i></div></div><strong id="workCount">0</strong></div></div></article>
+   <article class="panel practice-panel"><div class="panel-head"><div><small class="eyebrow">LUYỆN TẬP CÓ CHẤM ĐIỂM</small><h2>Điểm bài tập tự chấm</h2></div><span id="average">—</span></div><div id="scoreChart" class="chart"><p class="empty">Chưa có bài nộp để vẽ biểu đồ.</p></div><div class="panel-foot"><span id="gradedCount">0 bài đã chấm</span><span id="passedCount">0 bài đạt</span></div></article>
+   <article class="panel arena-panel"><div class="panel-head"><div><small class="eyebrow">THÀNH TÍCH RÈN LUYỆN</small><h2>Excel Arena</h2></div><a href="excel-race.html">Vào Arena ↗</a></div><div class="arena-content"><span class="medal">✦</span><div class="arena-copy"><small>Điểm cao nhất · Tổng hợp Excel</small><strong id="bestScore">—</strong><small id="level">Chưa có thành tích</small></div><div class="rank"><small>Thành tích</small><strong id="rank">—</strong></div></div><p class="arena-note" id="arenaDetail">Thành tích cá nhân được đồng bộ từ Excel Arena.</p></article>
+  </section>
+  <section class="panel activity-panel"><div class="panel-head"><div><small class="eyebrow">DẤU VẾT HỌC TẬP</small><h2>Hoạt động học tập gần đây</h2></div><span id="activityCount">0 hoạt động</span></div><div id="timeline" class="timeline"><p class="empty">Chưa có hoạt động được ghi nhận.</p></div></section>
+ </div>
+</main>
 <script>
-(function(){
-'use strict';
-var $=function(id){return document.getElementById(id)},sb=null,user=null,rows=[],subs=[],arena=[],personalArena=null,learnerProgress={},videoTotal=0;
-var fmt=function(n){return Number(n||0).toLocaleString('vi-VN')},clean=function(s){return String(s||'').replace(/[<>]/g,'').trim()};
-var cache=function(){try{return JSON.parse(localStorage.getItem('avp_content_state_cache_v1:'+user.id)||'[]')}catch(e){return []}};
-var text=function(id,v){if($(id))$(id).textContent=v};
-function types(t){return rows.filter(function(x){return x.content_type===t&&x.is_completed})}
-function legacyCompleted(key){try{var v=learnerProgress[key];if(typeof v==='string')v=JSON.parse(v);return Array.isArray(v&&v.completed)?v.completed.map(String):[]}catch(e){return []}}
-async function session(){for(var i=0;i<100&&!window.avpSupabase;i++)await new Promise(function(r){setTimeout(r,80)});sb=window.avpSupabase;if(!sb)return;try{var r=await sb.auth.getSession();user=r.data&&r.data.session&&r.data.session.user||null}catch(e){}}
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let sb=null,user=null,rows=[],subs=[],personalArena=null,learnerProgress={},videoTotal=0;
+const fmt=n=>Number(n||0).toLocaleString('vi-VN');
+const clean=s=>String(s||'').replace(/[<>]/g,'').trim();
+const text=(id,value)=>{if($(id))$(id).textContent=value};
+const pct=n=>Math.max(0,Math.min(100,Number(n)||0));
+const setBar=(id,value)=>{if($(id))$(id).style.width=pct(value)+'%'};
+const cache=()=>{try{return JSON.parse(localStorage.getItem('avp_content_state_cache_v1:'+user.id)||'[]')}catch(_){return[]}};
+const completed=type=>rows.filter(x=>x.content_type===type&&x.is_completed);
+const legacyCompleted=key=>{try{let v=learnerProgress[key];if(typeof v==='string')v=JSON.parse(v);return Array.isArray(v&&v.completed)?v.completed.map(String):[]}catch(_){return[]}};
+async function session(){
+ for(let i=0;i<100&&!window.avpSupabase;i++)await new Promise(r=>setTimeout(r,80));
+ sb=window.avpSupabase;if(!sb)return;
+ try{const r=await sb.auth.getSession();user=r.data&&r.data.session&&r.data.session.user||null}catch(_){}
+}
 async function fetchAll(){
  if(!user)return;
  rows=cache();
- try{var r=await sb.from('avp_user_content_state').select('*').eq('user_id',user.id);if(!r.error){var m=new Map(rows.map(function(x){return[x.content_id,x]}));(r.data||[]).forEach(function(x){m.set(x.content_id,x)});rows=Array.from(m.values())}}catch(e){}
- try{var lp=await sb.from('learner_progress_v1').select('progress').eq('user_id',user.id).maybeSingle();if(!lp.error)learnerProgress=lp.data&&lp.data.progress||{}}catch(e){}
- try{var g=await sb.rpc('practice_grader_my_submissions_v18');if(!g.error)subs=Array.isArray(g.data)?g.data:[]}catch(e){}
- try{var a=await sb.rpc('arena_list_leaderboard_v1',{p_topic:'mixed',p_limit:100});if(!a.error)arena=Array.isArray(a.data)?a.data:[]}catch(e){}
- try{var pa=await sb.rpc('arena_my_score_v1',{p_topic:'mixed'});if(!pa.error)personalArena=Array.isArray(pa.data)&&pa.data.length?pa.data[0]:null}catch(e){}
- try{var v=await sb.rpc('tiktok_catalog_v1');if(!v.error)videoTotal=Array.isArray(v.data&&v.data.lessons)?v.data.lessons.length:0}catch(e){}
+ try{const r=await sb.from('avp_user_content_state').select('*').eq('user_id',user.id);if(!r.error){const m=new Map(rows.map(x=>[x.content_id,x]));(r.data||[]).forEach(x=>m.set(x.content_id,x));rows=Array.from(m.values())}}catch(_){}
+ try{const r=await sb.from('learner_progress_v1').select('progress').eq('user_id',user.id).maybeSingle();if(!r.error)learnerProgress=r.data&&r.data.progress||{}}catch(_){}
+ try{const r=await sb.rpc('practice_grader_my_submissions_v18');if(!r.error)subs=Array.isArray(r.data)?r.data:[]}catch(_){}
+ try{const r=await sb.rpc('arena_my_score_v1',{p_topic:'mixed'});if(!r.error)personalArena=Array.isArray(r.data)&&r.data.length?r.data[0]:null}catch(_){}
+ try{const r=await sb.rpc('tiktok_catalog_v1');if(!r.error)videoTotal=Array.isArray(r.data&&r.data.lessons)?r.data.lessons.length:0}catch(_){}
 }
 function render(){
- var lessonN=types('operation').filter(function(x){return /^operation-C\d+L/.test(String(x.content_id||''))}).length,videoN=types('video').length,workRows=types('workbook').filter(function(x){return String(x.content_id||'').startsWith('video-practice-')}),workN=workRows.length;
- var fDoneIds=new Set(types('formula').map(function(x){return String(x.content_id).replace(/^formula-/,'')})),sDoneIds=new Set(types('shortcut').map(function(x){return String(x.content_id).replace(/^shortcut-/,'')}));legacyCompleted('avp_formula_library_catalog_v2').forEach(function(id){fDoneIds.add(id)});legacyCompleted('avp_shortcut_library_v1').forEach(function(id){sDoneIds.add(id)});var formulaN=fDoneIds.size,shortcutN=sDoneIds.size;
- var scored=subs.filter(function(x){return x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score))}),avg=scored.length?scored.reduce(function(s,x){return s+Number(x.score)},0)/scored.length:null,mine=personalArena;
- text('lessons',fmt(lessonN));text('lessonsMeta',lessonN?'Bài đã ghi nhận hoàn thành':'Chưa ghi nhận bài hoàn thành');
- text('formulas',fmt(formulaN));text('shortcuts',fmt(shortcutN));text('videos',fmt(videoN));
- text('formulasMeta',formulaN?'Công thức đã ghi nhận':'Chưa ghi nhận công thức đã học');
- text('shortcutsMeta',shortcutN?'Phím tắt đã ghi nhận':'Chưa ghi nhận phím tắt đã học');
- text('videosMeta','Lượt mở video đã ghi nhận');
- text('practice',avg===null?'—':avg.toLocaleString('vi-VN',{maximumFractionDigits:1})+'/100');text('practiceMeta',scored.length?scored.length+' bài đã có điểm':'Chưa có bài nộp được ghi nhận');
- text('arenaScore',mine?fmt(mine.best_score):'—');text('arenaMeta',mine?'Thành tích cá nhân · cấp '+mine.best_level+' · không tham gia BXH':'Chưa có thành tích cá nhân');
- var lessons=[].concat(window.AVP_LESSON_PROCEDURES_V2||[],window.AVP_LESSON_PROCEDURES_CH5_12||[]),done=new Set(rows.filter(function(x){return x.is_completed&&x.content_type==='operation'}).map(function(x){return String(x.content_id).replace(/^operation-/,'')}));
- var chapterNames={1:'Bắt đầu đúng với Excel',2:'Nhập dữ liệu đúng ngay từ đầu',3:'Công thức: từ phép tính đến IF',4:'Tra cứu với XLOOKUP',5:'Filter & Sort để đọc dữ liệu nhanh',6:'Làm sạch dữ liệu thực tế',7:'PivotTable để tổng hợp',8:'Power Query: quy trình lặp lại',9:'Dashboard có mục tiêu',10:'Các lỗi Excel thường gặp',11:'Quy trình xử lý file công việc',12:'Checklist Excel A–Z'};var groups=new Map();lessons.forEach(function(x){var m=String(x.id||'').match(/^C(\d+)L/);if(!m)return;var k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat([x]))});
- var total=0,complete=0,chapterHTML='';Array.from(groups.entries()).sort(function(a,b){return a[0]-b[0]}).forEach(function(pair){var n=pair[1].filter(function(x){return done.has(String(x.id))}).length;total+=pair[1].length;complete+=n;var pct=pair[1].length?Math.round(n/pair[1].length*100):0;chapterHTML+='<div class="chapter"><span class="num">'+String(pair[0]).padStart(2,'0')+'</span><span class="name">'+(chapterNames[pair[0]]||('Chương '+pair[0]))+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="pct">'+n+'/'+pair[1].length+'</span></div>'});
- $('chapters').innerHTML=chapterHTML||'<p class="empty">Chưa tải được danh mục chương học.</p>';text('chapterSummary',complete+'/'+total+' bài đã ghi nhận');text('lessonsMeta',complete+'/'+total+' bài trong 12 chương');
- var fb=Array.isArray(window.AVP_FORMULA_BANK)?window.AVP_FORMULA_BANK:[],nb=Array.isArray(window.AVP_NESTED_BANK)?window.AVP_NESTED_BANK:[],all=fb.concat(nb),fGroups=new Map();
- all.forEach(function(x){var k=x.level||x.category||'Khác';fGroups.set(k,(fGroups.get(k)||0)+1)});
- var fDone=fDoneIds,fhtml='',colors=['#25e89a','#25c8d8','#8b7cff','#f0c45b','#f08ab6'];
- Array.from(fGroups.entries()).forEach(function(pair,i){var n=all.filter(function(x){return(x.level||x.category||'Khác')===pair[0]&&fDone.has(String(x.id||x.name||''))}).length;fhtml+='<div><span>'+clean(pair[0])+'</span><b>'+n+'/'+pair[1]+'</b></div>'});
- $('formulaLegend').innerHTML=fhtml||'<p class="empty">Chưa có dữ liệu thư viện.</p>';text('formulaCount',fmt(formulaN));text('formulasMeta',formulaN+'/'+all.length+' công thức trong thư viện');$('donut').style.background='conic-gradient(#28e99b 0 '+(all.length?formulaN/all.length*100:0)+'%,#205542 0)';
- var sbank=Array.isArray(window.AVP_SHORTCUT_BANK)?window.AVP_SHORTCUT_BANK:[],sDone=sDoneIds,sg=new Map();
- sbank.forEach(function(x){var k=x.category||'Khác';sg.set(k,(sg.get(k)||0)+1)});
- var shtml='';Array.from(sg.entries()).slice(0,5).forEach(function(pair){var n=sbank.filter(function(x){return(x.category||'Khác')===pair[0]&&sDone.has(String(x.id))}).length;shtml+='<div class="sc"><b>'+n+'</b><i style="--h:'+Math.max(3,n/pair[1]*100)+'%"></i><small>'+clean(pair[0])+'</small></div>'});
- $('shortcutBars').innerHTML=shtml||'<p class="empty">Chưa có dữ liệu phím tắt.</p>';text('shortcutsMeta',shortcutN+'/'+sbank.length+' phím tắt trong thư viện');
- text('watchCount',fmt(videoN));text('workCount',fmt(workN));text('watchMeta','Lượt mở video đã ghi nhận');text('workMeta','File thực hành đã mở từ thư viện video');
- var max=Math.max(videoN,workN,1);$('watchBar').style.width=Math.min(100,videoN/max*100)+'%';$('workBar').style.width=Math.min(100,workN/max*100)+'%';
- var passed=scored.filter(function(x){return x.passed||Number(x.score)>=70}).length;text('average',avg===null?'Chưa có điểm':'TB '+avg.toLocaleString('vi-VN',{maximumFractionDigits:1})+'/100');text('gradedCount',scored.length+' bài đã chấm');text('passedCount',passed+' bài đạt');
- if(scored.length){var list=scored.slice().sort(function(a,b){return String(a.submitted_at||'').localeCompare(String(b.submitted_at||''))}).slice(-8),pts=list.map(function(x,i){return{x:30+i*440/Math.max(1,list.length-1),y:92-Math.max(0,Math.min(100,Number(x.score)||0))*.78}}),poly=pts.map(function(p){return p.x+','+p.y}).join(' ');$('scoreChart').innerHTML='<svg viewBox="0 0 500 118"><line x1="25" y1="14" x2="480" y2="14" stroke="#ffffff22"/><line x1="25" y1="53" x2="480" y2="53" stroke="#ffffff22"/><line x1="25" y1="92" x2="480" y2="92" stroke="#ffffff22"/><polyline points="'+poly+'" fill="none" stroke="#35e9a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(function(p,i){return'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#d7ffeb"><title>'+Number(list[i].score||0)+' điểm</title></circle>'}).join('')+'</svg>'}else $('scoreChart').innerHTML='<p class="empty">Chưa có bài nộp để vẽ biểu đồ.</p>';
- if(mine){text('bestScore',fmt(mine.best_score));text('rank','—');text('level','Cấp '+mine.best_level+' · '+mine.best_correct_count+' câu đúng · streak '+mine.best_perfect_streak);text('arenaDetail','Thành tích cá nhân · đã loại khỏi bảng xếp hạng · Season 1')}else{text('bestScore','—');text('rank','—');text('level','Chưa có thành tích');text('arenaDetail','Chưa có thành tích cá nhân trong chủ đề Tổng hợp Excel')}
- var events=rows.filter(function(x){return x.is_completed||x.is_saved}).map(function(x){return{title:x.title||x.content_id,detail:x.content_type==='video'?'Đã mở video':x.content_type==='workbook'?(String(x.content_id||'').startsWith('video-practice-')?'Đã mở file thực hành video':'Đã hoàn thành workbook'):x.content_type==='formula'?'Đã học công thức':x.content_type==='shortcut'?'Đã học phím tắt':'Hoàn thành nội dung',date:x.completed_at||x.saved_at||x.updated_at,icon:x.content_type==='video'?'▷':'✓'}});
- scored.forEach(function(x){events.push({title:x.lesson_title||x.lesson_key||'Bài tập Excel',detail:'Đã chấm · '+Number(x.score||0)+'/100 điểm',date:x.submitted_at,icon:'✓'})});
- events.sort(function(a,b){return Date.parse(b.date||0)-Date.parse(a.date||0)});text('activityCount',events.length+' hoạt động');
- $('timeline').innerHTML=events.length?events.slice(0,4).map(function(x){return'<div class="event"><i>'+x.icon+'</i><div><b>'+clean(x.title)+'</b><small>'+clean(x.detail)+(x.date?' · '+new Date(x.date).toLocaleDateString('vi-VN'):'')+'</small></div></div>'}).join(''):'<p class="empty">Chưa có hoạt động được ghi nhận.</p>';
+ const lessons=[].concat(window.AVP_LESSON_PROCEDURES_V2||[],window.AVP_LESSON_PROCEDURES_CH5_12||[]);
+ const lessonRows=completed('operation').filter(x=>/^operation-C\d+L/.test(String(x.content_id||'')));
+ const doneIds=new Set(lessonRows.map(x=>String(x.content_id).replace(/^operation-/,'')));
+ const chapterNames={1:'Nền tảng Excel',2:'Xử lý dữ liệu',3:'Hàm Excel',4:'Pivot Table & Pivot Chart',5:'Power Query',6:'Dashboard & Báo cáo',7:'PivotTable nâng cao',8:'Power Query nâng cao',9:'Dashboard chuyên sâu',10:'Các lỗi Excel thường gặp',11:'Quy trình xử lý file',12:'Checklist Excel A–Z'};
+ const groups=new Map();
+ lessons.forEach(x=>{const m=String(x.id||'').match(/^C(\d+)L/);if(m){const k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat(x))}});
+ let lessonTotal=0,lessonDone=0,chapterHTML='';
+ [...groups.entries()].sort((a,b)=>a[0]-b[0]).forEach(([k,list])=>{
+  const n=list.filter(x=>doneIds.has(String(x.id))).length;lessonTotal+=list.length;lessonDone+=n;
+  const p=list.length?Math.round(n/list.length*100):0;
+  chapterHTML+='<div class="chapter"><span class="chapter-num">'+String(k).padStart(2,'0')+'</span><span class="chapter-name" title="'+clean(chapterNames[k]||('Chương '+k))+'">'+clean(chapterNames[k]||('Chương '+k))+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span class="chapter-count">'+n+'/'+list.length+'</span></div>';
+ });
+ $('chapters').innerHTML=chapterHTML||'<p class="empty">Chưa tải được danh mục chương học.</p>';
+ text('chapterSummary',lessonDone+'/'+lessonTotal+' bài hoàn thành');
+ const formulaIds=new Set(completed('formula').map(x=>String(x.content_id||'').replace(/^formula-/,'')));
+ legacyCompleted('avp_formula_library_catalog_v2').forEach(x=>formulaIds.add(x));
+ const shortcutIds=new Set(completed('shortcut').map(x=>String(x.content_id||'').replace(/^shortcut-/,'')));
+ legacyCompleted('avp_shortcut_library_v1').forEach(x=>shortcutIds.add(x));
+ const formulas=[...(Array.isArray(window.AVP_FORMULA_BANK)?window.AVP_FORMULA_BANK:[]),...(Array.isArray(window.AVP_NESTED_BANK)?window.AVP_NESTED_BANK:[])];
+ const fGroups=new Map();formulas.forEach(x=>{const k=x.level||x.category||'Khác';fGroups.set(k,(fGroups.get(k)||0)+1)});
+ let fDone=0,fHTML='';
+ [...fGroups.entries()].forEach(([key,total])=>{const n=formulas.filter(x=>(x.level||x.category||'Khác')===key&&formulaIds.has(String(x.id||x.name||''))).length;fDone+=n;fHTML+='<div><span>'+clean(key)+'</span><b>'+n+'/'+total+'</b></div>'});
+ $('formulaLegend').innerHTML=fHTML||'<p class="empty">Chưa có dữ liệu thư viện.</p>';
+ text('formulaCount',fmt(fDone));$('donut').style.background='conic-gradient(#28e99b 0 '+(formulas.length?fDone/formulas.length*100:0)+'%,#205542 0)';
+ const shortcuts=Array.isArray(window.AVP_SHORTCUT_BANK)?window.AVP_SHORTCUT_BANK:[];
+ const sGroups=new Map();shortcuts.forEach(x=>{const k=x.category||'Khác';sGroups.set(k,(sGroups.get(k)||0)+1)});
+ let sDone=0,sHTML='';[...sGroups.entries()].slice(0,5).forEach(([key,total])=>{const n=shortcuts.filter(x=>(x.category||'Khác')===key&&shortcutIds.has(String(x.id))).length;sDone+=n;sHTML+='<div class="shortcut-col"><b>'+n+'</b><i style="--h:'+Math.max(3,n/total*100)+'%"></i><small>'+clean(key)+'</small></div>'});
+ $('shortcutBars').innerHTML=sHTML||'<p class="empty">Chưa có dữ liệu phím tắt.</p>';
+ const videoN=completed('video').length;
+ const workN=completed('workbook').filter(x=>String(x.content_id||'').startsWith('video-practice-')).length;
+ const scored=subs.filter(x=>x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score)));
+ const avg=scored.length?scored.reduce((s,x)=>s+Number(x.score),0)/scored.length:null;
+ const passed=scored.filter(x=>x.passed||Number(x.score)>=70).length;
+ text('kpiLessons',lessonDone+' / '+lessonTotal);text('kpiLessonsMeta',lessonTotal?Math.round(lessonDone/lessonTotal*100)+'% hoàn thành':'Chưa có chương trình');setBar('kpiLessonsBar',lessonTotal?lessonDone/lessonTotal*100:0);
+ text('kpiFormulas',fDone+' / '+formulas.length);text('kpiFormulasMeta',formulas.length?Math.round(fDone/formulas.length*100)+'% thư viện':'Chưa tải thư viện');setBar('kpiFormulasBar',formulas.length?fDone/formulas.length*100:0);
+ text('kpiShortcuts',sDone+' / '+shortcuts.length);text('kpiShortcutsMeta',shortcuts.length?Math.round(sDone/shortcuts.length*100)+'% thư viện':'Chưa tải thư viện');setBar('kpiShortcutsBar',shortcuts.length?sDone/shortcuts.length*100:0);
+ text('kpiVideos',videoN+' / '+videoTotal);text('kpiVideosMeta',videoTotal?Math.round(videoN/videoTotal*100)+'% danh mục':'Lượt mở video đã ghi nhận');setBar('kpiVideosBar',videoTotal?videoN/videoTotal*100:0);
+ text('kpiPractice',avg===null?'—':avg.toLocaleString('vi-VN',{maximumFractionDigits:1})+'/100');text('kpiPracticeMeta',scored.length?scored.length+' bài đã chấm':'Chưa có bài chấm');setBar('kpiPracticeBar',avg===null?0:avg);
+ text('average',avg===null?'Chưa có điểm':'TB '+avg.toLocaleString('vi-VN',{maximumFractionDigits:1})+'/100');text('gradedCount',scored.length+' bài đã chấm');text('passedCount',passed+' bài đạt');
+ if(scored.length){const list=scored.slice().sort((a,b)=>String(a.submitted_at||'').localeCompare(String(b.submitted_at||''))).slice(-8);const pts=list.map((x,i)=>({x:30+i*440/Math.max(1,list.length-1),y:92-pct(x.score)*.78}));const poly=pts.map(p=>p.x+','+p.y).join(' ');$('scoreChart').innerHTML='<svg viewBox="0 0 500 118" preserveAspectRatio="none"><line x1="25" y1="14" x2="480" y2="14" stroke="#ffffff22"/><line x1="25" y1="53" x2="480" y2="53" stroke="#ffffff22"/><line x1="25" y1="92" x2="480" y2="92" stroke="#ffffff22"/><polyline points="'+poly+'" fill="none" stroke="#35e9a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map((p,i)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#d7ffeb"><title>'+Number(list[i].score||0)+' điểm</title></circle>').join('')+'</svg>'}else $('scoreChart').innerHTML='<p class="empty">Chưa có bài nộp để vẽ biểu đồ.</p>';
+ text('watchCount',fmt(videoN));text('workCount',fmt(workN));text('watchMeta','Lượt mở video đã ghi nhận');text('workMeta','File thực hành đã mở từ thư viện video');const max=Math.max(videoN,workN,1);setBar('watchBar',videoN/max*100);setBar('workBar',workN/max*100);
+ const mine=personalArena;const arenaScore=mine?Number(mine.best_score)||0:0;text('kpiArena',mine?fmt(arenaScore):'—');text('kpiArenaMeta',mine?'Thành tích cá nhân':'Chưa có thành tích');setBar('kpiArenaBar',mine?Math.min(100,arenaScore/1500*100):0);
+ if(mine){text('bestScore',fmt(arenaScore));text('rank','Cá nhân');text('level','Cấp '+(mine.best_level||1)+' · '+(mine.best_correct_count||0)+' câu đúng · streak '+(mine.best_perfect_streak||0));text('arenaDetail','Điểm cá nhân · không đưa vào bảng xếp hạng cộng đồng')}else{text('bestScore','—');text('rank','—');text('level','Chưa có thành tích');text('arenaDetail','Chưa có thành tích cá nhân trong chủ đề Tổng hợp Excel')}
+ const events=rows.filter(x=>x.is_completed||x.is_saved).map(x=>({title:x.title||x.content_id,detail:x.content_type==='video'?'Đã mở video':x.content_type==='workbook'?'Đã mở bài thực hành':x.content_type==='formula'?'Đã học công thức':x.content_type==='shortcut'?'Đã học phím tắt':'Hoàn thành nội dung',date:x.completed_at||x.saved_at||x.updated_at,icon:x.content_type==='video'?'▷':'✓'}));
+ scored.forEach(x=>events.push({title:x.lesson_title||x.lesson_key||'Bài tập Excel',detail:'Đã chấm · '+Number(x.score||0)+'/100 điểm',date:x.submitted_at,icon:'✓'}));
+ events.sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0));text('activityCount',events.length+' hoạt động');
+ $('timeline').innerHTML=events.length?events.slice(0,4).map(x=>'<div class="event"><i class="event-icon">'+x.icon+'</i><div><b>'+clean(x.title)+'</b><small>'+clean(x.detail)+(x.date?' · '+new Date(x.date).toLocaleDateString('vi-VN'):'')+'</small></div></div>').join(''):'<p class="empty">Chưa có hoạt động được ghi nhận.</p>';
  text('sync','Đã đồng bộ');
 }
-async function load(){ $('refresh').disabled=true;text('sync','Đang đồng bộ…');await session();if(!user){text('sync','Chưa đăng nhập');$('chapters').innerHTML='<p class="empty">Đăng nhập để xem tiến độ của tài khoản.</p>';$('refresh').disabled=false;return}await fetchAll();render();$('refresh').disabled=false}
-$('refresh').addEventListener('click',load);window.addEventListener('avp:content-state-change',function(){if(user){rows=cache();render()}});load();
-})();
-</script><script>
-(()=>{'use strict';
-function removeLegal(){document.querySelectorAll('footer,.avp-global-footer,.site-footer,.global-footer,.legal-footer,#site-footer,#footer').forEach(n=>n.remove());
-document.querySelectorAll('a[href*="terms"],a[href*="privacy"],a[href*="cookie"],a[href*="disclaimer"]').forEach(a=>{const box=a.closest('footer,.avp-global-footer,.site-footer,.global-footer,.legal-footer')||a.parentElement?.parentElement?.parentElement;if(box&&box!==document.body&&!box.closest('#app')&&/điều khoản|quyền riêng tư|pháp lý|©\s*20/i.test(box.textContent||''))box.remove()});
+async function load(){
+ $('refresh').disabled=true;text('sync','Đang đồng bộ…');await session();
+ if(!user){text('sync','Chưa đăng nhập');$('chapters').innerHTML='<p class="empty">Đăng nhập để xem tiến độ học tập.</p>';$('refresh').disabled=false;return}
+ await fetchAll();render();$('refresh').disabled=false;
 }
-removeLegal();new MutationObserver(removeLegal).observe(document.body,{childList:true,subtree:true});
+$('refresh').addEventListener('click',load);
+window.addEventListener('avp:content-state-change',()=>{if(user){rows=cache();render()}});
+$('progressSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.currentTarget.value.trim())location.href='index.html?search='+encodeURIComponent(e.currentTarget.value.trim())});
+load();
 })();
 </script>
-<script defer src="avp-global-sidebar.js?v=20261220-global-nav-v2"></script>
-</body></html>
+<script defer src="avp-global-sidebar.js?v=20261220-dashboard-rebuild1"></script>
+</body>
+</html>
