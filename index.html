@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="home-code-hub.css?v=20261220-avp-dark14">
 <link rel="stylesheet" href="homepage-layout-final.css?v=5">
 <link rel="stylesheet" href="ai-chat.css?v=20261220-sidebar-chat">
+<link rel="stylesheet" href="avp-site-review.css?v=1">
 <script src="supabase-config.js?v=20261031-chat-consistency1"></script>
 <script type="module" src="supabase-auth.js?v=20261031-chat-consistency1"></script>
 <script defer src="avp-content-state.js?v=1"></script>
@@ -601,7 +602,7 @@ body.avp-learning-open{overflow:hidden!important}
 <aside class="sidebar">
  <nav class="primary-nav" aria-label="Điều hướng chính">
   <a class="active" href="index.html"><span>⌂</span>Trang chủ</a>
-  <a href="lienhe.html?type=rating"><span>☆</span>Đánh giá website</a>
+  <button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button>
   <a href="lienhe.html?type=survey"><span>▤</span>Khảo sát ý kiến</a>
   <a href="lienhe.html?type=chat"><span>✉</span>Chat với Admin</a>
   <button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button>
@@ -1066,6 +1067,7 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 
 
 <script defer src="ai-chat.js?v=20261220-sidebar-chat"></script>
+<script defer src="avp-site-review.js?v=1"></script>
 <script>
 document.getElementById('avpSidebarOpenAI')?.addEventListener('click',()=>{
  if(window.AVPAIChat?.open) window.AVPAIChat.open();
