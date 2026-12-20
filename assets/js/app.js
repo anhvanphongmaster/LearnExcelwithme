@@ -25,7 +25,7 @@
       const outlet = document.querySelector("[data-avp-app-outlet]");
       if (dashboard) { dashboard.hidden = false; dashboard.style.removeProperty("display"); }
       if (outlet) { outlet.hidden = true; outlet.innerHTML = ""; outlet.classList.remove("avp-settings-overlay-open", "avp-module-overlay"); }
-      document.body.classList.remove("avp-settings-modal-open");
+      document.body.classList.remove("avp-settings-modal-open", "avp-module-modal-open");
       document.body.dataset.avpCurrentView = "home";
     }
   });
@@ -37,6 +37,8 @@
       outlet.hidden = false;
       outlet.innerHTML = window.AVPSettingsView.render();
       outlet.classList.add("avp-settings-overlay-open");
+      outlet.classList.remove("avp-module-overlay");
+      document.body.classList.remove("avp-module-modal-open");
       window.AVPSettingsView.mount(outlet);
       document.body.classList.add("avp-settings-modal-open");
       document.body.dataset.avpCurrentView = "settings";
@@ -51,21 +53,59 @@
       outlet.hidden = false;
       outlet.classList.add("avp-settings-overlay-open", "avp-module-overlay");
       outlet.innerHTML = `<section class="avp-module-dialog" role="dialog" aria-modal="true" aria-labelledby="avpModuleTitle">
-        <header class="avp-module-header"><div><span>LEARNEXCELWITHME · ỨNG DỤNG</span><h1 id="avpModuleTitle"></h1></div><button class="avp-module-close" type="button" aria-label="Đóng cửa sổ">×</button></header>
+        <header class="avp-module-header"><button class="avp-module-menu" type="button" aria-label="Mở menu điều hướng">☰</button><div class="avp-module-heading"><span>LEARNEXCELWITHME · ỨNG DỤNG</span><h1 id="avpModuleTitle"></h1></div><button class="avp-module-close" type="button" aria-label="Đóng cửa sổ">×</button></header>
         <iframe class="avp-module-frame" title="Ứng dụng LearnExcelwithme" loading="eager"></iframe>
       </section>`;
       const frame = outlet.querySelector(".avp-module-frame");
+      frame.addEventListener("load", fitModuleFrame);
       frame.src = activeModuleUrl;
       const url = new URL(activeModuleUrl);
       const fileName = url.pathname.split("/").pop().toLowerCase();
       const title = moduleTitles.get(fileName) || fileName.replace(/\.html?$/i, "").replace(/[-_]+/g, " ");
       outlet.querySelector("#avpModuleTitle").textContent = title || "Ứng dụng";
       outlet.querySelector(".avp-module-close").addEventListener("click", closeModule);
+      outlet.querySelector(".avp-module-menu").addEventListener("click", () => {
+        if (window.AVPGlobalSidebar?.open) window.AVPGlobalSidebar.open();
+        else document.querySelector(".avp-global-menu-toggle")?.click();
+      });
       document.body.classList.add("avp-settings-modal-open");
+      document.body.classList.add("avp-module-modal-open");
       document.body.dataset.avpCurrentView = "module";
       requestAnimationFrame(() => outlet.querySelector(".avp-module-close")?.focus());
     }
   });
+
+  function fitModuleFrame(event) {
+    const frame = event.currentTarget;
+    let doc;
+    try { doc = frame.contentDocument; } catch (_) { return; }
+    if (!doc?.head || !doc.body) return;
+    let style = doc.getElementById("avp-spa-module-fit");
+    if (!style) {
+      style = doc.createElement("style");
+      style.id = "avp-spa-module-fit";
+      doc.head.append(style);
+    }
+    style.textContent = `
+      html,body{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;overflow:hidden!important}
+      .topbar,.sidebar,.sidebar-backdrop,.account-topbar,.account-sidebar,.account-sidebar-backdrop,.account-menu-toggle,.legal-head,.support-top,.top-simple-nav,.top-mobile-toggle,.top-simple-links,.avp-global-sidebar,.avp-global-sidebar-backdrop,.avp-global-menu-toggle{display:none!important}
+      body.avp-new-home .app-shell{position:relative!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;display:block!important;overflow:hidden!important}
+      body.avp-new-home .app-shell>.dashboard{position:relative!important;inset:auto!important;display:block!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:18px 24px!important;overflow:auto!important}
+      body.avp-new-home .arena-page{width:min(1500px,100%)!important;max-width:none!important;margin:0 auto!important;padding:8px 0 26px!important}
+      body.account-hub-page .account-app{position:relative!important;inset:0!important;width:100%!important;height:100%!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+      body.account-hub-page .account-shell{grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:auto!important;padding:clamp(12px,2vh,24px) clamp(14px,2vw,28px)!important}
+      body.avp-saved-page .saved-dashboard{padding-top:20px!important}
+      #progress-app{padding:12px 20px!important}
+      #progress-app .dashboard-heading{padding-left:0!important}
+      body.legal-hub{height:100%!important;min-height:0!important}
+      body.legal-hub .legal-main{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:18px 24px!important}
+      .support-app{height:100%!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important}
+      .support-main{height:100%!important;min-height:0!important;padding:18px!important;place-items:center!important}
+      .support-card{width:min(1100px,100%)!important;max-height:100%!important;overflow:auto!important}
+      @media(max-width:700px){body.avp-new-home .app-shell>.dashboard{padding:12px!important}body.account-hub-page .account-shell{padding:10px!important}#progress-app{padding:8px!important}body.legal-hub .legal-main{padding:10px!important}.support-main{padding:10px!important}}
+    `;
+    doc.body.classList.add("avp-spa-module-embedded");
+  }
 
   function closeModule() {
     if (router.current === "/module") router.navigate("/home", { scroll: false });
