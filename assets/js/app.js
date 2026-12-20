@@ -123,6 +123,16 @@
       body.avp-spa-progress .event b{font-size:12px!important;line-height:1.25!important}
       body.avp-spa-progress .event small{font-size:11px!important;line-height:1.25!important}
       body.avp-spa-progress .chapter-list{flex:1 1 auto!important;min-height:0!important;align-content:stretch!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;row-gap:8px!important}
+      body.avp-spa-progress .formula-content{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;padding:4px 10px 8px!important}
+      body.avp-spa-progress .formula-content .donut{width:min(100%,155px)!important}
+      body.avp-spa-progress .legend{gap:3px!important}
+      body.avp-spa-progress .legend-row span,body.avp-spa-progress .legend-row b{font-size:10px!important;line-height:1.15!important}
+      body.avp-spa-progress .video-content{gap:8px!important;padding:4px 12px 8px!important}
+      body.avp-spa-progress .metric-row{grid-template-columns:30px minmax(0,1fr) 34px!important;gap:8px!important}
+      body.avp-spa-progress .metric-icon{width:28px!important;height:28px!important}
+      body.avp-spa-progress .metric-copy b{font-size:13px!important}
+      body.avp-spa-progress .metric-copy small{margin:3px 0 5px!important}
+      body.avp-spa-progress .metric-row>strong{font-size:20px!important}
       body.avp-spa-progress .activity-panel .panel-head{padding:2px 12px 0!important}
       body.avp-spa-progress .activity-panel .panel-head h2{font-size:15px!important;line-height:1.25!important;margin-top:3px!important}
       body.avp-spa-progress .timeline{padding:0 8px 2px!important}
