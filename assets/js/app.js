@@ -101,6 +101,8 @@
       body.avp-new-home.avp-spa-arena .app-shell>.dashboard{display:block!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
       body.avp-new-home.avp-spa-arena .app-shell>.dashboard{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;padding:0!important;overflow:hidden!important}
       body.avp-new-home.avp-spa-arena .arena-page{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;margin:0!important;padding:0!important}
+      body.avp-new-home.avp-spa-arena #arenaSetup,body.avp-new-home.avp-spa-arena #arenaBoard{height:100%!important;min-height:0!important}
+      body.avp-new-home.avp-spa-arena #arenaSetup{justify-content:flex-start!important}
       @media(min-width:761px){body.avp-new-home.avp-spa-arena .arena-page{grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:10px!important}}
       body.avp-new-home .arena-page{width:min(1500px,100%)!important;max-width:none!important;margin:0 auto!important;padding:8px 0 26px!important}
       body.account-hub-page .account-app{position:relative!important;inset:0!important;width:100%!important;height:100%!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
