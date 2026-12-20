@@ -33,7 +33,7 @@ html,body{width:100%!important;height:100%!important;min-width:0!important;min-h
 #app>main .event{flex:1 1 0!important;min-width:0!important;max-width:25%!important;overflow:hidden!important}
 #app>main .event>div{min-width:0!important;overflow:hidden!important}
 #app>main .event b,#app>main .event small{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}
-.avp-global-footer,.site-footer,.avp-footer-inner,.site-footer-legal,.avp-footer-legal{display:none!important}
+#app footer,#app .site-footer,#app .avp-global-footer,#app .avp-footer-inner,#app .site-footer-legal,#app .avp-footer-legal,body>footer{display:none!important}
 @media(max-width:760px),(orientation:portrait){
  #app>main{grid-template-rows:38px 104px minmax(0,1.18fr) minmax(0,.98fr) 82px!important;gap:6px!important;padding:7px 8px!important}
  #app>main>.page-heading{padding-left:48px!important}
