@@ -44,9 +44,9 @@ form{display:grid;gap:10px}label{font-size:11px;font-weight:700;color:#c6e5d5}in
 <section class="support-card" aria-label="Trung tâm hỗ trợ">
 <div class="heading"><div class="eyebrow">ANH VĂN PHÒNG · SUPPORT</div><h1>Bạn cần hỗ trợ gì?</h1><p>Chọn một nội dung để gửi yêu cầu trực tiếp.</p></div>
 <div class="support-options">
-<button class="option" type="button" data-kind="Góp ý & đóng góp"><span class="option-icon">✉</span><strong>Góp ý & đóng góp</strong><small>Ý tưởng và phản hồi website</small></button>
-<button class="option" type="button" data-kind="Đặt Project Excel"><span class="option-icon">▦</span><strong>Đặt Project Excel</strong><small>Thiết kế file, báo cáo, hệ thống</small></button>
-<button class="option" type="button" data-kind="Hỗ trợ file & kỹ thuật"><span class="option-icon">⚙</span><strong>Hỗ trợ file & kỹ thuật</strong><small>Kiểm tra, sửa lỗi file Excel</small></button>
+<button class="option" type="button" data-kind="Đánh giá website"><span class="option-icon">☆</span><strong>Đánh giá website</strong><small>Chấm điểm và góp ý trải nghiệm</small></button>
+<button class="option" type="button" data-kind="Khảo sát ý kiến"><span class="option-icon">▤</span><strong>Khảo sát ý kiến</strong><small>Chia sẻ nhu cầu và vấn đề thực tế</small></button>
+<button class="option" type="button" data-kind="Chat với Admin"><span class="option-icon">✉</span><strong>Chat với Admin</strong><small>Gửi tin nhắn và nhận phản hồi</small></button>
 </div>
 <div class="bottom-row"><div class="channels"><span class="channels-label">Kênh học chính</span><a class="channel" href="https://www.youtube.com/@Anhvanphongmaster" target="_blank" rel="noopener noreferrer"><span>▶</span>YouTube</a><a class="channel" href="https://www.tiktok.com/@anh.vn.phng7?_r=1&_t=ZS-98m9FK0EesC" target="_blank" rel="noopener noreferrer"><span>♪</span>TikTok</a></div><div class="email">Email: <strong>anhvanphongmaster@gmail.com</strong></div></div>
 </section>
@@ -71,6 +71,7 @@ form{display:grid;gap:10px}label{font-size:11px;font-weight:700;color:#c6e5d5}in
 (()=>{const layer=document.getElementById('dialogLayer'),form=document.getElementById('supportForm'),title=document.getElementById('dialogTitle'),message=document.getElementById('message'),status=document.getElementById('status');let kind='';
 function close(){layer.classList.remove('open');layer.setAttribute('aria-hidden','true')}
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;title.textContent=kind;form.reset();status.textContent='';message.placeholder=kind==='Đặt Project Excel'?'Mô tả quy trình, mục tiêu, dữ liệu đầu vào và kết quả mong muốn...':kind==='Hỗ trợ file & kỹ thuật'?'Mô tả lỗi đang gặp và kết quả bạn mong muốn...':'Chia sẻ ý kiến hoặc nội dung bạn muốn trao đổi...';layer.classList.add('open');layer.setAttribute('aria-hidden','false');setTimeout(()=>form.elements.name.focus(),80)}));
+const requested=new URLSearchParams(location.search).get('type');const requestedKind={rating:'Đánh giá website',survey:'Khảo sát ý kiến',chat:'Chat với Admin'}[requested];if(requestedKind){const target=[...document.querySelectorAll('[data-kind]')].find(b=>b.dataset.kind===requestedKind);if(target)setTimeout(()=>target.click(),120)}
 document.getElementById('closeDialog').addEventListener('click',close);layer.addEventListener('click',e=>{if(e.target===layer)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const client=window.avpSupabase;if(!client){status.textContent='Hệ thống đang khởi tạo. Vui lòng thử lại sau ít giây.';return}const submit=form.querySelector('[type="submit"]');submit.disabled=true;submit.textContent='Đang gửi...';status.textContent='';
 try{const {data:{user},error:authError}=await client.auth.getUser();if(authError)throw authError;if(!user){status.innerHTML='Bạn cần <a href="auth.html" style="color:#91f8c2;font-weight:800">đăng nhập</a> để gửi yêu cầu và theo dõi phản hồi.';return}
