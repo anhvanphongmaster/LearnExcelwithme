@@ -209,7 +209,7 @@
     if (!document.querySelector('link[data-avp-admin-theme-final]')) {
       const theme = document.createElement('link');
       theme.rel = 'stylesheet';
-      theme.href = 'admin-theme-unify.css?v=20261220-unify3';
+      theme.href = 'admin-theme-unify.css?v=20261220-unify4';
       theme.dataset.avpAdminThemeFinal = '1';
       document.head.appendChild(theme);
     }
