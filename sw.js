@@ -1,7 +1,7 @@
-const CACHE="learnexcel-assets-v20261220-hamburger-only2";
+const CACHE="learnexcel-assets-v20261220-audit-cleanup1";
 const ASSETS=[
-  "./simple-nav.css","./avp-core.css","./avp-hover-lift.css",
-  "./simple-nav.js","./site-navigation-v2.js","./site-navigation-v2.css","./avp-global-preferences-v1.css","./avp-theme-system-v1.css","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./home-effects.js","./global-search.js",
+  "./simple-nav.css","./avp-core.css",
+  "./simple-nav.js","./site-navigation-v2.js","./site-navigation-v2.css","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./global-search.js",
   "./site-runtime-cache-v1.js","./site-auth-cache-v1.js","./analytics-tracker.js","./daily-header-badge-v1.js"
 ];
 
