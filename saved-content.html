@@ -15,8 +15,8 @@
 <style>
 /* This page follows the homepage shell: fixed viewport, internal content only. */
 body.avp-saved-page .avp-global-footer,body.avp-saved-page .site-footer{display:none!important}
-body.avp-saved-page .app-shell{grid-template-columns:var(--rail,248px) minmax(0,1fr)!important}
-body.avp-saved-page .saved-dashboard{grid-column:1!important;grid-row:2!important;position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;margin:0!important;padding:clamp(12px,2vh,22px) clamp(12px,2vw,26px)!important;display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:14px!important;overflow:hidden!important}
+body.avp-saved-page .app-shell{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+body.avp-saved-page .saved-dashboard{grid-column:1!important;grid-row:1!important;position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;margin:0!important;padding:clamp(14px,2vh,24px) clamp(14px,2vw,28px)!important;padding-top:clamp(68px,10vh,82px)!important;display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:14px!important;overflow:hidden!important}
 .saved-wrap{width:min(1100px,100%);height:100%;min-width:0;min-height:0;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px}
 .saved-heading{display:flex;align-items:center;gap:12px;min-width:0}.saved-heading-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border:1px solid #38b98266;border-radius:13px;background:linear-gradient(145deg,#116345,#073a2a);color:#8ef0b7;font-size:23px}.saved-heading h1{margin:0;color:#f4fff8;font-size:clamp(21px,2.6vw,30px);letter-spacing:-.6px}.saved-heading p{margin:4px 0 0;color:#a9c9ba;font-size:11px}
 .saved-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));align-content:stretch;gap:11px;min-height:0;overflow:hidden;padding:1px 2px 5px}
@@ -36,8 +36,8 @@ body.avp-saved-page .saved-dashboard{grid-column:1!important;grid-row:2!importan
 .saved-item-actions{display:flex;gap:6px;flex:none}.saved-item-actions a,.saved-item-actions button{padding:7px 9px;border:1px solid #27885d;border-radius:8px;background:#0c5538;color:#e1ffed;text-decoration:none;font-size:10px;font-weight:750;cursor:pointer}.saved-item-actions button{background:#09291f;border-color:#397e6266;color:#b9d7c7}
 .saved-empty{grid-column:1/-1;align-self:start;padding:26px 16px;border:1px dashed #39876688;border-radius:14px;background:#06251e;text-align:center}.saved-empty .heart{font-size:28px;color:#6de9a7}.saved-empty h3{margin:7px 0;color:#f2fff8;font-size:15px}.saved-empty p{margin:0;color:#a9c9ba;font-size:11px;line-height:1.5}
 @media(max-width:760px){
- body.avp-saved-page .app-shell{grid-template-columns:minmax(0,1fr)!important}
- body.avp-saved-page .saved-dashboard{grid-column:1!important;grid-row:2!important;padding:12px 10px!important;gap:10px!important}
+ body.avp-saved-page .app-shell{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+ body.avp-saved-page .saved-dashboard{grid-column:1!important;grid-row:1!important;padding:68px 10px 12px!important;gap:10px!important}
  .saved-wrap{gap:10px}.saved-categories{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px}
  .saved-category{padding:12px;min-height:0}.saved-category strong{font-size:12px}.saved-category small{font-size:9px}
  .saved-items{grid-template-columns:1fr;gap:7px}.saved-item{padding:10px}.saved-item-actions{flex-direction:column}
@@ -47,17 +47,6 @@ body.avp-saved-page .saved-dashboard{grid-column:1!important;grid-row:2!importan
 </head>
 <body class="avp-new-home avp-saved-page">
 <div class="app-shell">
-<header class="topbar">
- <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
- <a class="brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
- <div class="top-actions"><a class="icon-btn" href="contact.html" aria-label="Trợ giúp">?</a><a class="profile" href="account.html" aria-label="Hồ sơ cá nhân"><span class="avatar">AVP</span></a></div>
-</header>
-<aside class="sidebar">
- <nav class="primary-nav" aria-label="Điều hướng chính">
-  <a href="index.html"><span>⌂</span>Trang chủ</a><a href="practice-video.html"><span>♧</span>Học Excel <b>›</b></a><a href="excel-handbook.html"><span>▦</span>Ứng dụng thực tế <b>›</b></a><a href="tai-lieu-tham-khao.html"><span>▱</span>Thư viện file <b>›</b></a><a href="tools-center.html"><span>⚒</span>Công cụ tiện ích <b>›</b></a><a href="workbook-library.html"><span>▥</span>Mẫu báo cáo <b>›</b></a>
- </nav><div class="side-divider"></div><nav class="secondary-nav"><a class="active" href="saved-content.html"><span>♡</span>Nội dung đã lưu</a><a href="practice-video.html"><span>◷</span>Lịch sử học</a><a href="account.html"><span>⚙</span>Cài đặt</a></nav><div class="side-glow"></div>
-</aside>
-<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 <main class="dashboard saved-dashboard">
  <div class="saved-wrap">
   <div class="saved-heading"><div class="saved-heading-icon">♡</div><div><h1>Nội dung đã lưu</h1><p>Chọn một nhóm để xem các nội dung đã lưu.</p></div></div>
@@ -103,9 +92,7 @@ $('savedBack').addEventListener('click',showCategories);
 $('savedItems').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const item=items.find(x=>String(x.id)===b.dataset.remove);if(window.AVPContentState&&item){window.AVPContentState.setSaved(item.id,{type:item.type,title:item.title,description:item.description,url:item.url},false);items=window.AVPContentState.savedItems();}else{items=items.filter(x=>String(x.id)!==b.dataset.remove);persist()}renderCategories();renderItems()});
 window.addEventListener('avp:content-state-ready',()=>{load();renderCategories();if(active)renderItems()});
 window.addEventListener('avp:content-state-change',()=>{load();renderCategories();if(active)renderItems()});
-$('sidebarToggle').addEventListener('click',()=>{const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);$('sidebarToggle').setAttribute('aria-expanded',String(open))});
-$('sidebarBackdrop').addEventListener('click',()=>document.body.classList.remove('sidebar-open'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)showCategories();else document.body.classList.remove('sidebar-open')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)showCategories();}});
 load();renderCategories();
 })();
 </script>
