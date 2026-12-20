@@ -152,3 +152,94 @@ body.avp-new-home .sidebar-backdrop{display:none}
  body.avp-new-home .leaderboard-panel{max-height:125px}
 }
 [hidden]{display:none!important}
+
+
+/* ARENA V3 — use the whole viewport; no injected global footer/badge. */
+body.avp-new-home .avp-global-footer,
+body.avp-new-home #avpMaintenanceAdminBadge{display:none!important}
+body.avp-new-home .dashboard{padding:clamp(9px,1.3vh,14px) clamp(10px,1.4vw,18px)!important}
+body.avp-new-home .arena-page{min-height:0}
+body.avp-new-home .arena-footer{display:none!important}
+body.avp-new-home .arena-heading{min-width:0}
+body.avp-new-home .player-strip{min-width:0}
+body.avp-new-home .setup-panel,body.avp-new-home .leaderboard-panel{margin:0!important}
+@media(max-width:760px){
+ body.avp-new-home .arena-page{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(270px,1fr) minmax(132px,.58fr)!important;
+  align-content:stretch!important;
+  gap:8px!important;
+ }
+ body.avp-new-home .arena-heading{
+  grid-column:1!important;grid-row:1!important;
+  min-height:64px;padding:0 3px 7px!important;
+  flex-direction:row!important;align-items:center!important;
+ }
+ body.avp-new-home .arena-heading>div:first-child{min-width:0}
+ body.avp-new-home .arena-heading .eyebrow{margin-bottom:3px;font-size:8px;letter-spacing:1.3px}
+ body.avp-new-home .arena-heading h1{font-size:22px;line-height:1.05}
+ body.avp-new-home .arena-subtitle{margin-top:4px;font-size:9px;line-height:1.25}
+ body.avp-new-home .arena-summary{flex:0 0 auto;gap:12px}
+ body.avp-new-home .arena-summary strong{font-size:16px}
+ body.avp-new-home .arena-summary span{font-size:8px}
+ body.avp-new-home .player-strip{
+  grid-column:1!important;grid-row:2!important;
+  min-height:54px;padding:8px 11px!important;
+  flex-direction:row!important;align-items:center!important;
+  border:1px solid #75e7c34a;border-radius:11px;
+  background:linear-gradient(100deg,#0a352b,#08241f);
+ }
+ body.avp-new-home .player-info{min-width:0}
+ body.avp-new-home .player-info strong{font-size:11px}
+ body.avp-new-home .player-strip p{max-width:52%;font-size:8px;line-height:1.35;text-align:right}
+ body.avp-new-home .setup-panel{
+  grid-column:1!important;grid-row:3!important;
+  min-height:0;max-height:none;padding:clamp(13px,2vh,20px)!important;
+  justify-content:center;
+ }
+ body.avp-new-home .setup-intro{padding-bottom:clamp(9px,1.5vh,15px)}
+ body.avp-new-home .setup-intro .eyebrow{font-size:8px}
+ body.avp-new-home .setup-intro h2{font-size:clamp(17px,4.5vw,21px)}
+ body.avp-new-home .setup-intro>p:last-child{font-size:10px;line-height:1.45}
+ body.avp-new-home .selector-flow{gap:clamp(10px,1.8vh,17px);padding:clamp(12px,2vh,18px) 0 4px}
+ body.avp-new-home .selector-step{grid-template-columns:25px minmax(0,1fr);gap:5px 9px}
+ body.avp-new-home .selector-number{width:23px;height:23px;font-size:10px}
+ body.avp-new-home .selector-label{font-size:10px}
+ body.avp-new-home .arena-select{height:clamp(40px,5.2vh,46px);font-size:11px}
+ body.avp-new-home .selector-help{font-size:9px}
+ body.avp-new-home .start-row{margin:0;padding-top:clamp(10px,1.6vh,15px);gap:10px;flex-direction:row;align-items:center}
+ body.avp-new-home #setupHint{font-size:9px;line-height:1.35}
+ body.avp-new-home .arena-primary{min-width:104px;min-height:40px;font-size:11px}
+ body.avp-new-home .leaderboard-panel{
+  grid-column:1!important;grid-row:4!important;
+  min-height:0;max-height:none;padding:10px 12px!important;
+ }
+ body.avp-new-home .leaderboard-heading{flex-direction:row;align-items:center;gap:8px}
+ body.avp-new-home .leaderboard-heading .eyebrow{display:block;margin:0 0 2px;font-size:7px}
+ body.avp-new-home .leaderboard-heading h2{font-size:13px}
+ body.avp-new-home .board-controls{width:auto;gap:5px}
+ body.avp-new-home .board-controls select,body.avp-new-home .outline-button{height:30px;font-size:8px;padding:0 6px}
+ body.avp-new-home .board-controls select{max-width:150px}
+ body.avp-new-home .board-note{display:block;margin:5px 0;padding:4px 6px;font-size:7px}
+ body.avp-new-home .board-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;overflow:hidden}
+ body.avp-new-home .board-list li{grid-template-columns:18px minmax(0,1fr) auto;gap:4px;padding:4px 2px;font-size:8px}
+ body.avp-new-home .board-list li:nth-child(n+5){display:none}
+ body.avp-new-home .board-list li .level{display:none}
+ body.avp-new-home .game-panel{grid-column:1!important;grid-row:3/5!important;min-height:0}
+ body.avp-new-home.arena-playing .arena-page{grid-template-rows:minmax(0,1fr)!important}
+ body.avp-new-home.arena-playing #arenaBoard{display:none!important}
+}
+@media(max-width:760px) and (max-height:740px){
+ body.avp-new-home .arena-page{grid-template-rows:auto auto minmax(245px,1fr) minmax(118px,.52fr)!important;gap:6px!important}
+ body.avp-new-home .setup-panel{padding:10px 12px!important}
+ body.avp-new-home .selector-flow{gap:7px;padding:8px 0 2px}
+ body.avp-new-home .arena-select{height:36px}
+ body.avp-new-home .leaderboard-panel{padding:7px 9px!important}
+}
+@media(min-width:761px){
+ body.avp-new-home .arena-page{grid-template-rows:auto auto minmax(0,1fr)!important;gap:12px}
+ body.avp-new-home .setup-panel{grid-column:1;grid-row:3}
+ body.avp-new-home .leaderboard-panel{grid-column:2;grid-row:3}
+ body.avp-new-home .arena-heading{grid-column:1/-1;grid-row:1}
+ body.avp-new-home .player-strip{grid-column:1/-1;grid-row:2}
+}
