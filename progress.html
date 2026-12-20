@@ -375,7 +375,7 @@ main::-webkit-scrollbar,.timeline::-webkit-scrollbar{display:none!important}
 <script>
 (function(){
 'use strict';
-var $=function(id){return document.getElementById(id)},sb=null,user=null,rows=[],subs=[],arena=[],videoTotal=0;
+var $=function(id){return document.getElementById(id)},sb=null,user=null,rows=[],subs=[],arena=[],personalArena=null,videoTotal=0;
 var fmt=function(n){return Number(n||0).toLocaleString('vi-VN')},clean=function(s){return String(s||'').replace(/[<>]/g,'').trim()};
 var cache=function(){try{return JSON.parse(localStorage.getItem('avp_content_state_cache_v1:'+user.id)||'[]')}catch(e){return []}};
 var text=function(id,v){if($(id))$(id).textContent=v};
@@ -387,18 +387,19 @@ async function fetchAll(){
  try{var r=await sb.from('avp_user_content_state').select('*').eq('user_id',user.id);if(!r.error){var m=new Map(rows.map(function(x){return[x.content_id,x]}));(r.data||[]).forEach(function(x){m.set(x.content_id,x)});rows=Array.from(m.values())}}catch(e){}
  try{var g=await sb.rpc('practice_grader_my_submissions_v18');if(!g.error)subs=Array.isArray(g.data)?g.data:[]}catch(e){}
  try{var a=await sb.rpc('arena_list_leaderboard_v1',{p_topic:'mixed',p_limit:100});if(!a.error)arena=Array.isArray(a.data)?a.data:[]}catch(e){}
+ try{var pa=await sb.rpc('arena_my_score_v1',{p_topic:'mixed'});if(!pa.error)personalArena=Array.isArray(pa.data)&&pa.data.length?pa.data[0]:null}catch(e){}
  try{var v=await sb.rpc('tiktok_catalog_v1');if(!v.error)videoTotal=Array.isArray(v.data&&v.data.lessons)?v.data.lessons.length:0}catch(e){}
 }
 function render(){
  var lessonN=types('operation').filter(function(x){return /^operation-C\d+L/.test(String(x.content_id||''))}).length,formulaN=types('formula').length,shortcutN=types('shortcut').length,videoN=types('video').length,workRows=types('workbook').filter(function(x){return String(x.content_id||'').startsWith('video-practice-')}),workN=workRows.length;
- var scored=subs.filter(function(x){return x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score))}),avg=scored.length?scored.reduce(function(s,x){return s+Number(x.score)},0)/scored.length:null,mine=arena.find(function(x){return x.is_me});
+ var scored=subs.filter(function(x){return x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score))}),avg=scored.length?scored.reduce(function(s,x){return s+Number(x.score)},0)/scored.length:null,mine=personalArena;
  text('lessons',fmt(lessonN));text('lessonsMeta',lessonN?'Bài đã ghi nhận hoàn thành':'Chưa ghi nhận bài hoàn thành');
  text('formulas',fmt(formulaN));text('shortcuts',fmt(shortcutN));text('videos',fmt(videoN));
  text('formulasMeta',formulaN?'Công thức đã ghi nhận':'Chưa ghi nhận công thức đã học');
  text('shortcutsMeta',shortcutN?'Phím tắt đã ghi nhận':'Chưa ghi nhận phím tắt đã học');
  text('videosMeta','Lượt mở video đã ghi nhận');
  text('practice',avg===null?'—':avg.toLocaleString('vi-VN',{maximumFractionDigits:1})+'/100');text('practiceMeta',scored.length?scored.length+' bài đã có điểm':'Chưa có bài nộp được ghi nhận');
- text('arenaScore',mine?fmt(mine.best_score):'—');text('arenaMeta',mine?'Hạng #'+mine.rank_no+' · cấp '+mine.best_level:'Chưa có thành tích trong bảng Tổng hợp Excel');
+ text('arenaScore',mine?fmt(mine.best_score):'—');text('arenaMeta',mine?'Thành tích cá nhân · cấp '+mine.best_level+' · không tham gia BXH':'Chưa có thành tích cá nhân');
  var lessons=[].concat(window.AVP_LESSON_PROCEDURES_V2||[],window.AVP_LESSON_PROCEDURES_CH5_12||[]),done=new Set(rows.filter(function(x){return x.is_completed&&x.content_type==='operation'}).map(function(x){return String(x.content_id).replace(/^operation-/,'')}));
  var chapterNames={1:'Bắt đầu đúng với Excel',2:'Nhập dữ liệu đúng ngay từ đầu',3:'Công thức: từ phép tính đến IF',4:'Tra cứu với XLOOKUP',5:'Filter & Sort để đọc dữ liệu nhanh',6:'Làm sạch dữ liệu thực tế',7:'PivotTable để tổng hợp',8:'Power Query: quy trình lặp lại',9:'Dashboard có mục tiêu',10:'Các lỗi Excel thường gặp',11:'Quy trình xử lý file công việc',12:'Checklist Excel A–Z'};var groups=new Map();lessons.forEach(function(x){var m=String(x.id||'').match(/^C(\d+)L/);if(!m)return;var k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat([x]))});
  var total=0,complete=0,chapterHTML='';Array.from(groups.entries()).sort(function(a,b){return a[0]-b[0]}).forEach(function(pair){var n=pair[1].filter(function(x){return done.has(String(x.id))}).length;total+=pair[1].length;complete+=n;var pct=pair[1].length?Math.round(n/pair[1].length*100):0;chapterHTML+='<div class="chapter"><span class="num">'+String(pair[0]).padStart(2,'0')+'</span><span class="name">'+(chapterNames[pair[0]]||('Chương '+pair[0]))+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="pct">'+n+'/'+pair[1].length+'</span></div>'});
@@ -416,7 +417,7 @@ function render(){
  var max=Math.max(videoN,workN,1);$('watchBar').style.width=Math.min(100,videoN/max*100)+'%';$('workBar').style.width=Math.min(100,workN/max*100)+'%';
  var passed=scored.filter(function(x){return x.passed||Number(x.score)>=70}).length;text('average',avg===null?'Chưa có điểm':'TB '+avg.toLocaleString('vi-VN',{maximumFractionDigits:1})+'/100');text('gradedCount',scored.length+' bài đã chấm');text('passedCount',passed+' bài đạt');
  if(scored.length){var list=scored.slice().sort(function(a,b){return String(a.submitted_at||'').localeCompare(String(b.submitted_at||''))}).slice(-8),pts=list.map(function(x,i){return{x:30+i*440/Math.max(1,list.length-1),y:92-Math.max(0,Math.min(100,Number(x.score)||0))*.78}}),poly=pts.map(function(p){return p.x+','+p.y}).join(' ');$('scoreChart').innerHTML='<svg viewBox="0 0 500 118"><line x1="25" y1="14" x2="480" y2="14" stroke="#ffffff22"/><line x1="25" y1="53" x2="480" y2="53" stroke="#ffffff22"/><line x1="25" y1="92" x2="480" y2="92" stroke="#ffffff22"/><polyline points="'+poly+'" fill="none" stroke="#35e9a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(function(p,i){return'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#d7ffeb"><title>'+Number(list[i].score||0)+' điểm</title></circle>'}).join('')+'</svg>'}else $('scoreChart').innerHTML='<p class="empty">Chưa có bài nộp để vẽ biểu đồ.</p>';
- if(mine){text('bestScore',fmt(mine.best_score));text('rank','#'+mine.rank_no);text('level','Cấp '+mine.best_level+' · '+mine.best_correct_count+' câu đúng · streak '+mine.best_perfect_streak);text('arenaDetail','Điểm tốt nhất trong chủ đề Tổng hợp Excel · Season 1')}else{text('bestScore','—');text('rank','—');text('level','Chưa có thành tích');text('arenaDetail','Chưa tìm thấy lượt xếp hạng của bạn trong bảng Tổng hợp Excel')}
+ if(mine){text('bestScore',fmt(mine.best_score));text('rank','—');text('level','Cấp '+mine.best_level+' · '+mine.best_correct_count+' câu đúng · streak '+mine.best_perfect_streak);text('arenaDetail','Thành tích cá nhân · đã loại khỏi bảng xếp hạng · Season 1')}else{text('bestScore','—');text('rank','—');text('level','Chưa có thành tích');text('arenaDetail','Chưa có thành tích cá nhân trong chủ đề Tổng hợp Excel')}
  var events=rows.filter(function(x){return x.is_completed||x.is_saved}).map(function(x){return{title:x.title||x.content_id,detail:x.content_type==='video'?'Đã mở video':x.content_type==='workbook'?(String(x.content_id||'').startsWith('video-practice-')?'Đã mở file thực hành video':'Đã hoàn thành workbook'):x.content_type==='formula'?'Đã học công thức':x.content_type==='shortcut'?'Đã học phím tắt':'Hoàn thành nội dung',date:x.completed_at||x.saved_at||x.updated_at,icon:x.content_type==='video'?'▷':'✓'}});
  scored.forEach(function(x){events.push({title:x.lesson_title||x.lesson_key||'Bài tập Excel',detail:'Đã chấm · '+Number(x.score||0)+'/100 điểm',date:x.submitted_at,icon:'✓'})});
  events.sort(function(a,b){return Date.parse(b.date||0)-Date.parse(a.date||0)});text('activityCount',events.length+' hoạt động');
