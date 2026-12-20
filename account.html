@@ -19,7 +19,7 @@
 <button class="account-login" id="logoutAccount" type="button" aria-label="Đăng nhập tài khoản">Đăng nhập</button></div>
 </section>
 <nav class="account-tabs" aria-label="Các mục tài khoản">
-<button class="account-tab is-active" data-tab="profile" type="button">Hồ sơ</button><button class="account-tab" data-tab="achievements" type="button">Thành tích cá nhân</button><button class="account-tab" data-tab="collection" type="button">Bộ sưu tập</button><button class="account-tab" data-tab="settings" type="button">Cài đặt</button>
+<button class="account-tab is-active" data-tab="profile" type="button">Hồ sơ</button><button class="account-tab" data-tab="achievements" type="button">Thành tích cá nhân</button><button class="account-tab" data-tab="collection" type="button">Bộ sưu tập</button>
 </nav>
 <section class="account-panel is-active" id="panel-profile">
 <div class="account-section-head"><div><h2>Thông tin cá nhân</h2><p>Thông tin hiển thị lấy từ tài khoản đang đăng nhập.</p></div></div><div class="account-form"><label>Tên hiển thị<input id="displayName" maxlength="60" placeholder="Nhập tên hiển thị"></label><label>Email tài khoản<input id="accountEmailInput" type="email" disabled></label></div>
@@ -35,29 +35,7 @@
 <div class="account-section-head"><div><h2>Bộ sưu tập học tập</h2><p>Ba chỉ số kiến thức đã ghi nhận trong thư viện học tập.</p></div></div>
 <div class="account-stats collection-stats" id="accountCollection"><article><strong>—</strong><span>Đang đồng bộ</span></article></div>
 </section>
-<section class="account-panel account-settings-panel" id="panel-settings">
- <div class="settings-page-head">
-  <div><span class="settings-kicker">WORKSPACE PREFERENCES</span><h2>Cài đặt</h2><p>Tùy chỉnh cách LearnExcelwithme hiển thị và hoạt động trên thiết bị này.</p></div>
-  <span class="settings-save-state" id="preferencesFeedback" role="status"><i></i> Tự động lưu</span>
- </div>
- <div class="settings-layout">
-  <nav class="settings-nav" aria-label="Danh mục cài đặt">
-   <button class="settings-nav-item is-active" type="button" data-settings-view="appearance"><span>◐</span><span><b>Giao diện</b><small>Hiển thị và chuyển động</small></span><em>›</em></button>
-   <button class="settings-nav-item" type="button" data-settings-view="system"><span>⚙</span><span><b>Hệ thống</b><small>Thiết lập và khôi phục</small></span><em>›</em></button>
-  </nav>
-  <div class="settings-content">
-   <section class="settings-view is-active" id="settings-view-appearance">
-    <div class="settings-view-heading"><div><span>01 / APPEARANCE</span><h3>Giao diện & hiển thị</h3><p>Thay đổi có hiệu lực ngay, không cần tải lại trang.</p></div><span class="settings-view-icon">◈</span></div>
-    <div class="settings-group">
-     <div class="settings-group-title">Điều hướng</div>
-     <label class="settings-option"><span class="settings-option-icon">☰</span><span class="settings-option-copy"><b>Làm mờ nút Sidebar</b><small>Nút menu giảm độ nổi bật sau 5 giây không thao tác. Tự sáng lại khi tương tác.</small></span><span class="settings-switch"><input id="prefSidebarDim" type="checkbox"><i></i></span></label>
-    </div>
-    <div class="settings-group">
-     <div class="settings-group-title">Trải nghiệm</div>
-     <label class="settings-option"><span class="settings-option-icon">✧</span><span class="settings-option-copy"><b>Giảm chuyển động</b><small>Hạn chế hoạt ảnh và hiệu ứng chuyển cảnh trên toàn website.</small></span><span class="settings-switch"><input id="prefReduceMotion" type="checkbox"><i></i></span></label>
-    </div>
-    <div class="settings-info"><span>ⓘ</span><p>LearnExcelwithme giữ màu thương hiệu và màu chức năng riêng của từng khu vực để bảo đảm độ tương phản. Tùy chỉnh màu toàn website chưa được bật nhằm tránh làm sai giao diện các thư viện và công cụ.</p></div>
-   </section>
+
    <section class="settings-view" id="settings-view-system">
     <div class="settings-view-heading"><div><span>02 / SYSTEM</span><h3>Hệ thống</h3><p>Quản lý các tùy chọn cá nhân trên trình duyệt này.</p></div><span class="settings-view-icon">⚙</span></div>
     <div class="settings-group">
