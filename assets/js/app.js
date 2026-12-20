@@ -110,8 +110,9 @@
       body.avp-saved-page .saved-category small{line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important}
       body.avp-saved-page .saved-category:last-child{grid-column:1/-1!important}
       #progress-app .dashboard-heading{padding-left:0!important}
-      body.avp-spa-progress .chapter-panel .panel-head h2,body.avp-spa-progress .video-panel .panel-head h2,body.avp-spa-progress .activity-panel .panel-head h2{font-size:16px!important;line-height:1.25!important}
-      body.avp-spa-progress .chapter-panel .eyebrow,body.avp-spa-progress .video-panel .eyebrow,body.avp-spa-progress .activity-panel .eyebrow{font-size:10px!important;letter-spacing:1.6px!important}
+      body.avp-spa-progress .panel .panel-head h2{font-size:15px!important;line-height:1.25!important}
+      body.avp-spa-progress .panel .eyebrow{font-size:9px!important;letter-spacing:1.5px!important}
+      body.avp-spa-progress .panel .panel-head a,body.avp-spa-progress .panel .panel-head>span{font-size:11px!important}
       body.avp-spa-progress #chapterSummary,body.avp-spa-progress #activityCount{font-size:12px!important}
       body.avp-spa-progress .chapter-num{font-size:11px!important}
       body.avp-spa-progress .chapter-name{font-size:12px!important;line-height:1.3!important}
@@ -123,9 +124,8 @@
       body.avp-spa-progress .event small{font-size:11px!important;line-height:1.25!important}
       body.avp-spa-progress .chapter-list{flex:1 1 auto!important;min-height:0!important;align-content:stretch!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;row-gap:8px!important}
       body.avp-spa-progress .activity-panel .panel-head{padding:4px 12px 2px!important}
-      body.avp-spa-progress .activity-panel .panel-head h2{font-size:14px!important;line-height:1.2!important;margin-top:3px!important}
-      body.avp-spa-progress .activity-panel .eyebrow{font-size:9px!important;letter-spacing:1.4px!important}
-      body.avp-spa-progress .timeline{padding:2px 8px 4px!important}
+      body.avp-spa-progress .activity-panel .panel-head h2{font-size:15px!important;line-height:1.25!important;margin-top:3px!important}
+      body.avp-spa-progress .timeline{padding:2px 8px 8px!important}
       body.avp-spa-progress .event{align-items:center!important;padding:2px 8px!important}
       body.legal-hub{height:100%!important;min-height:0!important}
       body.legal-hub .legal-main{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:14px 18px!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;justify-content:stretch!important;gap:12px!important;overflow:hidden!important}
