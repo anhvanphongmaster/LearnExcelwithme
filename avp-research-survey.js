@@ -3,22 +3,18 @@
   'use strict';
   const PAGE = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (PAGE !== '' && PAGE !== 'index.html') return;
-  const DONE_KEY='avp_research_survey_done_v1', VISITOR_KEY='avp_research_survey_visitor_v1';
   const $=id=>document.getElementById(id);
-  const safeGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
-  const safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
   function uuid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(_){}return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?(r&3|8):r).toString(16)})}
-  function visitorId(){let id=safeGet(VISITOR_KEY);if(!id){id=uuid();safeSet(VISITOR_KEY,id)}return id}
   function unlockPage(){document.body.classList.remove('avp-survey-open');document.documentElement.classList.remove('avp-survey-open')}
   function closeSurvey(){const root=$('avpResearchSurvey');if(root)root.hidden=true;unlockPage();try{sessionStorage.setItem('avp_research_survey_dismissed_v1','1')}catch(_){}}
   function showDone(){const form=$('avpResearchSurveyForm'),success=$('avpResearchSurveySuccess');if(form)form.hidden=true;if(success)success.hidden=false;const close=$('avpResearchSurveyClose');if(close)close.setAttribute('aria-label','Đóng thông báo hoàn tất')}
-  function openSurvey(){const root=$('avpResearchSurvey');if(!root)return;root.hidden=false;document.body.classList.add('avp-survey-open');document.documentElement.classList.add('avp-survey-open');try{sessionStorage.removeItem('avp_research_survey_dismissed_v1')}catch(_){}if(safeGet(DONE_KEY)==='1')showDone()}
+  async function openSurvey(){const root=$('avpResearchSurvey');if(!root)return;root.hidden=false;document.body.classList.add('avp-survey-open');document.documentElement.classList.add('avp-survey-open');try{sessionStorage.removeItem('avp_research_survey_dismissed_v1')}catch(_){}const client=await waitForClient();if(!client?.auth?.getUser){status('Không thể xác minh tài khoản. Vui lòng tải lại trang.',true);return}try{const {data:{user},error:userError}=await client.auth.getUser();if(userError)throw userError;if(!user){$('avpResearchSurveyForm').hidden=true;status('Vui lòng đăng nhập tài khoản AVP để tham gia khảo sát.',true);return}const {data,error}=await client.rpc('avp_research_survey_status');if(error)throw error;if(data?.has_submission){showDone();return}$('avpResearchSurveyForm').hidden=false;$('avpResearchSurveySuccess').hidden=true;status('',false)}catch(e){status(e.message||'Không kiểm tra được trạng thái khảo sát.',true)}}
   function status(message,isError){const el=$('avpResearchSurveyStatus');if(!el)return;el.textContent=message||'';el.classList.toggle('error',!!isError)}
   async function waitForClient(){for(let i=0;i<80;i++){const c=window.avpSupabase||window.supabaseClient;if(c?.from)return c;await new Promise(r=>setTimeout(r,100))}return window.avpSupabase||window.supabaseClient||null}
   function init(){
     const root=$('avpResearchSurvey'),form=$('avpResearchSurveyForm');if(!root||!form)return;
     $('avpSidebarOpenSurvey')?.addEventListener('click',openSurvey);
-    if(safeGet(DONE_KEY)==='1'){root.hidden=true;return}
+    root.hidden=true;
     try{if(sessionStorage.getItem('avp_research_survey_dismissed_v1')==='1')return}catch(_){}
     root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','avpResearchSurveyTitle');
     const head=root.querySelector('.avp-research-head');
@@ -65,18 +61,20 @@
     nav.querySelector('.avp-wizard-next').addEventListener('click',()=>{if(!valid())return;if(current<steps.length-1){current++;render()}});
     nav.querySelector('.avp-wizard-back').addEventListener('click',()=>{if(current>0){current--;render()}});
     render();
-    root.hidden=false;document.body.classList.add('avp-survey-open');document.documentElement.classList.add('avp-survey-open');
+    root.hidden=true;
     root.addEventListener('click',e=>{if(e.target===root)closeSurvey()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.hidden)closeSurvey()});
     form.addEventListener('submit',async event=>{
       event.preventDefault();if(current!==steps.length-1||!valid())return;
       const submit=form.querySelector('[type="submit"]');if(submit?.disabled)return;
       const data=new FormData(form);
-      const payload={visitor_id:visitorId(),occupation:String(data.get('occupation')||''),problem_category:String(data.get('problem_category')||''),frequency:String(data.get('frequency')||''),current_method:String(data.get('current_method')||''),impact:String(data.get('impact')||''),pay_intent:String(data.get('pay_intent')||''),problem_detail:String(data.get('problem_detail')||'').trim(),source_path:String(location.pathname||'/').slice(0,240)};
+      const payload={visitor_id:uuid(),user_id:null,occupation:String(data.get('occupation')||''),problem_category:String(data.get('problem_category')||''),frequency:String(data.get('frequency')||''),current_method:String(data.get('current_method')||''),impact:String(data.get('impact')||''),pay_intent:String(data.get('pay_intent')||''),problem_detail:String(data.get('problem_detail')||'').trim(),source_path:String(location.pathname||'/').slice(0,240)};
       if(submit){submit.disabled=true;submit.textContent='Đang gửi…'}status('Đang gửi câu trả lời…',false);
-      try{const client=await waitForClient();if(!client?.from)throw new Error('Kết nối dữ liệu chưa sẵn sàng. Hãy thử lại sau ít phút.');const{error}=await client.from('avp_research_survey_responses').insert(payload);if(error){if(error.code==='23505'){safeSet(DONE_KEY,'1');showDone();return}throw error}safeSet(DONE_KEY,'1');showDone()}
+      try{const client=await waitForClient();if(!client?.from||!client?.auth?.getUser)throw new Error('Kết nối dữ liệu chưa sẵn sàng. Hãy thử lại sau ít phút.');const {data:{user},error:userError}=await client.auth.getUser();if(userError)throw userError;if(!user)throw new Error('Vui lòng đăng nhập tài khoản AVP để gửi khảo sát.');payload.user_id=user.id;const{error}=await client.from('avp_research_survey_responses').insert(payload);if(error){if(error.code==='23505'){showDone();return}throw error}showDone()}
       catch(error){console.error('[AVP Research Survey]',error);status(error?.message||'Chưa gửi được. Vui lòng thử lại.',true);if(submit){submit.disabled=false;submit.textContent='Gửi câu trả lời'}}
     });
+  }
+    try{if(sessionStorage.getItem('avp_research_survey_dismissed_v1')!=='1')openSurvey()}catch(_){openSurvey()}
   }
   window.AVPResearchSurvey={open:openSurvey};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
