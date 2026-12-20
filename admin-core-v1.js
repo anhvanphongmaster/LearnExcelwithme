@@ -591,23 +591,6 @@
   }
 
 
-  function renderFeatureUsage(s){
-    if(!s || s.__error) return;
-
-    const set=(id,v)=>{const el=$(id);if(el)el.textContent=n(v);};
-    set("fuDictionaryOpen",s.dictionary_opens);
-    set("fuDictionarySearch",s.dictionary_searches);
-
-    const dv=$("fuDictionaryVisitors");
-    if(dv) dv.textContent=`${n(s.dictionary_unique_visitors)} người dùng`;
-    const dd=$("fuDictionaryDetails");
-    if(dd) dd.textContent=`${n(s.dictionary_detail_opens)} mục đã mở`;
-
-    renderRanking("fuTopSearches",s.top_searches||[],"label","uses");
-    renderRanking("fuTopDetails",s.top_details||[],"label","uses");
-  }
-
-
   function retentionBadge(value,period){
     if(value===null||typeof value==="undefined") return '<span class="retention-status pending">Chưa đủ '+period+'</span>';
     return value?'<span class="retention-status returned">Đã quay lại</span>':'<span class="retention-status absent">Chưa thấy</span>';
@@ -713,10 +696,9 @@
       }
 
       // Learning RPCs — optional, không chặn cả dashboard nếu 1 hàm lỗi
-      const [learning,engagement,featureUsage] = await Promise.all([
+      const [learning,engagement] = await Promise.all([
         rpcSoft("admin_learning_summary"),
-        rpcSoft("admin_engagement_summary_v2",{p_days:currentDays}),
-        rpcSoft("admin_feature_usage_summary",{p_days:currentDays})
+        rpcSoft("admin_engagement_summary_v2",{p_days:currentDays})
       ]);
 
       $("adminGate").hidden=true;$("adminDenied").hidden=true;$("adminDashboard").hidden=false;
@@ -740,14 +722,7 @@
       renderRanking("topPages",pages||[],"page_path","views",labelLesson);
       if(!learning?.__error) renderLearningSummary(learning||{});
       if(!engagement?.__error) await renderEngagement(engagement||{});
-      if(!featureUsage?.__error) {
-        renderFeatureUsage(featureUsage||{});
-      } else {
-        console.warn("admin_feature_usage_summary failed:", featureUsage.__error);
-        ["fuDictionaryOpen","fuDictionarySearch"].forEach(id=>{const el=$(id);if(el)el.textContent="Lỗi tải";});
-        ["fuDictionaryVisitors","fuDictionaryDetails"].forEach(id=>{const el=$(id);if(el)el.textContent="Không tải được dữ liệu";});
-        ["fuTopSearches","fuTopDetails"].forEach(id=>{const el=$(id);if(el)el.innerHTML='<p class="admin-empty">Không tải được dữ liệu. Mở Console để xem lỗi RPC.</p>';});
-      }
+
     }catch(error){
       // Đã qua bước xác thực Admin và dashboard đã được mở.
       // Lỗi render/module phía sau không được biến thành "mất quyền" rồi ẩn toàn bộ Admin.
