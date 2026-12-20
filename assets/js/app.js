@@ -7,11 +7,6 @@
     return;
   }
 
-  const settingsScript = document.createElement("script");
-  settingsScript.src = "assets/js/views/settings.js?v=20261220-spa1";
-  settingsScript.defer = true;
-  document.head.appendChild(settingsScript);
-
   // Home remains the existing, fully working dashboard during migration.
   router.register("/home", {
     render: () => {
