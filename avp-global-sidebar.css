@@ -151,3 +151,68 @@ body.avp-global-sidebar-open .avp-global-sidebar-backdrop{opacity:1!important;vi
 @media(max-width:560px){.avp-global-menu-toggle{width:42px!important;height:42px!important;left:12px!important}}
 /* Support page uses its own compact title row; no extra shared header offset. */
 .support-app{height:100dvh!important;height:100svh!important;min-height:0!important}
+
+
+/* GLOBAL NAV V2 — one shared drawer, independent from page layout. */
+.avp-global-menu-toggle{
+ position:fixed!important;z-index:13050!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:12px!important;
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
+ border:1px solid rgba(108,223,185,.30)!important;border-radius:13px!important;
+ background:rgba(8,43,34,.96)!important;color:#a0f5c8!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.24)!important;
+ font:600 23px/1 system-ui,sans-serif!important;cursor:pointer!important;
+ -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+.avp-global-menu-toggle span{display:block!important;line-height:1!important}
+.avp-global-menu-toggle:focus-visible{outline:2px solid #76e6b2!important;outline-offset:3px!important}
+.avp-global-sidebar{
+ position:fixed!important;z-index:13040!important;left:0!important;top:0!important;bottom:0!important;
+ width:min(340px,86vw)!important;height:100dvh!important;max-height:100dvh!important;
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+ gap:0!important;padding:calc(env(safe-area-inset-top,0px) + 72px) 18px max(22px,env(safe-area-inset-bottom,0px))!important;
+ margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ border:0!important;border-right:1px solid rgba(108,223,185,.22)!important;border-radius:0!important;
+ background:linear-gradient(180deg,rgba(5,31,28,.985),rgba(3,22,20,.995))!important;
+ box-shadow:18px 0 48px rgba(0,0,0,.30)!important;
+ transform:translateX(-105%)!important;transition:transform .24s ease!important;
+ pointer-events:none!important;overscroll-behavior:contain!important;
+}
+body.avp-global-sidebar-open .avp-global-sidebar{transform:translateX(0)!important;pointer-events:auto!important}
+.avp-global-sidebar .avp-global-primary-nav{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:9px!important;width:100%!important}
+.avp-global-sidebar .avp-global-primary-nav>a,
+.avp-global-sidebar .avp-global-primary-nav>button{
+ box-sizing:border-box!important;width:100%!important;height:50px!important;min-height:50px!important;flex:0 0 50px!important;
+ display:flex!important;align-items:center!important;gap:15px!important;padding:0 14px!important;margin:0!important;
+ border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;
+ color:#effff7!important;text-decoration:none!important;text-align:left!important;white-space:nowrap!important;
+ font:500 14px/1.2 'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important;cursor:pointer!important;
+}
+.avp-global-sidebar .avp-global-primary-nav>*>span{
+ display:inline-grid!important;place-items:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;
+ color:#c5f5df!important;font-size:21px!important;line-height:1!important;
+}
+.avp-global-sidebar .avp-global-primary-nav>a:hover,
+.avp-global-sidebar .avp-global-primary-nav>button:hover{background:#ffffff0d!important;border-color:#78e6bb30!important}
+.avp-global-sidebar .avp-global-primary-nav>a.active{
+ border-color:#39ef9b!important;background:linear-gradient(100deg,#08cd69b8,#007441d9)!important;
+ box-shadow:0 0 17px #1eff895c,inset 0 0 15px #82ffbe1a!important;color:#fff!important;
+}
+.avp-global-side-glow{position:absolute!important;left:-90px!important;right:-60px!important;bottom:-52px!important;height:210px!important;
+ pointer-events:none!important;opacity:.7!important;background:radial-gradient(ellipse at 28% 60%,#00ff9c3d,transparent 58%)!important;
+ border-top:2px solid #11f49473!important;transform:rotate(-16deg)!important;filter:blur(2px)!important}
+.avp-global-sidebar-backdrop{
+ position:fixed!important;z-index:13030!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:rgba(0,8,6,.62)!important;backdrop-filter:blur(2px)!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s,visibility .2s!important;
+}
+body.avp-global-sidebar-open .avp-global-sidebar-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+body.avp-inner-page .app-shell{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+body.avp-inner-page .app-shell>.dashboard,
+body.avp-inner-page .app-shell>.saved-dashboard{grid-column:1!important;grid-row:1!important;min-width:0!important}
+@media(max-width:560px){
+ .avp-global-menu-toggle{left:10px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+ .avp-global-sidebar{width:min(320px,88vw)!important}
+}
+@media(prefers-reduced-motion:reduce){.avp-global-sidebar,.avp-global-sidebar-backdrop{transition:none!important}}
