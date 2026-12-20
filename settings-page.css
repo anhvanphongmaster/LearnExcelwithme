@@ -251,3 +251,18 @@ body.avp-settings-modal-open{overflow:hidden!important}
  #avpSpaOutlet.avp-settings-overlay-open{padding:10px!important}
  #avpSpaOutlet.avp-settings-overlay-open .avp-spa-settings{max-height:calc(100dvh - 20px)!important;padding:16px!important;border-radius:18px!important}
 }
+
+/* Close control for centered Settings modal */
+.avp-spa-settings{position:relative!important}
+.avp-settings-close{
+ position:absolute;right:0;top:0;z-index:5;
+ display:grid;place-items:center;
+ width:42px;height:42px;padding:0;
+ border:1px solid rgba(151,232,194,.24);border-radius:50%;
+ background:rgba(255,255,255,.07);color:#eafff4;
+ font:300 30px/1 Arial,sans-serif;cursor:pointer;
+ transition:background .18s,border-color .18s,transform .18s;
+}
+.avp-settings-close:hover{background:rgba(255,255,255,.16);border-color:#76e8b8;transform:rotate(90deg)}
+.avp-settings-close:focus-visible{outline:2px solid #76e8b8;outline-offset:3px}
+@media(max-width:700px){.avp-settings-close{width:36px;height:36px;font-size:26px}}
