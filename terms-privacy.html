@@ -39,6 +39,9 @@ body.legal-hub{height:100dvh;display:flex;flex-direction:column;background:radia
 .info-card{min-width:0;padding:12px 14px;border:1px solid #7bd9b21c;border-radius:12px;background:#0a3528a1}
 .info-card h3{margin:0 0 5px;color:#c9f6df;font-size:11px;line-height:1.35}
 .info-card p{margin:0;color:#a9c6b7;font-size:10px;line-height:1.55}
+/* Important notices: high-contrast yellow highlight with red text. */
+.legal-highlight-text{display:inline;padding:1px 4px;border-radius:4px;background:#ffe36a!important;color:#a51d16!important;font-weight:850!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.8;}
+.legal-note .legal-highlight-text{color:#a51d16!important;}
 .info-card.wide{grid-column:1/-1}
 .legal-note{margin-top:10px;padding:10px 13px;border:1px solid #4bd99a2a;border-radius:11px;background:#0a47332b;color:#a9cbbb;font-size:10px;line-height:1.5}
 .legal-note strong{color:#70e7b3}
@@ -75,10 +78,10 @@ body.legal-hub{height:100dvh;display:flex;flex-direction:column;background:radia
    <section class="legal-section active" id="terms-panel" role="tabpanel">
     <div class="section-heading"><div><h2>Điều khoản sử dụng</h2><p>Quy tắc khi sử dụng khu Học, Thực hành, Công cụ và các tính năng cộng đồng.</p></div><span class="updated">Cập nhật 20/12/2026</span></div>
     <div class="card-grid">
-     <article class="info-card"><h3>01 · Tài khoản và quyền truy cập</h3><p>Bạn chịu trách nhiệm bảo vệ tài khoản. Không mạo danh, chia sẻ tài khoản để tạo thành tích giả hoặc cố vượt quyền truy cập. Hệ thống có thể hạn chế chức năng khi phát hiện lạm dụng, gian lận hay rủi ro an toàn.</p></article>
-     <article class="info-card"><h3>02 · Học tập và thành tích</h3><p>Bài học, file thực hành, chấm tự động, XP, streak, huy hiệu, bảng xếp hạng và Excel Arena phục vụ học tập; không mặc nhiên là chứng chỉ nghề nghiệp chính thức.</p></article>
-     <article class="info-card"><h3>03 · Hành vi không được phép</h3><p>Không spam, phát tán mã độc, phá hoại hoặc khai thác lỗi; không dùng bot/script để tạo vote, lượt tải, điểm hay thành tích giả; không đăng nội dung trái pháp luật hoặc xâm phạm quyền người khác.</p></article>
-     <article class="info-card"><h3>04 · File và công cụ</h3><p>File Excel, template, dataset và công cụ nhằm hỗ trợ học tập/công việc. Hãy giữ bản sao trước khi sửa dữ liệu quan trọng. Không bán lại hoặc đóng gói tài nguyên thành sản phẩm khác khi chưa được phép.</p></article>
+     <article class="info-card"><h3>01 · Tài khoản và quyền truy cập</h3><p>Bạn chịu trách nhiệm bảo vệ tài khoản. <span class="legal-highlight-text">Không mạo danh, chia sẻ tài khoản để tạo thành tích giả hoặc cố vượt quyền truy cập.</span> Hệ thống có thể hạn chế chức năng khi phát hiện lạm dụng, gian lận hay rủi ro an toàn.</p></article>
+     <article class="info-card"><h3>02 · Học tập và thành tích</h3><p>Bài học, file thực hành, chấm tự động, XP, streak, huy hiệu, bảng xếp hạng và Excel Arena phục vụ học tập; <span class="legal-highlight-text">không mặc nhiên là chứng chỉ nghề nghiệp chính thức.</span></p></article>
+     <article class="info-card"><h3>03 · Hành vi không được phép</h3><p>Không spam, phát tán mã độc, phá hoại hoặc khai thác lỗi; <span class="legal-highlight-text">không dùng bot/script để tạo vote, lượt tải, điểm hay thành tích giả;</span> không đăng nội dung trái pháp luật hoặc xâm phạm quyền người khác.</p></article>
+     <article class="info-card"><h3>04 · File và công cụ</h3><p>File Excel, template, dataset và công cụ nhằm hỗ trợ học tập/công việc. <span class="legal-highlight-text">Hãy giữ bản sao trước khi sửa dữ liệu quan trọng.</span> Không bán lại hoặc đóng gói tài nguyên thành sản phẩm khác khi chưa được phép.</p></article>
      <article class="info-card"><h3>05 · Nội dung người dùng</h3><p>Bạn chịu trách nhiệm với câu hỏi, bình luận, file và nội dung gửi qua cộng đồng, Chat Admin hoặc khu nộp bài. Chỉ gửi dữ liệu bạn có quyền chia sẻ; nội dung vi phạm có thể bị ẩn hoặc gỡ.</p></article>
      <article class="info-card"><h3>06 · Thay đổi dịch vụ</h3><p>Website được cập nhật liên tục; nội dung, giao diện, tính năng và cách chấm có thể thay đổi. Một số chức năng phụ thuộc dịch vụ bên thứ ba nên có thể gián đoạn.</p></article>
     </div>
@@ -89,11 +92,11 @@ body.legal-hub{height:100dvh;display:flex;flex-direction:column;background:radia
     <div class="card-grid">
      <article class="info-card"><h3>01 · Dữ liệu tài khoản</h3><p>Email, hồ sơ, tên hiển thị, avatar và thông tin xác thực cần thiết để quản lý tài khoản.</p></article>
      <article class="info-card"><h3>02 · Dữ liệu học tập</h3><p>Tiến độ, bài hoàn thành, điểm, XP/streak, huy hiệu, hoạt động tính năng và dữ liệu phục vụ đồng bộ.</p></article>
-     <article class="info-card"><h3>03 · Nội dung bạn gửi</h3><p>Bài nộp, câu hỏi, chat, file, phản hồi và nội dung gửi cho AI có thể được xử lý để cung cấp chức năng tương ứng. Không gửi mật khẩu, OTP hoặc bí mật không cần thiết.</p></article>
+     <article class="info-card"><h3>03 · Nội dung bạn gửi</h3><p>Bài nộp, câu hỏi, chat, file, phản hồi và nội dung gửi cho AI có thể được xử lý để cung cấp chức năng tương ứng. <span class="legal-highlight-text">Không gửi mật khẩu, OTP hoặc bí mật không cần thiết.</span></p></article>
      <article class="info-card"><h3>04 · Mục đích</h3><p>Xác thực, đồng bộ tiến độ, chấm bài, hiển thị thành tích, vận hành Chat/AI, hỗ trợ, thông báo khi được cấp quyền, phát hiện lỗi và bảo vệ hệ thống.</p></article>
-     <article class="info-card"><h3>05 · Nội dung công khai</h3><p>Tên hiển thị, avatar, bài đăng, câu trả lời hoặc thành tích chỉ hiển thị tại khu vực được thiết kế công khai. Email và dữ liệu quản trị không được thiết kế để công khai.</p></article>
+     <article class="info-card"><h3>05 · Nội dung công khai</h3><p>Tên hiển thị, avatar, bài đăng, câu trả lời hoặc thành tích chỉ hiển thị tại khu vực được thiết kế công khai. <span class="legal-highlight-text">Email và dữ liệu quản trị không được thiết kế để công khai.</span></p></article>
      <article class="info-card"><h3>06 · Trình duyệt và hạ tầng</h3><p>Website có thể dùng localStorage, session, cache/PWA và thông tin thiết bị. GitHub Pages phân phối website; Supabase hỗ trợ xác thực, cơ sở dữ liệu, lưu trữ hoặc backend.</p></article>
-     <article class="info-card"><h3>07 · Khảo sát AVP</h3><p>Khảo sát tự nguyện lưu câu trả lời trên Supabase để nghiên cứu sản phẩm. Mã ngẫu nhiên trong localStorage hạn chế gửi lặp trên cùng trình duyệt, không nhận diện chắc chắn một người trên nhiều thiết bị. Chỉ Admin được phép xem câu trả lời.</p></article>
+     <article class="info-card"><h3>07 · Khảo sát AVP</h3><p>Khảo sát tự nguyện lưu câu trả lời trên Supabase để nghiên cứu sản phẩm. Mã ngẫu nhiên trong localStorage hạn chế gửi lặp trên cùng trình duyệt, không nhận diện chắc chắn một người trên nhiều thiết bị. <span class="legal-highlight-text">Chỉ Admin được phép xem câu trả lời.</span></p></article>
      <article class="info-card"><h3>08 · Lựa chọn và lưu giữ</h3><p>Bạn có thể điều chỉnh quyền trình duyệt, hạn chế nội dung công khai và liên hệ hỏi về dữ liệu tài khoản. Dữ liệu được giữ trong thời gian cần cho vận hành, hỗ trợ, bảo mật và tính toàn vẹn hệ thống.</p></article>
     </div>
    </section>
@@ -101,8 +104,8 @@ body.legal-hub{height:100dvh;display:flex;flex-direction:column;background:radia
     <div class="section-heading"><div><h2>Miễn trừ trách nhiệm</h2><p>Phạm vi sử dụng tài liệu học tập, công cụ và nội dung do hệ thống cung cấp.</p></div><span class="updated">Cập nhật 20/12/2026</span></div>
     <div class="card-grid">
      <article class="info-card"><h3>01 · Mục đích tham khảo</h3><p>Nội dung hướng dẫn, ví dụ, công thức và quy trình được cung cấp nhằm mục đích học tập, tham khảo và hỗ trợ công việc; không thay thế tư vấn chuyên môn cho quyết định quan trọng.</p></article>
-     <article class="info-card"><h3>02 · Kiểm tra kết quả</h3><p>Kết quả từ công thức, file mẫu, công cụ tự động hoặc AI có thể sai hoặc thiếu ngữ cảnh. Người dùng cần kiểm tra dữ liệu, công thức và kết quả trước khi áp dụng vào công việc thực tế.</p></article>
-     <article class="info-card"><h3>03 · Dữ liệu và bản sao</h3><p>Luôn sao lưu file và dữ liệu quan trọng trước khi chỉnh sửa hoặc sử dụng công cụ. Không tải lên dữ liệu mật, dữ liệu cá nhân của người khác hoặc thông tin tổ chức khi chưa được phép.</p></article>
+     <article class="info-card"><h3>02 · Kiểm tra kết quả</h3><p>Kết quả từ công thức, file mẫu, công cụ tự động hoặc AI có thể sai hoặc thiếu ngữ cảnh. <span class="legal-highlight-text">Người dùng cần kiểm tra dữ liệu, công thức và kết quả trước khi áp dụng vào công việc thực tế.</span></p></article>
+     <article class="info-card"><h3>03 · Dữ liệu và bản sao</h3><p>Luôn sao lưu file và dữ liệu quan trọng trước khi chỉnh sửa hoặc sử dụng công cụ. <span class="legal-highlight-text">Không tải lên dữ liệu mật, dữ liệu cá nhân của người khác hoặc thông tin tổ chức khi chưa được phép.</span></p></article>
      <article class="info-card"><h3>04 · Tính sẵn sàng</h3><p>Website được cung cấp theo hiện trạng. Có thể phát sinh bảo trì, lỗi kỹ thuật, gián đoạn mạng hoặc thay đổi từ nhà cung cấp bên thứ ba; không cam kết hoạt động liên tục tuyệt đối.</p></article>
     </div>
     <div class="legal-note"><strong>Lưu ý:</strong> Thành tích học tập trên website không phải chứng chỉ chính thức; người dùng tự đánh giá mức độ phù hợp trước khi áp dụng kiến thức hoặc công cụ.</div>
@@ -115,7 +118,7 @@ body.legal-hub{height:100dvh;display:flex;flex-direction:column;background:radia
      <article class="info-card"><h3>03 · Nội dung và thương hiệu AVP</h3><p>Bài học, lộ trình, file thực hành, thương hiệu, hình ảnh và nội dung do Anh Văn Phòng tạo không mặc nhiên được phép sao chép, bán lại hoặc tái phân phối nếu chưa có giấy phép hay chấp thuận riêng.</p></article>
      <article class="info-card"><h3>04 · Attribution và bản quyền</h3><p>Nếu phát hiện thiếu thông tin ghi công, license notice hoặc thông tin bản quyền của thành phần bên thứ ba, vui lòng gửi phản hồi qua kênh hỗ trợ để được kiểm tra và cập nhật.</p></article>
     </div>
-    <div class="legal-note"><strong>Nguyên tắc:</strong> Mã website được công khai trên GitHub không tự động cấp quyền sử dụng lại toàn bộ khóa học, thương hiệu, hình ảnh hoặc tài nguyên riêng của Anh Văn Phòng.</div>
+    <div class="legal-note"><strong>Nguyên tắc:</strong> Mã website được công khai trên GitHub <span class="legal-highlight-text">không tự động cấp quyền sử dụng lại toàn bộ khóa học, thương hiệu, hình ảnh hoặc tài nguyên riêng của Anh Văn Phòng.</span></div>
    </section>
   </div>
  </div>
