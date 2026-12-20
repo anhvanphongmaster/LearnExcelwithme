@@ -35,7 +35,7 @@
       <div class="settings-feedback" id="preferencesFeedback" role="status"><i></i> Tự động lưu</div>
     </main>`;
   function mount(root) {
-    root.querySelector(".avp-settings-close")?.addEventListener("click", () => window.AVPRouter?.navigate("/home"));
+    root.querySelector(".avp-settings-close")?.addEventListener("click", () => window.AVPRouter?.navigate("/home", { scroll: false }));
     const prefs = read(), dim = root.querySelector("#prefSidebarDim"), motion = root.querySelector("#prefReduceMotion");
     if (!dim || !motion) return;
     dim.checked = prefs.sidebarDim !== false; motion.checked = !!prefs.reduceMotion; apply(prefs);

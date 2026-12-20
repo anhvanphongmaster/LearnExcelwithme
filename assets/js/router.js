@@ -92,11 +92,11 @@
 
     window.addEventListener("popstate", () => {
       const key = normalize(location.hash || "/home");
-      if (resolve(key)) render(key, { fromHistory: true });
+      if (resolve(key)) render(key, { fromHistory: true, scroll: false });
     });
     window.addEventListener("hashchange", () => {
       const key = normalize(location.hash || "/home");
-      if (resolve(key) && key !== current) render(key, { fromHistory: true });
+      if (resolve(key) && key !== current) render(key, { fromHistory: true, scroll: false });
     });
 
     const initial = normalize(location.hash || "/home");
