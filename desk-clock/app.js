@@ -6,32 +6,54 @@ const $=id=>document.getElementById(id);
 const gateMsg=$("gateMsg"),loginLink=$("loginLink");
 function deny(msg,login=false){gateMsg.textContent=msg;loginLink.hidden=!login;}
 async function authorize(){
- let session=null;
- // Chờ Supabase khôi phục phiên đã đăng nhập, giống luồng Admin chính của website.
- for(let i=0;i<70;i++){
-  const {data,error}=await supabase.auth.getSession();
-  if(error)throw error;
-  session=data?.session||null;
-  if(session?.user)break;
-  await new Promise(resolve=>setTimeout(resolve,150));
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ let session=null,lastAuthError=null;
+ // Dùng chung session website; đợi hydrate và thử refresh nếu cần.
+ const deadline=Date.now()+12000;
+ while(Date.now()<deadline){
+  try{
+   const {data,error}=await supabase.auth.getSession();
+   if(error)lastAuthError=error;
+   session=data?.session||null;
+   if(session?.user)break;
+  }catch(e){lastAuthError=e;}
+  await wait(200);
  }
  if(!session?.user){
-  deny("Chưa tìm thấy phiên đăng nhập website. Hãy đăng nhập Admin trên website rồi mở lại ứng dụng.",true);
+  try{
+   const {data,error}=await supabase.auth.refreshSession();
+   if(error)lastAuthError=error;
+   session=data?.session||null;
+  }catch(e){lastAuthError=e;}
+ }
+ if(!session?.user){
+  deny("Chưa có phiên đăng nhập trên thiết bị này. Hãy đăng nhập website bằng tài khoản Admin, sau đó mở lại Desk Clock."+(lastAuthError?.message?" ("+lastAuthError.message+")":""),true);
   return false;
  }
- // Dùng đúng RPC phân quyền mà trang Admin chính đang sử dụng.
- let isAdmin=false;
+ // Xác thực danh tính với Supabase trước khi kiểm tra quyền.
+ try{
+  const {data,error}=await supabase.auth.getUser();
+  if(!error&&data?.user)session.user=data.user;
+ }catch(e){console.warn("Desk Clock getUser",e);}
+ let rpcError=null,profileError=null,isAdmin=false;
  try{
   const {data,error}=await supabase.rpc("is_admin_user");
-  if(!error)isAdmin=data===true;
- }catch(e){console.warn("Desk Clock admin RPC",e);}
- // Dự phòng bằng cách đọc cờ is_admin trong hồ sơ của chính tài khoản.
+  if(error)rpcError=error;
+  else isAdmin=data===true;
+ }catch(e){rpcError=e;}
  if(!isAdmin){
-  const {data:profile,error}=await supabase.from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle();
-  if(error)throw error;
-  isAdmin=profile?.is_admin===true;
+  try{
+   const {data,error}=await supabase.from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle();
+   if(error)profileError=error;
+   else isAdmin=data?.is_admin===true;
+  }catch(e){profileError=e;}
  }
- if(!isAdmin){deny("Tài khoản đã đăng nhập nhưng chưa được cấp quyền Admin.");return false;}
+ if(!isAdmin){
+  const detail=profileError?.message||rpcError?.message||"RPC và hồ sơ đều không xác nhận quyền Admin";
+  deny("Đã đăng nhập ("+(session.user.email||session.user.id)+") nhưng chưa xác minh được quyền Admin: "+detail,true);
+  console.error("Desk Clock authorization",{userId:session.user.id,rpcError,profileError});
+  return false;
+ }
  $("gate").hidden=true;$("app").hidden=false;return true;
 }
 try{if(await authorize())boot();}catch(e){deny("Không thể xác minh quyền quản trị. Kiểm tra kết nối rồi tải lại.");console.error(e);}
