@@ -34,7 +34,7 @@ aside.innerHTML='<nav class="avp-global-primary-nav">'+
 '<button type="button" id="avpSidebarOpenAI" data-action="ai-chat"><span>✧</span>Chat với AI</button>'+
 '<a href="excel-race.html" data-page="excel-race.html"><span>▦</span>Excel Arena</a>'+
 '<button type="button" data-action="reference-library"><span>▱</span>Tài liệu tham khảo</button>'+
-'<a href="settings.html" data-page="settings.html"><span>⚙</span>Cài đặt</a>'+
+'<a href="/LearnExcelwithme/settings.html" data-page="settings.html" data-settings-link="1"><span>⚙</span>Cài đặt</a>'+
 '<div class="avp-global-nav-divider" role="separator"></div>'+
 '<div class="avp-global-nav-group-label">ĐÓNG GÓP &amp; PHẢN HỒI</div>'+
 '<button type="button" id="avpSidebarOpenReview" data-action="review"><span>☆</span>Đánh giá website</button>'+
@@ -81,7 +81,13 @@ backdrop.addEventListener("click",()=>setOpen(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
 aside.querySelectorAll("a[data-page]").forEach(a=>{
  if(a.dataset.page===path){a.classList.add("active");a.setAttribute("aria-current","page")}
- a.addEventListener("click",()=>setOpen(false));
+ a.addEventListener("click",e=>{
+  setOpen(false);
+  if(a.dataset.settingsLink==="1"){
+   e.preventDefault();e.stopImmediatePropagation();
+   window.location.assign("https://anhvanphongmaster.github.io/LearnExcelwithme/settings.html?from=sidebar");
+  }
+ });
 });
 aside.addEventListener("click",e=>{
  const b=e.target.closest("button[data-action]");if(!b)return;
