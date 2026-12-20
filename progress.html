@@ -33,7 +33,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .progress-top-actions{display:flex;align-items:center;gap:16px;flex:none;font-size:20px}
 .progress-top-actions a{color:inherit;text-decoration:none}
 #progress-app{position:fixed;inset:70px 0 0;z-index:1;min-width:0;min-height:0;padding:12px 20px 14px;overflow:hidden}
-.dashboard{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:48px minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dashboard{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:48px minmax(0,1fr) minmax(0,1fr) minmax(82px,.48fr);gap:8px}
 .dashboard-heading{display:flex;align-items:center;gap:13px;min-width:0}
 .heading-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #2bbf8c88;border-radius:13px;background:linear-gradient(145deg,#0a986b,#064b3b);color:#9dffd0;font-size:22px}
 .heading-copy{flex:1;min-width:0}.heading-copy h1{margin:0;font-size:clamp(20px,2vw,28px);line-height:1.1;letter-spacing:-.5px}
@@ -75,6 +75,12 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .arena-copy{min-width:0;overflow:hidden}.arena-copy small{display:block;color:#a6c9b7;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .arena-copy strong{display:block;font-size:clamp(22px,2vw,30px);margin:5px 0}.rank{border-left:1px solid #ffffff22;padding-left:13px}.rank strong{color:#54edaa}
 .arena-note{flex:0 0 auto;margin:0;padding:0 16px 12px;color:#789c89;font-size:9px;line-height:1.35}
+.activity-panel .panel-head{padding:7px 14px 3px}
+.timeline{flex:1;min-width:0;min-height:0;display:flex;gap:0;overflow:hidden;padding:2px 8px 7px}
+.event{flex:1 1 0;min-width:0;max-width:25%;display:flex;gap:8px;padding:4px 9px;border-right:1px solid #ffffff18;overflow:hidden}
+.event-icon{width:25px;height:25px;flex:none;border-radius:50%;display:grid;place-items:center;background:#0b7952;font-style:normal;font-size:13px}
+.event>div{flex:1;min-width:0;overflow:hidden}.event b{display:block;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.event small{display:block;margin-top:3px;font-size:8px;line-height:1.3;color:#8fb7a2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .empty{padding:8px;text-align:center;color:#88ad99;font-size:10px}
 body.avp-inner-page .progress-topbar{padding-left:82px}
 @media(max-width:900px) and (orientation:landscape){
@@ -85,7 +91,7 @@ body.avp-inner-page .progress-topbar{padding-left:82px}
 @media(orientation:portrait),(max-width:650px){
  .progress-topbar{height:58px;padding:0 9px 0 68px;gap:7px}.progress-brand{min-width:0;gap:7px}.progress-brand img{width:32px;height:32px}.progress-brand strong{font-size:12px}.progress-brand small{font-size:7px}
  .progress-search{height:34px;max-width:none;flex:1;padding:0 8px;gap:5px}.progress-search span{font-size:15px}.progress-search input{font-size:9px}.progress-top-actions{display:none}
- #progress-app{inset:58px 0 0;padding:7px}.dashboard{grid-template-rows:40px minmax(0,1.08fr) minmax(0,1fr);gap:7px}
+ #progress-app{inset:58px 0 0;padding:7px}.dashboard{grid-template-rows:40px minmax(0,1.08fr) minmax(0,1fr) minmax(62px,.36fr);gap:7px}
  .dashboard-heading{gap:8px}.heading-icon{width:32px;height:32px;border-radius:9px;font-size:16px}.heading-copy h1{font-size:16px}.heading-copy p{font-size:7px;margin-top:2px}
  #sync{display:none}#refresh{width:30px;height:30px;font-size:17px}
  .panel-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.15fr) minmax(0,.85fr);gap:6px}
@@ -103,12 +109,12 @@ body.avp-inner-page .progress-topbar{padding-left:82px}
 @media(max-width:390px){
  .progress-brand{gap:5px}.progress-brand img{width:27px;height:27px}.progress-brand strong{font-size:10px}.progress-brand small{font-size:6px}
  .progress-search{padding:0 6px}.progress-search input{font-size:8px}#progress-app{padding:5px}
- .dashboard{gap:5px;grid-template-rows:36px minmax(0,1.08fr) minmax(0,1fr)}
+ .dashboard{gap:5px;grid-template-rows:36px minmax(0,1.08fr) minmax(0,1fr) minmax(56px,.34fr)}
  .chapter-name,.chapter-count{font-size:5px}.chapter{grid-template-columns:15px minmax(0,1fr) minmax(16px,.55fr) 19px;gap:2px}
 }
 @media(orientation:landscape) and (max-height:620px){
  .progress-topbar{height:52px;padding-left:76px}#progress-app{inset:52px 0 0;padding:6px 10px}
- .dashboard{grid-template-rows:38px minmax(0,1fr) minmax(0,1fr);gap:6px}
+ .dashboard{grid-template-rows:38px minmax(0,1fr) minmax(0,1fr) minmax(58px,.36fr);gap:6px}
  .heading-icon{width:31px;height:31px}.heading-copy h1{font-size:18px}.heading-copy p{font-size:8px}
  .panel-head{padding:6px 9px 4px}.chapter-list{padding:3px 9px 6px}.formula-content{padding:3px 8px 6px}.arena-content{padding:4px 8px}
 }
@@ -135,6 +141,7 @@ body.avp-inner-page .progress-topbar{padding-left:82px}
    <article class="panel arena-panel"><div class="panel-head"><div><small class="eyebrow">THÀNH TÍCH RÈN LUYỆN</small><h2>Excel Arena</h2></div><a href="excel-race.html">Vào Arena ↗</a></div><div class="arena-content"><span class="medal">✦</span><div class="arena-copy"><small>Điểm cao nhất · Tổng hợp Excel</small><strong id="bestScore">—</strong><small id="level">Chưa có thành tích</small></div><div class="rank"><small>Thành tích</small><strong id="rank">—</strong></div></div><p class="arena-note" id="arenaDetail">Thành tích cá nhân được đồng bộ từ Excel Arena.</p></article>
   </section>
   
+  <section class="panel activity-panel"><div class="panel-head"><div><small class="eyebrow">DẤU VẾT HỌC TẬP</small><h2>Hoạt động học tập gần đây</h2></div><span id="activityCount">0 hoạt động</span></div><div id="timeline" class="timeline"><p class="empty">Chưa có hoạt động được ghi nhận.</p></div></section>
  </div>
 </main>
 <script>
@@ -198,6 +205,10 @@ function render(){
  const avg=scored.length?scored.reduce((s,x)=>s+Number(x.score),0)/scored.length:null;
  const passed=scored.filter(x=>x.passed||Number(x.score)>=70).length;
  if(mine){text('bestScore',fmt(arenaScore));text('rank','Cá nhân');text('level','Cấp '+(mine.best_level||1)+' · '+(mine.best_correct_count||0)+' câu đúng · streak '+(mine.best_perfect_streak||0));text('arenaDetail','Điểm cá nhân · không đưa vào bảng xếp hạng cộng đồng')}else{text('bestScore','—');text('rank','—');text('level','Chưa có thành tích');text('arenaDetail','Chưa có thành tích cá nhân trong chủ đề Tổng hợp Excel')}
+ const events=rows.filter(x=>x.is_completed||x.is_saved).map(x=>({title:x.title||x.content_id,detail:x.content_type==='video'?'Đã mở video':x.content_type==='workbook'?'Đã mở bài thực hành':x.content_type==='formula'?'Đã học công thức':x.content_type==='shortcut'?'Đã học phím tắt':'Hoàn thành nội dung',date:x.completed_at||x.saved_at||x.updated_at,icon:x.content_type==='video'?'▷':'✓'}));
+ scored.forEach(x=>events.push({title:x.lesson_title||x.lesson_key||'Bài tập Excel',detail:'Đã chấm · '+Number(x.score||0)+'/100 điểm',date:x.submitted_at,icon:'✓'}));
+ events.sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0));text('activityCount',events.length+' hoạt động');
+ $('timeline').innerHTML=events.length?events.slice(0,4).map(x=>'<div class="event"><i class="event-icon">'+x.icon+'</i><div><b>'+clean(x.title)+'</b><small>'+clean(x.detail)+(x.date?' · '+new Date(x.date).toLocaleDateString('vi-VN'):'')+'</small></div></div>').join(''):'<p class="empty">Chưa có hoạt động được ghi nhận.</p>';
  text('sync','Đã đồng bộ');
 }
 async function load(){
