@@ -59,6 +59,9 @@ function mount(){
   priority.innerHTML='<div class="avp-priority-heading"><div><span class="avp-admin-eyebrow">CẦN ƯU TIÊN</span><h3>Công việc đang chờ</h3></div><small>Chọn để mở đúng khu vực xử lý</small></div><div class="avp-priority-grid"><button type="button" data-jump="survey"><span class="avp-priority-icon">◉</span><span><b>Khảo sát mới</b><small>Phản hồi & nhu cầu người dùng</small></span><strong data-badge-mirror="avpSurveyAdminBadge">—</strong><i>›</i></button><button type="button" data-jump="grader"><span class="avp-priority-icon">☑</span><span><b>Bài tập chờ xử lý</b><small>Bài nộp & yêu cầu chấm lại</small></span><strong data-badge-mirror="adminGraderPendingBadge">—</strong><i>›</i></button><button type="button" data-jump="professional"><span class="avp-priority-icon">✧</span><span><b>Professional Track</b><small>Hồ sơ cần xét duyệt</small></span><strong data-badge-mirror="adminProfessionalPendingBadge">—</strong><i>›</i></button></div>';
   const health=overview.querySelector("#adminSystemHealth");
   overview.insertBefore(priority,health||overview.firstChild);overview.insertBefore(metrics,priority);overview.insertBefore(intro,metrics);
+  const flow=document.createElement("section");flow.className="avp-admin-flow";
+  flow.innerHTML='<div class="avp-flow-title"><span class="avp-admin-eyebrow">QUY TRÌNH VẬN HÀNH</span><b>Luồng thao tác trong Admin</b></div><div class="avp-flow-steps"><span>Đăng nhập Admin</span><i>→</i><span>Tổng quan</span><i>→</i><span>Chọn module</span><i>→</i><span>Xem · Lọc · Xử lý</span><i>→</i><span>Lưu dữ liệu</span><i>→</i><strong>Cập nhật tức thì trong khung</strong></div>';
+  overview.appendChild(flow);
   const date=intro.querySelector("#avpOverviewDate");if(date)date.textContent=new Intl.DateTimeFormat("vi-VN",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(new Date());
  }
  shell.append(rail,workspace);dashboard.replaceChildren(shell);
