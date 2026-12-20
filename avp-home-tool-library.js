@@ -5,7 +5,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const size=n=>{n=Number(n)||0;const u=['B','KB','MB'];let i=0;while(n>=1024&&i<2){n/=1024;i++}return n?((i? n.toFixed(1):n)+' '+u[i]):''};
 const date=v=>{const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:'Chưa cập nhật'};
 let tools=[],active=null,loading=false;
-const list=$('avpToolLibraryList'),detail=$('avpToolLibraryDetail'),back=$('[data-tool-library-back]');
+const list=$('avpToolLibraryList'),detail=$('avpToolLibraryDetail'),back=root.querySelector('[data-tool-library-back]');
 function open(){root.hidden=false;document.body.classList.add('avp-tool-library-lock');if(!tools.length)load();else render();$('avpToolLibrarySearch').focus({preventScroll:true})}
 function close(){root.hidden=true;document.body.classList.remove('avp-tool-library-lock');showList();$('homeCodeHubCard')?.focus({preventScroll:true});try{const raw=sessionStorage.getItem('avp_resume_learning_lesson_v1');if(raw){sessionStorage.removeItem('avp_resume_learning_lesson_v1');const saved=JSON.parse(raw);if(typeof window.AVPResumeLearningLesson==='function')window.AVPResumeLearningLesson(saved.id,saved.chapter)}}catch(err){console.warn('[AVP] Không thể khôi phục bài học Excel trước đó.',err)}}
 function showList(){active=null;back.hidden=true;list.hidden=false;detail.hidden=true;$('avpToolLibraryTitle').textContent='Kho công cụ';root.querySelector('.avp-tool-library-toolbar')?.removeAttribute('hidden')}
