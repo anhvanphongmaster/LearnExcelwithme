@@ -7,7 +7,7 @@
 <title>Tiến độ học tập | LearnExcelwithme</title>
 <link rel="icon" href="avp-logo.svg">
 <link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-progress-menu">
-<link rel="stylesheet" href="progress-dashboard.css?v=20261220-formula-layout2">
+<link rel="stylesheet" href="progress-dashboard.css?v=20261220-arena-badge3">
 <script src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js"></script>
 <script defer src="avp-content-state.js"></script>
@@ -57,7 +57,23 @@
    </article>
    <article class="panel arena-panel">
     <div class="panel-head"><div><small class="eyebrow">THÀNH TÍCH RÈN LUYỆN</small><h2>Excel Arena</h2></div><a href="excel-race.html">Vào Arena ↗</a></div>
-    <div class="arena-content"><span class="medal" aria-hidden="true">✦</span><div class="arena-copy"><small>Điểm cao nhất · Tổng hợp Excel</small><strong id="bestScore">—</strong><small id="level">Chưa có thành tích</small></div><div class="rank"><small>Hiển thị</small><strong id="rank">Riêng tư</strong></div></div>
+    <div class="arena-content"><span class="medal" aria-hidden="true">
+     <svg viewBox="0 0 120 120" role="presentation">
+      <defs>
+       <linearGradient id="arenaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".42" stop-color="#e6b84f"/><stop offset="1" stop-color="#94651d"/></linearGradient>
+       <linearGradient id="arenaRibbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3ce9a2"/><stop offset="1" stop-color="#087b55"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#arenaGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M27 91C11 75 10 49 20 29M93 91c16-16 17-42 7-62"/>
+       <path d="M23 76l-12-2 7-9M19 59l-12-5 9-7M19 42l-9-8 12-3M97 76l12-2-7-9M101 59l12-5-9-7M101 42l9-8-12-3"/>
+       <path d="M29 92l-7 13 19-5 19 11 19-11 19 5-7-13" fill="url(#arenaRibbon)" stroke="#39d99a" stroke-width="2"/>
+       <path d="M60 9l39 22-5 43-34 23-34-23-5-43z" fill="#183e2d" stroke-width="4"/>
+       <path d="M60 17l31 18-4 34-27 19-27-19-4-34z" fill="url(#arenaGold)" stroke="#fff0a0" stroke-width="1.5"/>
+      </g>
+      <path d="M60 28l8.2 16.7 18.4 2.7-13.3 13 3.1 18.3L60 70l-16.4 8.7 3.1-18.3-13.3-13 18.4-2.7z" fill="#fff7cf" stroke="#b17a24" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M43 93l-2 17 14-8 5 12V96zM77 93l2 17-14-8-5 12V96z" fill="url(#arenaRibbon)" stroke="#d8b04d" stroke-width="1.5"/>
+     </svg>
+    </span><div class="arena-copy"><small>Điểm cao nhất · Tổng hợp Excel</small><strong id="bestScore">—</strong><small id="level">Chưa có thành tích</small></div><div class="rank"><small>Hiển thị</small><strong id="rank">Riêng tư</strong></div></div>
     <p class="arena-note" id="arenaDetail">Thành tích cá nhân không xuất hiện trên bảng xếp hạng cộng đồng.</p>
    </article>
   </section>
