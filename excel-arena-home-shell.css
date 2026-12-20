@@ -304,3 +304,56 @@ body.avp-new-home .setup-panel,body.avp-new-home .leaderboard-panel{margin:0!imp
  body.avp-new-home .arena-select{height:30px!important}
  body.avp-new-home .leaderboard-panel{padding:5px 7px!important}
 }
+
+
+/* ARENA V5 — one coherent dark palette; remove the inherited blue/white controls. */
+body.avp-new-home.arena-playing #arenaGame{background:#071f1b!important;color:#e8f5ef!important;border:1px solid #285447!important;border-radius:16px!important;box-shadow:0 16px 42px #0005!important}
+body.avp-new-home.arena-playing #arenaGame .game-topbar{background:#0b2a23!important;border-bottom:1px solid #285447!important}
+body.avp-new-home.arena-playing #arenaGame .game-topbar .text-button{color:#b9d8ca!important;background:transparent!important;border:1px solid #3b6858!important;border-radius:9px!important;padding:9px 12px!important;font-size:12px!important;font-weight:650!important}
+body.avp-new-home.arena-playing #arenaGame #pauseArena{color:#d9f7e8!important;background:#124735!important;border:1px solid #3b9b70!important}
+body.avp-new-home.arena-playing #arenaGame #pauseArena.is-paused{color:#ffe5a8!important;background:#59431c!important;border-color:#c89b43!important}
+body.avp-new-home.arena-playing #arenaGame #stopArena{color:#ffd5d8!important;background:#47242a!important;border-color:#a44c58!important}
+body.avp-new-home.arena-playing #arenaGame .game-context span{background:#15533e!important;color:#a5f4c6!important}
+body.avp-new-home.arena-playing #arenaGame .game-context strong{color:#f0fff7!important}
+body.avp-new-home.arena-playing #arenaGame .game-stats{background:#092720!important;border-bottom:1px solid #285447!important}
+body.avp-new-home.arena-playing #arenaGame .game-stats>div{background:transparent!important;border-color:#285447!important}
+body.avp-new-home.arena-playing #arenaGame .game-stats span{color:#a9c9ba!important}
+body.avp-new-home.arena-playing #arenaGame .game-stats strong{color:#f0fff7!important}
+body.avp-new-home.arena-playing #arenaGame .game-stats small{color:#8eafa0!important}
+body.avp-new-home.arena-playing #arenaGame .game-stats>div:first-child strong{color:#71d9ff!important}
+body.avp-new-home.arena-playing #arenaGame .game-stats>div:nth-child(3) strong{color:#70e0b0!important}
+body.avp-new-home.arena-playing #arenaGame .lives-stat strong{color:#ff7b86!important}
+body.avp-new-home.arena-playing #arenaGame .race-stage{background:#0b2a23!important;border-bottom:1px solid #285447!important}
+body.avp-new-home.arena-playing #arenaGame .race-kicker{color:#65c8f0!important}
+body.avp-new-home.arena-playing #arenaGame .race-stage-top strong{color:#e5f4ec!important}
+body.avp-new-home.arena-playing #arenaGame .race-stage-top>span{color:#a9c9ba!important}
+body.avp-new-home.arena-playing #arenaGame .race-track{border:1px solid #3a6659!important;background:linear-gradient(110deg,#102f29,#163a34)!important}
+body.avp-new-home.arena-playing #arenaGame .race-lane{background:#31564c!important}
+body.avp-new-home.arena-playing #arenaGame .race-marker{background:#41675c!important}
+body.avp-new-home.arena-playing #arenaGame .race-marker:after{color:#a5c3b5!important}
+body.avp-new-home.arena-playing #arenaGame .racer-label{color:#e9f6ef!important;background:#173d32!important;border-color:#4d7667!important}
+body.avp-new-home.arena-playing #arenaGame .racer-me .racer-core{background:#1a9d75!important;box-shadow:0 0 0 4px #1a9d7540!important}
+body.avp-new-home.arena-playing #arenaGame .question-panel{background:linear-gradient(180deg,#0b2a23,#081f1b)!important;color:#e8f5ef!important}
+body.avp-new-home.arena-playing #arenaGame .question-progress{background:#25483d!important}
+body.avp-new-home.arena-playing #arenaGame .question-progress i{background:linear-gradient(90deg,#36a7e8,#32c6a0)!important}
+body.avp-new-home.arena-playing #arenaGame .question-meta span{background:#173c32!important;color:#c8e9d9!important;border:1px solid #315d4e!important}
+body.avp-new-home.arena-playing #arenaGame .question-meta #questionDifficulty{background:#4b381b!important;color:#ffdc9a!important;border-color:#8e6b32!important}
+body.avp-new-home.arena-playing #arenaGame .question-meta #questionTopic{background:#123d39!important;color:#8ce8d7!important;border-color:#28786c!important}
+body.avp-new-home.arena-playing #arenaGame .question-panel h2{color:#f3fff8!important}
+body.avp-new-home.arena-playing #arenaGame .answer-option{background:#10372d!important;color:#e9f7ef!important;border:1px solid #477765!important}
+body.avp-new-home.arena-playing #arenaGame .answer-option:hover:not(:disabled){background:#164737!important;border-color:#70c69c!important}
+body.avp-new-home.arena-playing #arenaGame .answer-copy strong{color:#effff6!important}
+body.avp-new-home.arena-playing #arenaGame .answer-letter{background:#1b5943!important;color:#baf4d2!important;border:1px solid #397b60!important}
+body.avp-new-home.arena-playing #arenaGame .answer-option.is-correct{background:#124b35!important;border-color:#54d493!important;box-shadow:inset 4px 0 #54d493!important}
+body.avp-new-home.arena-playing #arenaGame .answer-option.is-wrong{background:#49262c!important;border-color:#ef7883!important;box-shadow:inset 4px 0 #ef7883!important}
+body.avp-new-home.arena-playing #arenaGame .question-hint{background:#102f29!important;border:1px solid #3c6657!important;border-left:3px solid #55b9e8!important}
+body.avp-new-home.arena-playing #arenaGame .question-hint span{color:#83d5f4!important}
+body.avp-new-home.arena-playing #arenaGame .question-hint p{color:#c0d9cd!important}
+body.avp-new-home.arena-playing #arenaGame .arena-feedback{background:#102f29!important;border:1px solid #3c6657!important;color:#d9eee3!important}
+body.avp-new-home.arena-playing #arenaGame .arena-feedback.good{background:#123d2e!important;border-color:#3da879!important;color:#baf4d2!important}
+body.avp-new-home.arena-playing #arenaGame .arena-feedback.bad{background:#48252b!important;border-color:#b65b67!important;color:#ffd4d9!important}
+body.avp-new-home.arena-playing #arenaGame .arena-feedback.warn{background:#49391f!important;border-color:#a98742!important;color:#ffe5ae!important}
+body.avp-new-home.arena-playing #arenaGame .arena-pause-status{background:#4a391c!important;color:#ffe6ad!important;border-color:#9c7835!important}
+body.avp-new-home.arena-playing #arenaGame .arena-review-button,body.avp-new-home.arena-playing #arenaGame .arena-continue-button,body.avp-new-home.arena-playing #arenaGame .arena-learn-next{background:#14563f!important;border:1px solid #3a9b70!important;color:#eafff2!important}
+body.avp-new-home.arena-playing #arenaGame .arena-countdown{color:#b5d5c5!important}
+@media(max-width:760px){body.avp-new-home.arena-playing #arenaGame .game-topbar{gap:6px!important;padding:8px 9px!important}body.avp-new-home.arena-playing #arenaGame .game-topbar .text-button{padding:7px 8px!important;font-size:10px!important}}
