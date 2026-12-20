@@ -221,3 +221,15 @@ body.avp-inner-page .app-shell>.saved-dashboard{grid-column:1!important;grid-row
 body.avp-home-page .app-shell{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:var(--head,68px) minmax(0,1fr)!important}
 body.avp-home-page .app-shell>.topbar{grid-column:1!important;grid-row:1!important}
 body.avp-home-page .app-shell>.dashboard{grid-column:1!important;grid-row:2!important;min-width:0!important}
+
+
+/* Secondary one-time actions are deliberately separated from primary navigation. */
+.avp-global-sidebar .avp-global-nav-divider{
+  flex:0 0 1px!important;height:1px!important;width:calc(100% - 12px)!important;
+  margin:20px 6px 14px!important;background:rgba(165,225,199,.22)!important;
+}
+.avp-global-sidebar .avp-global-nav-group-label{
+  flex:0 0 auto!important;margin:0 8px 7px!important;
+  color:#69cfa5!important;font:700 9px/1.3 'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important;
+  letter-spacing:1.7px!important;
+}
