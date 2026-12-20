@@ -15,7 +15,11 @@
     ["account.html", "Hồ sơ tài khoản"],
     ["progress.html", "Tiến độ học tập"],
     ["saved-content.html", "Nội dung đã lưu"],
-    ["lienhe.html", "Trợ giúp & Hỗ trợ"]
+    ["lienhe.html", "Trợ giúp & Hỗ trợ"],
+    ["workbook-library.html", "Kho Workbook"],
+    ["excel-shortcut-library.html", "Thư viện phím tắt"],
+    ["admin.html", "Quản trị"],
+    ["auth.html", "Đăng nhập"]
   ]);
 
   // Home remains the existing, fully working dashboard during migration.
@@ -25,7 +29,8 @@
       const outlet = document.querySelector("[data-avp-app-outlet]");
       if (dashboard) { dashboard.hidden = false; dashboard.style.removeProperty("display"); }
       if (outlet) { outlet.hidden = true; outlet.innerHTML = ""; outlet.classList.remove("avp-settings-overlay-open", "avp-module-overlay"); }
-      document.body.classList.remove("avp-settings-modal-open", "avp-module-modal-open");
+      document.body.classList.remove("avp-settings-modal-open", "avp-module-modal-open", "avp-auth-modal-open");
+      window.AVPGlobalSidebar?.setActivePage?.("index.html");
       document.body.dataset.avpCurrentView = "home";
     }
   });
@@ -39,6 +44,8 @@
       outlet.classList.add("avp-settings-overlay-open");
       outlet.classList.remove("avp-module-overlay");
       document.body.classList.remove("avp-module-modal-open");
+      document.body.classList.remove("avp-auth-modal-open");
+      window.AVPGlobalSidebar?.setActivePage?.("settings.html");
       window.AVPSettingsView.mount(outlet);
       document.body.classList.add("avp-settings-modal-open");
       document.body.dataset.avpCurrentView = "settings";
@@ -53,7 +60,7 @@
       outlet.hidden = false;
       outlet.classList.add("avp-settings-overlay-open", "avp-module-overlay");
       outlet.innerHTML = `<section class="avp-module-dialog" role="dialog" aria-modal="true" aria-labelledby="avpModuleTitle">
-        <header class="avp-module-header"><button class="avp-module-menu" type="button" aria-label="Mở menu điều hướng">☰</button><div class="avp-module-heading"><span>LEARNEXCELWITHME · ỨNG DỤNG</span><h1 id="avpModuleTitle"></h1></div><button class="avp-module-close" type="button" aria-label="Đóng cửa sổ">×</button></header>
+        <header class="avp-module-header"><div class="avp-module-heading"><span>LEARNEXCELWITHME · ỨNG DỤNG</span><h1 id="avpModuleTitle"></h1></div><button class="avp-module-close" type="button" aria-label="Đóng cửa sổ">×</button></header>
         <iframe class="avp-module-frame" title="Ứng dụng LearnExcelwithme" loading="eager"></iframe>
       </section>`;
       const frame = outlet.querySelector(".avp-module-frame");
@@ -64,12 +71,10 @@
       const title = moduleTitles.get(fileName) || fileName.replace(/\.html?$/i, "").replace(/[-_]+/g, " ");
       outlet.querySelector("#avpModuleTitle").textContent = title || "Ứng dụng";
       outlet.querySelector(".avp-module-close").addEventListener("click", closeModule);
-      outlet.querySelector(".avp-module-menu").addEventListener("click", () => {
-        if (window.AVPGlobalSidebar?.open) window.AVPGlobalSidebar.open();
-        else document.querySelector(".avp-global-menu-toggle")?.click();
-      });
       document.body.classList.add("avp-settings-modal-open");
       document.body.classList.add("avp-module-modal-open");
+      document.body.classList.toggle("avp-auth-modal-open", fileName === "auth.html");
+      window.AVPGlobalSidebar?.setActivePage?.(fileName);
       document.body.dataset.avpCurrentView = "module";
       requestAnimationFrame(() => outlet.querySelector(".avp-module-close")?.focus());
     }

@@ -4,12 +4,14 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS = '<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-feedback-nav-v3">'
-JS = '<script defer src="avp-global-sidebar.js?v=20261220-feedback-nav-v3"></script>'
+CSS = '<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-feedback-nav-v4">'
+JS = '<script defer src="avp-global-sidebar.js?v=20261220-feedback-nav-v4"></script>'
 changed = 0
 
 for page in ROOT.rglob("*.html"):
     if any(part.startswith(".") for part in page.relative_to(ROOT).parts):
+        continue
+    if page.name.lower() == "auth.html":
         continue
     source = page.read_text(encoding="utf-8")
     updated = source
