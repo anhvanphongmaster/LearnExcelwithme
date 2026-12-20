@@ -7,7 +7,6 @@
 <title>Tài khoản | LearnExcelwithme</title>
 <link rel="manifest" href="manifest.webmanifest">
 
-<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-home-standard2">
 <style>
 :root{color-scheme:dark;--bg:#041b17;--panel:#092a22;--line:#1b5141;--green:#20d58a;--mint:#91f8c2;--muted:#a5c2b5}
 *{box-sizing:border-box}
@@ -145,12 +144,112 @@ body{min-height:0}
  .auth-submit:hover{transform:none}
 }
 
+
+/* AUTH FULLSCREEN — standalone page, no shared header/sidebar or opaque card */
+html,body{background:#020b13!important}
+body.avp-fixed-auth{margin:0!important;padding:0!important}
+.auth-app{
+ position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+ display:grid;grid-template-rows:minmax(0,1fr);
+ padding:clamp(20px,4vh,48px) clamp(16px,4vw,56px);
+ overflow:hidden;
+}
+.auth-main{
+ width:100%;height:100%;min-height:0;min-width:0;
+ display:grid;place-items:center;
+ padding:0!important;overflow:auto;
+}
+.auth-card{
+ width:min(100%,680px);max-height:100%;min-height:0;
+ display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,38px);
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ overflow:visible;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.auth-intro{
+ display:flex;flex-direction:column;align-items:center;text-align:center;
+ padding:0!important;border:0!important;background:transparent!important;
+}
+.auth-intro::after{display:none!important}
+.auth-intro .eyebrow{font-size:11px;letter-spacing:3.5px;margin-bottom:14px}
+.auth-intro h1{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:0 0 12px;max-width:620px}
+.auth-intro p{font-size:clamp(13px,1.3vw,16px);max-width:510px;line-height:1.7;color:#b8d1d6}
+.benefits{display:none!important}
+.auth-panel{
+ width:100%;padding:0!important;
+ background:transparent!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.mode-switch{
+ max-width:100%;margin:0 0 26px;padding:4px;gap:6px;
+ border:1px solid rgba(170,220,225,.20);
+ background:rgba(3,15,27,.28);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.mode-switch button{min-height:46px;font-size:14px;color:#c0d2db}
+.mode-switch button.active{
+ background:linear-gradient(105deg,rgba(10,159,119,.88),rgba(30,123,161,.88),rgba(91,67,157,.88));
+ box-shadow:0 0 24px rgba(45,190,164,.16),inset 0 1px rgba(255,255,255,.2);
+}
+.auth-form h2{font-size:clamp(24px,2.5vw,30px);margin:0 0 8px;text-align:center}
+.auth-form>p{font-size:14px;text-align:center;margin:0 0 24px;color:#b5cbd4}
+.auth-field{margin:0 0 17px}
+.auth-field label{font-size:13px;margin-bottom:8px;color:#d9e8ed}
+.auth-field input{
+ height:54px;padding:0 17px;font-size:15px;border-radius:13px;
+ border:1px solid rgba(169,205,218,.24);
+ background:rgba(5,19,34,.36);color:#f3fbff;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.auth-field input:focus{border-color:#61e4c0;box-shadow:0 0 0 3px rgba(52,220,176,.12),0 0 24px rgba(52,220,176,.10)}
+.auth-submit{
+ height:54px;margin-top:8px;border-radius:13px;font-size:15px;
+ background:linear-gradient(100deg,#0da979,#17b99b 52%,#287fa8);
+ box-shadow:0 10px 30px rgba(7,158,129,.18),inset 0 1px rgba(255,255,255,.2);
+}
+.auth-switch{font-size:13px;margin-top:18px}
+.auth-switch-btn{font-size:13px}
+.auth-note{
+ margin-top:18px;padding:12px 15px;border-radius:12px;
+ border:1px solid rgba(157,197,210,.16);
+ background:rgba(3,16,29,.20);color:#a9c0ca;font-size:12px;text-align:center;
+}
+#loginMessage,#registerMessage{font-size:13px;text-align:center}
+.supabase-setup-warning{font-size:13px}
+@media(max-width:680px){
+ .auth-app{padding:24px 20px}
+ .auth-card{width:min(100%,520px);gap:26px}
+ .auth-intro h1{font-size:30px}
+ .auth-intro p{font-size:13px}
+ .mode-switch{margin-bottom:22px}
+ .mode-switch button{min-height:44px;font-size:13px}
+ .auth-form h2{font-size:24px}
+ .auth-form>p{font-size:13px;margin-bottom:20px}
+ .auth-field input{height:50px;font-size:14px}
+ .auth-submit{height:51px}
+}
+@media(max-height:620px){
+ .auth-app{padding-top:12px;padding-bottom:12px}
+ .auth-card{gap:12px}
+ .auth-intro .eyebrow{margin-bottom:6px;font-size:9px}
+ .auth-intro h1{font-size:25px;margin-bottom:5px}
+ .auth-intro p{font-size:11px}
+ .mode-switch{margin-bottom:12px}
+ .auth-form>p{margin-bottom:12px}
+ .auth-field{margin-bottom:9px}
+ .auth-field input{height:42px}
+ .auth-submit{height:44px}
+ .auth-note{margin-top:10px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-app::before,.auth-app::after{animation:none!important}
+}
+
 </style>
-<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-preferences1" data-avp-universal-sidebar-css="1">
 </head>
 <body class="avp-fixed-auth">
 <div class="auth-app">
-<header class="auth-top"><div class="brand"><div class="logo">AVP</div><strong>LearnExcelwithme</strong></div><a class="home-link" href="index.html">← Trang chủ</a></header>
 <main class="auth-main">
 <section class="auth-card" aria-label="Tài khoản LearnExcelwithme">
 <div class="auth-intro"><div class="eyebrow">LEARN · PRACTICE · GROW</div><h1>Một tài khoản. Trọn hành trình học tập.</h1><p>Lưu tiến độ, quản lý tài liệu và tiếp tục học trên mọi thiết bị.</p>
@@ -191,7 +290,6 @@ const q=new URLSearchParams(location.search),mode=(q.get('mode')||q.get('tab')||
 <script>
 (()=>{const stop=e=>{if(e.cancelable)e.preventDefault()};document.addEventListener('gesturestart',stop,{passive:false});document.addEventListener('gesturechange',stop,{passive:false});document.addEventListener('gestureend',stop,{passive:false});let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<=300)stop(e);lastTouchEnd=now},{passive:false});})();
 </script>
-<script defer src="simple-nav.js?v=20261220-sidebar1"></script>
 <script defer src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js?v=20261220-auth-redesign"></script>
 <script type="module" src="supabase-auth-page.js?v=20261220-auth-redesign"></script>
