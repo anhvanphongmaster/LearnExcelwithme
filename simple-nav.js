@@ -250,6 +250,21 @@
   } catch (e) {}
 })();
 
+/* Shared V2 navigation bootstrap — one source across pages. */
+(()=> {
+  const page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+  if(["admin.html","auth.html"].includes(page)) return;
+  if(window.self!==window.top) return;
+  if(!document.querySelector('script[src*="site-navigation-v2.js"]')){
+    const css=document.createElement("link");
+    css.rel="stylesheet";css.href="site-navigation-v2.css?v=20261220-global1";
+    if(!document.querySelector('link[href*="site-navigation-v2.css"]')) document.head.appendChild(css);
+    const script=document.createElement("script");
+    script.src="site-navigation-v2.js?v=20261220-global1";script.defer=true;
+    document.head.appendChild(script);
+  }
+})();
+
 /* Chuyển trang/zoom do avp-site-motion.js quản lý duy nhất. */
 
 
