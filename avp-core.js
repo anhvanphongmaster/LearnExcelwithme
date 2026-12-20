@@ -1,3 +1,24 @@
+/* GLOBAL SIDEBAR SAFETY BOOTSTRAP — ensure navigation exists on every page using AVP core. */
+(function(){
+ if(window.self!==window.top)return;
+ function ensure(){
+  if(!document.querySelector('link[data-avp-core-sidebar-css]')){
+   var css=document.createElement('link');
+   css.rel='stylesheet';
+   css.href='avp-global-sidebar.css?v=20261220-universal-sidebar1';
+   css.setAttribute('data-avp-core-sidebar-css','1');
+   (document.head||document.documentElement).appendChild(css);
+  }
+  if(!document.querySelector('script[data-avp-core-sidebar-js]')&&!window.__AVP_GLOBAL_NAV_V2__){
+   var script=document.createElement('script');
+   script.src='avp-global-sidebar.js?v=20261220-universal-sidebar1';
+   script.setAttribute('data-avp-core-sidebar-js','1');
+   (document.head||document.documentElement).appendChild(script);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure,{once:true});
+ else ensure();
+})();
 (() => {
   // Single-instance guard: avp-core must never mount the global UI twice.
   if(window.__AVP_CORE_BOOTED__) return;
