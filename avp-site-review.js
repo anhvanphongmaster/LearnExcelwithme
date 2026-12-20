@@ -2,25 +2,22 @@
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
  const labels={1:'Rất không hài lòng',2:'Chưa hài lòng',3:'Bình thường',4:'Hài lòng',5:'Rất hài lòng'};
- const KEY='avp_site_review_browser_id_v1';
- let rating=0,browserId='';
- function uuid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(_){}return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?(r&3|8):r).toString(16)})}
- function getBrowserId(){try{let v=localStorage.getItem(KEY);if(!v){v=uuid();localStorage.setItem(KEY,v)}return v}catch(_){return uuid()}}
+ let rating=0;
  function status(t,error=false){const el=$('avrStatus');if(el){el.textContent=t;el.classList.toggle('error',error)}}
  function renderStars(){document.querySelectorAll('#avpSiteReview .avr-star').forEach(b=>{const n=Number(b.dataset.rating);b.classList.toggle('is-on',n<=rating);b.setAttribute('aria-pressed',String(n===rating))});$('avrRatingText').textContent=rating?labels[rating]:'Chọn số sao để đánh giá'}
  function close(){const root=$('avpSiteReview');if(root)root.hidden=true;document.body.style.overflow=''}
  async function clientReady(){for(let i=0;i<80;i++){const c=window.avpSupabase||window.supabaseClient;if(c?.rpc)return c;await new Promise(r=>setTimeout(r,100))}return null}
- async function open(){const root=$('avpSiteReview');if(!root)return;root.hidden=false;document.body.style.overflow='hidden';rating=0;renderStars();$('avrContent').value='';$('avrCount').textContent='0 / 1000';status('Đang kiểm tra trạng thái đánh giá…');$('avrForm').hidden=false;$('avrDone').hidden=true;
+ async function open(){const root=$('avpSiteReview');if(!root)return;root.hidden=false;document.body.style.overflow='hidden';rating=0;renderStars();$('avrContent').value='';$('avrCount').textContent='0 / 1000';status('Đang kiểm tra tài khoản…');$('avrForm').hidden=false;$('avrDone').hidden=true;
   const client=await clientReady();if(!client){status('Chưa kết nối được hệ thống. Hãy thử lại sau.',true);return}
-  browserId=getBrowserId();
-  try{const {data,error}=await client.rpc('site_review_status_v2',{p_browser_id:browserId});if(error)throw error;if(data?.has_review){$('avrForm').hidden=true;$('avrDone').hidden=false;$('avrDoneTitle').textContent='Bạn đã gửi đánh giá';$('avrDoneText').textContent='Mỗi tài khoản hoặc trình duyệt chỉ gửi được một đánh giá. Cảm ơn bạn đã đóng góp.';return}status('Ý kiến của bạn sẽ được gửi về khu vực quản trị Admin.')}
+  try{const {data:{user},error:userError}=await client.auth.getUser();if(userError)throw userError;if(!user){$('avrForm').hidden=true;status('Vui lòng đăng nhập tài khoản AVP để gửi đánh giá.',true);return}const {data,error}=await client.rpc('site_review_status_v2',{p_browser_id:null});if(error)throw error;if(data?.has_review){$('avrForm').hidden=true;$('avrDone').hidden=false;$('avrDoneTitle').textContent='Bạn đã gửi đánh giá';$('avrDoneText').textContent='Tài khoản này đã gửi đánh giá trước đó. Cảm ơn bạn đã đóng góp.';return}status('Ý kiến của bạn sẽ được gửi về khu vực quản trị Admin.')}
   catch(e){console.error('[AVP Site Review status]',e);status('Không kiểm tra được trạng thái. '+(e.message||'Vui lòng thử lại.'),true)}
  }
  async function submit(e){e.preventDefault();if(!rating){status('Hãy chọn số sao trước khi gửi.',true);return}
   const client=await clientReady();if(!client){status('Kết nối dữ liệu chưa sẵn sàng.',true);return}
+  try{const {data:{user},error}=await client.auth.getUser();if(error)throw error;if(!user){status('Vui lòng đăng nhập tài khoản AVP trước khi gửi.',true);return}}catch(err){status(err.message||'Không xác minh được tài khoản.',true);return}
   const button=$('avrSubmit');button.disabled=true;button.textContent='Đang gửi…';status('Đang gửi đánh giá…');
-  try{const {data,error}=await client.rpc('submit_site_review',{p_rating:rating,p_content:$('avrContent').value.trim(),p_browser_id:browserId||getBrowserId(),p_page_path:location.pathname+location.search});if(error)throw error;
-   if(data?.already_submitted){$('avrForm').hidden=true;$('avrDone').hidden=false;$('avrDoneTitle').textContent='Đánh giá đã được ghi nhận trước đó';$('avrDoneText').textContent='Mỗi tài khoản hoặc trình duyệt chỉ gửi được một đánh giá.'}
+  try{const {data,error}=await client.rpc('submit_site_review',{p_rating:rating,p_content:$('avrContent').value.trim(),p_browser_id:null,p_page_path:location.pathname+location.search});if(error)throw error;
+   if(data?.already_submitted){$('avrForm').hidden=true;$('avrDone').hidden=false;$('avrDoneTitle').textContent='Đánh giá đã được ghi nhận trước đó';$('avrDoneText').textContent='Tài khoản này đã gửi đánh giá trước đó.'}
    else{$('avrForm').hidden=true;$('avrDone').hidden=false;$('avrDoneTitle').textContent='Cảm ơn bạn đã đánh giá';$('avrDoneText').textContent='Đánh giá và ý kiến của bạn đã được gửi về Admin.'}
   }catch(err){console.error('[AVP Site Review submit]',err);status('Chưa gửi được đánh giá. '+(err.message||'Vui lòng thử lại.'),true)}
   finally{button.disabled=false;button.textContent='Gửi đánh giá'}
