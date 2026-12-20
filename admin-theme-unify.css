@@ -68,3 +68,111 @@
 @media(max-width:760px){
  .avp-admin-view :is([class*="-card"],[class*="-panel"],[class*="-kpi"],[class*="-summary"],[class*="-dashboard"],[class*="-editor"],[class*="-toolbar"],[class*="-form"],[class*="-list"],[class*="-box"],[class*="-stat"],[class*="-hero"],[class*="-preview"],[class*="-table-wrap"]){max-width:100%}
 }
+
+
+/* AVP ADMIN THEME FINAL OVERRIDES — keep this file last in the cascade.
+   Repairs legacy light surfaces that were injected after the first theme pass. */
+#adminDashboard .avp-admin-view{
+  color:#eafff3!important;
+  color-scheme:dark;
+}
+#adminDashboard .avp-admin-view :is(
+  [class*="card"],[class*="panel"],[class*="kpi"],[class*="summary"],
+  [class*="dashboard"],[class*="editor"],[class*="toolbar"],[class*="form"],
+  [class*="list"],[class*="box"],[class*="stat"],[class*="hero"],
+  [class*="preview"],[class*="table-wrap"],[class*="empty"],[class*="grid"] > article
+){
+  background:linear-gradient(145deg,#0b3328 0%,#08271f 100%)!important;
+  color:#eafff3!important;
+  border-color:rgba(111,211,169,.24)!important;
+  box-shadow:none!important;
+}
+#adminDashboard .avp-admin-view :is(
+  h1,h2,h3,h4,h5,strong,b,th,
+  [class*="title"],[class*="label"],[class*="name"],[class*="value"]
+){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view :is(
+  p,small,label,em,.muted,[class*="muted"],[class*="hint"],[class*="description"],
+  [class*="subtitle"],[class*="meta"],[class*="note"],[class*="empty"]
+){
+  color:#a9c8ba!important;
+}
+#adminDashboard .avp-admin-view :is(input,select,textarea){
+  background:#041f18!important;
+  color:#effff7!important;
+  border:1px solid rgba(111,211,169,.32)!important;
+  box-shadow:none!important;
+}
+#adminDashboard .avp-admin-view :is(input,select,textarea)::placeholder{
+  color:#789d8c!important;opacity:1!important;
+}
+#adminDashboard .avp-admin-view button:not(.danger){
+  background:#0d4634!important;color:#eafff3!important;
+  border-color:rgba(111,211,169,.3)!important;
+}
+#adminDashboard .avp-admin-view :is(button.primary,button[type="submit"],.primary){
+  background:linear-gradient(135deg,#0d9665,#08734d)!important;
+  color:#fff!important;border-color:#28c98e!important;
+}
+#adminDashboard .avp-admin-view :is(button.secondary,.secondary){
+  background:#123d30!important;color:#dff7eb!important;
+}
+#adminDashboard .avp-admin-view :is(table,tbody){background:#08271f!important;color:#eafff3!important}
+#adminDashboard .avp-admin-view :is(thead,th){background:#104333!important;color:#d8f7e7!important}
+#adminDashboard .avp-admin-view td{
+  background:transparent!important;color:#d9f1e4!important;
+  border-color:rgba(111,211,169,.17)!important;
+}
+
+/* Explicit legacy components whose class names do not describe a card. */
+#adminDashboard .avp-admin-view #adminProjectControl.admin-panel,
+#adminDashboard .avp-admin-view .admin-system-health,
+#adminDashboard .avp-admin-view .admin-maintenance-preview,
+#adminDashboard .avp-admin-view .admin-privacy-note,
+#adminDashboard .avp-admin-view .admin-mail-list,
+#adminDashboard .avp-admin-view .admin-mail-read,
+#adminDashboard .avp-admin-view .admin-mail-item,
+#adminDashboard .avp-admin-view .att-file-box,
+#adminDashboard .avp-admin-view .ahw-rule{
+  background:linear-gradient(145deg,#0b3328 0%,#08271f 100%)!important;
+  color:#eafff3!important;border-color:rgba(111,211,169,.24)!important;
+}
+#adminDashboard .avp-admin-view #adminHealthGrid > article{
+  background:linear-gradient(145deg,#0d3a2d 0%,#092b21 100%)!important;
+  border:1px solid rgba(111,211,169,.26)!important;
+  color:#eafff3!important;
+}
+#adminDashboard .avp-admin-view #adminHealthGrid > article :is(span,strong,b){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view #adminHealthGrid > article small{
+  color:#a9c8ba!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-preview :is(span,strong,p,small),
+#adminDashboard .avp-admin-view .admin-privacy-note :is(strong,p),
+#adminDashboard .avp-admin-view .admin-mail-read :is(h4,p),
+#adminDashboard .avp-admin-view .admin-mail-item :is(b,small,em){
+  color:#d9f1e4!important;
+}
+#adminDashboard .avp-admin-view .avp-survey-admin-alert,
+#adminDashboard .avp-admin-view :is(.admin-notice,.admin-users-notice,.apt-notice){
+  background:rgba(245,190,70,.13)!important;
+  color:#ffe39a!important;border-color:rgba(245,190,70,.35)!important;
+}
+#adminDashboard .avp-admin-view .avp-survey-admin-alert *{
+  color:#ffe39a!important;
+}
+
+/* Project Control outer panel and its nested blocks must share the workspace palette. */
+#adminDashboard .avp-admin-view #adminProjectControl,
+#adminDashboard .avp-admin-view #adminProjectControl .pc-wrap{
+  background:transparent!important;color:#eafff3!important;
+}
+#adminDashboard .avp-admin-view #adminProjectControl .pc-hero,
+#adminDashboard .avp-admin-view #adminProjectControl .pc-card,
+#adminDashboard .avp-admin-view #adminProjectControl .pc-simple-summary > div{
+  background:linear-gradient(145deg,#0b3529 0%,#08291f 100%)!important;
+  border-color:rgba(111,211,169,.25)!important;
+}
