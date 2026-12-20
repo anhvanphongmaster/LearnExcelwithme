@@ -1,3 +1,35 @@
+/* Global auth bootstrap: new pages using the shared AVP sidebar inherit the login guard. */
+(()=>{
+  if(document.querySelector('script[data-avp-global-auth-guard="1"]')) return;
+  document.documentElement.classList.add("avp-auth-pending");
+  if(!document.getElementById("avp-global-auth-pending-style")){
+    const style=document.createElement("style");
+    style.id="avp-global-auth-pending-style";
+    style.textContent="html.avp-auth-pending body{visibility:hidden!important}";
+    document.head.appendChild(style);
+  }
+  const loadGuard=()=>{
+    if(document.querySelector('script[data-avp-global-auth-guard="1"]')) return;
+    const guard=document.createElement("script");
+    guard.type="module";
+    guard.src=new URL("auth-guard.js?v=20261220-global-auth1",document.currentScript?.src||location.href).href;
+    guard.dataset.avpGlobalAuthGuard="1";
+    document.head.appendChild(guard);
+  };
+  if(window.AVP_SUPABASE_CONFIG){loadGuard();return;}
+  if(!document.querySelector('script[data-avp-global-auth-config="1"]')){
+    const config=document.createElement("script");
+    config.src=new URL("supabase-config.js?v=20261220-global-auth1",document.currentScript?.src||location.href).href;
+    config.dataset.avpGlobalAuthConfig="1";
+    config.onload=loadGuard;
+    config.onerror=()=>{document.documentElement.classList.remove("avp-auth-pending");};
+    document.head.appendChild(config);
+  }else{
+    const existing=document.querySelector('script[data-avp-global-auth-config="1"]');
+    if(existing.dataset.loaded==="1"||window.AVP_SUPABASE_CONFIG) loadGuard();
+    else existing.addEventListener("load",loadGuard,{once:true});
+  }
+})();
 /* AVP GLOBAL NAVIGATION — one shared drawer for every page. */
 (()=>{"use strict";
 if(window.self!==window.top||window.__AVP_GLOBAL_NAV_V2__)return;
