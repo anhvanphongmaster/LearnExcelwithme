@@ -7,7 +7,7 @@
 <title>Tiến độ học tập | LearnExcelwithme</title>
 <link rel="icon" href="avp-logo.svg">
 <link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-progress-menu">
-<link rel="stylesheet" href="progress-dashboard.css?v=20261220-desktop-overflow-fix1">
+<link rel="stylesheet" href="progress-dashboard.css?v=20261220-legend-chart-readable2">
 <script src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js"></script>
 <script defer src="avp-content-state.js"></script>
@@ -183,11 +183,11 @@ function renderPractice(){
  const W=520,H=190,L=42,R=506,T=18,B=143;
  const xAt=i=>list.length===1?(L+R)/2:L+i*(R-L)/(list.length-1);
  const yAt=v=>B-clampPct(v)/100*(B-T);
- const grid=[100,50,0].map(v=>{const y=yAt(v);return '<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#d9ffec" stroke-opacity=".14"/><text x="30" y="'+(y+4)+'" text-anchor="end" fill="#91b8a2" font-size="10">'+v+'</text>'}).join('');
+ const grid=[100,50,0].map(v=>{const y=yAt(v);return '<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#d9ffec" stroke-opacity=".14"/><text x="30" y="'+(y+4)+'" text-anchor="end" fill="#a8cbb8" font-size="13" font-weight="600">'+v+'</text>'}).join('');
  const pts=list.map((x,i)=>({x:xAt(i),y:yAt(x.score),v:Number(x.score)||0,date:x.submitted_at?new Date(x.submitted_at).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'}):'L'+(i+1)}));
  const poly=pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
  const area=pts.length>1?poly+' '+R+','+B+' '+L+','+B:pts[0].x+','+pts[0].y+' '+(pts[0].x+8)+','+B+' '+(pts[0].x-8)+','+B;
- const nodes=pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4.2" fill="#dffff0" stroke="#35e6a0" stroke-width="2"><title>'+p.v+'/100 điểm</title></circle><text x="'+p.x+'" y="'+Math.max(12,p.y-10)+'" text-anchor="middle" fill="#eafff4" font-size="10" font-weight="700">'+p.v+'</text><text x="'+p.x+'" y="165" text-anchor="middle" fill="#91b8a2" font-size="9">'+esc(p.date)+'</text>').join('');
+ const nodes=pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="5.5" fill="#dffff0" stroke="#35e6a0" stroke-width="2.2"><title>'+p.v+'/100 điểm</title></circle><text x="'+p.x+'" y="'+Math.max(12,p.y-10)+'" text-anchor="middle" fill="#f0fff7" font-size="15" font-weight="800">'+p.v+'</text><text x="'+p.x+'" y="165" text-anchor="middle" fill="#a8cbb8" font-size="11" font-weight="600">'+esc(p.date)+'</text>').join('');
  $('scoreChart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Biểu đồ điểm các bài tập đã chấm"><defs><linearGradient id="practiceFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#35e6a0" stop-opacity=".28"/><stop offset="100%" stop-color="#35e6a0" stop-opacity="0"/></linearGradient></defs>'+grid+'<polygon points="'+area+'" fill="url(#practiceFill)"/><polyline points="'+poly+'" fill="none" stroke="#35e6a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+nodes+'</svg>';
 }
 function renderArena(){
