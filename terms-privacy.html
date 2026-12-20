@@ -30,7 +30,7 @@ body.legal-hub{height:100dvh;display:flex;flex-direction:column;background:radia
 .legal-tab[aria-selected=true]{border-color:#35d99a;background:linear-gradient(105deg,#087b4d8c,#07533e66);box-shadow:0 0 18px #13c77b20;color:#fff}
 .legal-panel{min-width:0;min-height:0;overflow:hidden;padding:22px 24px;border:1px solid #5acb9a2b;border-radius:18px;background:linear-gradient(145deg,#082b21f2,#041c16f2);box-shadow:0 18px 50px #0003}
 .legal-section{height:100%;display:none;min-height:0}
-.legal-section.active{display:flex;flex-direction:column}
+.legal-section.active{display:flex;flex-direction:column;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#247b5a transparent}
 .section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #8bd9b51c}
 .section-heading h2{margin:0;font-size:20px}
 .section-heading p{margin:5px 0 0;color:#9abaaa;font-size:10px}
