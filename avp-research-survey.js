@@ -73,7 +73,6 @@
       try{const client=await waitForClient();if(!client?.from||!client?.auth?.getUser)throw new Error('Kết nối dữ liệu chưa sẵn sàng. Hãy thử lại sau ít phút.');const {data:{user},error:userError}=await client.auth.getUser();if(userError)throw userError;if(!user)throw new Error('Vui lòng đăng nhập tài khoản AVP để gửi khảo sát.');payload.user_id=user.id;const{error}=await client.from('avp_research_survey_responses').insert(payload);if(error){if(error.code==='23505'){showDone();return}throw error}showDone()}
       catch(error){console.error('[AVP Research Survey]',error);status(error?.message||'Chưa gửi được. Vui lòng thử lại.',true);if(submit){submit.disabled=false;submit.textContent='Gửi câu trả lời'}}
     });
-  }
     try{if(sessionStorage.getItem('avp_research_survey_dismissed_v1')!=='1')openSurvey()}catch(_){openSurvey()}
   }
   window.AVPResearchSurvey={open:openSurvey};
