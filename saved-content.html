@@ -45,6 +45,11 @@ body.avp-saved-page .saved-dashboard{grid-column:1!important;grid-row:1!importan
 @media(max-height:500px) and (orientation:landscape){.saved-categories{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}.saved-category{min-height:86px;padding:9px}.saved-category strong{margin-top:5px}.saved-wrap{gap:8px}.saved-dashboard{gap:8px!important}}
 </style>
 <link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-preferences1" data-avp-universal-sidebar-css="1">
+
+<script>document.documentElement.classList.add('avp-auth-pending');</script>
+<style>html.avp-auth-pending body{visibility:hidden!important}</style>
+<script src="supabase-config.js?v=20261220-global-auth1" data-avp-global-auth-config="1"></script>
+<script type="module" src="auth-guard.js?v=20261220-global-auth1" data-avp-global-auth-guard="1"></script>
 </head>
 <body class="avp-new-home avp-saved-page">
 <div class="app-shell">

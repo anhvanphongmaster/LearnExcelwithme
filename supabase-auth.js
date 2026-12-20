@@ -13,7 +13,7 @@ const configured = Boolean(
 
 window.AVP_SUPABASE_CONFIGURED = configured;
 
-const supabase = configured
+const supabase = window.avpSupabase || (configured
   ? createClient(cfg.url, cfg.publishableKey, {
       auth: {
         persistSession: true,
@@ -21,7 +21,7 @@ const supabase = configured
         detectSessionInUrl: true
       }
     })
-  : null;
+  : null);
 
 window.avpSupabase = supabase;
 

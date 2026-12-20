@@ -59,13 +59,16 @@ function isAdminEntry(){
 }
 
 function getSafeRedirect(){
-  const target = params().get("redirect") || params().get("next") || "";
-  if(!target) return "index.html";
-  const file = String(target).split("?")[0].split("#")[0];
-  if(/^[a-zA-Z0-9._-]+\.html$/.test(file) && !file.includes("..") && file !== "auth.html"){
-    return file;
+  const raw = params().get("redirect") || params().get("next") || "index.html";
+  const base = new URL("./", import.meta.url);
+  try {
+    const target = new URL(raw, base);
+    if(target.origin !== base.origin || !target.pathname.startsWith(base.pathname)) return new URL("index.html", base).href;
+    if(target.pathname.toLowerCase() === new URL("auth.html", base).pathname.toLowerCase()) return new URL("index.html", base).href;
+    return target.href;
+  } catch {
+    return new URL("index.html", base).href;
   }
-  return "index.html";
 }
 
 function goAfterAuth(){

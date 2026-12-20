@@ -28,6 +28,11 @@
 <link rel="stylesheet" href="admin-shell.css?v=20261220-shell5">
 <link rel="stylesheet" href="admin-theme-unify.css?v=20261220-unify4">
 <script>try{localStorage.removeItem("avp.analysis.checkpoints.v1");if(["projects","content"].includes(localStorage.getItem("avp_admin_view_v1")))localStorage.removeItem("avp_admin_view_v1")}catch(e){}</script>
+
+<script>document.documentElement.classList.add('avp-auth-pending');</script>
+<style>html.avp-auth-pending body{visibility:hidden!important}</style>
+<script src="supabase-config.js?v=20261220-global-auth1" data-avp-global-auth-config="1"></script>
+<script type="module" src="auth-guard.js?v=20261220-global-auth1" data-avp-global-auth-guard="1"></script>
 </head>
 <body>
 <script src="avp-ui-system.js?v=20261002-ui1" data-avp-ui-system></script>

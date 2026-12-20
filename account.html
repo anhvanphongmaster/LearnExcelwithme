@@ -6,6 +6,11 @@
 <title>Tài khoản của tôi | Anh Văn Phòng</title>
 <link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="avp-core.css"><link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2"><link rel="stylesheet" href="account-hub.css?v=20261220-settings2">
 <link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-preferences1" data-avp-universal-sidebar-css="1">
+
+<script>document.documentElement.classList.add('avp-auth-pending');</script>
+<style>html.avp-auth-pending body{visibility:hidden!important}</style>
+<script src="supabase-config.js?v=20261220-global-auth1" data-avp-global-auth-config="1"></script>
+<script type="module" src="auth-guard.js?v=20261220-global-auth1" data-avp-global-auth-guard="1"></script>
 </head>
 <body class="account-hub-page avp-account-fixed">
 <div class="account-app">
