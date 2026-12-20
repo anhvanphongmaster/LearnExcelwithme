@@ -161,6 +161,7 @@
   }
 
   function mountAdminBadge(){
+    if(page==="excel-race.html") return;
     if(document.getElementById("avpMaintenanceAdminBadge")) return;
     const b=document.createElement("a");
     b.id="avpMaintenanceAdminBadge";
@@ -552,7 +553,7 @@ document.addEventListener("DOMContentLoaded",function(){
   function mountAvpFooter(){
     try{
       var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-      if(page==='intro.html'||page==='auth.html'||page==='learning-chapters.html')return;
+      if(page==='intro.html'||page==='auth.html'||page==='learning-chapters.html'||page==='excel-race.html')return;
       var footer=document.querySelector('footer.site-footer, .site-footer')||document.createElement('footer');
       footer.classList.add('site-footer','avp-global-footer');
       footer.setAttribute('aria-label','Thông tin pháp lý');
