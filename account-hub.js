@@ -9,20 +9,59 @@ function setIdentity(){const n=displayName(user);$("accountName").textContent=n;
 function renderAvatar(){const node=$("accountAvatar");if(!node)return;const initial=Array.from(displayName(user))[0]?.toLocaleUpperCase("vi-VN")||"A";const initialButton=document.querySelector('.avatar-preset[data-avatar="initial"]');if(initialButton){initialButton.textContent=initial;initialButton.setAttribute("aria-label","Chữ cái đầu tên "+displayName(user));}const uploadButton=document.querySelector('.avatar-preset[data-avatar="upload"]');if(uploadButton){uploadButton.innerHTML=uploadedAvatar?'<img src="'+uploadedAvatar+'" alt="Ảnh đã tải lên">':'<span class="avatar-upload-placeholder"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="9" fill="currentColor"/><path d="M7 42c1-10 7-16 17-16s16 6 17 16" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>';}node.innerHTML="";if(uploadedAvatar){const img=document.createElement("img");img.src=uploadedAvatar;img.alt="Ảnh đại diện";node.append(img);}else{node.textContent=selectedAvatar==="initial"?initial:selectedAvatar;}document.querySelectorAll(".avatar-preset").forEach(b=>b.classList.toggle("is-selected",b.dataset.avatar==="upload"?!!uploadedAvatar:(b.dataset.avatar===selectedAvatar&&!uploadedAvatar)));}
 function switchTab(name){document.querySelectorAll(".account-tab").forEach(b=>b.classList.toggle("is-active",b.dataset.tab===name));document.querySelectorAll(".account-panel").forEach(p=>p.classList.toggle("is-active",p.id==="panel-"+name));}
 function countCompleted(){const keys=["avp_playground_completed_v1","avp_recent_lessons_v1","avp_learning_events_v1","avp_learning_history_v2"];const seen=new Set();keys.forEach(k=>arr(parse(k,[])).forEach(x=>{if(x&&typeof x==="object"&&(x.completed||x.status==="completed"||x.type==="lesson_completed"))seen.add(String(x.id||x.lesson_id||x.title||JSON.stringify(x)));}));return seen.size}
+let learningKpis={lessons:0,formulas:0,shortcuts:0,videos:0,practice:null,practiceCount:0,arena:null};
+function renderKpiCards(target,items){
+ const el=$(target);if(!el)return;
+ el.innerHTML=items.map(([icon,value,label,detail])=>'<article class="account-kpi"><span class="account-kpi-icon">'+icon+'</span><div class="account-kpi-copy"><strong>'+value+'</strong><span>'+label+'</span><small>'+detail+'</small></div></article>').join("");
+}
 function renderAchievements(){
- const days=new Set([...arr(parse("avp_activity_days_v1",[])),...arr(parse("avp_visit_days_v1",[]))].map(x=>typeof x==="string"?x:(x?.date||x?.day||"")).filter(Boolean));
- const badges=arr(parse("avp_badge_unlock_dates_v9",[]));
- const xp=Number(parse("avp_bonus_xp_v1",0)||0)+Number(parse("avp_xp_v2",0)||0);
- const stats=[ [days.size,"Ngày hoạt động"],[countCompleted(),"Bài đã hoàn thành"],[badges.length,"Huy hiệu"],[Number.isFinite(xp)?xp:0,"Điểm tích lũy"] ];
- $("accountStats").innerHTML=stats.map(([v,l])=>'<article><strong>'+v+'</strong><span>'+l+'</span></article>').join("");
- const events=[...arr(parse("avpRecentActivities",[])),...arr(parse("avp_learning_events_v1",[])),...arr(parse("avp_learning_history_v2",[])),...arr(parse("avp_recent_lessons_v1",[]))].filter(x=>x&&typeof x==="object").slice(-8).reverse();
- $("accountActivity").innerHTML=events.length?events.map(x=>{const title=clean(x.title||x.lesson_title||x.name||x.label||"Hoạt động học tập");const detail=clean(x.description||x.chapter||x.category||x.type||"");const date=clean(x.date||x.created_at||x.timestamp||"");return '<article class="account-activity-item"><span class="activity-mark">✓</span><div><b>'+title+'</b><small>'+[detail,date].filter(Boolean).join(" · ")+'</small></div></article>'}).join(""):'<p class="account-empty">Chưa có hoạt động đủ dữ liệu để hiển thị.</p>';
+ const k=learningKpis;
+ renderKpiCards("accountStats",[
+  ["▣",Number(k.lessons).toLocaleString("vi-VN"),"Bài học hoàn thành","Ghi nhận từ chương trình 12 chương"],
+  ["✓",k.practice===null?"—":Number(k.practice).toLocaleString("vi-VN",{maximumFractionDigits:1})+"/100","Điểm bài tập tự chấm",k.practiceCount+" bài đã được chấm"],
+  ["♜",k.arena===null?"—":Number(k.arena).toLocaleString("vi-VN"),"Điểm Excel Arena","Thành tích cá nhân, không đưa lên bảng xếp hạng"]
+ ]);
 }
 function renderCollection(){
- const keys=["avp_bookmarks_v2","avp_saved_items_v1","avp_collection_v1"];
- const items=[];keys.forEach(k=>arr(parse(k,[])).forEach(x=>{if(typeof x==="string")items.push({title:x});else if(x&&typeof x==="object")items.push(x)}));
- const unique=[...new Map(items.map((x,i)=>[String(x.id||x.url||x.href||x.title||i),x])).values()];
- $("accountCollection").innerHTML=unique.length?unique.map(x=>{const title=clean(x.title||x.name||x.label||"Nội dung đã lưu");const desc=clean(x.description||x.category||x.type||"");const href=/^(https?:|\/|[a-z0-9-]+\.html)/i.test(x.url||x.href||"")?(x.url||x.href):"";return '<article class="collection-card"><span class="collection-icon">◇</span><div><b>'+title+'</b><small>'+desc+'</small>'+(href?'<a href="'+href.replace(/"/g,"%22")+'">Mở nội dung →</a>':"")+'</div></article>'}).join(""):'<div class="account-empty">Chưa tìm thấy nội dung đã lưu. Khi bạn lưu công thức, bài học hoặc tài liệu, chúng sẽ xuất hiện tại đây nếu tính năng đó ghi vào bộ sưu tập tài khoản.</div>';
+ const k=learningKpis;
+ renderKpiCards("accountCollection",[
+  ["ƒx",Number(k.formulas).toLocaleString("vi-VN"),"Công thức đã học","Đã đánh dấu hoàn thành trong thư viện"],
+  ["⌨",Number(k.shortcuts).toLocaleString("vi-VN"),"Phím tắt đã học","Đã đánh dấu hoàn thành trong thư viện"],
+  ["▷",Number(k.videos).toLocaleString("vi-VN"),"Video đã mở","Lượt mở video được hệ thống ghi nhận"]
+ ]);
+}
+async function loadLearningKpis(){
+ if(!user||!window.avpSupabase)return;
+ const sb=window.avpSupabase;let rows=[];
+ try{
+  const cached=JSON.parse(localStorage.getItem("avp_content_state_cache_v1:"+user.id)||"[]");
+  if(Array.isArray(cached))rows=cached;
+ }catch(_){}
+ try{
+  const r=await sb.from("avp_user_content_state").select("*").eq("user_id",user.id);
+  if(!r.error){const m=new Map(rows.map(x=>[x.content_id,x]));(r.data||[]).forEach(x=>m.set(x.content_id,x));rows=Array.from(m.values());}
+ }catch(_){}
+ const completed=type=>rows.filter(x=>x.content_type===type&&x.is_completed);
+ const operations=completed("operation").filter(x=>/^operation-C\\d+L/.test(String(x.content_id||"")));
+ const formulaIds=new Set(completed("formula").map(x=>String(x.content_id||"").replace(/^formula-/,"")));
+ const shortcutIds=new Set(completed("shortcut").map(x=>String(x.content_id||"").replace(/^shortcut-/,"")));
+ try{
+  const lp=await sb.from("learner_progress_v1").select("progress").eq("user_id",user.id).maybeSingle();
+  const progress=lp.data&&lp.data.progress||{};
+  ["avp_formula_library_catalog_v2","avp_shortcut_library_v1"].forEach((key,i)=>{
+   let v=progress[key];if(typeof v==="string"){try{v=JSON.parse(v)}catch(_){v=null}}
+   if(Array.isArray(v&&v.completed))(i===0?formulaIds:shortcutIds).forEach(()=>{});
+   if(Array.isArray(v&&v.completed))v.completed.forEach(id=>(i===0?formulaIds:shortcutIds).add(String(id)));
+  });
+ }catch(_){}
+ let submissions=[];
+ try{const g=await sb.rpc("practice_grader_my_submissions_v18");if(!g.error&&Array.isArray(g.data))submissions=g.data;}catch(_){}
+ const scored=submissions.filter(x=>x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score)));
+ const average=scored.length?scored.reduce((sum,x)=>sum+Number(x.score),0)/scored.length:null;
+ let arenaScore=null;
+ try{const a=await sb.rpc("arena_my_score_v1",{p_topic:"mixed"});const mine=Array.isArray(a.data)?a.data[0]:null;if(!a.error&&mine&&mine.best_score!==null&&mine.best_score!==undefined)arenaScore=Number(mine.best_score);}catch(_){}
+ learningKpis={lessons:operations.length,formulas:formulaIds.size,shortcuts:shortcutIds.size,videos:completed("video").length,practice:average,practiceCount:scored.length,arena:arenaScore};
+ renderAchievements();renderCollection();
 }
 async function loadUser(){
  const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -75,5 +114,5 @@ async function save(){if(!user||!window.avpSupabase){$("accountFeedback").textCo
 function chooseAvatar(value){selectedAvatar=value;uploadedAvatar="";uploadedFile=null;renderAvatar();$("avatarHint").textContent="Đã chọn avatar. Nhấn Lưu thay đổi để đồng bộ với Cộng đồng và Chat Admin.";}
 function uploadAvatar(file){if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){$("avatarHint").textContent="Chỉ nhận ảnh PNG, JPG hoặc WEBP.";return;}if(file.size>8*1024*1024){$("avatarHint").textContent="Ảnh gốc cần nhỏ hơn 8 MB.";return;}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas");const size=320;const scale=Math.min(1,size/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{if(!blob){$("avatarHint").textContent="Không thể xử lý ảnh.";return;}uploadedFile=blob;uploadedAvatar=URL.createObjectURL(blob);selectedAvatar="uploaded";renderAvatar();$("avatarHint").textContent="Ảnh đã tối ưu. Nhấn Lưu thay đổi để đồng bộ lên tài khoản.";}, "image/jpeg",.82);};img.onerror=()=>$("avatarHint").textContent="Không thể đọc ảnh này.";img.src=reader.result;};reader.readAsDataURL(file);}
 async function logout(){if(!user){location.href="auth.html?tab=login";return;}if(window.avpLogout){await window.avpLogout();return;}if(window.avpSupabase){await window.avpSupabase.auth.signOut({scope:"local"});}location.href="index.html";}
-document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".account-tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));$("saveAccount").addEventListener("click",save);document.querySelectorAll(".avatar-preset").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.avatar==="upload")$("avatarFile").click();else chooseAvatar(b.dataset.avatar);}));$("avatarFile").addEventListener("change",e=>uploadAvatar(e.target.files?.[0]));$("logoutAccount").addEventListener("click",logout);renderAchievements();renderCollection();loadUser();});
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".account-tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));$("saveAccount").addEventListener("click",save);document.querySelectorAll(".avatar-preset").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.avatar==="upload")$("avatarFile").click();else chooseAvatar(b.dataset.avatar);}));$("avatarFile").addEventListener("change",e=>uploadAvatar(e.target.files?.[0]));$("logoutAccount").addEventListener("click",logout);renderAchievements();renderCollection();loadUser().then(loadLearningKpis);});
 })();
