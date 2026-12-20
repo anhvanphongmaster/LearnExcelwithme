@@ -13,14 +13,14 @@ for page in ROOT.rglob("*.html"):
     updated = source
     if "avp-global-sidebar.css" not in updated:
         if "</head>" in updated:
-            updated = updated.replace("</head>", "  " + CSS + "\\n</head>", 1)
+            updated = updated.replace("</head>", "  " + CSS + "\n</head>", 1)
         else:
             continue
     if "avp-global-sidebar.js" not in updated:
         if "</body>" in updated:
-            updated = updated.replace("</body>", "  " + JS + "\\n</body>", 1)
+            updated = updated.replace("</body>", "  " + JS + "\n</body>", 1)
         else:
-            updated += "\\n" + JS + "\\n"
+            updated += "\n" + JS + "\n"
     if updated != source:
         page.write_text(updated, encoding="utf-8")
         changed += 1
