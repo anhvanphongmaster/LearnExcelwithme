@@ -203,6 +203,16 @@
       link.dataset[marker] = '1';
       document.head.appendChild(link);
     }
+
+    // Legacy Admin styles are injected at runtime. Keep the unified theme LAST
+    // in the cascade so legacy light-mode rules cannot repaint module surfaces.
+    if (!document.querySelector('link[data-avp-admin-theme-final]')) {
+      const theme = document.createElement('link');
+      theme.rel = 'stylesheet';
+      theme.href = 'admin-theme-unify.css?v=20261220-unify2';
+      theme.dataset.avpAdminThemeFinal = '1';
+      document.head.appendChild(theme);
+    }
   }
 
   function bindAdminGuards() {
