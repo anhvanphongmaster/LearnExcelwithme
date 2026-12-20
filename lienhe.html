@@ -36,6 +36,7 @@ form{display:grid;gap:10px}label{font-size:11px;font-weight:700;color:#c6e5d5}in
 @media(max-width:560px){.support-main{padding-top:clamp(14px,3vh,28px)}.support-top{padding-left:68px;padding-right:13px}.support-main{padding:10px}.support-card{padding:15px;border-radius:15px}.heading{margin-bottom:12px}.support-options{gap:7px}.option{min-height:106px;padding:10px 8px;gap:7px}.option strong{font-size:11px}.option small{font-size:9px}.bottom-row{grid-template-columns:1fr;gap:9px;margin-top:11px;padding-top:10px}.email{font-size:9px}}
 @media(max-height:540px) and (orientation:landscape){.support-main{padding-top:6px}.support-app{grid-template-rows:44px minmax(0,1fr)}.support-top{padding-left:68px}.support-main{padding:6px 12px}.support-card{width:min(100%,800px);padding:12px 17px}.heading{margin-bottom:9px}.heading h1{font-size:20px}.heading p{font-size:10px}.option{min-height:82px;padding:8px;gap:5px}.option-icon{width:26px;height:26px}.bottom-row{margin-top:8px;padding-top:8px}}
 </style>
+<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-universal2" data-avp-universal-sidebar-css="1">
 </head>
 <body>
 <div class="support-app">
@@ -91,5 +92,6 @@ document.getElementById('closeDialog').addEventListener('click',close);layer.add
 form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),to='anhvanphongmaster@gmail.com',subject='['+kind+'] Liên hệ từ LearnExcelwithme',body='Họ và tên: '+d.get('name')+'\nEmail phản hồi: '+d.get('email')+'\nLoại yêu cầu: '+kind+'\n\nNội dung:\n'+d.get('message');const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);window.open(url,'_blank','noopener,noreferrer');document.getElementById('status').textContent='Đã mở cửa sổ soạn thư. Hãy nhấn Gửi trong Gmail.'});
 })();
 </script>
+<script defer src="avp-global-sidebar.js?v=20261220-universal2" data-avp-universal-sidebar-js="1"></script>
 </body>
 </html>
