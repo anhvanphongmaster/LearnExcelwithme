@@ -65,15 +65,15 @@ function buildCatalog(){
   docs.filter(allowed).forEach(d=>{
   let url=d.url||'index.html';
   if(d.type==='Thư viện công thức & kiến thức')url='index.html?openKnowledgeLibrary=1';
-  else if(d.type==='Kiến thức Excel')url='index.html?openKnowledgeLibrary=1;
+  else if(d.type==='Kiến thức Excel')url='index.html?openKnowledgeLibrary=1';
   else if(d.type==='Bài thực hành'){
    try{const record=JSON.parse(d.content||'{}');url=record.key?'practice-grader.html?lesson='+encodeURIComponent(record.key):'practice-grader.html'}catch(_){url='practice-grader.html'}
   }
   else if(d.type==='Hàm Excel')url='index.html?openFormulaLibrary=1';
   else if(d.type==='Phím tắt')url='index.html?openShortcutLibrary=1';
-  else if(d.type==='Thư viện kiến thức')url='index.html?openKnowledgeLibrary=1;
+  else if(d.type==='Thư viện kiến thức')url='index.html?openKnowledgeLibrary=1';
   else if(d.type==='Thư viện dữ liệu')url='index.html?openFormatLibrary=1';
-  else if(d.type==='Thư viện Excel')url='index.html?openKnowledgeLibrary=1;
+  else if(d.type==='Thư viện Excel')url='index.html?openKnowledgeLibrary=1';
   all.push({title:d.title,description:d.description||d.content?.slice(0,180)||'Trang nội dung',url,type:d.type||'Trang',icon:'📄',content:d.content||'',keywords:d.title+' '+d.url});
  });
  resources.filter(allowed).forEach(r=>all.push({title:r.title,description:r.description,url:r.url,type:r.type||'Tài nguyên',icon:'📊',content:r.keywords||''}));
