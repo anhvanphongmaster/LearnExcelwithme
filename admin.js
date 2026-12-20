@@ -29,7 +29,6 @@
       'admin_analytics_trend',
       'admin_analytics_top_tools',
       'admin_analytics_top_pages',
-      'admin_feature_usage_summary'
     ]),
     engagement: new Set([
       'admin_engagement_summary_v2'
@@ -50,7 +49,6 @@
     'admin_quiz_difficulty',
     'admin_new_user_trend',
     'admin_engagement_summary_v2',
-    'admin_feature_usage_summary',
     'admin_um_list_users',
     'admin_tiktok_summary_v1',
     'admin_download_summary',
