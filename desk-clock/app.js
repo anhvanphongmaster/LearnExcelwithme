@@ -6,55 +6,11 @@ const $=id=>document.getElementById(id);
 const gateMsg=$("gateMsg"),loginLink=$("loginLink");
 function deny(msg,login=false){gateMsg.textContent=msg;loginLink.hidden=!login;}
 async function authorize(){
- const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- let session=null,lastAuthError=null;
- // Dùng chung session website; đợi hydrate và thử refresh nếu cần.
- const deadline=Date.now()+12000;
- while(Date.now()<deadline){
-  try{
-   const {data,error}=await supabase.auth.getSession();
-   if(error)lastAuthError=error;
-   session=data?.session||null;
-   if(session?.user)break;
-  }catch(e){lastAuthError=e;}
-  await wait(200);
- }
- if(!session?.user){
-  try{
-   const {data,error}=await supabase.auth.refreshSession();
-   if(error)lastAuthError=error;
-   session=data?.session||null;
-  }catch(e){lastAuthError=e;}
- }
- if(!session?.user){
-  deny("Chưa có phiên đăng nhập trên thiết bị này. Hãy đăng nhập website bằng tài khoản Admin, sau đó mở lại Desk Clock."+(lastAuthError?.message?" ("+lastAuthError.message+")":""),true);
-  return false;
- }
- // Xác thực danh tính với Supabase trước khi kiểm tra quyền.
- try{
-  const {data,error}=await supabase.auth.getUser();
-  if(!error&&data?.user)session.user=data.user;
- }catch(e){console.warn("Desk Clock getUser",e);}
- let rpcError=null,profileError=null,isAdmin=false;
- try{
-  const {data,error}=await supabase.rpc("is_admin_user");
-  if(error)rpcError=error;
-  else isAdmin=data===true;
- }catch(e){rpcError=e;}
- if(!isAdmin){
-  try{
-   const {data,error}=await supabase.from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle();
-   if(error)profileError=error;
-   else isAdmin=data?.is_admin===true;
-  }catch(e){profileError=e;}
- }
- if(!isAdmin){
-  const detail=profileError?.message||rpcError?.message||"RPC và hồ sơ đều không xác nhận quyền Admin";
-  deny("Đã đăng nhập ("+(session.user.email||session.user.id)+") nhưng chưa xác minh được quyền Admin: "+detail,true);
-  console.error("Desk Clock authorization",{userId:session.user.id,rpcError,profileError});
-  return false;
- }
- $("gate").hidden=true;$("app").hidden=false;return true;
+ // Desk Clock là tiện ích công khai: không yêu cầu đăng nhập.
+ // Dữ liệu Analytics vẫn được Supabase bảo vệ bằng RLS chỉ dành cho Admin.
+ $("gate").hidden=true;
+ $("app").hidden=false;
+ return true;
 }
 try{if(await authorize())boot();}catch(e){deny("Không thể xác minh quyền quản trị. Kiểm tra kết nối rồi tải lại.");console.error(e);}
 supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT")location.reload();});
