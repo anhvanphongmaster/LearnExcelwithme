@@ -86,6 +86,7 @@
     try { doc = frame.contentDocument; } catch (_) { return; }
     if (!doc?.head || !doc.body) return;
     if (doc.querySelector(".arena-page")) doc.body.classList.add("avp-spa-arena");
+    if (doc.querySelector("#progress-app")) doc.body.classList.add("avp-spa-progress");
     let style = doc.getElementById("avp-spa-module-fit");
     if (!style) {
       style = doc.createElement("style");
@@ -110,6 +111,30 @@
       body.avp-saved-page .saved-category:last-child{grid-column:1/-1!important}
       #progress-app{padding:12px 20px!important}
       #progress-app .dashboard-heading{padding-left:0!important}
+      body.avp-spa-progress #progress-app .dashboard{grid-template-rows:58px minmax(250px,1.15fr) minmax(205px,.92fr) minmax(122px,.5fr)!important;gap:11px!important}
+      body.avp-spa-progress .chapter-panel .panel-head{padding:12px 16px 8px!important}
+      body.avp-spa-progress .chapter-panel .panel-head h2,body.avp-spa-progress .video-panel .panel-head h2,body.avp-spa-progress .activity-panel .panel-head h2{font-size:clamp(15px,1.1vw,18px)!important;line-height:1.25!important;white-space:normal!important}
+      body.avp-spa-progress .chapter-panel .eyebrow,body.avp-spa-progress .video-panel .eyebrow,body.avp-spa-progress .activity-panel .eyebrow{font-size:10px!important;letter-spacing:1.6px!important}
+      body.avp-spa-progress #chapterSummary,body.avp-spa-progress #activityCount{font-size:12px!important}
+      body.avp-spa-progress .chapter-list{grid-template-rows:repeat(6,minmax(32px,1fr))!important;gap:7px 14px!important;padding:8px 16px 14px!important}
+      body.avp-spa-progress .chapter{grid-template-columns:28px minmax(0,1fr) minmax(52px,.8fr) 42px!important;gap:8px!important}
+      body.avp-spa-progress .chapter-num{width:26px!important;height:26px!important;font-size:11px!important}
+      body.avp-spa-progress .chapter-name{font-size:clamp(11px,.82vw,14px)!important;line-height:1.3!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;text-overflow:clip!important}
+      body.avp-spa-progress .chapter-count{font-size:10.5px!important}
+      body.avp-spa-progress .chapter .bar{height:9px!important}
+      body.avp-spa-progress .video-content{justify-content:center!important;gap:clamp(16px,2.4vh,26px)!important;padding:12px 18px 16px!important}
+      body.avp-spa-progress .metric-row{grid-template-columns:38px minmax(0,1fr) 48px!important;gap:12px!important}
+      body.avp-spa-progress .metric-icon{width:36px!important;height:36px!important;font-size:17px!important}
+      body.avp-spa-progress .metric-copy b{font-size:14px!important;line-height:1.3!important}
+      body.avp-spa-progress .metric-copy small{font-size:11px!important;line-height:1.35!important;margin:5px 0 7px!important}
+      body.avp-spa-progress .metric-row>strong{font-size:22px!important}
+      body.avp-spa-progress .metric-row .bar{height:9px!important}
+      body.avp-spa-progress .activity-panel .panel-head{padding:10px 16px 6px!important}
+      body.avp-spa-progress .timeline{padding:6px 10px 10px!important}
+      body.avp-spa-progress .event{gap:10px!important;padding:6px 12px!important}
+      body.avp-spa-progress .event-icon{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:15px!important}
+      body.avp-spa-progress .event b{font-size:12px!important;line-height:1.35!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
+      body.avp-spa-progress .event small{font-size:10px!important;line-height:1.35!important;margin-top:4px!important}
       body.legal-hub{height:100%!important;min-height:0!important}
       body.legal-hub .legal-main{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:14px 18px!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;justify-content:stretch!important;gap:12px!important;overflow:hidden!important}
       body.legal-hub .legal-workspace{height:auto!important;min-height:0!important;flex:none!important;grid-template-columns:minmax(190px,224px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
@@ -122,7 +147,7 @@
       .support-app{height:100%!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important}
       .support-main{height:100%!important;min-height:0!important;padding:18px!important;place-items:center!important}
       .support-card{width:min(1100px,100%)!important;max-height:100%!important;overflow:auto!important}
-      @media(max-width:700px){body.avp-new-home .app-shell>.dashboard{padding:12px!important}body.account-hub-page .account-shell{padding:10px!important}#progress-app{padding:8px!important}body.legal-hub .legal-main{padding:10px!important;grid-template-rows:auto minmax(0,1fr) auto!important}body.legal-hub .legal-workspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}body.legal-hub .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(78px,auto)!important;gap:6px!important}body.avp-saved-page .saved-categories{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:minmax(122px,auto)!important}.support-main{padding:10px!important}}
+      @media(max-width:700px){body.avp-new-home .app-shell>.dashboard{padding:12px!important}body.account-hub-page .account-shell{padding:10px!important}#progress-app{padding:8px!important}body.avp-spa-progress #progress-app .dashboard{grid-template-rows:50px minmax(220px,1.12fr) minmax(180px,.92fr) minmax(118px,.56fr)!important;gap:8px!important}body.avp-spa-progress .chapter-name{font-size:11px!important}body.avp-spa-progress .event b{font-size:11px!important}body.legal-hub .legal-main{padding:10px!important;grid-template-rows:auto minmax(0,1fr) auto!important}body.legal-hub .legal-workspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}body.legal-hub .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(78px,auto)!important;gap:6px!important}body.avp-saved-page .saved-categories{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:minmax(122px,auto)!important}.support-main{padding:10px!important}}
     `;
     doc.body.classList.add("avp-spa-module-embedded");
   }
