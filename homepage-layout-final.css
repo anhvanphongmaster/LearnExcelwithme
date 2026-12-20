@@ -644,3 +644,85 @@ body.avp-new-home .app-shell>.sidebar{
 body.avp-new-home .app-shell>.sidebar-backdrop{
   inset:0!important;
 }
+
+/* Homepage launch cards: quieter surfaces, icon tiles and a consistent action cue. */
+body.avp-new-home .feature-grid .feature{
+  --edge:#37e7a0;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  gap:0!important;
+  padding:clamp(18px,1.7vw,26px)!important;
+  padding-right:clamp(48px,4.3vw,62px)!important;
+  border:1px solid color-mix(in srgb,var(--edge),transparent 68%)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(8,39,31,.96),rgba(4,24,20,.98))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 28px rgba(0,0,0,.22)!important;
+}
+body.avp-new-home .feature-grid .feature.violet{--edge:#c17bff}
+body.avp-new-home .feature-grid .feature.blue{--edge:#25d9ee}
+body.avp-new-home .feature-grid .feature.amber{--edge:#f5c34f}
+body.avp-new-home .feature-grid .feature::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0 auto auto 22px!important;
+  width:clamp(64px,8vw,104px)!important;
+  height:3px!important;
+  border:0!important;
+  border-radius:0 0 4px 4px!important;
+  background:var(--edge)!important;
+  transform:none!important;
+  filter:none!important;
+  box-shadow:0 0 14px color-mix(in srgb,var(--edge),transparent 45%)!important;
+}
+body.avp-new-home .feature-grid .feature::after{display:none!important}
+body.avp-new-home .feature-grid .feature-icon{
+  display:grid!important;
+  place-items:center!important;
+  width:clamp(44px,4.2vw,56px)!important;
+  height:clamp(44px,4.2vw,56px)!important;
+  flex:0 0 auto!important;
+  margin:0 0 clamp(14px,1.4vw,20px)!important;
+  border:1px solid color-mix(in srgb,var(--edge),transparent 72%)!important;
+  border-radius:15px!important;
+  background:color-mix(in srgb,var(--edge),transparent 90%)!important;
+  color:var(--edge)!important;
+  font-size:clamp(23px,2.1vw,29px)!important;
+  line-height:1!important;
+}
+body.avp-new-home .feature-grid .feature h2{
+  margin:0 0 7px!important;
+  color:#f2fff8!important;
+  font-size:clamp(16px,1.35vw,20px)!important;
+  line-height:1.22!important;
+  letter-spacing:-.02em!important;
+}
+body.avp-new-home .feature-grid .feature p{
+  max-width:100%!important;
+  margin:0!important;
+  color:#a9c7b9!important;
+  font-size:clamp(11px,.92vw,13px)!important;
+  line-height:1.45!important;
+}
+body.avp-new-home .feature-grid .feature .arrow{
+  top:50%!important;
+  right:clamp(12px,1.2vw,18px)!important;
+  bottom:auto!important;
+  width:34px!important;
+  height:34px!important;
+  border:1px solid color-mix(in srgb,var(--edge),transparent 68%)!important;
+  background:color-mix(in srgb,var(--edge),transparent 92%)!important;
+  color:var(--edge)!important;
+  font-size:23px!important;
+  transform:translateY(-50%)!important;
+}
+body.avp-new-home .feature-grid .feature:hover{
+  border-color:color-mix(in srgb,var(--edge),transparent 35%)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.05),0 14px 30px rgba(0,0,0,.28),0 0 24px color-mix(in srgb,var(--edge),transparent 90%)!important;
+}
+@media(orientation:portrait) and (max-width:760px){
+  body.avp-new-home .feature-grid .feature{padding:15px!important;padding-right:42px!important;border-radius:15px!important}
+  body.avp-new-home .feature-grid .feature-icon{width:42px!important;height:42px!important;margin-bottom:11px!important;border-radius:12px!important;font-size:22px!important}
+  body.avp-new-home .feature-grid .feature h2{font-size:clamp(14px,3.7vw,17px)!important}
+  body.avp-new-home .feature-grid .feature p{font-size:clamp(10px,2.7vw,12px)!important}
+  body.avp-new-home .feature-grid .feature .arrow{right:8px!important;width:27px!important;height:27px!important;font-size:19px!important}
+}
