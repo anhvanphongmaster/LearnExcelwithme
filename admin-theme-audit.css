@@ -17,10 +17,7 @@
   .avp-acc-user-results,.avp-acc-selected-user,.avp-acc-notification,
   .avp-acc-subhead,.ayt-panel,.ayt-project-row,.ayt-builder,.ayt-item,
   .ayt-builder-empty,.att-panel,.att-topic-card,.att-lesson-row,.att-editor,
-  .att-file-box,.att-empty,.avp-category-folder-panel,.avp-checkpoint-form,
-  .avp-checkpoint-preview,.avp-analysis-table-wrap,.avp-empty-state,
-  .avp-trend-summary article,.avp-nextcase-list article,
-  .avp-saved-checkpoints,.avp-pane-heading,.avp-analysis-title,
+  .att-file-box,.att-empty,
   .admin-maintenance-grid,.admin-maintenance-field,.admin-maintenance-toggle,
   .admin-maintenance-preview,.admin-maintenance-note
 ){
@@ -116,39 +113,6 @@
   border-color:rgba(245,190,70,.3)!important;
 }
 
-/* Content AVP — keep folder icons colourful, unify all enclosing surfaces. */
-#adminDashboard .avp-admin-view .avp-category-folder-panel{
-  background:linear-gradient(145deg,#0b3529,#08291f)!important;
-  color:#eafff3!important;
-}
-#adminDashboard .avp-admin-view .avp-category-folder-panel :is(h2,strong){
-  color:#effff7!important;
-}
-#adminDashboard .avp-admin-view .avp-category-folder-panel :is(p,small){
-  color:#a9c8ba!important;
-}
-#adminDashboard .avp-admin-view .avp-category-item:hover,
-#adminDashboard .avp-admin-view .avp-category-item:focus-visible{
-  background:rgba(37,217,149,.09)!important;
-  border-color:rgba(111,211,169,.28)!important;
-}
-#adminDashboard .avp-admin-view :is(.avp-analysis-tabs button,.avp-analysis-toolbar button){
-  background:#123d30!important;color:#dff7eb!important;
-  border:1px solid var(--avp-border)!important;
-}
-#adminDashboard .avp-admin-view :is(.avp-analysis-tabs button.is-active,.avp-primary-action){
-  background:linear-gradient(135deg,#0d9665,#08734d)!important;color:#fff!important;
-}
-#adminDashboard .avp-admin-view :is(.avp-pane-heading h4,.avp-saved-checkpoints h4,
-  .avp-nextcase-list h4,.avp-trend-summary strong,.avp-metric-grid strong){
-  color:#effff7!important;
-}
-#adminDashboard .avp-admin-view :is(.avp-pane-heading p,.avp-analysis-note,
-  .avp-checkpoint-form small,.avp-nextcase-list p,.avp-metric-grid small,
-  .avp-trend-summary small,.avp-checkpoint-row){
-  color:#a9c8ba!important;
-}
-
 /* Maintenance, forms, controls and every remaining legacy white inline surface. */
 #adminDashboard .avp-admin-view :is(.admin-maintenance-field,.admin-maintenance-toggle,
   .admin-maintenance-preview,.admin-maintenance-grid,.admin-maintenance-note){
@@ -198,9 +162,8 @@
 }
 @media(max-width:760px){
   #adminDashboard .avp-admin-view :is(.avp-acc-compose,.ayt-toolbar,.ayt-form,
-    .att-form-grid,.avp-checkpoint-form){min-width:0!important;max-width:100%!important}
-  #adminDashboard .avp-admin-view :is(.avp-acc-compose,.att-form-grid,
-    .avp-checkpoint-form){grid-template-columns:minmax(0,1fr)!important}
+    .att-form-grid){min-width:0!important;max-width:100%!important}
+  #adminDashboard .avp-admin-view :is(.avp-acc-compose,.att-form-grid){grid-template-columns:minmax(0,1fr)!important}
   #adminDashboard .avp-admin-view .avp-acc-wide{grid-column:1!important}
 }
 
