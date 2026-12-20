@@ -123,7 +123,6 @@
   async function start(){
     const page=currentPage();
     if(shouldTrackPageView(page)) track("page_view",{page});
-    if(page==="excel-mobile.html") track("excel_mobile_open",{page});
 
     const client=await getClient();
     if(!client?.auth?.onAuthStateChange) return;
