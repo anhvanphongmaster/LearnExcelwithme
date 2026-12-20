@@ -2,33 +2,41 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <title>Excel Arena | Anh Văn Phòng</title>
   <meta name="description" content="Luyện tập và kiểm tra kỹ năng Excel theo từng chủ đề.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#03130f">
+  <link rel="stylesheet" href="homepage-rebuild.css?v=20261220-home-shell">
+  <link rel="stylesheet" href="avp-app-shell.css?v=20261220-home-shell">
   <link rel="stylesheet" href="avp-core.css">
   <link rel="stylesheet" href="simple-nav.css">
   <link rel="stylesheet" href="auth.css">
   <link rel="stylesheet" href="global-search.css">
   <link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2" data-avp-ui-system>
   <link rel="stylesheet" href="excel-arena-rebuild-v1.css?v=20261219-12">
+  <link rel="stylesheet" href="excel-arena-home-shell.css?v=20261220-1">
 </head>
-<body>
-<script src="avp-ui-system.js?v=20261002-ui1" data-avp-ui-system></script>
-<nav class="top-simple-nav" aria-label="Điều hướng chính">
-  <div class="top-simple-links">
-    <a href="index.html" data-avp-nav="home">Trang chủ</a>
-    <a href="skill-map.html" data-avp-nav="learn">Học</a>
-    <a href="practice-video.html" data-avp-nav="practice">Thực hành</a>
-    <a href="tools-center.html" data-avp-nav="tools">Công cụ</a>
-    <button id="avpSearchTrigger" type="button" class="top-search-button" aria-label="Tìm kiếm">Tìm kiếm</button>
-    <span class="auth-nav-slot"></span>
-    <button id="themeToggle" type="button" class="top-theme-button" aria-label="Đổi giao diện" title="Đổi giao diện">◐</button>
-  </div>
-  <button class="top-mobile-toggle" type="button" aria-label="Mở menu">☰</button>
-</nav>
-
-<main class="arena-page">
+<body class="avp-new-home">
+<div class="app-shell">
+<header class="topbar">
+ <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ẩn hoặc hiện thanh điều hướng" aria-expanded="false">☰</button>
+ <a class="brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
+ <label class="global-search"><span>⌕</span><input id="avpDashSearch" type="search" placeholder="Tìm bài học, file mẫu, công cụ..." autocomplete="off"><kbd>Ctrl + K</kbd></label>
+ <div class="top-actions"><a class="icon-btn" href="contact.html" aria-label="Trợ giúp">?</a><a class="profile" href="account.html" aria-label="Tài khoản"><span class="avatar">AVP</span></a></div>
+</header>
+<aside class="sidebar">
+ <nav class="primary-nav" aria-label="Điều hướng chính">
+  <a href="index.html"><span>⌂</span>Trang chủ</a>
+  <button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button>
+  <button type="button" id="avpSidebarOpenSurvey"><span>▤</span>Khảo sát ý kiến</button>
+  <button type="button" id="avpSidebarOpenAdminChat"><span>✉</span>Chat với Admin</button>
+  <button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button>
+  <a class="active" href="excel-race.html" aria-current="page"><span>▦</span>Excel Arena</a>
+  <a href="account.html"><span>⚙</span>Cài đặt</a>
+ </nav><div class="side-glow"></div>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+<main class="dashboard"><main class="arena-page">
   <header class="arena-heading">
     <div>
       <p class="eyebrow">ANH VĂN PHÒNG / LUYỆN TẬP</p>
@@ -119,7 +127,8 @@
     <ol id="boardList" class="board-list"><li>Đang tải bảng xếp hạng…</li></ol>
   </section>
   <footer class="arena-footer">Excel Arena · Một sản phẩm học tập của Anh Văn Phòng</footer>
-</main>
+</main></main>
+</div>
 
 <script src="excel-arena-questions.js?v=20261219-qbank7"></script>
 <script src="excel-arena-curriculum-v7.js?v=20260912-curriculum7"></script>
@@ -132,7 +141,10 @@
 <script defer src="analytics-tracker.js"></script>
 <script defer src="avp-core.js"></script>
 <script defer src="global-search.js"></script>
-<script defer src="simple-nav.js?v=20261101-nav3"></script>
+
 <script src="avp-display-mode.js?v=1"></script>
+<script>
+(()=>{const shell=document.querySelector('.app-shell'),toggle=document.getElementById('sidebarToggle'),backdrop=document.getElementById('sidebarBackdrop'),sidebar=document.querySelector('.sidebar');if(!shell||!toggle)return;const setOpen=open=>{shell.classList.toggle('sidebar-open',open);toggle.setAttribute('aria-expanded',String(open));backdrop.setAttribute('aria-hidden',String(!open));};setOpen(false);toggle.addEventListener('click',()=>setOpen(!shell.classList.contains('sidebar-open')));backdrop.addEventListener('click',()=>setOpen(false));sidebar.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});document.getElementById('avpSidebarOpenReview')?.addEventListener('click',()=>window.AVPSiteReview?.open?.());document.getElementById('avpSidebarOpenSurvey')?.addEventListener('click',()=>window.AVPResearchSurvey?.open?.());document.getElementById('avpSidebarOpenAdminChat')?.addEventListener('click',()=>{window.dispatchEvent(new CustomEvent('avp:surface-open',{detail:{surface:'chat',source:'sidebar'}}));window.AVPAdminChatOpen?.();window.dispatchEvent(new CustomEvent('avp:admin-chat-request-open'))});document.getElementById('avpSidebarOpenAI')?.addEventListener('click',()=>{window.dispatchEvent(new CustomEvent('avp:surface-open',{detail:{surface:'aihub'}}));window.dispatchEvent(new CustomEvent('avp:open-ai-chat'))});const s=document.getElementById('avpDashSearch');s?.addEventListener('keydown',e=>{if(e.key==='Enter'&&s.value.trim())location.href='index.html?search='+encodeURIComponent(s.value.trim())});})();
+</script>
 </body>
 </html>
