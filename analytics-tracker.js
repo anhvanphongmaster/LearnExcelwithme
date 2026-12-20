@@ -1,23 +1,7 @@
 (() => {
   const BOOT_PAGE=(location.pathname.split("/").filter(Boolean).pop() || "index.html").toLowerCase();
-  if(new Set(["auth.html","admin.html","offline.html"]).has(BOOT_PAGE)) return;
+  if(new Set(["auth.html","admin.html"]).has(BOOT_PAGE)) return;
 
-  function loadRuntime(src,key){
-    if(document.querySelector('script[data-'+key+']'))return;
-    const s=document.createElement('script');
-    s.src=src;s.defer=true;s.setAttribute('data-'+key,'1');document.head.appendChild(s);
-  }
-  function loadStyle(href,key){
-    if(document.querySelector('link[data-'+key+']'))return;
-    const l=document.createElement('link');
-    l.rel='stylesheet';l.href=href;l.setAttribute('data-'+key,'1');document.head.appendChild(l);
-  }
-
-  loadStyle('site-upgrade-v1.css?v=20260914-site2','avp-site-upgrade-v1');
-  loadRuntime('site-upgrade-v1.js?v=20260914-site4','avp-site-upgrade-v1');
-  loadRuntime('site-runtime-cache-v1.js?v=20260914-cache2','avp-site-cache-v1');
-  loadRuntime('site-rpc-dedupe-v1.js?v=20260914-rpc6','avp-rpc-dedupe-v1');
-  loadRuntime('site-auth-cache-v1.js?v=20260914-auth3','avp-auth-cache-v1');
 
   const VISITOR_KEY = "avpAnalyticsVisitorId";
   const MAX_WAIT = 3500;
