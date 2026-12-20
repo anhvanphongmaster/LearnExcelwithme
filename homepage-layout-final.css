@@ -586,3 +586,33 @@ body.avp-new-home .app-shell>.dashboard{
  z-index:1!important;
 }
 body.avp-new-home .app-shell>.dashboard{background:transparent!important}
+
+
+/* AVP HOME — seamless galaxy canvas; hero is content, never a panel. */
+html:has(body.avp-new-home),body.avp-new-home{
+ background:radial-gradient(ellipse 70% 58% at 76% 23%,rgba(0,225,157,.20),transparent 72%),radial-gradient(ellipse 62% 65% at 12% 82%,rgba(0,168,133,.17),transparent 72%),radial-gradient(ellipse 52% 45% at 52% 54%,rgba(15,93,124,.13),transparent 78%),linear-gradient(135deg,#031714 0%,#041c1b 48%,#03120f 100%)!important;
+}
+body.avp-new-home .app-shell{
+ background:radial-gradient(ellipse 70% 58% at 76% 23%,rgba(0,225,157,.20),transparent 72%),radial-gradient(ellipse 62% 65% at 12% 82%,rgba(0,168,133,.17),transparent 72%),radial-gradient(ellipse 52% 45% at 52% 54%,rgba(15,93,124,.13),transparent 78%),linear-gradient(135deg,#031714 0%,#041c1b 48%,#03120f 100%)!important;
+ overflow:hidden!important;
+}
+body.avp-new-home .dashboard{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+body.avp-new-home .welcome{
+ position:relative!important;isolation:isolate!important;background:transparent!important;
+ border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;
+}
+body.avp-new-home .welcome:before{
+ inset:-42% -24%!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:radial-gradient(ellipse at 76% 48%,rgba(31,229,157,.17),transparent 38%),radial-gradient(ellipse at 88% 18%,rgba(48,113,255,.13),transparent 38%),radial-gradient(ellipse at 48% 105%,rgba(12,118,99,.14),transparent 48%),repeating-linear-gradient(116deg,transparent 0 82px,rgba(132,255,211,.025) 83px,transparent 84px 164px),radial-gradient(circle,rgba(175,255,231,.3) 0 .8px,transparent 1.5px)!important;
+ background-size:auto,auto,auto,auto,56px 56px!important;
+ mask-image:radial-gradient(ellipse at 60% 50%,#000 28%,rgba(0,0,0,.62) 68%,transparent 100%)!important;
+ pointer-events:none!important;
+}
+body.avp-new-home .welcome:after{
+ border:0!important;border-radius:50%!important;outline:0!important;box-shadow:none!important;
+ background:radial-gradient(ellipse,rgba(65,255,182,.10) 0%,rgba(39,202,158,.035) 34%,transparent 72%)!important;
+ pointer-events:none!important;
+}
+body.avp-new-home .welcome-copy,body.avp-new-home .visual-stage{position:relative!important;z-index:2!important}
+@media(max-width:760px){body.avp-new-home .welcome{overflow:visible!important}body.avp-new-home .welcome:before{inset:-18% -28%!important}}
