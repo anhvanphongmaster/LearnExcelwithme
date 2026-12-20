@@ -361,58 +361,8 @@
 })();
 
 
-/* ===== GLOBAL BACK TO TOP ===== */
-(function(){
-  document.addEventListener("DOMContentLoaded", function(){
-    let button = document.querySelector(".avp-back-to-top");
-
-    /* Reuse old button if page already has one */
-    const oldButton = document.getElementById("backToTop");
-    if (!button && oldButton) {
-      oldButton.classList.add("avp-back-to-top");
-      oldButton.removeAttribute("onclick");
-      oldButton.textContent = "↑";
-      button = oldButton;
-    }
-
-    /* Create button on pages that do not have one */
-    if (!button) {
-      button = document.createElement("button");
-      button.type = "button";
-      button.className = "avp-back-to-top";
-      button.setAttribute("aria-label", "Cuộn lên đầu trang");
-      button.setAttribute("title", "Lên đầu trang");
-      button.textContent = "↑";
-      document.body.appendChild(button);
-    }
-
-    function updateBackToTop(){
-      const scrollTop =
-        window.pageYOffset ||
-        document.documentElement.scrollTop ||
-        document.body.scrollTop ||
-        0;
-
-      if (scrollTop > 320) {
-        button.classList.add("show");
-      } else {
-        button.classList.remove("show");
-      }
-    }
-
-    button.addEventListener("click", function(){
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    });
-
-    window.addEventListener("scroll", updateBackToTop, { passive: true });
-    updateBackToTop();
-  });
-})();
-
-
+/* Legacy back-to-top control removed: all pages use a fixed viewport. */
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.avp-back-to-top,#backToTop,#scrollToTop,#scrollTopBtn,.back-to-top,.scroll-to-top,.scroll-top,.go-top,.to-top,button[data-scroll-top],a[data-scroll-top]').forEach(function(el){el.remove();});},{once:true});
 /* ===== SMART PARENT NAVIGATION ===== */
 (function(){
   document.addEventListener("DOMContentLoaded", function(){
@@ -514,34 +464,7 @@ document.addEventListener("DOMContentLoaded",function(){
   loadAsset("script",'script[data-avp-global-sidebar-js]',"avp-global-sidebar.js?v=20261220-reference-nav-fix3");
 })();
 
-/* AVP GLOBAL LEGAL FOOTER — one consistent bar across pages */
-(function(){
-  'use strict';
-  function mountAvpFooter(){
-    try{
-      var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-      if(page==='auth.html'||page==='excel-race.html')return;
-      var footer=document.querySelector('footer.site-footer, .site-footer')||document.createElement('footer');
-      footer.classList.add('site-footer','avp-global-footer');
-      footer.setAttribute('aria-label','Thông tin pháp lý');
-      footer.innerHTML=
-        '<div class="avp-footer-inner">'+
-          '<p class="avp-footer-copy">© '+new Date().getFullYear()+' Learn Excel with Anh Van Phong</p>'+
-          '<nav class="avp-footer-legal" aria-label="Liên kết pháp lý">'+
-            '<a href="terms.html">Điều khoản</a>'+
-            '<a href="privacy.html">Quyền riêng tư</a>'+
-            '<a href="disclaimer.html">Tuyên bố pháp lý</a>'+
-            '<a href="open-source.html">Mã nguồn mở</a>'+
-          '</nav>'+
-        '</div>';
-      if(!footer.isConnected)document.body.appendChild(footer);
-      var link=document.getElementById('avp-global-footer-style');
-      if(!link){link=document.createElement('link');link.id='avp-global-footer-style';link.rel='stylesheet';link.href='avp-global-footer.css?v=20261102-bar2';document.head.appendChild(link);}
-    }catch(e){console.error('AVP legal footer:',e);}
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountAvpFooter,{once:true});
-  else mountAvpFooter();
-})();
+/* Legacy global legal footer removed. Legal information lives in terms-privacy.html. */
 
 /* AVP Interaction System loader — shared on pages using simple-nav.js */
 (function(){if(document.getElementById('avpInteractionStyles'))return;var l=document.createElement('link');l.id='avpInteractionStyles';l.rel='stylesheet';l.href='avp-interaction.css?v=20261219-ripple1';document.head.appendChild(l);var s=document.createElement('script');s.src='avp-interaction.js?v=20261219-ripple1';s.defer=true;document.head.appendChild(s)})();
