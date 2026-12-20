@@ -543,8 +543,8 @@ document.addEventListener("DOMContentLoaded",function(){
     var attr=selector.indexOf("[")>=0?selector.slice(selector.indexOf("[")+1,selector.indexOf("]")):"";if(attr)el.setAttribute(attr,"1");
     (document.head||document.documentElement).appendChild(el);
   }
-  loadAsset("link",'link[data-avp-global-sidebar-css]',"avp-global-sidebar.css?v=20261220-shellfix1");
-  loadAsset("script",'script[data-avp-global-sidebar-js]',"avp-global-sidebar.js?v=20261220-shellfix1");
+  loadAsset("link",'link[data-avp-global-sidebar-css]',"avp-global-sidebar.css?v=20261220-hamburger-only1");
+  loadAsset("script",'script[data-avp-global-sidebar-js]',"avp-global-sidebar.js?v=20261220-hamburger-only1");
 })();
 
 /* AVP GLOBAL LEGAL FOOTER — one consistent bar across pages */
