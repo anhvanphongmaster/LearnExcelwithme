@@ -909,7 +909,7 @@ body.avp-learning-open{overflow:hidden!important}
   <div class="avp-tool-library-body"><div id="avpToolLibraryList" class="avp-tool-library-list"><div class="avp-tool-library-loading">Đang tải thư viện…</div></div><section id="avpToolLibraryDetail" class="avp-tool-library-detail" hidden></section></div>
  </section>
 </div>
-<script defer src="avp-home-tool-library.js?v=20261220-launchfix3"></script>
+<script defer src="avp-home-tool-library.js?v=20261220-selectorfix1"></script>
 <script>
 (()=> {
  const shell=document.querySelector('.app-shell');
@@ -938,16 +938,9 @@ body.avp-learning-open{overflow:hidden!important}
  const s=document.getElementById('avpDashSearch'),cards=[...document.querySelectorAll('.feature')];
  s.addEventListener('input',()=>{const q=s.value.trim().toLocaleLowerCase('vi');cards.forEach(c=>{c.hidden=!!q&&!c.innerText.toLocaleLowerCase('vi').includes(q);});});
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();s.focus();}});
- document.addEventListener('click',function(e){
-  const launcher=e.target.closest('#homeCodeHubCard, #openCodeHubShortcut');
-  if(!launcher)return;
-  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  const library=window.AVPToolLibrary;
-  if(library&&typeof library.open==='function'){library.open();return;}
-  const panel=document.getElementById('avpToolLibrary');
-  if(panel){panel.hidden=false;document.body.classList.add('avp-tool-library-lock');const list=document.getElementById('avpToolLibraryList');if(list)list.innerHTML='<div class="avp-tool-library-empty">Kho Tool đang khởi tạo. Vui lòng tải lại trang sau ít giây.</div>';}
-  console.error('[AVP] AVPToolLibrary chưa sẵn sàng khi người dùng mở Kho Tool.');
- },true);
+ document.getElementById('openCodeHubShortcut')?.addEventListener('click',e=>{e.preventDefault();window.AVPToolLibrary?.open();});
+ const toolCard=document.getElementById('homeCodeHubCard');
+ if(toolCard)toolCard.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(window.AVPToolLibrary?.open)window.AVPToolLibrary.open();else console.error('[AVP] Tool Library chưa được khởi tạo.');});
  const checks=[...document.querySelectorAll('.today input')],count=document.getElementById('todayCount'),bar=document.querySelector('.today-progress i');
  function update(){const n=checks.filter(x=>x.checked).length;if(count)count.textContent=n+' / 3 hoàn thành';if(bar)bar.style.width=(n/3*100)+'%';}
  checks.forEach(x=>x.addEventListener('change',update));update();
