@@ -58,12 +58,6 @@
     $("kpiActiveUsers").textContent=n(s.active_logged_in_users);$("kpiLogins").textContent=`${n(s.login_events)} lượt login`;
     $("kpiMobileUsers").textContent=n(s.excel_mobile_visitors);$("kpiToolRuns").textContent=n(s.excel_tool_runs);
   }
-  function renderLearningSummary(s){
-    $("learnSynced").textContent=n(s.synced_users);$("learnActive7d").textContent=`${n(s.active_progress_7d)} cập nhật trong 7 ngày`;
-    $("learnAvgXP").textContent=n(s.avg_xp);$("learnMaxXP").textContent=`Cao nhất ${n(s.max_xp)} XP`;
-    $("learnAvgQuiz").textContent=n(s.avg_quizzes);$("learnAvgBadges").textContent=n(s.avg_badges);
-    $("learnPro").textContent=n(s.pro_plus);$("learnMaster").textContent=`${n(s.master_plus)} Master`;
-  }
   function renderTrend(rows){
     const root=$("trendChart");if(!rows?.length){root.innerHTML='<p class="admin-empty">Chưa có dữ liệu.</p>';return}
     const max=Math.max(1,...rows.flatMap(r=>[num(r.page_views),num(r.unique_visitors),num(r.tool_runs)]));
@@ -696,10 +690,7 @@
       }
 
       // Learning RPCs — optional, không chặn cả dashboard nếu 1 hàm lỗi
-      const [learning,engagement] = await Promise.all([
-        rpcSoft("admin_learning_summary"),
-        rpcSoft("admin_engagement_summary_v2",{p_days:currentDays})
-      ]);
+      const engagement = await rpcSoft("admin_engagement_summary_v2",{p_days:currentDays});
 
       $("adminGate").hidden=true;$("adminDenied").hidden=true;$("adminDashboard").hidden=false;
       bindUserRetentionControls();
@@ -720,7 +711,6 @@
       renderTrend(trend||[]);
       renderRanking("topTools",tools||[],"tool_name","uses");
       renderRanking("topPages",pages||[],"page_path","views",labelLesson);
-      if(!learning?.__error) renderLearningSummary(learning||{});
       if(!engagement?.__error) await renderEngagement(engagement||{});
 
     }catch(error){
