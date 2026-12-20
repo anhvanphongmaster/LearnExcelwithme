@@ -7,9 +7,21 @@ const trigger=document.createElement("button");
 trigger.type="button";trigger.id="sidebarToggle";trigger.className="sidebar-toggle avp-global-sidebar-toggle";
 trigger.setAttribute("aria-label","Mở menu điều hướng");trigger.setAttribute("aria-expanded","false");trigger.textContent="☰";
 const aside=document.createElement("aside");aside.className="sidebar avp-global-sidebar";aside.setAttribute("aria-label","Điều hướng");
-aside.innerHTML='<nav class="primary-nav" aria-label="Điều hướng chính"><a href="index.html"><span>⌂</span>Trang chủ</a><a href="excel-race.html"><span>▦</span>Excel Arena</a><button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button><button type="button" id="avpSidebarOpenSurvey"><span>▤</span>Khảo sát ý kiến</button><button type="button" id="avpSidebarOpenAdminChat"><span>✉</span>Chat với Admin</button><button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button><a href="account.html"><span>⚙</span>Cài đặt</a></nav><div class="side-glow"></div>'
+aside.innerHTML='<nav class="primary-nav" aria-label="Điều hướng chính"><a href="index.html"><span>⌂</span>Trang chủ</a><a href="excel-race.html"><span>▦</span>Excel Arena</a><button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button><button type="button" id="avpSidebarOpenSurvey"><span>▤</span>Khảo sát ý kiến</button><button type="button" id="avpSidebarOpenAdminChat"><span>✉</span>Chat với Admin</button><button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button><a href="account.html"><span>⚙</span>Cài đặt</a></nav><div class="side-glow"></div>';
 const backdrop=document.createElement("div");backdrop.className="sidebar-backdrop avp-global-sidebar-backdrop";backdrop.id="sidebarBackdrop";backdrop.setAttribute("aria-hidden","true");
 document.body.append(trigger,aside,backdrop);
+aside.querySelector("#avpSidebarOpenReview")?.addEventListener("click",()=>window.AVPSiteReview?.open?.());
+aside.querySelector("#avpSidebarOpenSurvey")?.addEventListener("click",()=>window.AVPResearchSurvey?.open?.());
+aside.querySelector("#avpSidebarOpenAdminChat")?.addEventListener("click",()=>{
+ window.dispatchEvent(new CustomEvent("avp:surface-open",{detail:{surface:"chat",source:"sidebar"}}));
+ window.AVPAdminChatOpen?.();
+ window.dispatchEvent(new CustomEvent("avp:admin-chat-request-open"));
+});
+aside.querySelector("#avpSidebarOpenAI")?.addEventListener("click",()=>{
+ window.dispatchEvent(new CustomEvent("avp:surface-open",{detail:{surface:"aihub"}}));
+ window.dispatchEvent(new CustomEvent("avp:open-ai-chat"));
+});
+
 const current=location.pathname.split("/").pop()||"index.html";
 aside.querySelectorAll("a").forEach(a=>{if(a.getAttribute("href")===current){a.classList.add("active");a.setAttribute("aria-current","page")}});
 let open=false,timer=0;
