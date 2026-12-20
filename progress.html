@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#031711">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Tiến độ học tập | LearnExcelwithme</title>
 <link rel="icon" href="avp-logo.svg">
-<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-progress-clean">
+<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-progress-menu">
+<link rel="stylesheet" href="progress-dashboard.css?v=20261220-grid1">
 <script src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js"></script>
 <script defer src="avp-content-state.js"></script>
@@ -16,213 +16,211 @@
 <script defer src="excel-shortcut-library-data.js"></script>
 <script defer src="chapter-lesson-procedures-v2.js"></script>
 <script defer src="chapter-lesson-procedures-ch5-12.js"></script>
-<style>
-:root{color-scheme:dark;--bg:#031711;--line:#26785888;--text:#eafff4}
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0;overflow:hidden!important;background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",Inter,system-ui,sans-serif}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 84% 2%,#00e4b32a,transparent 35%),radial-gradient(ellipse at 10% 100%,#00a87928,transparent 38%)}
-.progress-topbar{position:fixed;z-index:1000;inset:0 0 auto;height:70px;display:flex;align-items:center;gap:16px;padding:0 24px 0 82px;border-bottom:1px solid #7ddcb422;background:#031711f5}
-.progress-brand{display:flex;align-items:center;gap:11px;min-width:240px;color:var(--text);text-decoration:none}
-.progress-brand img{width:42px;height:42px;object-fit:contain;border-radius:12px}
-.progress-brand strong{display:block;font-size:18px;line-height:1.15;white-space:nowrap}
-.progress-brand small{display:block;margin-top:4px;color:#a4c4b2;font-size:10px}
-.progress-search{height:42px;max-width:720px;flex:1;display:flex;align-items:center;gap:10px;margin:0 auto;padding:0 16px;border:1px solid #9bc9b544;border-radius:999px;background:#081f1b;color:#d8f6e7}
-.progress-search span{font-size:20px}
-.progress-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px}
-.progress-search input::placeholder{color:#9bb5a8}
-.progress-top-actions{display:flex;align-items:center;gap:16px;flex:none;font-size:20px}
-.progress-top-actions a{color:inherit;text-decoration:none}
-#progress-app{position:fixed;inset:70px 0 0;z-index:1;min-width:0;min-height:0;padding:12px 20px 14px;overflow:hidden}
-.dashboard{width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-rows:48px minmax(0,1fr) minmax(0,1fr) minmax(82px,.48fr);gap:8px}
-.dashboard-heading{display:flex;align-items:center;gap:13px;min-width:0}
-.heading-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #2bbf8c88;border-radius:13px;background:linear-gradient(145deg,#0a986b,#064b3b);color:#9dffd0;font-size:22px}
-.heading-copy{flex:1;min-width:0}.heading-copy h1{margin:0;font-size:clamp(20px,2vw,28px);line-height:1.1;letter-spacing:-.5px}
-.heading-copy p{margin:4px 0 0;color:#a6c8b6;font-size:clamp(9px,.9vw,12px)}
-.heading-tools{display:flex;align-items:center;gap:10px;flex:none}
-#sync{font-size:10px;color:#93bba6;white-space:nowrap}
-#refresh{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#0b392b;color:#b9ffda;font-size:22px;cursor:pointer}
-.panel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:10px;min-width:0;min-height:0}
-.panel-grid.secondary{grid-template-columns:repeat(3,minmax(0,1fr))}
-.panel{display:flex;flex-direction:column;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#073c2ecc,#041f1acc);box-shadow:inset 0 1px #ffffff08}
-.panel-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:13px 15px 8px}
-.panel-head>div{flex:1;min-width:0;overflow:hidden}.eyebrow{font-size:9px;letter-spacing:1.8px;font-weight:800;color:#55e7ac}
-.panel-head h2{margin:5px 0 0;font-size:clamp(13px,1.1vw,16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.panel-head a,.panel-head>span{flex:none;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8fdab3;font-size:10px;text-decoration:none}
-.chapter-list{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));grid-auto-flow:column;gap:6px 10px;padding:6px 14px 12px;overflow:hidden}
-.chapter{display:grid;grid-template-columns:25px minmax(0,1fr) minmax(34px,.85fr) 34px;align-items:center;gap:6px;min-width:0;min-height:0}
-.chapter-num{width:24px;height:23px;display:grid;place-items:center;border-radius:8px;background:#0b5c41;color:#b7ffd4;font-size:9px}
-.chapter-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(8px,.72vw,10px)}
-.bar{height:7px;border-radius:20px;background:#24493b;overflow:hidden}.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#0cbd79,#55efb1)}
-.chapter-count{text-align:right;color:#a8cfba;font-size:9px;white-space:nowrap}
-.formula-content{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(78px,.72fr) minmax(0,1.28fr);gap:10px;align-items:center;padding:5px 14px 13px}
-.donut{width:min(100%,122px);aspect-ratio:1;justify-self:center;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#28e99b 0 0%,#205542 0)}
-.donut:after{content:"";position:absolute;inset:14px;border-radius:50%;background:#06281e}.donut b{z-index:1;font-size:27px}
-.legend{display:grid;gap:7px;min-width:0;overflow:hidden}.legend div{display:flex;justify-content:space-between;gap:7px;min-width:0;font-size:clamp(8px,.72vw,10px);color:#c8e6d6}
-.legend div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend b{flex:none;color:white}
-.shortcut-bars{flex:1;min-width:0;min-height:0;display:flex;align-items:end;gap:8px;padding:8px 13px 13px}
-.shortcut-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}
-.shortcut-col b{font-size:11px}.shortcut-col i{width:32px;max-width:80%;height:var(--h);min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(#4ceead,#087d59)}
-.shortcut-col small{font-size:8px;text-align:center;color:#9ebfad;line-height:1.25}
-.video-content{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8px 16px 14px}
-.metric-row{display:grid;grid-template-columns:34px minmax(0,1fr) 40px;align-items:center;gap:10px;min-width:0}
-.metric-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#0ca66c,#07563d);font-size:15px}
-.metric-copy{min-width:0;overflow:hidden}.metric-copy b{font-size:11px}.metric-copy small{display:block;margin:5px 0 7px;color:#9ebfad;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.metric-row>strong{text-align:right;font-size:19px}.metric-row .bar{height:8px}
-.chart{flex:1;min-width:0;min-height:0;height:auto;padding:7px 14px}.chart svg{display:block;width:100%;height:100%}
-.panel-foot{flex:0 0 auto;display:flex;justify-content:space-between;padding:3px 14px 12px;color:#92b9a4;font-size:10px}
-.arena-content{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:68px minmax(0,1fr) 76px;align-items:center;gap:12px;padding:12px 16px}
-.medal{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#a17b2b,#47320c);border:1px solid #d9b55b88;color:#ffe39a;font-size:30px}
-.arena-copy{min-width:0;overflow:hidden}.arena-copy small{display:block;color:#a6c9b7;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.arena-copy strong{display:block;font-size:clamp(22px,2vw,30px);margin:5px 0}.rank{border-left:1px solid #ffffff22;padding-left:13px}.rank strong{color:#54edaa}
-.arena-note{flex:0 0 auto;margin:0;padding:0 16px 12px;color:#789c89;font-size:9px;line-height:1.35}
-.activity-panel .panel-head{padding:7px 14px 3px}
-.timeline{flex:1;min-width:0;min-height:0;display:flex;gap:0;overflow:hidden;padding:2px 8px 7px}
-.event{flex:1 1 0;min-width:0;max-width:25%;display:flex;gap:8px;padding:4px 9px;border-right:1px solid #ffffff18;overflow:hidden}
-.event-icon{width:25px;height:25px;flex:none;border-radius:50%;display:grid;place-items:center;background:#0b7952;font-style:normal;font-size:13px}
-.event>div{flex:1;min-width:0;overflow:hidden}.event b{display:block;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.event small{display:block;margin-top:3px;font-size:8px;line-height:1.3;color:#8fb7a2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.empty{padding:8px;text-align:center;color:#88ad99;font-size:10px}
-body.avp-inner-page .progress-topbar{padding-left:82px}
-@media(max-width:900px) and (orientation:landscape){
- .progress-topbar{height:58px;padding-right:14px;gap:10px}.progress-brand{min-width:190px}.progress-brand img{width:36px;height:36px}.progress-brand strong{font-size:15px}
- #progress-app{inset:58px 0 0;padding:8px 12px}.dashboard{grid-template-rows:42px minmax(0,1fr) minmax(0,1fr);gap:7px}
- .panel-grid,.panel-grid.secondary{gap:7px}.panel-head{padding:8px 10px 5px}.chapter-list{gap:4px 6px;padding:4px 9px 8px}.formula-content{padding:4px 8px 8px}
-}
-@media(orientation:portrait),(max-width:650px){
- .progress-topbar{height:58px;padding:0 9px 0 68px;gap:7px}.progress-brand{min-width:0;gap:7px}.progress-brand img{width:32px;height:32px}.progress-brand strong{font-size:12px}.progress-brand small{font-size:7px}
- .progress-search{height:34px;max-width:none;flex:1;padding:0 8px;gap:5px}.progress-search span{font-size:15px}.progress-search input{font-size:9px}.progress-top-actions{display:none}
- #progress-app{inset:58px 0 0;padding:7px}.dashboard{grid-template-rows:40px minmax(0,1.08fr) minmax(0,1fr) minmax(62px,.36fr);gap:7px}
- .dashboard-heading{gap:8px}.heading-icon{width:32px;height:32px;border-radius:9px;font-size:16px}.heading-copy h1{font-size:16px}.heading-copy p{font-size:7px;margin-top:2px}
- #sync{display:none}#refresh{width:30px;height:30px;font-size:17px}
- .panel-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.15fr) minmax(0,.85fr);gap:6px}
- .panel-grid>.chapter-panel{grid-column:1/-1;grid-row:1}.panel-grid>.formula-panel{grid-column:1;grid-row:2}.panel-grid>.shortcut-panel{grid-column:2;grid-row:2}
- .panel-grid.secondary{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,.72fr);gap:6px}
- .panel-grid.secondary>.video-panel{grid-column:1;grid-row:1}.panel-grid.secondary>.practice-panel{grid-column:2;grid-row:1}.panel-grid.secondary>.arena-panel{grid-column:1/-1;grid-row:2}
- .panel{border-radius:13px}.panel-head{padding:6px 8px 4px;gap:4px}.eyebrow{font-size:6px;letter-spacing:1px}.panel-head h2{font-size:9px;margin-top:3px}.panel-head a,.panel-head>span{font-size:6px}
- .chapter-list{padding:3px 8px 6px;gap:3px 6px}.chapter{grid-template-columns:18px minmax(0,1fr) minmax(22px,.6fr) 23px;gap:4px}.chapter-num{width:17px;height:17px;font-size:6px;border-radius:5px}.chapter-name,.chapter-count{font-size:6px}.bar{height:4px}
- .formula-content{grid-template-columns:38px minmax(0,1fr);gap:4px;padding:2px 6px 6px}.donut{width:37px}.donut:after{inset:6px}.donut b{font-size:12px}.legend{gap:4px}.legend div{font-size:6px}
- .shortcut-bars{padding:3px 5px 6px;gap:3px}.shortcut-col{gap:4px}.shortcut-col b{font-size:7px}.shortcut-col i{width:18px}.shortcut-col small{font-size:5px}
- .video-content{padding:4px 7px 7px;gap:7px}.metric-row{grid-template-columns:19px minmax(0,1fr) 21px;gap:5px}.metric-icon{width:18px;height:18px;font-size:8px}.metric-copy b{font-size:6px}.metric-copy small{font-size:5px;margin:2px 0 3px}.metric-row>strong{font-size:10px}.metric-row .bar{height:4px}
- .chart{padding:2px 5px}.panel-foot{font-size:6px;padding:2px 6px 6px}.arena-content{grid-template-columns:28px minmax(0,1fr) 39px;gap:6px;padding:4px 8px}
- .medal{width:26px;height:26px;font-size:13px}.arena-copy small{font-size:6px}.arena-copy strong{font-size:14px;margin:2px 0}.rank{padding-left:6px}.arena-note{font-size:5px;padding:0 8px 5px}
-}
-@media(max-width:390px){
- .progress-brand{gap:5px}.progress-brand img{width:27px;height:27px}.progress-brand strong{font-size:10px}.progress-brand small{font-size:6px}
- .progress-search{padding:0 6px}.progress-search input{font-size:8px}#progress-app{padding:5px}
- .dashboard{gap:5px;grid-template-rows:36px minmax(0,1.08fr) minmax(0,1fr) minmax(56px,.34fr)}
- .chapter-name,.chapter-count{font-size:5px}.chapter{grid-template-columns:15px minmax(0,1fr) minmax(16px,.55fr) 19px;gap:2px}
-}
-@media(orientation:landscape) and (max-height:620px){
- .progress-topbar{height:52px;padding-left:76px}#progress-app{inset:52px 0 0;padding:6px 10px}
- .dashboard{grid-template-rows:38px minmax(0,1fr) minmax(0,1fr) minmax(58px,.36fr);gap:6px}
- .heading-icon{width:31px;height:31px}.heading-copy h1{font-size:18px}.heading-copy p{font-size:8px}
- .panel-head{padding:6px 9px 4px}.chapter-list{padding:3px 9px 6px}.formula-content{padding:3px 8px 6px}.arena-content{padding:4px 8px}
-}
-</style>
 </head>
-<!-- simple-nav.js intentionally omitted: prevent the service worker from injecting legacy navigation and legal footer. This page uses avp-global-sidebar.js only. -->
+<!-- simple-nav.js intentionally omitted: this page uses only the persistent global hamburger sidebar. -->
 <body>
-<header class="progress-topbar">
- <a class="progress-brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
- <label class="progress-search"><span aria-hidden="true">⌕</span><input id="progressSearch" type="search" placeholder="Tìm bài học, file mẫu, công cụ..." aria-label="Tìm kiếm"></label>
- <div class="progress-top-actions"><a href="help.html" aria-label="Trợ giúp">?</a><a href="account.html" aria-label="Tài khoản">◉</a></div>
-</header>
 <main id="progress-app">
  <div class="dashboard">
-  <section class="dashboard-heading"><span class="heading-icon">▥</span><div class="heading-copy"><h1>Tiến độ học tập</h1><p>Theo dõi quá trình học, thực hành và rèn luyện Excel của bạn.</p></div><div class="heading-tools"><span id="sync">Đang đồng bộ…</span><button id="refresh" type="button" aria-label="Làm mới">↻</button></div></section>
-  <section class="panel-grid">
-   <article class="panel chapter-panel"><div class="panel-head"><div><small class="eyebrow">CHƯƠNG TRÌNH HỌC</small><h2>Tiến độ theo chương</h2></div><span id="chapterSummary">Đang tải</span></div><div id="chapters" class="chapter-list"><p class="empty">Đang tải…</p></div></article>
-   <article class="panel formula-panel"><div class="panel-head"><div><small class="eyebrow">THƯ VIỆN CÔNG THỨC</small><h2>Công thức đã học theo nhóm</h2></div><a href="excel-formula-library.html">Xem chi tiết ↗</a></div><div class="formula-content"><div class="donut" id="donut"><b id="formulaCount">0</b></div><div class="legend" id="formulaLegend"><p class="empty">Đang tải…</p></div></div></article>
-   <article class="panel shortcut-panel"><div class="panel-head"><div><small class="eyebrow">THAO TÁC EXCEL</small><h2>Phím tắt đã học</h2></div><a href="excel-shortcut-library.html">Xem chi tiết ↗</a></div><div class="shortcut-bars" id="shortcutBars"><p class="empty">Đang tải…</p></div></article>
+  <section class="dashboard-heading">
+   <span class="heading-icon" aria-hidden="true">▥</span>
+   <div class="heading-copy"><h1>Tiến độ học tập</h1><p>Theo dõi quá trình học, thực hành và rèn luyện Excel của bạn.</p></div>
+   <div class="heading-tools"><span id="sync" role="status" aria-live="polite">Đang đồng bộ…</span><button id="refresh" type="button" aria-label="Làm mới dữ liệu">↻</button></div>
   </section>
-  <section class="panel-grid secondary">
-   <article class="panel video-panel"><div class="panel-head"><div><small class="eyebrow">HỌC QUA VIDEO</small><h2>Video và thực hành</h2></div><a href="practice-video.html">Xem thư viện ↗</a></div><div class="video-content"><div class="metric-row"><span class="metric-icon">▷</span><div class="metric-copy"><b>Đã mở video</b><small id="watchMeta">Lượt mở video được ghi nhận</small><div class="bar"><i id="watchBar" style="width:0%"></i></div></div><strong id="watchCount">0</strong></div><div class="metric-row"><span class="metric-icon">✓</span><div class="metric-copy"><b>Đã mở bài thực hành</b><small id="workMeta">File thực hành từ thư viện video</small><div class="bar"><i id="workBar" style="width:0%"></i></div></div><strong id="workCount">0</strong></div></div></article>
-   <article class="panel practice-panel"><div class="panel-head"><div><small class="eyebrow">LUYỆN TẬP CÓ CHẤM ĐIỂM</small><h2>Điểm bài tập tự chấm</h2></div><span id="average">—</span></div><div id="scoreChart" class="chart"><p class="empty">Chưa có bài nộp để vẽ biểu đồ.</p></div><div class="panel-foot"><span id="gradedCount">0 bài đã chấm</span><span id="passedCount">0 bài đạt</span></div></article>
-   <article class="panel arena-panel"><div class="panel-head"><div><small class="eyebrow">THÀNH TÍCH RÈN LUYỆN</small><h2>Excel Arena</h2></div><a href="excel-race.html">Vào Arena ↗</a></div><div class="arena-content"><span class="medal">✦</span><div class="arena-copy"><small>Điểm cao nhất · Tổng hợp Excel</small><strong id="bestScore">—</strong><small id="level">Chưa có thành tích</small></div><div class="rank"><small>Thành tích</small><strong id="rank">—</strong></div></div><p class="arena-note" id="arenaDetail">Thành tích cá nhân được đồng bộ từ Excel Arena.</p></article>
+
+  <section class="panel-grid primary-grid" aria-label="Kiến thức và chương trình học">
+   <article class="panel chapter-panel">
+    <div class="panel-head"><div><small class="eyebrow">CHƯƠNG TRÌNH HỌC</small><h2>Tiến độ theo chương</h2></div><span id="chapterSummary">Đang tải…</span></div>
+    <div id="chapters" class="chapter-list"><p class="empty">Đang tải chương trình học…</p></div>
+   </article>
+   <article class="panel formula-panel">
+    <div class="panel-head"><div><small class="eyebrow">THƯ VIỆN CÔNG THỨC</small><h2>Công thức đã học theo nhóm</h2></div><a href="excel-formula-library.html">Xem chi tiết ↗</a></div>
+    <div class="formula-content"><div class="donut" id="donut"><b id="formulaCount">0</b></div><div class="legend" id="formulaLegend"><p class="empty">Đang tải thư viện…</p></div></div>
+   </article>
+   <article class="panel shortcut-panel">
+    <div class="panel-head"><div><small class="eyebrow">THAO TÁC EXCEL</small><h2>Phím tắt đã học</h2></div><a href="excel-shortcut-library.html">Xem chi tiết ↗</a></div>
+    <div class="shortcut-bars" id="shortcutBars"><p class="empty">Đang tải thư viện…</p></div>
+   </article>
   </section>
-  
-  <section class="panel activity-panel"><div class="panel-head"><div><small class="eyebrow">DẤU VẾT HỌC TẬP</small><h2>Hoạt động học tập gần đây</h2></div><span id="activityCount">0 hoạt động</span></div><div id="timeline" class="timeline"><p class="empty">Chưa có hoạt động được ghi nhận.</p></div></section>
+
+  <section class="panel-grid secondary-grid" aria-label="Video, bài tập và Excel Arena">
+   <article class="panel video-panel">
+    <div class="panel-head"><div><small class="eyebrow">HỌC QUA VIDEO</small><h2>Video và thực hành</h2></div><a href="practice-video.html">Xem thư viện ↗</a></div>
+    <div class="video-content">
+     <div class="metric-row"><span class="metric-icon" aria-hidden="true">▷</span><div class="metric-copy"><b>Video đã ghi nhận</b><small id="watchMeta">Lượt hoàn thành được đồng bộ</small><div class="bar"><i id="watchBar" style="width:0%"></i></div></div><strong id="watchCount">0</strong></div>
+     <div class="metric-row"><span class="metric-icon" aria-hidden="true">✓</span><div class="metric-copy"><b>Bài thực hành hoàn thành</b><small id="workMeta">Từ thư viện video</small><div class="bar"><i id="workBar" style="width:0%"></i></div></div><strong id="workCount">0</strong></div>
+    </div>
+   </article>
+   <article class="panel practice-panel">
+    <div class="panel-head"><div><small class="eyebrow">LUYỆN TẬP CÓ CHẤM ĐIỂM</small><h2>Điểm bài tập tự chấm</h2></div><span id="average">Chưa có điểm</span></div>
+    <div id="scoreChart" class="chart"><div class="chart-empty">Chưa có bài nộp để vẽ biểu đồ.</div></div>
+    <div class="panel-foot"><span id="gradedCount">0 bài đã chấm</span><span id="passedCount">0 bài đạt</span></div>
+   </article>
+   <article class="panel arena-panel">
+    <div class="panel-head"><div><small class="eyebrow">THÀNH TÍCH RÈN LUYỆN</small><h2>Excel Arena</h2></div><a href="excel-race.html">Vào Arena ↗</a></div>
+    <div class="arena-content"><span class="medal" aria-hidden="true">✦</span><div class="arena-copy"><small>Điểm cao nhất · Tổng hợp Excel</small><strong id="bestScore">—</strong><small id="level">Chưa có thành tích</small></div><div class="rank"><small>Hiển thị</small><strong id="rank">Riêng tư</strong></div></div>
+    <p class="arena-note" id="arenaDetail">Thành tích cá nhân không xuất hiện trên bảng xếp hạng cộng đồng.</p>
+   </article>
+  </section>
+
+  <section class="panel activity-panel">
+   <div class="panel-head"><div><small class="eyebrow">DẤU VẾT HỌC TẬP</small><h2>Hoạt động học tập gần đây</h2></div><span id="activityCount">0 hoạt động</span></div>
+   <div id="timeline" class="timeline"><p class="empty">Chưa có hoạt động được ghi nhận.</p></div>
+  </section>
  </div>
 </main>
+
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 let sb=null,user=null,rows=[],subs=[],personalArena=null,learnerProgress={},videoTotal=0;
+const palette=['#35e6a0','#20c4e8','#8a78f5','#f0c65d','#e68ab4','#65a9ff','#ee956b','#8bd3ae'];
 const fmt=n=>Number(n||0).toLocaleString('vi-VN');
-const clean=s=>String(s||'').replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch])).trim();
-const text=(id,value)=>{if($(id))$(id).textContent=value};
-const pct=n=>Math.max(0,Math.min(100,Number(n)||0));
-const setBar=(id,value)=>{if($(id))$(id).style.width=pct(value)+'%'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const put=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+const clampPct=n=>Math.max(0,Math.min(100,Number(n)||0));
+const setBar=(id,value)=>{const el=$(id);if(el)el.style.width=clampPct(value)+'%'};
 const cache=()=>{try{return JSON.parse(localStorage.getItem('avp_content_state_cache_v1:'+user.id)||'[]')}catch(_){return[]}};
 const completed=type=>rows.filter(x=>x.content_type===type&&x.is_completed);
 const legacyCompleted=key=>{try{let v=learnerProgress[key];if(typeof v==='string')v=JSON.parse(v);return Array.isArray(v&&v.completed)?v.completed.map(String):[]}catch(_){return[]}};
 async function session(){
  for(let i=0;i<100&&!window.avpSupabase;i++)await new Promise(r=>setTimeout(r,80));
- sb=window.avpSupabase;if(!sb)return;
+ sb=window.avpSupabase||window.supabaseClient||null;
+ if(!sb)return;
  try{const r=await sb.auth.getSession();user=r.data&&r.data.session&&r.data.session.user||null}catch(_){}
 }
 async function fetchAll(){
- if(!user)return;
+ if(!user||!sb)return;
  rows=cache();
- try{const r=await sb.from('avp_user_content_state').select('*').eq('user_id',user.id);if(!r.error){const m=new Map(rows.map(x=>[x.content_id,x]));(r.data||[]).forEach(x=>m.set(x.content_id,x));rows=Array.from(m.values())}}catch(_){}
+ try{
+  const r=await sb.from('avp_user_content_state').select('*').eq('user_id',user.id);
+  if(!r.error){const m=new Map(rows.map(x=>[x.content_id,x]));(r.data||[]).forEach(x=>m.set(x.content_id,x));rows=Array.from(m.values())}
+ }catch(_){}
  try{const r=await sb.from('learner_progress_v1').select('progress').eq('user_id',user.id).maybeSingle();if(!r.error)learnerProgress=r.data&&r.data.progress||{}}catch(_){}
  try{const r=await sb.rpc('practice_grader_my_submissions_v18');if(!r.error)subs=Array.isArray(r.data)?r.data:[]}catch(_){}
  try{const r=await sb.rpc('arena_my_score_v1',{p_topic:'mixed'});if(!r.error)personalArena=Array.isArray(r.data)&&r.data.length?r.data[0]:null}catch(_){}
  try{const r=await sb.rpc('tiktok_catalog_v1');if(!r.error)videoTotal=Array.isArray(r.data&&r.data.lessons)?r.data.lessons.length:0}catch(_){}
 }
-function render(){
+function renderChapters(){
  const lessons=[].concat(window.AVP_LESSON_PROCEDURES_V2||[],window.AVP_LESSON_PROCEDURES_CH5_12||[]);
- const lessonRows=completed('operation').filter(x=>/^operation-C\d+L/.test(String(x.content_id||'')));
- const doneIds=new Set(lessonRows.map(x=>String(x.content_id).replace(/^operation-/,'')));
- const chapterNames={1:'Nền tảng Excel',2:'Xử lý dữ liệu',3:'Hàm Excel',4:'Pivot Table & Pivot Chart',5:'Power Query',6:'Dashboard & Báo cáo',7:'PivotTable nâng cao',8:'Power Query nâng cao',9:'Dashboard chuyên sâu',10:'Các lỗi Excel thường gặp',11:'Quy trình xử lý file',12:'Checklist Excel A–Z'};
+ const doneIds=new Set(completed('operation').filter(x=>/^operation-C\\d+L/.test(String(x.content_id||''))).map(x=>String(x.content_id).replace(/^operation-/,'') ));
+ const names={1:'Nền tảng Excel',2:'Xử lý dữ liệu',3:'Hàm Excel',4:'Pivot Table & Pivot Chart',5:'Power Query',6:'Dashboard & Báo cáo',7:'PivotTable nâng cao',8:'Power Query nâng cao',9:'Dashboard chuyên sâu',10:'Các lỗi Excel thường gặp',11:'Quy trình xử lý file',12:'Checklist Excel A–Z'};
  const groups=new Map();
- lessons.forEach(x=>{const m=String(x.id||'').match(/^C(\d+)L/);if(m){const k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat(x))}});
- let lessonTotal=0,lessonDone=0,chapterHTML='';
- [...groups.entries()].sort((a,b)=>a[0]-b[0]).forEach(([k,list])=>{
-  const n=list.filter(x=>doneIds.has(String(x.id))).length;lessonTotal+=list.length;lessonDone+=n;
-  const p=list.length?Math.round(n/list.length*100):0;
-  chapterHTML+='<div class="chapter"><span class="chapter-num">'+String(k).padStart(2,'0')+'</span><span class="chapter-name" title="'+clean(chapterNames[k]||('Chương '+k))+'">'+clean(chapterNames[k]||('Chương '+k))+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span class="chapter-count">'+n+'/'+list.length+'</span></div>';
- });
- $('chapters').innerHTML=chapterHTML||'<p class="empty">Chưa tải được danh mục chương học.</p>';
- text('chapterSummary',lessonDone+'/'+lessonTotal+' bài hoàn thành');
- const formulaIds=new Set(completed('formula').map(x=>String(x.content_id||'').replace(/^formula-/,'')));
- legacyCompleted('avp_formula_library_catalog_v2').forEach(x=>formulaIds.add(x));
- const shortcutIds=new Set(completed('shortcut').map(x=>String(x.content_id||'').replace(/^shortcut-/,'')));
- legacyCompleted('avp_shortcut_library_v1').forEach(x=>shortcutIds.add(x));
+ lessons.forEach(x=>{const m=String(x.id||'').match(/^C(\\d+)L/);if(m){const k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat(x))}});
+ let total=0,done=0;
+ const html=[...groups.entries()].sort((a,b)=>a[0]-b[0]).map(([k,list])=>{
+  const n=list.filter(x=>doneIds.has(String(x.id))).length,p=list.length?Math.round(n/list.length*100):0;
+  total+=list.length;done+=n;
+  return '<div class="chapter"><span class="chapter-num">'+String(k).padStart(2,'0')+'</span><span class="chapter-name" title="'+esc(names[k]||('Chương '+k))+'">'+esc(names[k]||('Chương '+k))+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span class="chapter-count">'+n+'/'+list.length+'</span></div>';
+ }).join('');
+ $('chapters').innerHTML=html||'<p class="empty">Chưa tải được danh mục chương học.</p>';
+ put('chapterSummary',fmt(done)+' / '+fmt(total)+' bài hoàn thành');
+}
+function renderFormulas(){
+ const ids=new Set(completed('formula').map(x=>String(x.content_id||'').replace(/^formula-/,'')));
+ legacyCompleted('avp_formula_library_catalog_v2').forEach(x=>ids.add(x));
  const formulas=[...(Array.isArray(window.AVP_FORMULA_BANK)?window.AVP_FORMULA_BANK:[]),...(Array.isArray(window.AVP_NESTED_BANK)?window.AVP_NESTED_BANK:[])];
- const fGroups=new Map();formulas.forEach(x=>{const k=x.level||x.category||'Khác';fGroups.set(k,(fGroups.get(k)||0)+1)});
- let fDone=0,fHTML='';
- [...fGroups.entries()].forEach(([key,total])=>{const n=formulas.filter(x=>(x.level||x.category||'Khác')===key&&formulaIds.has(String(x.id||x.name||''))).length;fDone+=n;fHTML+='<div><span>'+clean(key)+'</span><b>'+n+'/'+total+'</b></div>'});
- $('formulaLegend').innerHTML=fHTML||'<p class="empty">Chưa có dữ liệu thư viện.</p>';
- text('formulaCount',fmt(fDone));$('donut').style.background='conic-gradient(#28e99b 0 '+(formulas.length?fDone/formulas.length*100:0)+'%,#205542 0)';
+ const groups=new Map();
+ formulas.forEach(x=>{const key=x.level||x.category||'Khác';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)});
+ const rowsByGroup=[...groups.entries()].map(([name,list],i)=>{
+  const n=list.filter(x=>ids.has(String(x.id||x.name||''))).length;
+  return {name,total:list.length,done:n,color:palette[i%palette.length]};
+ });
+ const totalDone=rowsByGroup.reduce((s,x)=>s+x.done,0);
+ const total=rowsByGroup.reduce((s,x)=>s+x.total,0);
+ let cursor=0;const seg=[];
+ rowsByGroup.forEach(x=>{if(!x.done||!totalDone)return;const start=cursor;cursor+=x.done/totalDone*100;seg.push(x.color+' '+start.toFixed(2)+'% '+cursor.toFixed(2)+'%')});
+ $('donut').style.background=seg.length?'conic-gradient('+seg.join(',')+')':'conic-gradient(#24493b 0 100%)';
+ put('formulaCount',fmt(totalDone));
+ $('formulaLegend').innerHTML=rowsByGroup.length?rowsByGroup.map(x=>'<div class="legend-row"><i style="--swatch:'+x.color+'"></i><span title="'+esc(x.name)+'">'+esc(x.name)+'</span><b>'+x.done+'/'+x.total+'</b></div>').join(''):'<p class="empty">Chưa có dữ liệu thư viện.</p>';
+}
+function renderShortcuts(){
+ const ids=new Set(completed('shortcut').map(x=>String(x.content_id||'').replace(/^shortcut-/,'')));
+ legacyCompleted('avp_shortcut_library_v1').forEach(x=>ids.add(x));
  const shortcuts=Array.isArray(window.AVP_SHORTCUT_BANK)?window.AVP_SHORTCUT_BANK:[];
- const sGroups=new Map();shortcuts.forEach(x=>{const k=x.category||'Khác';sGroups.set(k,(sGroups.get(k)||0)+1)});
- let sDone=0,sHTML='';[...sGroups.entries()].slice(0,5).forEach(([key,total])=>{const n=shortcuts.filter(x=>(x.category||'Khác')===key&&shortcutIds.has(String(x.id))).length;sDone+=n;sHTML+='<div class="shortcut-col"><b>'+n+'</b><i style="--h:'+Math.max(3,n/total*100)+'%"></i><small>'+clean(key)+'</small></div>'});
- $('shortcutBars').innerHTML=sHTML||'<p class="empty">Chưa có dữ liệu phím tắt.</p>';
+ const groups=new Map();
+ shortcuts.forEach(x=>{const key=x.category||'Khác';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)});
+ const bars=[...groups.entries()].slice(0,5).map(([name,list])=>{
+  const n=list.filter(x=>ids.has(String(x.id||''))).length;
+  const height=list.length?n/list.length*100:0;
+  return '<div class="shortcut-col" title="'+esc(name)+'"><b>'+n+'</b><span class="shortcut-track"><i style="--h:'+height.toFixed(1)+'%;height:'+height.toFixed(1)+'%"></i></span><small>'+esc(name)+'</small><em>'+n+'/'+list.length+'</em></div>';
+ }).join('');
+ $('shortcutBars').innerHTML=bars||'<p class="empty">Chưa có dữ liệu phím tắt.</p>';
+}
+function renderVideo(){
  const videoN=completed('video').length;
  const workN=completed('workbook').filter(x=>String(x.content_id||'').startsWith('video-practice-')).length;
+ put('watchCount',fmt(videoN));put('workCount',fmt(workN));
+ put('watchMeta',videoTotal?videoN+' / '+videoTotal+' video trong thư viện':'Lượt hoàn thành được ghi nhận');
+ put('workMeta','Bài thực hành đã đánh dấu hoàn thành');
+ setBar('watchBar',videoTotal?videoN/videoTotal*100:0);
+ setBar('workBar',Math.max(videoN,workN,1)?workN/Math.max(videoN,workN,1)*100:0);
+}
+function renderPractice(){
  const scored=subs.filter(x=>x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score)));
  const avg=scored.length?scored.reduce((s,x)=>s+Number(x.score),0)/scored.length:null;
  const passed=scored.filter(x=>x.passed||Number(x.score)>=70).length;
- if(mine){text('bestScore',fmt(arenaScore));text('rank','Cá nhân');text('level','Cấp '+(mine.best_level||1)+' · '+(mine.best_correct_count||0)+' câu đúng · streak '+(mine.best_perfect_streak||0));text('arenaDetail','Điểm cá nhân · không đưa vào bảng xếp hạng cộng đồng')}else{text('bestScore','—');text('rank','—');text('level','Chưa có thành tích');text('arenaDetail','Chưa có thành tích cá nhân trong chủ đề Tổng hợp Excel')}
- const events=rows.filter(x=>x.is_completed||x.is_saved).map(x=>({title:x.title||x.content_id,detail:x.content_type==='video'?'Đã mở video':x.content_type==='workbook'?'Đã mở bài thực hành':x.content_type==='formula'?'Đã học công thức':x.content_type==='shortcut'?'Đã học phím tắt':'Hoàn thành nội dung',date:x.completed_at||x.saved_at||x.updated_at,icon:x.content_type==='video'?'▷':'✓'}));
- scored.forEach(x=>events.push({title:x.lesson_title||x.lesson_key||'Bài tập Excel',detail:'Đã chấm · '+Number(x.score||0)+'/100 điểm',date:x.submitted_at,icon:'✓'}));
- events.sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0));text('activityCount',events.length+' hoạt động');
- $('timeline').innerHTML=events.length?events.slice(0,4).map(x=>'<div class="event"><i class="event-icon">'+x.icon+'</i><div><b>'+clean(x.title)+'</b><small>'+clean(x.detail)+(x.date?' · '+new Date(x.date).toLocaleDateString('vi-VN'):'')+'</small></div></div>').join(''):'<p class="empty">Chưa có hoạt động được ghi nhận.</p>';
- text('sync','Đã đồng bộ');
+ put('average',avg===null?'Chưa có điểm':'TB '+avg.toLocaleString('vi-VN',{maximumFractionDigits:1})+'/100');
+ put('gradedCount',scored.length+' bài đã chấm');put('passedCount',passed+' bài đạt');
+ if(!scored.length){$('scoreChart').innerHTML='<div class="chart-empty">Chưa có bài nộp để vẽ biểu đồ.</div>';return}
+ const list=scored.slice().sort((a,b)=>Date.parse(a.submitted_at||0)-Date.parse(b.submitted_at||0)).slice(-6);
+ const W=520,H=190,L=42,R=506,T=18,B=143;
+ const xAt=i=>list.length===1?(L+R)/2:L+i*(R-L)/(list.length-1);
+ const yAt=v=>B-clampPct(v)/100*(B-T);
+ const grid=[100,50,0].map(v=>{const y=yAt(v);return '<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#d9ffec" stroke-opacity=".14"/><text x="30" y="'+(y+4)+'" text-anchor="end" fill="#91b8a2" font-size="10">'+v+'</text>'}).join('');
+ const pts=list.map((x,i)=>({x:xAt(i),y:yAt(x.score),v:Number(x.score)||0,date:x.submitted_at?new Date(x.submitted_at).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'}):'L'+(i+1)}));
+ const poly=pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+ const area=pts.length>1?poly+' '+R+','+B+' '+L+','+B:pts[0].x+','+pts[0].y+' '+(pts[0].x+8)+','+B+' '+(pts[0].x-8)+','+B;
+ const nodes=pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4.2" fill="#dffff0" stroke="#35e6a0" stroke-width="2"><title>'+p.v+'/100 điểm</title></circle><text x="'+p.x+'" y="'+Math.max(12,p.y-10)+'" text-anchor="middle" fill="#eafff4" font-size="10" font-weight="700">'+p.v+'</text><text x="'+p.x+'" y="165" text-anchor="middle" fill="#91b8a2" font-size="9">'+esc(p.date)+'</text>').join('');
+ $('scoreChart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Biểu đồ điểm các bài tập đã chấm"><defs><linearGradient id="practiceFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#35e6a0" stop-opacity=".28"/><stop offset="100%" stop-color="#35e6a0" stop-opacity="0"/></linearGradient></defs>'+grid+'<polygon points="'+area+'" fill="url(#practiceFill)"/><polyline points="'+poly+'" fill="none" stroke="#35e6a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+nodes+'</svg>';
+}
+function renderArena(){
+ const mine=personalArena;
+ const score=mine?Number(mine.best_score)||0:0;
+ if(mine){
+  put('bestScore',fmt(score));
+  put('rank','Riêng tư');
+  put('level','Cấp '+(mine.best_level||1)+' · '+(mine.best_correct_count||0)+' câu đúng · streak '+(mine.best_perfect_streak||0));
+  put('arenaDetail','Thành tích cá nhân · không xuất hiện trên bảng xếp hạng cộng đồng');
+ }else{
+  put('bestScore','—');put('rank','Riêng tư');put('level','Chưa có thành tích');
+  put('arenaDetail','Chưa có thành tích cá nhân trong chủ đề Tổng hợp Excel');
+ }
+}
+function renderActivity(){
+ const events=rows.filter(x=>x.is_completed||x.is_saved).map(x=>({
+  title:x.title||x.content_id,
+  detail:x.content_type==='video'?'Đã hoàn thành video':x.content_type==='workbook'?'Đã hoàn thành bài thực hành':x.content_type==='formula'?'Đã học công thức':x.content_type==='shortcut'?'Đã học phím tắt':'Hoàn thành nội dung',
+  date:x.completed_at||x.saved_at||x.updated_at,icon:x.content_type==='video'?'▷':'✓'
+ }));
+ subs.filter(x=>x.score!==null&&x.score!==undefined).forEach(x=>events.push({
+  title:x.lesson_title||x.lesson_key||'Bài tập Excel',
+  detail:'Đã chấm · '+Number(x.score||0)+'/100 điểm',date:x.submitted_at,icon:'✓'
+ }));
+ events.sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0));
+ put('activityCount',events.length+' hoạt động');
+ $('timeline').innerHTML=events.length?events.slice(0,4).map(x=>'<div class="event"><i class="event-icon">'+x.icon+'</i><div><b title="'+esc(x.title)+'">'+esc(x.title)+'</b><small>'+esc(x.detail)+(x.date?' · '+new Date(x.date).toLocaleDateString('vi-VN'):'')+'</small></div></div>').join(''):'<p class="empty">Chưa có hoạt động được ghi nhận.</p>';
+}
+function render(){
+ renderChapters();renderFormulas();renderShortcuts();renderVideo();renderPractice();renderArena();renderActivity();
+ put('sync','Đã đồng bộ');
 }
 async function load(){
- $('refresh').disabled=true;text('sync','Đang đồng bộ…');await session();
- if(!user){text('sync','Chưa đăng nhập');$('chapters').innerHTML='<p class="empty">Đăng nhập để xem tiến độ học tập.</p>';$('refresh').disabled=false;return}
- await fetchAll();render();$('refresh').disabled=false;
+ const refresh=$('refresh');if(refresh)refresh.disabled=true;
+ put('sync','Đang đồng bộ…');
+ await session();
+ if(!user){
+  put('sync','Chưa đăng nhập');
+  $('chapters').innerHTML='<p class="empty">Đăng nhập để xem tiến độ học tập.</p>';
+  if(refresh)refresh.disabled=false;
+  return;
+ }
+ await fetchAll();render();if(refresh)refresh.disabled=false;
 }
 $('refresh').addEventListener('click',load);
 window.addEventListener('avp:content-state-change',()=>{if(user){rows=cache();render()}});
-$('progressSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.currentTarget.value.trim())location.href='index.html?search='+encodeURIComponent(e.currentTarget.value.trim())});
 load();
 })();
-
 </script>
-<script defer src="avp-global-sidebar.js?v=20261220-progress-rebuild"></script>
+<script defer src="avp-global-sidebar.js?v=20261220-progress-menu"></script>
 </body>
 </html>
