@@ -227,7 +227,7 @@
 })();
 
 
-/* Legacy robot auto-loader removed. Site navigation is now handled by site-navigation-v2.js. */
+/* Legacy robot auto-loader removed. Vertical navigation is managed by avp-global-sidebar.js. */
 
 /* === AVP site motion (visual only — no data) === */
 (function () {
