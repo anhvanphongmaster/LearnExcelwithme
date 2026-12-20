@@ -39,6 +39,9 @@ aside.innerHTML='<nav class="avp-global-primary-nav">'+
 '<div class="avp-global-nav-group-label">ĐÓNG GÓP &amp; PHẢN HỒI</div>'+
 '<button type="button" id="avpSidebarOpenReview" data-action="review"><span>☆</span>Đánh giá website</button>'+
 '<button type="button" id="avpSidebarOpenSurvey" data-action="survey"><span>▤</span>Khảo sát ý kiến</button>'+
+'<div class="avp-global-nav-divider" role="separator"></div>'+
+'<div class="avp-global-nav-group-label">THÔNG TIN</div>'+
+'<a href="terms-privacy.html" data-page="terms-privacy.html"><span>§</span>Điều khoản &amp; quyền riêng tư</a>'+
 '</nav><div class="avp-global-side-glow" aria-hidden="true"></div>';
 const backdrop=document.createElement("button");
 backdrop.type="button";
