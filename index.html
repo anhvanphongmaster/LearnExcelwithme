@@ -1180,6 +1180,7 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
  if(admin&&!admin.dataset.bound){
   admin.dataset.bound='1';
   admin.addEventListener('click',()=>{
+   window.dispatchEvent(new CustomEvent('avp:surface-open',{detail:{surface:'chat',source:'bubble'}}));
    if(typeof window.AVPAdminChatOpen==='function'){window.AVPAdminChatOpen();return;}
    window.dispatchEvent(new CustomEvent('avp:admin-chat-request-open'));
    let tries=0;
