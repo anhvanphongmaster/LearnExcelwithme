@@ -15,6 +15,8 @@
   if(page==='admin.html'){
     loadCss('admin-ui-v2.css?v=20260913-adminui3','avp-admin-ui-v2');
     loadCss('admin-ui-v2-final.css?v=20260914-adminfinal4','avp-admin-ui-v2-final');
+    loadCss('admin-groups-a.css?v=20261220-groups1','avp-admin-groups-a');
+    loadCss('admin-groups-b.css?v=20261220-groups1','avp-admin-groups-b');
     loadJs('admin-groups-v1.js?v=20261001-groups1','avp-admin-groups-v1');
   }
 
