@@ -78,7 +78,7 @@ function buildCatalog(){
  });
  resources.filter(allowed).forEach(r=>all.push({title:r.title,description:r.description,url:r.url,type:r.type||'Tài nguyên',icon:'📊',content:r.keywords||''}));
  contentRecords.filter(allowed).forEach(r=>all.push({title:r.title,description:r.description||'',url:r.url||'index.html',type:r.type||'Nội dung',icon:'📚',content:r.content||''}));
- dictionary.filter(allowed).forEach(d=>all.push({title:d.title,description:d.purpose||d.subtitle||'Thư viện công thức Excel',url:'index.html?openKnowledgeLibrary=1',type:d.type||'Thư viện Excel',icon:'🧮',content:[d.keywords,d.syntax,d.example,d.advanced,d.related,d.causes,d.checks,d.fixes,d.parts].flat(Infinity).join(' ')}));
+ dictionary.filter(allowed).forEach(d=>{const url=(d.type==='Công thức'||d.type==='Hàm Excel')?'index.html?openFormulaLibrary=1':d.type==='Phím tắt'?'index.html?openShortcutLibrary=1':'index.html?openKnowledgeLibrary=1';all.push({title:d.title,description:d.purpose||d.subtitle||'Thư viện Excel',url,type:d.type||'Thư viện Excel',icon:'🧮',content:[d.keywords,d.syntax,d.example,d.advanced,d.related,d.causes,d.checks,d.fixes,d.parts].flat(Infinity).join(' ')})});
  const unique=new Map();all.forEach(x=>{const key=norm(x.title)+'|'+String(x.url||'');const prev=unique.get(key);if(prev){prev.content=[prev.content,x.content].filter(Boolean).join(' ');prev.description=prev.description||x.description}else unique.set(key,{...x})});
  catalog=[...unique.values()].map(x=>{const title=norm(x.title),body=norm([x.description,x.content,x.keywords,x.purpose,x.syntax,x.example,x.advanced,x.subtitle,x.type].join(' '));return {...x,_title:title,_body:body,_titleTokens:new Set(tokens(title)),_bodyTokens:new Set(tokens(body))}});
 }
