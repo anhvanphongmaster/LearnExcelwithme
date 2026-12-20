@@ -246,6 +246,84 @@ body.avp-fixed-auth{margin:0!important;padding:0!important}
  .auth-app::before,.auth-app::after{animation:none!important}
 }
 
+
+/* FINAL AUTH VIEWPORT LOCK — one screen, no sidebar, no internal scrolling */
+html,body{
+ width:100%!important;height:100%!important;min-height:0!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ overscroll-behavior:none!important;touch-action:none!important;
+}
+body.avp-fixed-auth{position:fixed!important;inset:0!important}
+.auth-app{
+ position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-height:0!important;padding:clamp(14px,3vh,30px) 18px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;
+}
+.auth-main{
+ flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:0!important;margin:0!important;overflow:hidden!important;
+}
+.auth-card{
+ width:min(100%,560px)!important;max-width:560px!important;
+ height:auto!important;max-height:100%!important;min-height:0!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ gap:clamp(12px,2.2vh,22px)!important;
+ overflow:visible!important;
+}
+.auth-intro{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ text-align:center!important;padding:0!important;margin:0!important;
+ border:0!important;background:transparent!important;overflow:visible!important;
+}
+.auth-intro .eyebrow{font-size:10px!important;letter-spacing:3px!important;margin:0 0 7px!important}
+.auth-intro h1{
+ max-width:560px!important;margin:0 0 7px!important;
+ font-size:clamp(25px,3.1vw,38px)!important;line-height:1.12!important;
+ letter-spacing:-.6px!important;text-wrap:balance;
+}
+.auth-intro p{max-width:480px!important;font-size:13px!important;line-height:1.45!important;margin:0!important}
+.auth-panel{width:100%!important;padding:0!important;margin:0!important;justify-content:center!important}
+.mode-switch{margin:0 0 17px!important;padding:3px!important}
+.mode-switch button{min-height:42px!important;padding:8px!important;font-size:13px!important}
+.auth-form h2{font-size:clamp(21px,2vw,25px)!important;line-height:1.2!important;margin:0 0 5px!important;text-align:center!important}
+.auth-form>p{font-size:12px!important;line-height:1.45!important;margin:0 0 15px!important;text-align:center!important}
+.auth-field{margin:0 0 12px!important}
+.auth-field label{font-size:12px!important;margin:0 0 6px!important}
+.auth-field input{height:48px!important;width:100%!important;font-size:14px!important;border-radius:12px!important}
+.auth-submit{height:49px!important;margin-top:3px!important;font-size:14px!important;border-radius:12px!important}
+.auth-switch{font-size:12px!important;margin:12px 0 0!important}
+.auth-note{font-size:10px!important;line-height:1.4!important;margin-top:10px!important;padding:9px 12px!important;text-align:center!important}
+#loginMessage,#registerMessage{font-size:11px!important;margin-top:7px!important}
+.benefits{display:none!important}
+@media(max-width:680px){
+ .auth-app{padding:18px 18px!important}
+ .auth-card{width:min(100%,480px)!important;gap:18px!important}
+ .auth-intro h1{font-size:clamp(25px,7vw,32px)!important}
+ .auth-intro p{font-size:12px!important}
+ .auth-panel{padding:0!important}
+ .mode-switch{margin-bottom:15px!important}
+ .auth-field input{height:46px!important}
+ .auth-submit{height:47px!important}
+}
+@media(max-height:700px){
+ .auth-app{padding-top:10px!important;padding-bottom:10px!important}
+ .auth-card{gap:10px!important}
+ .auth-intro .eyebrow{margin-bottom:4px!important}
+ .auth-intro h1{font-size:clamp(21px,3vh,29px)!important;margin-bottom:4px!important}
+ .auth-intro p{font-size:11px!important}
+ .mode-switch{margin-bottom:9px!important}
+ .mode-switch button{min-height:36px!important}
+ .auth-form>p{margin-bottom:9px!important}
+ .auth-field{margin-bottom:7px!important}
+ .auth-field input{height:40px!important}
+ .auth-submit{height:41px!important}
+ .auth-switch{margin-top:7px!important}
+ .auth-note{margin-top:6px!important;padding:6px 9px!important}
+}
+
 </style>
 </head>
 <body class="avp-fixed-auth">
@@ -293,8 +371,5 @@ const q=new URLSearchParams(location.search),mode=(q.get('mode')||q.get('tab')||
 <script defer src="supabase-config.js"></script>
 <script type="module" src="supabase-auth.js?v=20261220-auth-redesign"></script>
 <script type="module" src="supabase-auth-page.js?v=20261220-auth-redesign"></script>
-<script defer src="avp-core.js"></script>
-<script src="avp-display-mode.js?v=1"></script>
-<script defer src="avp-global-sidebar.js?v=20261220-auth-guard-clean1" data-avp-universal-sidebar-js="1"></script>
 </body>
 </html>
