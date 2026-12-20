@@ -288,18 +288,16 @@
          Trang con được đánh dấu theo khu thay vì nhồi thêm link vào header. */
       const page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
       const groups={
-        home:new Set(["","index.html","gioithieu.html","lienhe.html","terms.html","privacy.html","disclaimer.html","open-source.html"]),
+        home:new Set(["","index.html","lienhe.html","terms.html","privacy.html","disclaimer.html","open-source.html"]),
         learn:new Set([
-          "excel-handbook.html","focus-room.html"
+          "progress.html"
         ]),
-        ai:new Set(["ai.html"]),
+        
         practice:new Set([
-          "practice-video.html","practice-youtube.html",
-          "baitapexcel.html","excel-race.html"
+          "practice-tiktok.html","practice-youtube.html","homework.html","practice-grader.html","excel-race.html"
         ]),
         tools:new Set([
-          "tools-center.html","excel-mobile.html",
-          "qc-dashboard.html","playground.html"
+          "tools-library.html"
         ])
       };
 
@@ -527,7 +525,7 @@ document.addEventListener("DOMContentLoaded",function(){
   function mountAvpFooter(){
     try{
       var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-      if(page==='intro.html'||page==='auth.html'||page==='learning-chapters.html'||page==='excel-race.html')return;
+      if(page==='auth.html'||page==='excel-race.html')return;
       var footer=document.querySelector('footer.site-footer, .site-footer')||document.createElement('footer');
       footer.classList.add('site-footer','avp-global-footer');
       footer.setAttribute('aria-label','Thông tin pháp lý');
