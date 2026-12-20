@@ -13,13 +13,13 @@
   var nav=document.querySelector('.top-simple-links');if(!nav)return;
   var link=document.getElementById('avpDailyHeaderLinkV1');
   if(!link){
-   link=document.createElement('a');link.id='avpDailyHeaderLinkV1';link.href='learning-coach.html';link.textContent='Hôm nay';link.setAttribute('data-avp-nav','today');
+   link=document.createElement('a');link.id='avpDailyHeaderLinkV1';link.href='progress.html';link.textContent='Hôm nay';link.setAttribute('data-avp-nav','today');
    var learn=nav.querySelector('[data-avp-nav="learn"]');
    if(learn&&learn.parentNode===nav)learn.insertAdjacentElement('afterend',link);else nav.insertBefore(link,nav.firstChild);
   }
   var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  link.classList.toggle('is-current',page==='learning-coach.html');
-  if(page==='learning-coach.html')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  link.classList.toggle('is-current',page==='progress.html');
+  if(page==='progress.html')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
  }
  function boot(){
   loadAdminChat();ensureLink();
