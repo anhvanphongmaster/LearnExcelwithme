@@ -26,3 +26,106 @@ body.avp-settings-page{min-height:100dvh;background:radial-gradient(ellipse at 8
 @media(max-width:700px){.settings-topbar{height:62px;padding:0 18px}.settings-main{width:calc(100% - 28px);padding-top:25px}.settings-layout{grid-template-columns:1fr;gap:12px}.settings-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}.settings-nav-item{min-height:56px;padding:7px}.settings-nav-item>span:first-child{flex-basis:30px;width:30px;height:30px}.settings-nav-item small{font-size:8px}.settings-nav-item em{display:none}.settings-content{padding:15px}}
 @media(max-width:420px){.settings-option{gap:9px;padding:10px}.settings-option-copy b{font-size:10px}.settings-option-copy small{font-size:9px}.settings-reset-button{padding:8px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.settings-view.is-active{animation:none!important}.settings-nav-item,.settings-switch i,.settings-switch i:after{transition:none!important}}
+
+
+/* SETTINGS — fixed single-viewport workspace */
+html:has(body.avp-settings-page),
+html:has(body.avp-settings-page) body{
+  width:100%;height:100%;min-height:0!important;max-height:100%;overflow:hidden!important;
+  overscroll-behavior:none;scroll-behavior:auto;
+}
+body.avp-settings-page{
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  overflow:hidden!important;display:flex;flex-direction:column;
+  background:
+    radial-gradient(ellipse at 72% 14%,rgba(12,119,78,.18),transparent 42%),
+    radial-gradient(ellipse at 12% 90%,rgba(8,80,57,.12),transparent 38%),
+    #03130f;
+}
+body.avp-settings-page footer,
+body.avp-settings-page .site-footer,
+body.avp-settings-page .legal-footer,
+body.avp-settings-page [class*="legal-footer"],
+body.avp-settings-page [id*="legal-footer"]{display:none!important}
+.settings-topbar{
+  flex:0 0 68px;height:68px;padding:0 28px 0 84px;
+  background:rgba(3,19,15,.78);border-bottom:1px solid rgba(125,218,174,.13);
+}
+.settings-brand img{width:38px;height:38px}
+.settings-brand b{font-size:17px}
+.settings-main{
+  width:min(1160px,calc(100% - 112px));height:calc(100dvh - 68px);
+  min-height:0;margin:0 auto;padding:0;
+  display:flex;flex-direction:column;justify-content:center;gap:16px;
+  overflow:hidden;
+}
+.settings-intro{margin:0;text-align:center;flex:0 0 auto}
+.settings-eyebrow{font-size:9px;letter-spacing:2.2px}
+.settings-intro h1{margin:5px 0 3px;font-size:clamp(27px,3vw,34px)}
+.settings-intro p{font-size:12px}
+.settings-layout{
+  width:100%;max-height:min(590px,calc(100dvh - 190px));
+  min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr);
+  gap:16px;align-items:stretch;
+}
+.settings-nav{
+  align-self:center;padding:10px;border-radius:17px;
+  background:rgba(5,35,27,.76);box-shadow:0 18px 48px rgba(0,0,0,.16);
+}
+.settings-nav-item{min-height:70px;padding:12px}
+.settings-nav-item b{font-size:13px}
+.settings-nav-item small{font-size:10px}
+.settings-content{
+  min-height:0;overflow:hidden;padding:24px 28px;
+  display:flex;align-items:center;
+  box-shadow:0 22px 65px rgba(0,0,0,.2);
+}
+.settings-view{width:100%;min-width:0}
+.settings-view-heading{padding-bottom:15px}
+.settings-view-heading h2{font-size:21px}
+.settings-view-heading p{font-size:12px}
+.settings-group{margin-top:18px}
+.settings-group-title{font-size:10px;margin-bottom:10px}
+.settings-option{min-height:82px;padding:15px 17px;gap:15px}
+.settings-option-copy b{font-size:13px}
+.settings-option-copy small{font-size:11px}
+.settings-option-icon{width:40px;height:40px;flex-basis:40px}
+.settings-info{margin-top:15px;padding:13px 15px}
+.settings-info p{font-size:11px}
+.settings-feedback{margin:0 2px 0 auto;flex:0 0 auto}
+.avp-global-sidebar-toggle{top:12px!important;left:12px!important}
+@media(max-height:720px) and (min-width:701px){
+ .settings-topbar{flex-basis:58px;height:58px}
+ .settings-main{height:calc(100dvh - 58px);gap:9px}
+ .settings-layout{max-height:calc(100dvh - 145px)}
+ .settings-content{padding:16px 20px}
+ .settings-view-heading{padding-bottom:10px}
+ .settings-group{margin-top:12px}
+ .settings-option{min-height:68px;padding:10px 13px}
+ .settings-info{margin-top:10px;padding:9px 12px}
+}
+@media(max-width:700px){
+ html:has(body.avp-settings-page),html:has(body.avp-settings-page) body{overflow:hidden!important}
+ .settings-topbar{flex:0 0 58px;height:58px;padding:0 14px 0 68px}
+ .settings-main{width:calc(100% - 24px);height:calc(100dvh - 58px);gap:10px;padding:8px 0 10px}
+ .settings-intro h1{font-size:25px}
+ .settings-intro p{font-size:10px}
+ .settings-layout{grid-template-columns:1fr;gap:8px;max-height:none;flex:1;min-height:0}
+ .settings-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch;padding:5px}
+ .settings-nav-item{min-height:48px;padding:5px 7px;gap:7px}
+ .settings-nav-item>span:first-child{width:28px;height:28px;flex-basis:28px;font-size:16px}
+ .settings-nav-item b{font-size:10px}
+ .settings-nav-item small{font-size:8px}
+ .settings-content{padding:12px;min-height:0}
+ .settings-view-heading h2{font-size:16px}
+ .settings-view-heading p{font-size:9px}
+ .settings-group{margin-top:10px}
+ .settings-option{min-height:62px;padding:8px;gap:8px}
+ .settings-option-icon{width:30px;height:30px;flex-basis:30px;font-size:15px}
+ .settings-option-copy b{font-size:10px}
+ .settings-option-copy small{font-size:8px;line-height:1.35}
+ .settings-info{margin-top:9px;padding:8px}
+ .settings-info p{font-size:8px}
+ .settings-feedback{margin-top:0;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.settings-view.is-active{animation:none!important}}
