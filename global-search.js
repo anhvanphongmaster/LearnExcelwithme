@@ -64,21 +64,21 @@ function buildCatalog(){
  const all=[];
   docs.filter(allowed).forEach(d=>{
   let url=d.url||'index.html';
-  if(d.type==='Thư viện công thức & kiến thức')url='index.html?openKnowledgeLibrary=1;
+  if(d.type==='Thư viện công thức & kiến thức')url='index.html?openKnowledgeLibrary=1';
   else if(d.type==='Kiến thức Excel')url='index.html?openKnowledgeLibrary=1;
   else if(d.type==='Bài thực hành'){
    try{const record=JSON.parse(d.content||'{}');url=record.key?'practice-grader.html?lesson='+encodeURIComponent(record.key):'practice-grader.html'}catch(_){url='practice-grader.html'}
   }
-  else if(d.type==='Hàm Excel')url='index.html?openFormulaLibrary=1;
-  else if(d.type==='Phím tắt')url='index.html?openShortcutLibrary=1;
+  else if(d.type==='Hàm Excel')url='index.html?openFormulaLibrary=1';
+  else if(d.type==='Phím tắt')url='index.html?openShortcutLibrary=1';
   else if(d.type==='Thư viện kiến thức')url='index.html?openKnowledgeLibrary=1;
-  else if(d.type==='Thư viện dữ liệu')url='index.html?openFormatLibrary=1;
+  else if(d.type==='Thư viện dữ liệu')url='index.html?openFormatLibrary=1';
   else if(d.type==='Thư viện Excel')url='index.html?openKnowledgeLibrary=1;
   all.push({title:d.title,description:d.description||d.content?.slice(0,180)||'Trang nội dung',url,type:d.type||'Trang',icon:'📄',content:d.content||'',keywords:d.title+' '+d.url});
  });
  resources.filter(allowed).forEach(r=>all.push({title:r.title,description:r.description,url:r.url,type:r.type||'Tài nguyên',icon:'📊',content:r.keywords||''}));
  contentRecords.filter(allowed).forEach(r=>all.push({title:r.title,description:r.description||'',url:r.url||'index.html',type:r.type||'Nội dung',icon:'📚',content:r.content||''}));
- dictionary.filter(allowed).forEach(d=>all.push({title:d.title,description:d.purpose||d.subtitle||'Thư viện công thức Excel',url:'index.html?openKnowledgeLibrary=1,type:d.type||'Thư viện Excel',icon:'🧮',content:[d.keywords,d.syntax,d.example,d.advanced,d.related,d.causes,d.checks,d.fixes,d.parts].flat(Infinity).join(' ')}));
+ dictionary.filter(allowed).forEach(d=>all.push({title:d.title,description:d.purpose||d.subtitle||'Thư viện công thức Excel',url:'index.html?openKnowledgeLibrary=1',type:d.type||'Thư viện Excel',icon:'🧮',content:[d.keywords,d.syntax,d.example,d.advanced,d.related,d.causes,d.checks,d.fixes,d.parts].flat(Infinity).join(' ')}));
  const unique=new Map();all.forEach(x=>{const key=norm(x.title)+'|'+String(x.url||'');const prev=unique.get(key);if(prev){prev.content=[prev.content,x.content].filter(Boolean).join(' ');prev.description=prev.description||x.description}else unique.set(key,{...x})});
  catalog=[...unique.values()].map(x=>{const title=norm(x.title),body=norm([x.description,x.content,x.keywords,x.purpose,x.syntax,x.example,x.advanced,x.subtitle,x.type].join(' '));return {...x,_title:title,_body:body,_titleTokens:new Set(tokens(title)),_bodyTokens:new Set(tokens(body))}});
 }
