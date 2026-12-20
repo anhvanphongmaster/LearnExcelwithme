@@ -59,10 +59,10 @@ async function detectAdminTester(sb){
   }
 }
 async function requireLogin(){
-  if(window.AVPAccess)return await window.AVPAccess.requireLogin({next:"practice-video.html#grader",reason:"Đăng nhập để làm bài chấm điểm."});
+  if(window.AVPAccess)return await window.AVPAccess.requireLogin({next:"practice-grader.html#grader",reason:"Đăng nhập để làm bài chấm điểm."});
   const sb=await getClient();
   try{const {data,error}=await sb.auth.getUser();if(!error&&data?.user)return data.user}catch(e){}
-  location.href="auth.html?next="+encodeURIComponent("practice-video.html#grader");
+  location.href="auth.html?next="+encodeURIComponent("practice-grader.html#grader");
   return null;
 }
 function loadXLSX(){
