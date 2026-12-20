@@ -1,5 +1,8 @@
-/* Global auth bootstrap: new pages using the shared AVP sidebar inherit the login guard. */
+/* Global auth bootstrap: new pages using the shared AVP sidebar inherit the login guard.
+   The authentication page itself must never receive the guard, or it redirects to itself. */
 (()=>{
+  const currentFile=(location.pathname.split("/").pop()||"").toLowerCase();
+  if(currentFile==="auth.html") return;
   if(document.querySelector('script[data-avp-global-auth-guard="1"]')) return;
   document.documentElement.classList.add("avp-auth-pending");
   if(!document.getElementById("avp-global-auth-pending-style")){
