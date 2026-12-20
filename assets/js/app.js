@@ -22,7 +22,7 @@
   router.register("/settings", {
     render: ({ outlet }) => {
       const dashboard = document.querySelector(".dashboard");
-      if (dashboard) { dashboard.hidden = true; dashboard.style.setProperty("display", "none", "important"); }
+      if (dashboard) { dashboard.hidden = false; dashboard.style.removeProperty("display"); }
       if (!outlet) { console.error("[AVP] SPA outlet missing"); return; }
       if (!window.AVPSettingsView) { console.error("[AVP] Settings module missing"); outlet.hidden = false; outlet.innerHTML = "<p style=\"padding:40px;color:#fff\">Không tải được mô-đun Cài đặt. Hãy tải lại trang.</p>"; return; }
       outlet.hidden = false;
