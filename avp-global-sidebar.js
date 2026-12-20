@@ -30,28 +30,17 @@ aside.className="avp-global-sidebar";
 aside.setAttribute("aria-label","Điều hướng chính");
 aside.innerHTML='<nav class="avp-global-primary-nav">'+
 '<a href="index.html" data-page="index.html"><span>⌂</span>Trang chủ</a>'+
+'<button type="button" id="avpSidebarOpenAdminChat" data-action="admin-chat"><span>✉</span>Chat với Admin</button>'+
+'<button type="button" id="avpSidebarOpenAI" data-action="ai-chat"><span>✧</span>Chat với AI</button>'+
 '<a href="excel-race.html" data-page="excel-race.html"><span>▦</span>Excel Arena</a>'+
 '<button type="button" data-action="reference-library"><span>▱</span>Tài liệu tham khảo</button>'+
 '<a href="#/settings" data-page="settings.html" data-avp-route="/settings"><span>⚙</span>Cài đặt</a>'+
 '<div class="avp-global-nav-divider" role="separator"></div>'+
-'<div class="avp-global-nav-group-label">KHÔNG GIAN CÁ NHÂN</div>'+
-'<a href="account.html" data-page="account.html"><span>◉</span>Hồ sơ tài khoản</a>'+
-'<a href="progress.html" data-page="progress.html"><span>▤</span>Tiến độ học tập</a>'+
-'<a href="saved-content.html" data-page="saved-content.html"><span>♡</span>Nội dung đã lưu</a>'+
-'<div class="avp-global-nav-divider" role="separator"></div>'+
-'<div class="avp-global-nav-group-label">THƯ VIỆN &amp; CÔNG CỤ</div>'+
-'<a href="workbook-library.html" data-page="workbook-library.html"><span>▧</span>Kho Workbook</a>'+
-'<a href="excel-shortcut-library.html" data-page="excel-shortcut-library.html"><span>⌨</span>Thư viện phím tắt</a>'+
-'<a href="admin.html" data-page="admin.html"><span>⚙</span>Trung tâm quản trị</a>'+
-'<div class="avp-global-nav-divider" role="separator"></div>'+
 '<div class="avp-global-nav-group-label">ĐÓNG GÓP &amp; PHẢN HỒI</div>'+
-'<button type="button" id="avpSidebarOpenAdminChat" data-action="admin-chat"><span>✉</span>Chat với Admin</button>'+
-'<button type="button" id="avpSidebarOpenAI" data-action="ai-chat"><span>✧</span>Chat với AI</button>'+
 '<button type="button" id="avpSidebarOpenReview" data-action="review"><span>☆</span>Đánh giá website</button>'+
 '<button type="button" id="avpSidebarOpenSurvey" data-action="survey"><span>▤</span>Khảo sát ý kiến</button>'+
 '<div class="avp-global-nav-divider" role="separator"></div>'+
 '<div class="avp-global-nav-group-label">THÔNG TIN</div>'+
-'<a href="lienhe.html" data-page="lienhe.html"><span>?</span>Trợ giúp &amp; hỗ trợ</a>'+
 '<a href="terms-privacy.html" data-page="terms-privacy.html"><span>§</span>Điều khoản &amp; quyền riêng tư</a>'+
 '</nav><div class="avp-global-side-glow" aria-hidden="true"></div>';
 const backdrop=document.createElement("button");
@@ -59,10 +48,7 @@ backdrop.type="button";
 backdrop.className="avp-global-sidebar-backdrop";
 backdrop.setAttribute("aria-label","Đóng menu");
 backdrop.tabIndex=-1;
-if(home){
- const bar=document.querySelector(".app-shell > .topbar,body > header.topbar");
- if(bar)bar.insertBefore(trigger,bar.firstChild);else document.body.append(trigger);
-}else document.body.append(trigger);
+document.body.append(trigger);
 document.body.append(backdrop,aside);
 
 function setOpen(open){
