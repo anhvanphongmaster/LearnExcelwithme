@@ -176,3 +176,224 @@
   background:linear-gradient(145deg,#0b3529 0%,#08291f 100%)!important;
   border-color:rgba(111,211,169,.25)!important;
 }
+
+
+/* =========================================================
+   AVP ADMIN — FULL MODULE SURFACE REPAIR V3
+   The previous pass styled KPI wrappers but missed their
+   child cards, and missed legacy form/toggle/legend surfaces.
+   Keep all feature logic untouched; normalize presentation only.
+   ========================================================= */
+#adminDashboard .avp-admin-view :is(
+  [class*="-kpis"] > article,
+  [class*="-stats"] > article,
+  [class*="-metrics"] > article,
+  [class*="-legend"],
+  [class*="-toggle"],
+  [class*="-field"],
+  [class*="-editor"],
+  [class*="-filters"],
+  [class*="-toolbar"],
+  [class*="-row"],
+  [class*="-item"],
+  [class*="-preview"],
+  [class*="-table-wrap"],
+  [class*="-file-box"],
+  [class*="-filebox"],
+  [class*="-rule"],
+  [class*="-config"],
+  [class*="-performance"],
+  [class*="-appeals"],
+  [class*="-empty"]
+){
+  background:linear-gradient(145deg,#0b3529 0%,#08291f 100%)!important;
+  color:#eafff3!important;
+  border-color:rgba(111,211,169,.25)!important;
+  box-shadow:none!important;
+}
+#adminDashboard .avp-admin-view :is(
+  [class*="-kpis"] > article *,
+  [class*="-stats"] > article *,
+  [class*="-metrics"] > article *,
+  [class*="-legend"] *,
+  [class*="-toggle"] *,
+  [class*="-field"] *,
+  [class*="-editor"] *,
+  [class*="-filters"] *,
+  [class*="-toolbar"] *,
+  [class*="-row"] *,
+  [class*="-item"] *,
+  [class*="-preview"] *,
+  [class*="-empty"] *
+){
+  border-color:rgba(111,211,169,.22);
+}
+#adminDashboard .avp-admin-view :is(
+  [class*="-kpis"] > article,
+  [class*="-stats"] > article,
+  [class*="-metrics"] > article
+) :is(strong,b){
+  color:#f1fff8!important;
+}
+#adminDashboard .avp-admin-view :is(
+  [class*="-kpis"] > article,
+  [class*="-stats"] > article,
+  [class*="-metrics"] > article
+) :is(small,span,label){
+  color:#a9c8ba!important;
+}
+
+/* Maintenance controls */
+#adminDashboard .avp-admin-view :is(
+  .admin-maintenance-toggle,
+  .admin-maintenance-field,
+  .admin-maintenance-preview
+){
+  background:linear-gradient(145deg,#0b3529 0%,#08291f 100%)!important;
+  color:#eafff3!important;
+  border:1px solid rgba(111,211,169,.25)!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-toggle :is(strong,span){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-toggle small,
+#adminDashboard .avp-admin-view .admin-maintenance-field small{
+  color:#a9c8ba!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-field>span{
+  color:#dff7eb!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-preview :is(span,strong,p,small){
+  color:#d9f1e4!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-live{
+  background:rgba(37,217,149,.12)!important;
+  color:#8bf0c1!important;
+  border:1px solid rgba(37,217,149,.28)!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-toggle i{
+  background:#174b39!important;
+  border-color:rgba(111,211,169,.3)!important;
+}
+#adminDashboard .avp-admin-view .admin-maintenance-toggle input:checked+i{
+  background:#0d9665!important;
+}
+
+/* Excel Race */
+#adminDashboard .avp-admin-view .admin-race-kpis>article{
+  background:linear-gradient(145deg,#0d3b2e,#092c22)!important;
+  color:#eafff3!important;
+  border:1px solid rgba(111,211,169,.28)!important;
+}
+#adminDashboard .avp-admin-view .admin-race-kpis>article :is(small,strong){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view .admin-race-table-wrap{
+  background:#08271f!important;
+  border-color:rgba(111,211,169,.25)!important;
+}
+#adminDashboard .avp-admin-view .admin-race-table :is(th,td){
+  color:#eafff3!important;
+}
+
+/* Grader / One Shot / Homework */
+#adminDashboard .avp-admin-view :is(
+  .admin-grader-kpis>article,
+  .admin-grader-legend,
+  .admin-grader-config,
+  .admin-grader-performance,
+  .admin-grader-appeals,
+  .ag-lesson-row,
+  .ag-stat-row,
+  .ag-appeal-card,
+  .ag-appeal-tools,
+  .ag-appeal-reason,
+  .ag-appeal-response,
+  .ag-appeal-review,
+  .ahw-panel,
+  .ahw-kpis>article,
+  .ahw-toolbar,
+  .ahw-row,
+  .ahw-empty,
+  .ahw-editor,
+  .ahw-filebox,
+  .ahw-rule
+){
+  background:linear-gradient(145deg,#0b3529 0%,#08291f 100%)!important;
+  color:#eafff3!important;
+  border-color:rgba(111,211,169,.25)!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .admin-grader-kpis,
+  .ahw-kpis
+) > article :is(small,strong){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .ahw-head strong,.ahw-editor-head h3,.ahw-copy>strong,
+  .ahw-rule strong,.ag-appeal-card strong,.ag-stat-row strong
+){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .ahw-head p,.ahw-form label>span,.ahw-toolbar label>span,
+  .ahw-form small,.ahw-filebox small,.ahw-message,
+  .ahw-copy>div,.ahw-rule p,.ag-appeal-reason,.ag-appeal-response
+){
+  color:#a9c8ba!important;
+}
+
+/* Professional Track and other KPI modules */
+#adminDashboard .avp-admin-view :is(
+  .apt-kpis>article,
+  .apt-metrics>span,
+  .apt-mode-tabs,
+  .apt-case-form,
+  .apt-catalog-filters,
+  .apt-submission-case,
+  .apt-link-state>span,
+  .apt-grader-box,
+  .att-kpis>article,
+  .att-topic-card,
+  .att-lesson-row,
+  .att-editor,
+  .att-file-box,
+  .admin-download-kpis>article,
+  .admin-download-editor,
+  .admin-practice-editor,
+  .avp-survey-admin-kpis>article,
+  .avp-survey-admin-table-wrap,
+  .avp-acc-list,
+  .avp-acc-audience,
+  .avp-acc-cert-list
+){
+  background:linear-gradient(145deg,#0b3529 0%,#08291f 100%)!important;
+  color:#eafff3!important;
+  border-color:rgba(111,211,169,.25)!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .apt-kpis>article,.att-kpis>article,.admin-download-kpis>article,
+  .avp-survey-admin-kpis>article
+) :is(small,strong){
+  color:#effff7!important;
+}
+
+/* Prevent low-contrast legacy text inside darkened module surfaces. */
+#adminDashboard .avp-admin-view :is(
+  .apt-panel,.apt-item,.apt-case-form,.apt-catalog-filters,
+  .att-panel,.att-topic-card,.att-lesson-row,.att-editor,
+  .ahw-panel,.ahw-row,.ahw-editor,.admin-grader-panel,
+  .admin-race-manager,.admin-download-manager,.admin-practice-manager,
+  .avp-survey-admin
+) :is(h1,h2,h3,h4,strong,b,th){
+  color:#effff7!important;
+}
+#adminDashboard .avp-admin-view :is(
+  .apt-panel,.apt-item,.apt-case-form,.apt-catalog-filters,
+  .att-panel,.att-topic-card,.att-lesson-row,.att-editor,
+  .ahw-panel,.ahw-row,.ahw-editor,.admin-grader-panel,
+  .admin-race-manager,.admin-download-manager,.admin-practice-manager,
+  .avp-survey-admin
+) :is(p,small,label,span,em){
+  color:#a9c8ba;
+}
