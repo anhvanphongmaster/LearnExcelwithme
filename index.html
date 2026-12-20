@@ -729,7 +729,7 @@ body.avp-learning-open{overflow:hidden!important}
  </main>
 </div>
 
-<div id="avpLearningOverlay" hidden aria-hidden="true"><section class="avp-learning-window" role="dialog" aria-modal="true" aria-labelledby="avpLearningTitle"><header class="avp-learning-head"><div><small>LEARNEXCELWITHME · THƯ VIỆN HỌC TẬP</small><h2 id="avpLearningTitle">Học Excel</h2></div><button type="button" class="avp-learning-close" id="avpLearningClose" aria-label="Đóng">×</button></header><div class="avp-learning-content" id="avpLearningContent"><p class="avp-learning-intro">Chọn một chương để mở thư mục bài học.</p><div class="avp-learning-grid" id="avpLearningGrid"></div></div></section></div>
+<div id="avpLearningOverlay" hidden aria-hidden="true"><section class="avp-learning-window" role="dialog" aria-modal="true" aria-labelledby="avpLearningTitle"><header class="avp-learning-head"><button type="button" class="avp-nav-back" id="avpLearningNavBack" aria-label="Quay lại" hidden>‹</button><div><small>LEARNEXCELWITHME · THƯ VIỆN HỌC TẬP</small><h2 id="avpLearningTitle">Học Excel</h2></div><button type="button" class="avp-learning-close" id="avpLearningClose" aria-label="Đóng">×</button></header><div class="avp-learning-content" id="avpLearningContent"><p class="avp-learning-intro">Chọn một chương để mở thư mục bài học.</p><div class="avp-learning-grid" id="avpLearningGrid"></div></div></section></div>
 
 
 <div id="avpPracticeOverlay" hidden aria-hidden="true">
@@ -904,12 +904,12 @@ body.avp-learning-open{overflow:hidden!important}
 <div class="avp-tool-library" id="avpToolLibrary" hidden role="dialog" aria-modal="true" aria-labelledby="avpToolLibraryTitle">
  <div class="avp-tool-library-backdrop" data-tool-library-close></div>
  <section class="avp-tool-library-window">
-  <header class="avp-tool-library-head"><div><span>ANH VĂN PHÒNG · TOOL LIBRARY</span><h2 id="avpToolLibraryTitle">Kho công cụ</h2><p>Các công cụ thực tế được phát triển để xử lý công việc văn phòng.</p></div><button type="button" data-tool-library-close aria-label="Đóng">×</button></header>
+  <header class="avp-tool-library-head"><button type="button" class="avp-nav-back" data-tool-library-back aria-label="Quay lại" hidden>‹</button><div><span>ANH VĂN PHÒNG · TOOL LIBRARY</span><h2 id="avpToolLibraryTitle">Kho công cụ</h2><p>Các công cụ thực tế được phát triển để xử lý công việc văn phòng.</p></div><button type="button" data-tool-library-close aria-label="Đóng">×</button></header>
   <div class="avp-tool-library-toolbar"><input id="avpToolLibrarySearch" type="search" placeholder="Tìm công cụ theo tên hoặc ứng dụng…"><label>Sắp xếp <select id="avpToolLibrarySort"><option value="newest">Mới phát hành</option><option value="oldest">Cũ nhất</option></select></label><span id="avpToolLibraryCount">Đang tải…</span></div>
   <div class="avp-tool-library-body"><div id="avpToolLibraryList" class="avp-tool-library-list"><div class="avp-tool-library-loading">Đang tải thư viện…</div></div><section id="avpToolLibraryDetail" class="avp-tool-library-detail" hidden></section></div>
  </section>
 </div>
-<script defer src="avp-home-tool-library.js?v=20261220-library1"></script>
+<script defer src="avp-home-tool-library.js?v=20261220-backnav1"></script>
 <script>
 (()=> {
  const shell=document.querySelector('.app-shell');
@@ -953,11 +953,11 @@ const data=[['01','Bắt đầu đúng với Excel','📊','Nền tảng'],['02'
 const all=[...(window.AVP_LESSON_PROCEDURES_V2||[]),...(window.AVP_LESSON_PROCEDURES_CH5_12||[])];
 const overlay=document.getElementById('avpLearningOverlay'),content=document.getElementById('avpLearningContent'),grid=document.getElementById('avpLearningGrid'),title=document.getElementById('avpLearningTitle');
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-function showLibrary(){title.textContent='Học Excel';content.innerHTML='<p class="avp-learning-intro">12 chương · Chọn một biểu tượng để mở thư mục bài học.</p><div class="avp-learning-grid" id="avpLearningGrid">'+data.map(x=>'<button class="avp-learning-app" type="button" data-chapter="'+x[0]+'"><span class="avp-learning-icon">'+x[2]+'</span><strong>'+esc(x[1])+'</strong><small>CHƯƠNG '+x[0]+'</small></button>').join('')+'</div>';}
-function showChapter(n){activeChapter=n;const c=data.find(x=>x[0]===n);if(!c)return;const lessons=all.filter(x=>x.id?.startsWith('C'+Number(n)+'L')).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));title.textContent=c[1];content.innerHTML='<button class="avp-learning-back" type="button" id="avpLearningBack">‹ Tất cả 12 chương</button><p class="avp-learning-intro">CHƯƠNG '+n+' · '+lessons.length+' bài học</p><div class="avp-learning-lesson-list">'+lessons.map((x,i)=>'<button class="avp-learning-lesson" type="button" data-lesson="'+esc(x.id)+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x.title)+'</span><em>›</em></button>').join('')+'</div>'+(lessons.length?'':'<p class="avp-learning-intro">Chưa có dữ liệu bài học trong nguồn hiện tại.</p>');}
+function showLibrary(){document.getElementById('avpLearningNavBack').hidden=true;activeLessonId='';title.textContent='Học Excel';content.innerHTML='<p class="avp-learning-intro">12 chương · Chọn một biểu tượng để mở thư mục bài học.</p><div class="avp-learning-grid" id="avpLearningGrid">'+data.map(x=>'<button class="avp-learning-app" type="button" data-chapter="'+x[0]+'"><span class="avp-learning-icon">'+x[2]+'</span><strong>'+esc(x[1])+'</strong><small>CHƯƠNG '+x[0]+'</small></button>').join('')+'</div>';}
+function showChapter(n){activeChapter=n;document.getElementById('avpLearningNavBack').hidden=false;activeLessonId='';const c=data.find(x=>x[0]===n);if(!c)return;const lessons=all.filter(x=>x.id?.startsWith('C'+Number(n)+'L')).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));title.textContent=c[1];content.innerHTML='<p class="avp-learning-intro">CHƯƠNG '+n+' · '+lessons.length+' bài học</p><div class="avp-learning-lesson-list">'+lessons.map((x,i)=>'<button class="avp-learning-lesson" type="button" data-lesson="'+esc(x.id)+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x.title)+'</span><em>›</em></button>').join('')+'</div>'+(lessons.length?'':'<p class="avp-learning-intro">Chưa có dữ liệu bài học trong nguồn hiện tại.</p>');}
 let activeLessonId='';
 function showLesson(id){
- const x=all.find(a=>a.id===id);if(!x)return;activeLessonId=id;title.textContent=x.title;
+ const x=all.find(a=>a.id===id);if(!x)return;document.getElementById('avpLearningNavBack').hidden=false;activeLessonId=id;title.textContent=x.title;
  const refs=String(x.library||'').split(/[;,]/).map(v=>v.trim()).filter(Boolean);
  const related=refs.map(ref=>{
   let item=null,type='formula',url='',name=ref,summary='',detail='',example='';
@@ -982,7 +982,7 @@ function open(){showLibrary();overlay.hidden=false;document.body.classList.add('
 function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('avp-learning-open');setTimeout(()=>{overlay.hidden=true;showLibrary()},220);}
 window.AVPResumeLearningLesson=function(id,chapter){if(!id||!all.some(x=>x.id===id))return false;const cleanUrl=location.pathname+location.hash;history.replaceState(history.state,'',cleanUrl);activeChapter=String(chapter||Number(String(id).match(/^C(\d+)L/)?.[1]||''));open();showChapter(activeChapter);showLesson(id);return true;};
 overlay.addEventListener('click',e=>{const link=e.target.closest('.avp-related-open');if(link){try{sessionStorage.setItem('avp_resume_learning_lesson_v1',JSON.stringify({id:activeLessonId,chapter:activeChapter}));}catch(err){}}},true);
-document.querySelector('.feature.green')?.addEventListener('click',e=>{e.preventDefault();open()});document.getElementById('avpLearningClose').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay){if(title.textContent!=='Học Excel'&&activeChapter){if(content.querySelector('.avp-learning-detail'))showChapter(activeChapter);else showLibrary();}else close();return;}const ch=e.target.closest('[data-chapter]');if(ch)showChapter(ch.dataset.chapter);const le=e.target.closest('[data-lesson]');if(le)showLesson(le.dataset.lesson);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
+document.querySelector('.feature.green')?.addEventListener('click',e=>{e.preventDefault();open()});document.getElementById('avpLearningClose').addEventListener('click',close);document.getElementById('avpLearningNavBack').addEventListener('click',()=>{if(content.querySelector('.avp-learning-detail'))showChapter(activeChapter);else showLibrary()});overlay.addEventListener('click',e=>{if(e.target===overlay){if(title.textContent!=='Học Excel'&&activeChapter){if(content.querySelector('.avp-learning-detail'))showChapter(activeChapter);else showLibrary();}else close();return;}const ch=e.target.closest('[data-chapter]');if(ch)showChapter(ch.dataset.chapter);const le=e.target.closest('[data-lesson]');if(le)showLesson(le.dataset.lesson);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
 })();
 </script>
 <script>
@@ -1308,10 +1308,32 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 <script defer src="avp-global-sidebar.js?v=20261220-preferences1" data-avp-universal-sidebar-js="1"></script>
 
 <style id="avp-unified-overlay-exit">
-/* Unified exit behavior: close the current surface to return to its parent flow. */
-#avpLibraryBack,#avpPracticeBack{display:none!important}
-#avpKnowledgeApp>.avp-knowledge-back,#avpKnowledgeApp .avp-knowledge-article>.avp-knowledge-back{display:none!important}
-#avpPracticeApp [data-pback]{display:none!important}
-#avpToolLibrary .avp-tool-library-back{display:none!important}
+/* Shared circular back control, aligned to the upper-left corner of every app window. */
+.avp-library-app-head,.avp-learning-head,.avp-tool-library-head{position:relative;padding-left:78px!important}
+.avp-library-app-head>.avp-library-back:not([hidden]),
+.avp-learning-head>.avp-nav-back:not([hidden]),
+.avp-tool-library-head>.avp-nav-back:not([hidden]){
+ display:grid!important;place-items:center;position:absolute;left:18px;top:50%;transform:translateY(-50%);
+ width:46px;height:46px;min-width:46px;padding:0;border:1px solid #ffffff30;border-radius:50%;
+ background:#ffffff0d;color:#f5fff9;font:400 34px/1 Arial,sans-serif;cursor:pointer;
+ box-shadow:inset 0 1px 0 #ffffff0a;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.avp-library-app-head>.avp-library-back:not([hidden]):hover,
+.avp-learning-head>.avp-nav-back:not([hidden]):hover,
+.avp-tool-library-head>.avp-nav-back:not([hidden]):hover{background:#ffffff18;border-color:#75e8b8;transform:translateY(-50%) scale(1.04)}
+.avp-library-app-head>.avp-library-back:not([hidden]):focus-visible,
+.avp-learning-head>.avp-nav-back:not([hidden]):focus-visible,
+.avp-tool-library-head>.avp-nav-back:not([hidden]):focus-visible{outline:2px solid #70e8b5;outline-offset:3px}
+.avp-knowledge-app>.avp-knowledge-back,
+.avp-knowledge-app .avp-knowledge-article>.avp-knowledge-back,
+#avpPracticeApp [data-pback],
+#avpToolLibrary .avp-tool-library-detail [data-tool-back]{display:none!important}
+.avp-learning-content>.avp-learning-back{display:none!important}
+@media(max-width:520px){
+ .avp-library-app-head,.avp-learning-head,.avp-tool-library-head{padding-left:70px!important}
+ .avp-library-app-head>.avp-library-back:not([hidden]),
+ .avp-learning-head>.avp-nav-back:not([hidden]),
+ .avp-tool-library-head>.avp-nav-back:not([hidden]){left:12px;width:42px;height:42px;min-width:42px}
+}
 </style>
 </body></html>
