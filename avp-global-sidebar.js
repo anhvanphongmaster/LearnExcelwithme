@@ -25,12 +25,14 @@ aside.className="avp-global-sidebar";
 aside.setAttribute("aria-label","Điều hướng chính");
 aside.innerHTML='<nav class="avp-global-primary-nav">'+
 '<a href="index.html" data-page="index.html"><span>⌂</span>Trang chủ</a>'+
-'<button type="button" id="avpSidebarOpenReview" data-action="review"><span>☆</span>Đánh giá website</button>'+
-'<button type="button" id="avpSidebarOpenSurvey" data-action="survey"><span>▤</span>Khảo sát ý kiến</button>'+
 '<button type="button" id="avpSidebarOpenAdminChat" data-action="admin-chat"><span>✉</span>Chat với Admin</button>'+
 '<button type="button" id="avpSidebarOpenAI" data-action="ai-chat"><span>✧</span>Chat với AI</button>'+
 '<a href="excel-race.html" data-page="excel-race.html"><span>▦</span>Excel Arena</a>'+
 '<a href="account.html" data-page="account.html"><span>⚙</span>Cài đặt</a>'+
+'<div class="avp-global-nav-divider" role="separator"></div>'+
+'<div class="avp-global-nav-group-label">ĐÓNG GÓP &amp; PHẢN HỒI</div>'+
+'<button type="button" id="avpSidebarOpenReview" data-action="review"><span>☆</span>Đánh giá website</button>'+
+'<button type="button" id="avpSidebarOpenSurvey" data-action="survey"><span>▤</span>Khảo sát ý kiến</button>'+
 '</nav><div class="avp-global-side-glow" aria-hidden="true"></div>';
 const backdrop=document.createElement("button");
 backdrop.type="button";
