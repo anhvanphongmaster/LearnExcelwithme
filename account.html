@@ -19,7 +19,7 @@
 <button class="account-login" id="logoutAccount" type="button" aria-label="Đăng nhập tài khoản">Đăng nhập</button></div>
 </section>
 <nav class="account-tabs" aria-label="Các mục tài khoản">
-<button class="account-tab is-active" data-tab="profile" type="button">Hồ sơ</button><button class="account-tab" data-tab="achievements" type="button">Thành tích cá nhân</button><button class="account-tab" data-tab="collection" type="button">Bộ sưu tập</button>
+<button class="account-tab is-active" data-tab="profile" type="button">Hồ sơ</button><button class="account-tab" data-tab="achievements" type="button">Thành tích cá nhân</button><button class="account-tab" data-tab="collection" type="button">Bộ sưu tập</button><button class="account-tab" data-tab="settings" type="button">Cài đặt</button>
 </nav>
 <section class="account-panel is-active" id="panel-profile">
 <div class="account-section-head"><div><h2>Thông tin cá nhân</h2><p>Thông tin hiển thị lấy từ tài khoản đang đăng nhập.</p></div></div><div class="account-form"><label>Tên hiển thị<input id="displayName" maxlength="60" placeholder="Nhập tên hiển thị"></label><label>Email tài khoản<input id="accountEmailInput" type="email" disabled></label></div>
@@ -34,6 +34,15 @@
 <section class="account-panel" id="panel-collection">
 <div class="account-section-head"><div><h2>Bộ sưu tập học tập</h2><p>Ba chỉ số kiến thức đã ghi nhận trong thư viện học tập.</p></div></div>
 <div class="account-stats collection-stats" id="accountCollection"><article><strong>—</strong><span>Đang đồng bộ</span></article></div>
+</section>
+<section class="account-panel" id="panel-settings">
+<div class="account-section-head"><div><h2>Tùy chỉnh trải nghiệm</h2><p>Các tùy chọn này được lưu trên trình duyệt hiện tại.</p></div></div>
+<div class="avp-settings-list">
+<label class="avp-setting-row"><span><strong>Làm mờ nút Sidebar</strong><small>Nút menu dịu xuống sau 5 giây không thao tác.</small></span><input id="prefSidebarDim" type="checkbox" checked><i aria-hidden="true"></i></label>
+<label class="avp-setting-row"><span><strong>Giảm chuyển động</strong><small>Hạn chế hiệu ứng chuyển cảnh và hoạt ảnh trên các trang.</small></span><input id="prefReduceMotion" type="checkbox"><i aria-hidden="true"></i></label>
+</div>
+<div class="account-actions"><button id="savePreferences" type="button">Lưu cài đặt</button><span id="preferencesFeedback" role="status"></span></div>
+<div class="account-note">Màu sắc thương hiệu hiện được giữ cố định để bảo đảm độ tương phản và tính nhất quán giữa các khu vực. Chưa bật tùy chọn đổi màu toàn website vì nhiều trang đang dùng bảng màu chức năng riêng.</div>
 </section>
 </main></div>
 <script src="supabase-config.js"></script>
