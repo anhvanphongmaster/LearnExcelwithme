@@ -429,12 +429,7 @@
     if(coreTopicPages.has(pageName)) return;
 
     const parentRoutes = {
-      "excel-handbook.html": ["index.html", "Trang chủ"],
       "tools-center.html": ["index.html", "Trang chủ"],
-      "qc-dashboard.html": ["tools-center.html", "Công cụ"],
-      "excel-mobile.html": ["tools-center.html", "Công cụ"],
-      "playground.html": ["tools-center.html", "Công cụ"],
-      "gioithieu.html": ["index.html", "Trang chủ"],
       "lienhe.html": ["index.html", "Trang chủ"],
       "auth.html": ["index.html", "Trang chủ"],
       "privacy.html": ["index.html", "Trang chủ"],
