@@ -593,7 +593,7 @@ body.avp-learning-open{overflow:hidden!important}
  <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ẩn hoặc hiện thanh điều hướng" aria-expanded="true">☰</button>
  <a class="brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
  <label class="global-search"><span>⌕</span><input id="avpDashSearch" type="search" placeholder="Tìm bài học, file mẫu, công cụ..." autocomplete="off"><kbd>Ctrl + K</kbd></label>
- <div class="top-actions"><button class="icon-btn notification" aria-label="Thông báo" type="button">♧<i></i></button><a class="icon-btn" href="contact.html" aria-label="Trợ giúp">?</a><button class="profile" id="profileToggle" type="button" aria-label="Mở menu tài khoản" aria-expanded="false" aria-controls="profileMenu"><span class="avatar">T</span><strong class="profile-name">Tài khoản</strong><span>⌄</span></button></div>
+ <div class="top-actions"><button class="icon-btn notification" aria-label="Thông báo" type="button">♧<i></i></button><a class="icon-btn" href="lienhe.html" aria-label="Trợ giúp">?</a><button class="profile" id="profileToggle" type="button" aria-label="Mở menu tài khoản" aria-expanded="false" aria-controls="profileMenu"><span class="avatar">T</span><strong class="profile-name">Tài khoản</strong><span>⌄</span></button></div>
 </header>
 <div class="profile-backdrop" id="profileBackdrop" hidden></div>
 <section class="profile-menu" id="profileMenu" aria-label="Menu tài khoản" hidden>
@@ -602,7 +602,7 @@ body.avp-learning-open{overflow:hidden!important}
  <a href="account.html"><span>◉</span><span><strong>Hồ sơ cá nhân</strong><small>Thông tin và bảo mật tài khoản</small></span><b>›</b></a>
  <a href="progress.html"><span>▤</span><span><strong>Tiến độ học tập</strong><small>Theo dõi quá trình học Excel</small></span><b>›</b></a>
  <a href="saved-content.html"><span>♡</span><span><strong>Nội dung đã lưu</strong><small>Các tài liệu bạn quan tâm</small></span><b>›</b></a>
- <a href="contact.html"><span>?</span><span><strong>Trợ giúp & hỗ trợ</strong><small>Liên hệ khi cần hỗ trợ</small></span><b>›</b></a>
+ <a href="lienhe.html"><span>?</span><span><strong>Trợ giúp & hỗ trợ</strong><small>Liên hệ khi cần hỗ trợ</small></span><b>›</b></a>
  <div class="profile-menu-divider"></div>
  <button type="button" id="profileSignOut"><span>↪</span><strong>Đăng xuất</strong></button>
  <p class="profile-menu-version">LearnExcelwithme · AVP</p>
@@ -637,7 +637,7 @@ body.avp-learning-open{overflow:hidden!important}
   <div class="visual-stage" aria-hidden="true"><div class="orbit"></div><div class="sheet"><div class="sheet-dots"><i></i><i></i><i></i></div><div class="sheet-grid"></div><div class="sheet-bars"><i></i><i></i><i></i><i></i><i></i></div><b>↗</b></div><span class="float-icon pie">◔</span><span class="float-icon bars">▥</span></div>
  </section>
  <section class="feature-grid">
-  <a class="feature green" href="progress.html"><span class="feature-icon">♧</span><h2>Học Excel</h2><p>Lộ trình bài bản, dễ theo dõi</p><span class="arrow">›</span></a>
+  <a class="feature green" href="index.html"><span class="feature-icon">♧</span><h2>Học Excel</h2><p>Lộ trình bài bản, dễ theo dõi</p><span class="arrow">›</span></a>
   <a class="feature violet" href="index.html?openKnowledgeLibrary=1" id="avpLibraryOpen"><span class="feature-icon">▱</span><h2>Thư viện</h2><p>Kiến thức, hàm, phím tắt<br>và tài liệu Excel</p><span class="arrow">›</span></a>
   <button class="feature blue" type="button" id="avpPracticeOpen"><span class="feature-icon">▦</span><h2>Thực hành</h2><p>Chọn luồng thực hành Excel<br>phù hợp với nhu cầu</p><span class="arrow">›</span></button>
   <button class="feature amber" type="button" id="homeCodeHubCard"><span class="feature-icon">⚒</span><h2>Kho tool</h2><p>Công cụ Excel, đoạn mã<br>và tiện ích xử lý công việc</p><span class="arrow">›</span></button>
@@ -878,8 +878,8 @@ function showLesson(id){
   let item=null,type='formula',url='',name=ref,summary='',detail='',example='';
   if(/^K\d+$/i.test(ref)){type='knowledge';item=(window.AVP_KNOWLEDGE_BANK||[]).find(v=>v.id.toUpperCase()===ref.toUpperCase());url='index.html?openKnowledgeLibrary=1';if(item){name=item.title;summary=item.summary;detail=item.concept||item.principle||'';example=item.example||'';}}
   else if(/^DF\d+$/i.test(ref)){type='format';item=(window.AVP_DATA_LIBRARY?.items||[]).find(v=>v.id.toUpperCase()===ref.toUpperCase());url='index.html?openFormatLibrary=1';if(item){name=item.title;summary=item.summary;detail=item.concept||item.when||'';example=item.example||'';}}
-  else if(/^Ctrl|^Alt|^Shift|^F\d/i.test(ref)){type='shortcut';const bank=window.AVP_SHORTCUT_BANK||[];item=bank.find(v=>v.key?.toLowerCase()===ref.toLowerCase());url='index.html?openShortcutLibrary=1';name=item?.name||ref;summary=item?.description||'Phím tắt Excel liên quan đến bài học này.';detail=item?.scenario||summary;}
-  else{type='formula';const bank=window.AVP_FORMULA_BANK||[];item=bank.find(v=>(v.name||v.id||'').toUpperCase()===ref.toUpperCase());url='index.html?openFormulaLibrary=1';name=item?.name||ref;summary=item?.description||item?.purpose||('Hàm hoặc chủ đề Excel được nhắc đến trong bài học: '+ref+'.');detail=item?.usage||item?.description||summary;example=item?.example||'';}
+  else if(/^Ctrl|^Alt|^Shift|^F\d/i.test(ref)){type='shortcut';const bank=window.AVP_SHORTCUT_BANK||[];item=bank.find(v=>v.key?.toLowerCase()===ref.toLowerCase());url=item?'index.html?openSavedShortcut='+encodeURIComponent(item.id):'index.html?openShortcutLibrary=1';name=item?.name||ref;summary=item?.description||'Phím tắt Excel liên quan đến bài học này.';detail=item?.scenario||summary;}
+  else{type='formula';const bank=window.AVP_FORMULA_BANK||[];item=bank.find(v=>(v.name||v.id||'').toUpperCase()===ref.toUpperCase());url=item?'index.html?openSavedFormula='+encodeURIComponent(item.id):'index.html?openFormulaLibrary=1';name=item?.name||ref;summary=item?.description||item?.purpose||('Hàm hoặc chủ đề Excel được nhắc đến trong bài học: '+ref+'.');detail=item?.usage||item?.description||summary;example=item?.example||'';}
   return {ref,type,url,name,summary,detail,example};
  });
  const done=!!window.AVPContentState?.get('chapter-'+id)?.is_completed;
