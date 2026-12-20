@@ -12,7 +12,7 @@
     render: () => {
       const dashboard = document.querySelector(".dashboard");
       const outlet = document.querySelector("[data-avp-app-outlet]");
-      if (dashboard) dashboard.hidden = false;
+      if (dashboard) { dashboard.hidden = false; dashboard.style.removeProperty("display"); }
       if (outlet) { outlet.hidden = true; outlet.innerHTML = ""; }
       document.body.dataset.avpCurrentView = "home";
     }
@@ -22,11 +22,11 @@
   router.register("/settings", {
     render: ({ outlet }) => {
       const dashboard = document.querySelector(".dashboard");
-      if (dashboard) dashboard.hidden = true;
-      if (!outlet) return;
+      if (dashboard) { dashboard.hidden = true; dashboard.style.setProperty("display", "none", "important"); }
+      if (!outlet) { console.error("[AVP] SPA outlet missing"); return; }
+      if (!window.AVPSettingsView) { console.error("[AVP] Settings module missing"); outlet.hidden = false; outlet.innerHTML = "<p style=\"padding:40px;color:#fff\">Không tải được mô-đun Cài đặt. Hãy tải lại trang.</p>"; return; }
       outlet.hidden = false;
-      outlet.innerHTML = window.AVPSettingsView ? window.AVPSettingsView.render() :
-        '<div class="avp-spa-error">Không tải được Cài đặt. Vui lòng tải lại trang.</div>';
+      outlet.innerHTML = window.AVPSettingsView.render();
       window.AVPSettingsView?.mount(outlet);
       document.body.dataset.avpCurrentView = "settings";
     }
