@@ -1,0 +1,24 @@
+/* AVP Site Review — restore the existing 1–5 star review flow */
+#avpSiteReview{position:fixed;inset:0;z-index:120000;display:grid;place-items:center;padding:18px;background:rgba(0,12,9,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#avpSiteReview[hidden]{display:none!important}
+#avpSiteReview .avr-card{position:relative;width:min(520px,100%);max-height:min(88dvh,720px);overflow:auto;border:1px solid rgba(108,231,173,.22);border-radius:22px;background:linear-gradient(150deg,#0b3026,#061b16 72%);color:#effff6;box-shadow:0 28px 90px #0009;padding:26px}
+#avpSiteReview .avr-kicker{color:#77e9ae;font-size:10px;font-weight:900;letter-spacing:2px}
+#avpSiteReview h2{margin:10px 44px 8px 0;font-size:25px;line-height:1.2}
+#avpSiteReview .avr-desc{margin:0;color:#a9c8b8;font-size:13px;line-height:1.65}
+#avpSiteReview .avr-close{position:absolute;right:17px;top:17px;width:38px;height:38px;border:1px solid #ffffff25;border-radius:50%;background:#ffffff0d;color:#fff;font-size:24px;cursor:pointer}
+#avpSiteReview .avr-label{display:block;margin:24px 0 12px;color:#d8f5e5;font-size:13px;font-weight:800}
+#avpSiteReview .avr-stars{display:flex;gap:9px;align-items:center}
+#avpSiteReview .avr-star{width:52px;height:52px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff09;color:#789487;font-size:30px;cursor:pointer;transition:.16s}
+#avpSiteReview .avr-star.is-on{color:#ffd36a;border-color:#dcae4d80;background:#ffd36a16;transform:translateY(-2px)}
+#avpSiteReview .avr-rating-text{min-height:20px;margin:9px 0 0;color:#ffd98a;font-size:12px;font-weight:700}
+#avpSiteReview textarea{display:block;width:100%;min-height:118px;resize:vertical;border:1px solid #ffffff24;border-radius:13px;background:#031610;color:#f2fff7;padding:13px;font:inherit;font-size:13px;line-height:1.6;outline:none}
+#avpSiteReview textarea:focus{border-color:#54dfa0;box-shadow:0 0 0 3px #54dfa018}
+#avpSiteReview .avr-count{display:block;margin-top:6px;color:#789b8a;text-align:right;font-size:11px}
+#avpSiteReview .avr-submit{width:100%;min-height:48px;margin-top:18px;border:0;border-radius:13px;background:linear-gradient(100deg,#19bd79,#32e39a);color:#032116;font-size:14px;font-weight:900;cursor:pointer}
+#avpSiteReview .avr-submit:disabled{opacity:.55;cursor:wait}
+#avpSiteReview .avr-status{min-height:20px;margin:12px 0 0;color:#9ce9bd;font-size:12px;line-height:1.5}
+#avpSiteReview .avr-status.error{color:#ffaaa5}
+#avpSiteReview .avr-done{text-align:center;padding:26px 8px 12px}
+#avpSiteReview .avr-done strong{display:block;margin:10px 0;font-size:20px}
+#avpSiteReview .avr-done p{color:#a9c8b8;font-size:13px;line-height:1.6}
+@media(max-width:420px){#avpSiteReview{padding:12px}#avpSiteReview .avr-card{padding:22px 18px;border-radius:19px}#avpSiteReview .avr-star{width:48px;height:48px}}
