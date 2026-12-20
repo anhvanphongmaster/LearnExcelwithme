@@ -109,3 +109,47 @@ body.avp-global-sidebar-open .avp-global-sidebar-backdrop{opacity:1!important;vi
 }
 /* Full-height support screen sits below the injected global header. */
 .support-app{height:calc(100dvh - 64px - env(safe-area-inset-top,0px))!important;height:calc(100svh - 64px - env(safe-area-inset-top,0px))!important;min-height:0!important}
+
+
+/* INNER PAGES: no shared header/search bar. Keep only the global hamburger. */
+.avp-global-menu-toggle{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:12px!important;
+ z-index:13040!important;display:grid!important;place-items:center!important;
+ width:44px!important;height:44px!important;padding:0!important;margin:0!important;
+ border:1px solid rgba(108,223,185,.32)!important;border-radius:13px!important;
+ background:rgba(8,43,34,.94)!important;color:#9af4c5!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.22)!important;
+ font:600 22px/1 system-ui,sans-serif!important;cursor:pointer!important;
+ -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+.avp-global-menu-toggle:focus-visible{outline:2px solid #76e6b2!important;outline-offset:3px!important}
+.avp-global-sidebar{
+ position:fixed!important;top:0!important;left:0!important;bottom:0!important;
+ z-index:13030!important;width:min(84vw,360px)!important;
+ padding:calc(env(safe-area-inset-top,0px) + 72px) 18px 24px!important;
+ transform:translateX(-105%)!important;transition:transform .24s ease!important;
+ overflow-y:auto!important;background:rgba(3,28,22,.97)!important;
+ border-right:1px solid rgba(116,218,178,.2)!important;
+ box-shadow:18px 0 48px rgba(0,0,0,.28)!important;
+}
+body.avp-global-sidebar-open .avp-global-sidebar{transform:translateX(0)!important}
+.avp-global-sidebar-backdrop{
+ position:fixed!important;inset:0!important;z-index:13020!important;
+ background:rgba(0,10,8,.56)!important;opacity:0!important;visibility:hidden!important;
+ transition:opacity .2s ease,visibility .2s ease!important;
+}
+body.avp-global-sidebar-open .avp-global-sidebar-backdrop{opacity:1!important;visibility:visible!important}
+.avp-global-sidebar .avp-global-primary-nav{display:flex!important;flex-direction:column!important;gap:9px!important;width:100%!important}
+.avp-global-sidebar .avp-global-primary-nav>a,.avp-global-sidebar .avp-global-primary-nav>button{
+ box-sizing:border-box!important;width:100%!important;min-height:48px!important;height:48px!important;
+ display:flex!important;align-items:center!important;gap:14px!important;padding:0 14px!important;
+ border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;
+ color:#effff7!important;text-decoration:none!important;text-align:left!important;
+ font:500 14px/1.2 'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important;cursor:pointer!important;
+}
+.avp-global-sidebar .avp-global-primary-nav>*>span{display:inline-grid!important;place-items:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;color:#c5f5df!important;font-size:20px!important}
+.avp-global-sidebar .avp-global-primary-nav>a:hover,.avp-global-sidebar .avp-global-primary-nav>button:hover,
+.avp-global-sidebar .avp-global-primary-nav>a.active{background:#ffffff0d!important;border-color:#78e6bb30!important}
+@media(max-width:560px){.avp-global-menu-toggle{width:42px!important;height:42px!important;left:12px!important}}
+/* Support page uses its own compact title row; no extra shared header offset. */
+.support-app{height:100dvh!important;height:100svh!important;min-height:0!important}
