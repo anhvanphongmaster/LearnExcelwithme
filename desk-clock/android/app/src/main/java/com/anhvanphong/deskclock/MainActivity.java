@@ -18,7 +18,7 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
     private static final int LOCATION_REQUEST = 41;
-    private static final String APP_URL = "https://anhvanphongmaster.github.io/LearnExcelwithme/desk-clock/index.html";
+    private static final String APP_URL = "https://anhvanphongmaster.github.io/LearnExcelwithme/desk-clock/index.html?v=android-public-no-login-20261221-2";
     private WebView webView;
     private GeolocationPermissions.Callback geoCallback;
     private String geoOrigin;
@@ -30,6 +30,9 @@ public class MainActivity extends Activity {
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(7,11,24));
         webView.getSettings().setJavaScriptEnabled(true);
+        // Luôn lấy bản web mới nhất, tránh WebView giữ màn hình đăng nhập cũ.
+        webView.getSettings().setCacheMode(android.webkit.WebSettings.LOAD_NO_CACHE);
+        webView.clearCache(true);
         webView.getSettings().setDomStorageEnabled(true);
         webView.getSettings().setDatabaseEnabled(true);
         webView.getSettings().setGeolocationEnabled(true);
