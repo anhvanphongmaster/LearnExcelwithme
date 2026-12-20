@@ -40,6 +40,111 @@ body{min-height:0}
 @media(max-width:680px){.auth-main{padding:0 10px 10px;align-content:start}.auth-card{width:100%;max-width:460px;grid-template-columns:1fr}.auth-intro{padding:15px 17px 13px;border-right:0;border-bottom:1px solid #ffffff12}.auth-intro h1{font-size:20px;margin-bottom:5px}.auth-intro p{font-size:10px}.benefits{display:none}.auth-panel{padding:16px 18px 18px}.mode-switch{margin-bottom:13px}.auth-form h2{font-size:19px}.auth-form>p{margin-bottom:12px}.auth-field{margin-bottom:9px}.auth-field input{height:40px}}
 @media(max-height:650px) and (orientation:landscape){.auth-app{grid-template-rows:40px minmax(0,1fr)}.auth-top{padding-left:64px}.auth-main{padding:0 10px 6px;overflow:hidden}.auth-card{width:min(100%,680px);height:100%;max-height:100%;grid-template-columns:1fr}.auth-intro{display:none}.auth-panel{padding:8px 18px 12px;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.mode-switch{margin-bottom:7px;padding:3px}.mode-switch button{padding:6px}.auth-form h2{font-size:17px;margin-bottom:2px}.auth-form>p{font-size:10px;margin-bottom:6px}.auth-field{margin-bottom:5px}.auth-field label{font-size:9px;margin-bottom:3px}.auth-field input{height:32px;font-size:11px}.auth-submit{height:34px}.auth-switch{margin-top:5px}.auth-note{margin-top:5px;padding:5px 8px}.supabase-setup-warning{padding:6px;margin-bottom:5px}}
 @media(max-width:420px) and (max-height:740px){.auth-intro{padding:12px 15px 10px}.auth-panel{padding:12px 15px}.auth-field input{height:38px}}
+
+/* GALAXY AUTH — visual language aligned with the AVP home shell */
+.auth-app{
+ isolation:isolate;
+ background:
+   radial-gradient(ellipse at 16% 18%,rgba(24,105,91,.22),transparent 38%),
+   radial-gradient(ellipse at 82% 76%,rgba(91,55,153,.20),transparent 42%),
+   radial-gradient(ellipse at 52% 112%,rgba(14,104,76,.22),transparent 38%),
+   linear-gradient(145deg,#020b13 0%,#04151b 48%,#080d1b 100%);
+}
+.auth-app::before,.auth-app::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+.auth-app::before{
+ opacity:.58;
+ background-image:
+  radial-gradient(1px 1px at 7% 13%,#d8fff4 98%,transparent),
+  radial-gradient(1px 1px at 18% 72%,#b9d9ff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 31% 28%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 44% 84%,#a5f6df 98%,transparent),
+  radial-gradient(1px 1px at 57% 17%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 69% 61%,#d5c5ff 98%,transparent),
+  radial-gradient(1px 1px at 83% 23%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 94% 78%,#a5f6df 98%,transparent);
+ background-size:370px 310px;
+ animation:authStars 34s linear infinite;
+}
+.auth-app::after{
+ inset:-20%;opacity:.55;filter:blur(42px);
+ background:
+  radial-gradient(ellipse at 24% 35%,rgba(20,174,132,.20),transparent 28%),
+  radial-gradient(ellipse at 76% 62%,rgba(123,83,205,.18),transparent 30%);
+ animation:authNebula 18s ease-in-out infinite alternate;
+}
+@keyframes authStars{from{transform:translateY(0)}to{transform:translateY(-110px)}}
+@keyframes authNebula{from{transform:translate3d(-1%,1%,0) scale(1)}to{transform:translate3d(2%,-2%,0) scale(1.08)}}
+.auth-top{
+ position:relative;background:rgba(2,13,20,.42);
+ border-bottom-color:rgba(155,215,208,.12);
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.logo{
+ border:1px solid rgba(142,255,209,.32);
+ background:linear-gradient(145deg,#20d58a 0%,#087b69 55%,#5540a0 120%);
+ box-shadow:0 0 22px rgba(32,213,138,.24),inset 0 1px rgba(255,255,255,.3);
+}
+.auth-card{
+ position:relative;
+ border:1px solid rgba(135,205,194,.23);
+ border-radius:24px;
+ background:linear-gradient(135deg,rgba(8,29,39,.88),rgba(10,24,39,.82) 52%,rgba(22,20,44,.82));
+ box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 65px rgba(54,153,145,.09),inset 0 1px rgba(255,255,255,.07);
+ -webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);
+}
+.auth-intro{
+ position:relative;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 15% 15%,rgba(32,213,138,.17),transparent 52%),
+  radial-gradient(ellipse at 100% 100%,rgba(112,82,190,.20),transparent 55%),
+  linear-gradient(155deg,rgba(8,47,49,.78),rgba(7,25,40,.74));
+ border-right-color:rgba(170,220,215,.12);
+}
+.auth-intro::after{
+ content:"";position:absolute;width:230px;height:230px;right:-105px;top:-105px;border-radius:50%;
+ border:1px solid rgba(141,235,213,.16);
+ box-shadow:0 0 0 18px rgba(141,235,213,.025),0 0 0 42px rgba(141,235,213,.018),0 0 55px rgba(52,208,162,.10);
+ pointer-events:none;
+}
+.eyebrow{color:#8cf5cb;letter-spacing:2.8px}
+.auth-intro h1{color:#f3fff9;letter-spacing:-.7px}
+.auth-intro p{color:#afc9d0}
+.check{background:rgba(22,126,99,.28);border:1px solid rgba(105,230,184,.22);color:#a5ffcf}
+.auth-panel{background:linear-gradient(145deg,rgba(4,17,29,.18),rgba(20,17,40,.16))}
+.mode-switch{background:rgba(2,13,24,.72);border-color:rgba(139,185,193,.18)}
+.mode-switch button{color:#a9bdc9}
+.mode-switch button.active{
+ background:linear-gradient(105deg,#087d62,#116d82 65%,#55419a);
+ box-shadow:0 5px 18px rgba(0,0,0,.25),0 0 18px rgba(48,201,157,.12);
+}
+.auth-form h2{color:#f3fff9}
+.auth-form>p{color:#a9bdc9}
+.auth-field label{color:#d0e5e3}
+.auth-field input{
+ border-color:rgba(142,184,194,.22);background:rgba(2,13,25,.66);color:#f3fff9;
+}
+.auth-field input::placeholder{color:#718d99}
+.auth-field input:focus{border-color:#54dcb0;box-shadow:0 0 0 3px rgba(52,220,176,.13),0 0 20px rgba(52,220,176,.08)}
+.auth-submit{
+ background:linear-gradient(105deg,#0b9d75,#13b88b 52%,#247b9c);
+ box-shadow:0 8px 22px rgba(4,139,112,.22),inset 0 1px rgba(255,255,255,.22);
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.auth-submit:hover{filter:brightness(1.09);transform:translateY(-1px);box-shadow:0 11px 26px rgba(4,139,112,.3)}
+.auth-switch-btn,.home-link{color:#8cf5cb}
+.auth-note{background:rgba(4,23,34,.55);border-color:rgba(139,185,193,.15);color:#8daeb6}
+@media(max-width:680px){
+ .auth-card{border-radius:19px}
+ .auth-intro{background:linear-gradient(110deg,rgba(8,47,49,.88),rgba(18,27,54,.78))}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-app::before,.auth-app::after{animation:none!important}
+ .auth-submit{transition:none!important}
+ .auth-submit:hover{transform:none}
+}
+
 </style>
 <link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-preferences1" data-avp-universal-sidebar-css="1">
 </head>
