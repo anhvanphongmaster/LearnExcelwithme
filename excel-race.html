@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2" data-avp-ui-system>
   <link rel="stylesheet" href="excel-arena-rebuild-v1.css?v=20261219-12">
   <link rel="stylesheet" href="excel-arena-home-shell.css?v=20261220-6">
-<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-universal2" data-avp-universal-sidebar-css="1">
+<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-preferences1" data-avp-universal-sidebar-css="1">
 </head>
 <body class="avp-new-home">
 <div class="app-shell">
@@ -147,6 +147,6 @@
 <script>
 (()=>{const shell=document.querySelector('.app-shell'),toggle=document.getElementById('sidebarToggle'),backdrop=document.getElementById('sidebarBackdrop'),sidebar=document.querySelector('.sidebar');if(!shell||!toggle)return;const setOpen=open=>{shell.classList.toggle('sidebar-open',open);toggle.setAttribute('aria-expanded',String(open));backdrop.setAttribute('aria-hidden',String(!open));};setOpen(false);toggle.addEventListener('click',()=>setOpen(!shell.classList.contains('sidebar-open')));backdrop.addEventListener('click',()=>setOpen(false));sidebar.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});document.getElementById('avpSidebarOpenReview')?.addEventListener('click',()=>window.AVPSiteReview?.open?.());document.getElementById('avpSidebarOpenSurvey')?.addEventListener('click',()=>window.AVPResearchSurvey?.open?.());document.getElementById('avpSidebarOpenAdminChat')?.addEventListener('click',()=>{window.dispatchEvent(new CustomEvent('avp:surface-open',{detail:{surface:'chat',source:'sidebar'}}));window.AVPAdminChatOpen?.();window.dispatchEvent(new CustomEvent('avp:admin-chat-request-open'))});document.getElementById('avpSidebarOpenAI')?.addEventListener('click',()=>{window.dispatchEvent(new CustomEvent('avp:surface-open',{detail:{surface:'aihub'}}));window.dispatchEvent(new CustomEvent('avp:open-ai-chat'))});const s=document.getElementById('avpDashSearch');s?.addEventListener('keydown',e=>{if(e.key==='Enter'&&s.value.trim())location.href='index.html?search='+encodeURIComponent(s.value.trim())});})();
 </script>
-<script defer src="avp-global-sidebar.js?v=20261220-universal2" data-avp-universal-sidebar-js="1"></script>
+<script defer src="avp-global-sidebar.js?v=20261220-preferences1" data-avp-universal-sidebar-js="1"></script>
 </body>
 </html>
