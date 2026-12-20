@@ -11,7 +11,6 @@
   }
 
   var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  loadCss('module-themes-v2.css?v=20260913-mod3','avp-module-themes-v2');
 
   if(page==='admin.html'){
     loadCss('admin-ui-v2.css?v=20260913-adminui3','avp-admin-ui-v2');
