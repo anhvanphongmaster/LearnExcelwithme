@@ -25,7 +25,7 @@
    // One-time compatibility import for this signed-in browser.
    if(userId){
     const legacyDone=(()=>{try{return JSON.parse(localStorage.getItem(LEGACY_PROGRESS)||'{}').completed||[]}catch(e){return []}})();
-    legacyDone.forEach(id=>{const key='knowledge-'+id,old=rows.get(key)||{};rows.set(key,{...old,content_id:key,content_type:'knowledge',title:old.title||'',description:old.description||'Kiến thức Excel',target_url:old.target_url||'excel-knowledge-library.html?open='+encodeURIComponent(id),is_completed:true,completed_at:old.completed_at||new Date().toISOString(),updated_at:new Date().toISOString()})});
+    legacyDone.forEach(id=>{const key='knowledge-'+id,old=rows.get(key)||{};rows.set(key,{...old,content_id:key,content_type:'knowledge',title:old.title||'',description:old.description||'Kiến thức Excel',target_url:old.target_url||'index.html?openKnowledgeLibrary=1'+encodeURIComponent(id),is_completed:true,completed_at:old.completed_at||new Date().toISOString(),updated_at:new Date().toISOString()})});
     try{const saved=JSON.parse(localStorage.getItem(LEGACY_SAVED)||'[]');if(Array.isArray(saved))saved.filter(x=>x&&x.id&&x.type).forEach(x=>{const old=rows.get(String(x.id))||{};rows.set(String(x.id),{...old,...fromSavedItem(x),is_completed:!!old.is_completed,completed_at:old.completed_at||null})})}catch(e){}
    }
    if(userId&&sb){
