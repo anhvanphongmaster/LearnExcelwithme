@@ -123,11 +123,10 @@
       body.avp-spa-progress .event b{font-size:12px!important;line-height:1.25!important}
       body.avp-spa-progress .event small{font-size:11px!important;line-height:1.25!important}
       body.avp-spa-progress .chapter-list{flex:1 1 auto!important;min-height:0!important;align-content:stretch!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;row-gap:8px!important}
-      @media(min-width:701px){body.avp-spa-progress #progress-app .dashboard{grid-template-rows:56px minmax(0,1fr) minmax(0,.86fr) minmax(136px,.52fr)!important}}
-      body.avp-spa-progress .activity-panel .panel-head{padding:4px 12px 2px!important}
+      body.avp-spa-progress .activity-panel .panel-head{padding:2px 12px 0!important}
       body.avp-spa-progress .activity-panel .panel-head h2{font-size:15px!important;line-height:1.25!important;margin-top:3px!important}
-      body.avp-spa-progress .timeline{padding:2px 8px 8px!important}
-      body.avp-spa-progress .event{align-items:center!important;padding:2px 8px!important}
+      body.avp-spa-progress .timeline{padding:0 8px 2px!important}
+      body.avp-spa-progress .event{align-items:center!important;padding:0 8px!important}
       body.legal-hub{height:100%!important;min-height:0!important}
       body.legal-hub .legal-main{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:14px 18px!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;justify-content:stretch!important;gap:12px!important;overflow:hidden!important}
       body.legal-hub .legal-workspace{height:auto!important;min-height:0!important;flex:none!important;grid-template-columns:minmax(190px,224px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
