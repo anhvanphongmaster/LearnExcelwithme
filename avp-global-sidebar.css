@@ -216,3 +216,8 @@ body.avp-inner-page .app-shell>.saved-dashboard{grid-column:1!important;grid-row
  .avp-global-sidebar{width:min(320px,88vw)!important}
 }
 @media(prefers-reduced-motion:reduce){.avp-global-sidebar,.avp-global-sidebar-backdrop{transition:none!important}}
+
+/* The homepage keeps its search header, but uses the same shared drawer. */
+body.avp-home-page .app-shell{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:var(--head,68px) minmax(0,1fr)!important}
+body.avp-home-page .app-shell>.topbar{grid-column:1!important;grid-row:1!important}
+body.avp-home-page .app-shell>.dashboard{grid-column:1!important;grid-row:2!important;min-width:0!important}
