@@ -88,7 +88,7 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-let sb=null,user=null,rows=[],subs=[],personalArena=null,learnerProgress={},videoTotal=0;
+let sb=null,user=null,rows=[],subs=[],personalArena=null,learnerProgress={},videoTotal=0,isAdmin=false;
 const palette=['#35e6a0','#20c4e8','#8a78f5','#f0c65d','#e68ab4','#65a9ff','#ee956b','#8bd3ae'];
 const fmt=n=>Number(n||0).toLocaleString('vi-VN');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -107,6 +107,7 @@ async function session(){
 async function fetchAll(){
  if(!user||!sb)return;
  rows=cache();
+ try{const p=await sb.from('profiles').select('is_admin').eq('id',user.id).maybeSingle();isAdmin=!p.error&&!!p.data?.is_admin}catch(_){isAdmin=false}
  try{
   const r=await sb.from('avp_user_content_state').select('*').eq('user_id',user.id);
   if(!r.error){const m=new Map(rows.map(x=>[x.content_id,x]));(r.data||[]).forEach(x=>m.set(x.content_id,x));rows=Array.from(m.values())}
@@ -194,12 +195,12 @@ function renderArena(){
  const score=mine?Number(mine.best_score)||0:0;
  if(mine){
   put('bestScore',fmt(score));
-  put('rank','Riêng tư');
+  put('rank',isAdmin?'Riêng tư':'Công khai');
   put('level','Cấp '+(mine.best_level||1)+' · '+(mine.best_correct_count||0)+' câu đúng · streak '+(mine.best_perfect_streak||0));
-  put('arenaDetail','Thành tích cá nhân · không xuất hiện trên bảng xếp hạng cộng đồng');
+  put('arenaDetail',isAdmin?'Tài khoản quản trị · thành tích không xuất hiện trên bảng xếp hạng cộng đồng':'Thành tích được hiển thị trên bảng xếp hạng cộng đồng khi có điểm Rank');
  }else{
-  put('bestScore','—');put('rank','Riêng tư');put('level','Chưa có thành tích');
-  put('arenaDetail','Chưa có thành tích cá nhân trong chủ đề Tổng hợp Excel');
+  put('bestScore','—');put('rank',isAdmin?'Riêng tư':'Công khai');put('level','Chưa có thành tích');
+  put('arenaDetail',isAdmin?'Tài khoản quản trị · không hiển thị trên bảng xếp hạng cộng đồng':'Chưa có thành tích cá nhân trong chủ đề Tổng hợp Excel');
  }
 }
 function renderActivity(){
