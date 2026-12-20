@@ -94,7 +94,7 @@ window.AVP_REFERENCE_LIBRARY={
       "summary": "Thư viện kiến thức nền tảng được biên soạn theo nhóm chủ đề trên LearnExcelwithme.",
       "level": "Cơ bản – Nâng cao",
       "publisher": "LearnExcelwithme",
-      "url": "excel-knowledge-library.html",
+      "url": "index.html?openKnowledgeLibrary=1",
       "topics": "Khái niệm; nguyên tắc; ví dụ; tình huống; câu hỏi kiểm tra.",
       "note": "Nên học trước khi đi sâu vào công thức và quy trình."
     },
@@ -105,7 +105,7 @@ window.AVP_REFERENCE_LIBRARY={
       "summary": "Tra cứu hàm theo nhóm, cú pháp, dữ liệu mẫu và kết quả mong đợi.",
       "level": "Cơ bản – Nâng cao",
       "publisher": "LearnExcelwithme",
-      "url": "excel-formula-library.html",
+      "url": "index.html?openFormulaLibrary=1",
       "topics": "Cú pháp hàm; dữ liệu đầu vào; công thức; kết quả; tình huống sử dụng.",
       "note": "Đối chiếu dữ liệu mẫu và kết quả trước khi áp dụng."
     },
@@ -116,7 +116,7 @@ window.AVP_REFERENCE_LIBRARY={
       "summary": "Danh mục tổ hợp phím theo nhóm thao tác, có ví dụ và tiến độ học.",
       "level": "Cơ bản – Nâng cao",
       "publisher": "LearnExcelwithme",
-      "url": "excel-shortcut-library.html",
+      "url": "index.html?openShortcutLibrary=1",
       "topics": "Điều hướng; thao tác ô; sheet; định dạng; dữ liệu.",
       "note": "Thực hành trực tiếp trên Excel với bàn phím phù hợp."
     },
@@ -127,7 +127,7 @@ window.AVP_REFERENCE_LIBRARY={
       "summary": "Tài liệu về kiểu dữ liệu, định dạng số, chuẩn hóa và kiểm soát đầu vào.",
       "level": "Cơ bản – Nâng cao",
       "publisher": "LearnExcelwithme",
-      "url": "excel-data-format-library.html",
+      "url": "index.html?openFormatLibrary=1",
       "topics": "Number/Text; ngày tháng; mã định danh; Data Validation; Conditional Formatting.",
       "note": "Ưu tiên đọc trước khi làm sạch hoặc tổng hợp dữ liệu."
     },
@@ -138,7 +138,7 @@ window.AVP_REFERENCE_LIBRARY={
       "summary": "Các quy trình thao tác theo tình huống, từng bước và ví dụ thực tế.",
       "level": "Cơ bản – Nâng cao",
       "publisher": "LearnExcelwithme",
-      "url": "excel-operation-library.html",
+      "url": "index.html?openOperationLibrary=1",
       "topics": "Nhập liệu; định dạng; quản lý dữ liệu; báo cáo; in và bảo vệ.",
       "note": "Chọn đúng tình huống rồi làm theo từng bước."
     },
@@ -149,7 +149,7 @@ window.AVP_REFERENCE_LIBRARY={
       "summary": "Tệp Excel mẫu để luyện tập, kiểm tra và áp dụng kiến thức.",
       "level": "Cơ bản – Nâng cao",
       "publisher": "LearnExcelwithme",
-      "url": "workbook-library.html",
+      "url": "index.html?openWorkbookLibrary=1",
       "topics": "Workbook nền tảng; công thức; nhập liệu; làm sạch; báo cáo; Power Query.",
       "note": "Tải file, giữ bản gốc và thực hành trên bản sao."
     },
