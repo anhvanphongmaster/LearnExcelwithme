@@ -459,3 +459,52 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
   }
   .practice-panel .chart{padding:5px 15px 4px!important}
 }
+
+
+/* FINAL FORMULA LEGEND FIT — allocate every legend row inside the card. */
+@media (min-width:651px){
+  .formula-panel{min-height:0!important}
+  .formula-panel .formula-content{
+    display:grid!important;
+    grid-template-columns:minmax(125px,.78fr) minmax(0,1.22fr)!important;
+    align-items:stretch!important;
+    min-height:0!important;
+    padding:7px 12px 10px!important;
+    gap:8px!important;
+    overflow:hidden!important;
+  }
+  .formula-panel .formula-content .donut{
+    width:clamp(118px,9vw,150px)!important;
+    max-width:100%!important;
+    align-self:center!important;
+    justify-self:center!important;
+  }
+  .formula-panel .formula-content .donut:after{inset:14px!important}
+  .formula-panel .formula-content .legend{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:space-evenly!important;
+    align-content:stretch!important;
+    align-items:stretch!important;
+    gap:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:0 1px!important;
+    overflow:hidden!important;
+  }
+  .formula-panel .formula-content .legend-row{
+    flex:1 1 0!important;
+    min-height:0!important;
+    height:auto!important;
+    grid-template-columns:9px minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:5px!important;
+    overflow:hidden!important;
+  }
+  .formula-panel .formula-content .legend-row span,
+  .formula-panel .formula-content .legend-row b{
+    font-size:clamp(9px,.72vw,11px)!important;
+    line-height:1.05!important;
+  }
+}
