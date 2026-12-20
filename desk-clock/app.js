@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL="https://itnnbyhlpfredaqyhlpr.supabase.co";
-const SUPABASE_KEY="sb_publishable_MiK_gkzfQUwPn3_-TYZESg_fxuWYTV5";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml0bm5ieWhscGZyZWRhcXlobHByIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY1Nzg1OTIsImV4cCI6MjEwMjE1NDU5Mn0.tpi8SuesLRFTHpOQ54KKQSHHnL7RxNsIuqByEBcUxxk";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 const gateMsg=$("gateMsg"),loginLink=$("loginLink");
