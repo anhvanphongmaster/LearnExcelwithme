@@ -10,7 +10,7 @@
     let path = String(value || "/home").replace(/^#/, "").split("?")[0];
     if (!path || path === "/") path = "/home";
     if (!path.startsWith("/")) path = "/" + path;
-    return path.replace(/\\/+$/, "") || "/home";
+    return path.replace(/\/+$/, "") || "/home";
   };
 
   let current = normalize(location.hash || "/home");
