@@ -6,10 +6,32 @@ const $=id=>document.getElementById(id);
 const gateMsg=$("gateMsg"),loginLink=$("loginLink");
 function deny(msg,login=false){gateMsg.textContent=msg;loginLink.hidden=!login;}
 async function authorize(){
- const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;
- if(!session?.user){deny("Đăng nhập bằng tài khoản quản trị website để tiếp tục.",true);return false;}
- const {data:profile,error:pe}=await supabase.from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle();
- if(pe)throw pe;if(profile?.is_admin!==true){deny("Tài khoản này chưa được cấp quyền quản trị.");return false;}
+ let session=null;
+ // Chờ Supabase khôi phục phiên đã đăng nhập, giống luồng Admin chính của website.
+ for(let i=0;i<70;i++){
+  const {data,error}=await supabase.auth.getSession();
+  if(error)throw error;
+  session=data?.session||null;
+  if(session?.user)break;
+  await new Promise(resolve=>setTimeout(resolve,150));
+ }
+ if(!session?.user){
+  deny("Chưa tìm thấy phiên đăng nhập website. Hãy đăng nhập Admin trên website rồi mở lại ứng dụng.",true);
+  return false;
+ }
+ // Dùng đúng RPC phân quyền mà trang Admin chính đang sử dụng.
+ let isAdmin=false;
+ try{
+  const {data,error}=await supabase.rpc("is_admin_user");
+  if(!error)isAdmin=data===true;
+ }catch(e){console.warn("Desk Clock admin RPC",e);}
+ // Dự phòng bằng cách đọc cờ is_admin trong hồ sơ của chính tài khoản.
+ if(!isAdmin){
+  const {data:profile,error}=await supabase.from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle();
+  if(error)throw error;
+  isAdmin=profile?.is_admin===true;
+ }
+ if(!isAdmin){deny("Tài khoản đã đăng nhập nhưng chưa được cấp quyền Admin.");return false;}
  $("gate").hidden=true;$("app").hidden=false;return true;
 }
 try{if(await authorize())boot();}catch(e){deny("Không thể xác minh quyền quản trị. Kiểm tra kết nối rồi tải lại.");console.error(e);}
