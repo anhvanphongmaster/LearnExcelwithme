@@ -34,7 +34,7 @@ aside.innerHTML='<nav class="avp-global-primary-nav">'+
 '<button type="button" id="avpSidebarOpenAI" data-action="ai-chat"><span>✧</span>Chat với AI</button>'+
 '<a href="excel-race.html" data-page="excel-race.html"><span>▦</span>Excel Arena</a>'+
 '<button type="button" data-action="reference-library"><span>▱</span>Tài liệu tham khảo</button>'+
-'<a href="/LearnExcelwithme/#/settings" data-page="settings.html" data-avp-route="/settings"><span>⚙</span>Cài đặt</a>'+
+'<a href="#/settings" data-page="settings.html" data-avp-route="/settings"><span>⚙</span>Cài đặt</a>'+
 '<div class="avp-global-nav-divider" role="separator"></div>'+
 '<div class="avp-global-nav-group-label">ĐÓNG GÓP &amp; PHẢN HỒI</div>'+
 '<button type="button" id="avpSidebarOpenReview" data-action="review"><span>☆</span>Đánh giá website</button>'+
