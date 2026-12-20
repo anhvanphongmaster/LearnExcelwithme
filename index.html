@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="homepage-rebuild.css?v=9"><link rel="stylesheet" href="avp-app-shell.css?v=4"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LearnExcel">
 <link rel="stylesheet" href="home-code-hub.css?v=20261220-avp-dark14">
 <link rel="stylesheet" href="homepage-layout-final.css?v=5">
+<link rel="stylesheet" href="ai-chat.css?v=20261220-sidebar-chat">
 <script src="supabase-config.js?v=20261031-chat-consistency1"></script>
 <script type="module" src="supabase-auth.js?v=20261031-chat-consistency1"></script>
 <script defer src="avp-content-state.js?v=1"></script>
@@ -603,7 +604,7 @@ body.avp-learning-open{overflow:hidden!important}
   <a href="lienhe.html?type=rating"><span>☆</span>Đánh giá website</a>
   <a href="lienhe.html?type=survey"><span>▤</span>Khảo sát ý kiến</a>
   <a href="lienhe.html?type=chat"><span>✉</span>Chat với Admin</a>
-  <a href="ai.html"><span>✧</span>Chat với AI</a>
+  <button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button>
   <a href="account.html"><span>⚙</span>Cài đặt</a>
  </nav>
  <div class="side-glow"></div>
@@ -1064,4 +1065,11 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 
 
 
+<script defer src="ai-chat.js?v=20261220-sidebar-chat"></script>
+<script>
+document.getElementById('avpSidebarOpenAI')?.addEventListener('click',()=>{
+ if(window.AVPAIChat?.open) window.AVPAIChat.open();
+ else window.addEventListener('load',()=>window.AVPAIChat?.open(),{once:true});
+});
+</script>
 </body></html>
