@@ -62,6 +62,21 @@ async function loadLearningKpis(){
  learningKpis={lessons:operations.length,formulas:formulaIds.size,shortcuts:shortcutIds.size,videos:completed("video").length,practice:average,practiceCount:scored.length,arena:arenaScore};
  renderAchievements();renderCollection();
 }
+const PREF_KEY="avp_user_preferences_v1";
+function readPreferences(){try{return{sidebarDim:true,reduceMotion:false,...JSON.parse(localStorage.getItem(PREF_KEY)||"{}")}}catch(_){return{sidebarDim:true,reduceMotion:false}}}
+function applyPreferences(p){document.body.classList.toggle("avp-reduce-motion",!!p.reduceMotion);document.documentElement.dataset.avpSidebarDim=p.sidebarDim===false?"off":"on";}
+function initPreferences(){
+ const p=readPreferences();
+ const dim=$("prefSidebarDim"),motion=$("prefReduceMotion"),saveButton=$("savePreferences"),feedback=$("preferencesFeedback");
+ if(!dim||!motion||!saveButton)return;
+ dim.checked=p.sidebarDim!==false;motion.checked=!!p.reduceMotion;applyPreferences(p);
+ saveButton.addEventListener("click",()=>{
+  const next={sidebarDim:dim.checked,reduceMotion:motion.checked};
+  localStorage.setItem(PREF_KEY,JSON.stringify(next));applyPreferences(next);
+  feedback.textContent="Đã lưu trên trình duyệt này.";
+  window.dispatchEvent(new CustomEvent("avp:preferences-changed",{detail:next}));
+ });
+}
 async function loadUser(){
  const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
  for(let i=0;i<80&&!window.avpSupabase;i++)await wait(100);
@@ -113,5 +128,5 @@ async function save(){if(!user||!window.avpSupabase){$("accountFeedback").textCo
 function chooseAvatar(value){selectedAvatar=value;uploadedAvatar="";uploadedFile=null;renderAvatar();$("avatarHint").textContent="Đã chọn avatar. Nhấn Lưu thay đổi để đồng bộ với Cộng đồng và Chat Admin.";}
 function uploadAvatar(file){if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){$("avatarHint").textContent="Chỉ nhận ảnh PNG, JPG hoặc WEBP.";return;}if(file.size>8*1024*1024){$("avatarHint").textContent="Ảnh gốc cần nhỏ hơn 8 MB.";return;}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas");const size=320;const scale=Math.min(1,size/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{if(!blob){$("avatarHint").textContent="Không thể xử lý ảnh.";return;}uploadedFile=blob;uploadedAvatar=URL.createObjectURL(blob);selectedAvatar="uploaded";renderAvatar();$("avatarHint").textContent="Ảnh đã tối ưu. Nhấn Lưu thay đổi để đồng bộ lên tài khoản.";}, "image/jpeg",.82);};img.onerror=()=>$("avatarHint").textContent="Không thể đọc ảnh này.";img.src=reader.result;};reader.readAsDataURL(file);}
 async function logout(){if(!user){location.href="auth.html?tab=login";return;}if(window.avpLogout){await window.avpLogout();return;}if(window.avpSupabase){await window.avpSupabase.auth.signOut({scope:"local"});}location.href="index.html";}
-document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".account-tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));$("saveAccount").addEventListener("click",save);document.querySelectorAll(".avatar-preset").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.avatar==="upload")$("avatarFile").click();else chooseAvatar(b.dataset.avatar);}));$("avatarFile").addEventListener("change",e=>uploadAvatar(e.target.files?.[0]));$("logoutAccount").addEventListener("click",logout);renderAchievements();renderCollection();loadUser().then(loadLearningKpis);});
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".account-tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));$("saveAccount").addEventListener("click",save);document.querySelectorAll(".avatar-preset").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.avatar==="upload")$("avatarFile").click();else chooseAvatar(b.dataset.avatar);}));$("avatarFile").addEventListener("change",e=>uploadAvatar(e.target.files?.[0]));$("logoutAccount").addEventListener("click",logout);renderAchievements();renderCollection();initPreferences();loadUser().then(loadLearningKpis);});
 })();
