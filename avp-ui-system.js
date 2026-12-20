@@ -4,20 +4,9 @@
   if(w.__AVP_UI_SYSTEM__)return;
   w.__AVP_UI_SYSTEM__=true;
 
-  (function stripHomeLegacyTheme(){
-    var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-    var isHome=page===''||page==='index.html';
-    if(isHome){
-      d.documentElement.classList.add('avp-site-home');
-      d.querySelectorAll('link[href*="theme-polish-v33.css"]').forEach(function(link){link.remove();});
-      return;
-    }
-    if(d.querySelector('link[data-avp-theme-polish-legacy]'))return;
-    var link=d.createElement('link');
-    link.rel='stylesheet';
-    link.href='theme-polish-v33-legacy.css?v=20260914-legacy1';
-    link.dataset.avpThemePolishLegacy='1';
-    d.head.appendChild(link);
+  (function markHome(){
+    const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+    if(page===''||page==='index.html')d.documentElement.classList.add('avp-site-home');
   })();
 
   const nativeAlert=w.alert?.bind(w);
@@ -25,21 +14,9 @@
   let active=false,lastFocus=null;
 
   function pageName(){return (location.pathname.split('/').pop()||'index.html').toLowerCase()}
-  function isStablePracticePage(){
-    const p=pageName();
-    return /^(practice-|professional-|homework|baitapexcel|excel-race)/.test(p);
-  }
   function ensureCss(){
     if(d.querySelector('link[data-avp-ui-system],link[href*="avp-ui-system.css"]'))return;
     const link=d.createElement('link');link.rel='stylesheet';link.href='avp-ui-system.css?v=20261001-ui2';link.dataset.avpUiSystem='1';d.head.appendChild(link);
-  }
-  function ensureSemanticCss(){
-    if(d.querySelector('link[data-avp-semantic-soft]'))return;
-    const link=d.createElement('link');link.rel='stylesheet';link.href='avp-semantic-soft.css?v=20260909-semsoft2';link.dataset.avpSemanticSoft='1';d.head.appendChild(link);
-  }
-  function ensureReadabilityCss(){
-    if(d.querySelector('link[data-avp-readability-guard]'))return;
-    const link=d.createElement('link');link.rel='stylesheet';link.href='avp-readability-guard.css?v=20260909-read1';link.dataset.avpReadabilityGuard='1';d.head.appendChild(link);
   }
   function ensureGlobalControlsCss(){
     if(d.querySelector('link[data-avp-global-controls]'))return;
@@ -49,22 +26,10 @@
     const p=pageName();
     const practiceRoutes=new Set(['practice-tiktok.html','practice-youtube.html','homework.html','practice-grader.html','professional-access.html']);
     let href='';
-    if(p==='practice-video.html')href='practice-hub-theme-v1.css?v=20260913-hub2';
-    else if(practiceRoutes.has(p))href='practice-route-themes-v1.css?v=20260913-route2';
+    if(practiceRoutes.has(p))href='practice-route-themes-v1.css?v=20260913-route2';
     if(!href||d.querySelector('link[data-avp-route-identity]'))return;
     const link=d.createElement('link');
     link.rel='stylesheet';link.href=href;link.dataset.avpRouteIdentity='1';
-    d.head.appendChild(link);
-  }
-  function ensureSiteUiPolish(){
-    const p=pageName();
-    if(p==='admin.html'||p==='auth.html'||isStablePracticePage())return;
-    d.documentElement.classList.add('avp-site-ui');
-    if(d.querySelector('link[data-avp-site-ui-polish]'))return;
-    const link=d.createElement('link');
-    link.rel='stylesheet';
-    link.href='site-ui-polish-v3.css?v=20260913-ui3';
-    link.dataset.avpSiteUiPolish='3';
     d.head.appendChild(link);
   }
   function scopeInstallPromptToHome(){
@@ -83,22 +48,6 @@
     };
     if(d.body)start();else d.addEventListener('DOMContentLoaded',start,{once:true});
   }
-  function ensureSemanticHierarchy(){
-    if(w.__AVP_SEMANTIC_HIERARCHY_V3__||d.querySelector('script[data-avp-semantic-hierarchy]'))return;
-    const script=d.createElement('script');
-    script.src='avp-semantic-hierarchy-v3.js?v=20260909-sem4';
-    script.defer=true;
-    script.dataset.avpSemanticHierarchy='3';
-    (d.head||d.documentElement).appendChild(script);
-  }
-  function ensureLauncherUnifier(){
-    if(w.__AVP_LAUNCHER_UNIFY_V1__||d.querySelector('script[data-avp-launcher-unify]'))return;
-    const script=d.createElement('script');
-    script.src='avp-launcher-unify-v1.js?v=20260910-launcher1';
-    script.defer=true;
-    script.dataset.avpLauncherUnify='1';
-    (d.head||d.documentElement).appendChild(script);
-  }
   function ensureRoot(){
     let root=d.getElementById('avpUiModal');if(root)return root;
     root=d.createElement('div');root.id='avpUiModal';root.className='avp-ui-modal tone-info';root.hidden=true;
@@ -114,7 +63,7 @@
   }
   function next(){
     if(active||!queue.length)return;
-    active=true;ensureCss();ensureSemanticCss();ensureReadabilityCss();ensureGlobalControlsCss();ensureRouteIdentityCss();ensureSiteUiPolish();scopeInstallPromptToHome();ensureSemanticHierarchy();ensureLauncherUnifier();const task=queue.shift(),opts=task.opts||{},root=ensureRoot();
+    active=true;ensureCss();ensureGlobalControlsCss();ensureRouteIdentityCss();scopeInstallPromptToHome();const task=queue.shift(),opts=task.opts||{},root=ensureRoot();
     lastFocus=d.activeElement instanceof HTMLElement?d.activeElement:null;
     root.className='avp-ui-modal tone-'+(opts.tone||'info');
     const type=opts.type||'alert';
@@ -173,5 +122,5 @@
     return 'info';
   }
   w.alert=function(message){const text=String(message??'');w.avpAlert(text,{tone:inferredTone(text)});};
-  ensureCss();ensureSemanticCss();ensureReadabilityCss();ensureGlobalControlsCss();ensureRouteIdentityCss();ensureSiteUiPolish();scopeInstallPromptToHome();ensureSemanticHierarchy();ensureLauncherUnifier();
+  ensureCss();ensureGlobalControlsCss();ensureRouteIdentityCss();scopeInstallPromptToHome();
 })(window,document);
