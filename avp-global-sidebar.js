@@ -5,6 +5,11 @@ window.__AVP_GLOBAL_NAV_V2__=true;
 const path=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 const home=path==="index.html";
 document.body.classList.add(home?"avp-home-page":"avp-inner-page");
+function getAVPPreferences(){try{return{sidebarDim:true,reduceMotion:false,...JSON.parse(localStorage.getItem("avp_user_preferences_v1")||"{}")}}catch(_){return{sidebarDim:true,reduceMotion:false}}}
+function applyAVPPreferences(){const p=getAVPPreferences();document.documentElement.dataset.avpSidebarDim=p.sidebarDim===false?"off":"on";document.body.classList.toggle("avp-reduce-motion",!!p.reduceMotion);}
+applyAVPPreferences();
+window.addEventListener("storage",e=>{if(e.key==="avp_user_preferences_v1")applyAVPPreferences()});
+window.addEventListener("avp:preferences-changed",applyAVPPreferences);
 
 /* Remove every legacy navigation implementation before mounting the shared one. */
 document.querySelectorAll(".top-simple-nav,.top-mobile-toggle,.sidebar-toggle,.sidebar,.sidebar-backdrop,.top-simple-links").forEach(n=>n.remove());
@@ -58,7 +63,7 @@ trigger.addEventListener("click",()=>setOpen(!document.body.classList.contains("
  const clearIdle=()=>{
   trigger.classList.remove("is-idle");
   window.clearTimeout(idleTimer);
-  if(!document.body.classList.contains("avp-global-sidebar-open")){
+  if(!document.body.classList.contains("avp-global-sidebar-open")&&getAVPPreferences().sidebarDim!==false){
    idleTimer=window.setTimeout(()=>trigger.classList.add("is-idle"),5000);
   }
  };
