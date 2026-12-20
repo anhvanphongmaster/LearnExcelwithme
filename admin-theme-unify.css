@@ -1,0 +1,70 @@
+/* AVP ADMIN — unified dark-green module skin.
+   Loaded after legacy module styles so the rebuilt shell has one consistent visual system. */
+.avp-admin-view{color:#eafff3!important;color-scheme:dark}
+.avp-admin-view :is(h1,h2,h3,h4,h5,strong,b,th){color:#effff7!important}
+.avp-admin-view :is(p,small,label,.muted,[class*="muted"],.admin-empty){color:#a9c8ba!important}
+.avp-admin-view :is(a){color:#78e8b6!important}
+.avp-admin-view :is([class*="-card"],[class*="-panel"],[class*="-kpi"],[class*="-summary"],[class*="-dashboard"],[class*="-editor"],[class*="-toolbar"],[class*="-form"],[class*="-list"],[class*="-box"],[class*="-stat"],[class*="-hero"],[class*="-preview"],[class*="-table-wrap"],[class*="-empty"]){
+  background:linear-gradient(145deg,#0b3328 0%,#08271f 100%)!important;
+  color:#eafff3!important;
+  border-color:rgba(111,211,169,.22)!important;
+  box-shadow:none!important;
+}
+.avp-admin-view :is(input,select,textarea){
+  background:#041f18!important;color:#effff7!important;
+  border:1px solid rgba(111,211,169,.28)!important;
+  box-shadow:none!important;
+}
+.avp-admin-view :is(input,select,textarea)::placeholder{color:#789d8c!important;opacity:1}
+.avp-admin-view :is(button){
+  background:#0d4634!important;color:#eafff3!important;
+  border:1px solid rgba(111,211,169,.28)!important;
+  box-shadow:none!important;
+}
+.avp-admin-view :is(button.primary,button[type="submit"],.primary,.admin-maintenance-save,.pc-actions button:not(.secondary),.admin-download-head>button,.admin-download-toolbar button:not(.secondary),.admin-practice-top button,.admin-race-head>button,.admin-race-toolbar button,.apt-form-actions button.primary){
+  background:linear-gradient(135deg,#0d9665,#08734d)!important;color:#fff!important;border-color:#28c98e!important;
+}
+.avp-admin-view :is(button.secondary,.secondary,.admin-maintenance-reload,.admin-health-reload){
+  background:#123d30!important;color:#dff7eb!important;border-color:rgba(111,211,169,.25)!important;
+}
+.avp-admin-view :is(button.danger,.danger,.admin-maintenance-off){
+  background:#542b2b!important;color:#ffdada!important;border-color:rgba(255,130,130,.35)!important;
+}
+.avp-admin-view :is(table){color:#eafff3!important;background:#08271f!important}
+.avp-admin-view :is(thead,th){background:#104333!important;color:#c8f3dd!important}
+.avp-admin-view :is(td){background:transparent!important;color:#d9f1e4!important;border-color:rgba(111,211,169,.16)!important}
+.avp-admin-view :is(tr:hover td){background:rgba(37,217,149,.055)!important}
+.avp-admin-view :is(.admin-users-empty,.admin-empty,.apt-empty){background:#0b3328!important;color:#a9c8ba!important}
+.avp-admin-view :is(.admin-badge-visible,.admin-download-status.on,.admin-practice-state.live,.retention-status.returned,.apt-status.approved){
+  background:rgba(22,163,105,.2)!important;color:#8bf0c1!important;border-color:rgba(37,217,149,.25)!important;
+}
+.avp-admin-view :is(.admin-badge-hidden,.admin-download-status.off,.admin-practice-state.archived,.admin-practice-state.hidden){
+  background:rgba(148,163,184,.13)!important;color:#c2d2ca!important;
+}
+.avp-admin-view :is(.admin-users-notice,.admin-notice,.apt-notice){
+  background:rgba(245,190,70,.13)!important;color:#ffe39a!important;border-color:rgba(245,190,70,.35)!important;
+}
+/* Project Control */
+#adminProjectControl .pc-hero{background:linear-gradient(145deg,#0b3328,#08271f)!important;border:1px solid rgba(111,211,169,.22)!important;border-radius:14px!important;padding:16px!important}
+#adminProjectControl .pc-hero h2{color:#effff7!important}
+#adminProjectControl .pc-hero p,#adminProjectControl .pc-kicker{color:#a9c8ba!important}
+#adminProjectControl .pc-status{background:rgba(37,217,149,.14)!important;color:#8bf0c1!important}
+#adminProjectControl .pc-simple-summary>div,#adminProjectControl .pc-card,#adminProjectControl .pc-stat,#adminProjectControl .pc-next{background:linear-gradient(145deg,#0b3328,#08271f)!important;border-color:rgba(111,211,169,.22)!important;color:#eafff3!important}
+#adminProjectControl .pc-simple-summary small,#adminProjectControl .pc-form label{color:#a9c8ba!important}
+#adminProjectControl .pc-simple-summary strong,#adminProjectControl .pc-card h3,#adminProjectControl .pc-item strong{color:#effff7!important}
+#adminProjectControl .pc-form input,#adminProjectControl .pc-form textarea,#adminProjectControl .pc-form select{background:#041f18!important;color:#effff7!important;border-color:rgba(111,211,169,.28)!important}
+#adminProjectControl .pc-item{border-color:rgba(111,211,169,.16)!important}
+#adminProjectControl .pc-item small,#adminProjectControl .pc-muted{color:#a9c8ba!important}
+#adminProjectControl .pc-tag{background:#123d30!important;color:#cdebdc!important}
+#adminProjectControl .pc-tag.pending{background:rgba(245,190,70,.14)!important;color:#ffe39a!important}
+/* Analytics and retention cards */
+.avp-admin-view :is(.admin-retention-kpis article,.admin-retention-summary article,.retention-dashboard,.retention-kpis article,.retention-card,.retention-cohort-card,.admin-analytics-card,.analytics-card,.admin-feature-usage,.admin-feature-usage-card,.admin-learning-kpis article,.admin-learning-card,.admin-ranking .admin-rank-row){
+  background:linear-gradient(145deg,#0b3328,#08271f)!important;color:#eafff3!important;border-color:rgba(111,211,169,.22)!important;
+}
+.avp-admin-view :is(.retention-status,.admin-retention-status){background:#123d30!important;color:#cdebdc!important}
+.avp-admin-view :is(.admin-retention-table th,.retention-table th){background:#104333!important;color:#c8f3dd!important}
+.avp-admin-view :is(.admin-retention-table td,.retention-table td){color:#d9f1e4!important}
+.avp-admin-view :is(.admin-chart,.chart-container,.chart-wrap,[class*="chart-container"],[class*="chart-wrap"]){background:transparent!important;color:#eafff3!important;border-color:rgba(111,211,169,.18)!important}
+@media(max-width:760px){
+ .avp-admin-view :is([class*="-card"],[class*="-panel"],[class*="-kpi"],[class*="-summary"],[class*="-dashboard"],[class*="-editor"],[class*="-toolbar"],[class*="-form"],[class*="-list"],[class*="-box"],[class*="-stat"],[class*="-hero"],[class*="-preview"],[class*="-table-wrap"]){max-width:100%}
+}
