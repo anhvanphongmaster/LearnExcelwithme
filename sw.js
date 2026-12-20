@@ -1,4 +1,4 @@
-const CACHE="learnexcel-assets-v20261219-home-rebuild";
+const CACHE="learnexcel-assets-v20261220-arena-shell-fix";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css","./avp-hover-lift.css",
   "./simple-nav.js","./site-navigation-v2.js","./site-navigation-v2.css","./avp-global-preferences-v1.css","./avp-theme-system-v1.css","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./home-effects.js","./global-search.js",
@@ -56,7 +56,7 @@ async function injectGlobalHeader(req,res){
   try{
     const url=new URL(req.url);
     const page=(url.pathname.split("/").pop()||"index.html").toLowerCase();
-    if(page==="admin.html"||page==="index.html")return res;
+    if(page==="admin.html"||page==="index.html"||page==="excel-race.html")return res;
     const type=res.headers.get("content-type")||"";
     if(!type.includes("text/html"))return res;
     let html=await res.text();
