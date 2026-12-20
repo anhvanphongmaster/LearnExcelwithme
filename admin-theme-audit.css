@@ -203,3 +203,56 @@
     .avp-checkpoint-form){grid-template-columns:minmax(0,1fr)!important}
   #adminDashboard .avp-admin-view .avp-acc-wide{grid-column:1!important}
 }
+
+/* Tools library, research survey and chat composer — final uncovered components. */
+#adminDashboard .avp-admin-view :is(.at-kpis article,.at-box,.at-idea-row,
+  .at-idea-row.is-merge-source,.at-idea-actions,.at-toolbar,.at-form){
+  background:linear-gradient(145deg,#0b3529,#08291f)!important;
+  color:#eafff3!important;border-color:var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view :is(.at-kpis strong,.at-box h3,.at-box h4,
+  .at-idea-row strong,.at-idea-row b){color:#effff7!important}
+#adminDashboard .avp-admin-view :is(.at-kpis small,.at-box p,.at-idea-row small){
+  color:#a9c8ba!important;
+}
+#adminDashboard .avp-admin-view .at-form :is(input,select,textarea),
+#adminDashboard .avp-admin-view .at-toolbar :is(input,select,textarea){
+  background:var(--avp-input)!important;color:var(--avp-ink)!important;
+  border-color:var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view :is(.at-actions button,.at-toolbar button,
+  .at-row button,.at-idea-actions button){
+  background:#123d30!important;color:#dff7eb!important;
+  border:1px solid var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view .at-idea-row.is-merge-source{
+  background:rgba(117,83,28,.2)!important;border-color:rgba(245,190,70,.35)!important;
+}
+#adminDashboard .avp-admin-view :is(.avp-survey-admin-toolbar input,
+  .avp-survey-admin-toolbar select){
+  background:var(--avp-input)!important;color:var(--avp-ink)!important;
+  border-color:var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view .avp-survey-admin-toolbar button{
+  background:#123d30!important;color:#dff7eb!important;border-color:var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view .avp-survey-admin-alert{
+  background:rgba(117,83,28,.2)!important;color:#ffe39a!important;
+  border-color:rgba(245,190,70,.35)!important;
+}
+body:has(.admin-page) :is(.avp-survey-notification-card){
+  background:linear-gradient(145deg,#0b3529,#08291f)!important;
+  color:#effff7!important;border-color:var(--avp-border)!important;
+}
+body:has(.admin-page) .avp-survey-notification-card span{color:#c0dfcf!important}
+body:has(.admin-page) .avp-survey-notification-card button.close{color:#c0dfcf!important}
+#adminDashboard .avp-admin-view #adminChatInbox .admin-chat-compose{
+  background:#08291f!important;border-top:1px solid var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view #adminChatInbox :is(.admin-chat-threads,
+  .admin-chat-conversation,.admin-chat-conv-head,.avp-chat-file-preview){
+  background:#0b3529!important;color:#eafff3!important;border-color:var(--avp-border)!important;
+}
+#adminDashboard .avp-admin-view #adminChatInbox #adminChatMessages{
+  background:#041f18!important;color:#eafff3!important;
+}
