@@ -1,35 +1,28 @@
-/* AVP GLOBAL SIDEBAR — the same navigation structure and labels as index.html. */
+/* AVP GLOBAL SHELL — mirrors the homepage header and sidebar on every inner page. */
 (()=>{"use strict";
 if(window.self!==window.top||window.__AVP_GLOBAL_SIDEBAR__)return;
-if(document.querySelector("body.avp-new-home .app-shell .sidebar"))return;
+if(document.body.classList.contains("avp-new-home"))return;
 window.__AVP_GLOBAL_SIDEBAR__=true;
-const trigger=document.createElement("button");
-trigger.type="button";trigger.id="sidebarToggle";trigger.className="sidebar-toggle avp-global-sidebar-toggle";
-trigger.setAttribute("aria-label","Mở menu điều hướng");trigger.setAttribute("aria-expanded","false");trigger.textContent="☰";
-const aside=document.createElement("aside");aside.className="sidebar avp-global-sidebar";aside.setAttribute("aria-label","Điều hướng");
-aside.innerHTML='<nav class="primary-nav" aria-label="Điều hướng chính"><a href="index.html"><span>⌂</span>Trang chủ</a><a href="excel-race.html"><span>▦</span>Excel Arena</a><button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button><button type="button" id="avpSidebarOpenSurvey"><span>▤</span>Khảo sát ý kiến</button><button type="button" id="avpSidebarOpenAdminChat"><span>✉</span>Chat với Admin</button><button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button><a href="account.html"><span>⚙</span>Cài đặt</a></nav><div class="side-glow"></div>';
-const backdrop=document.createElement("div");backdrop.className="sidebar-backdrop avp-global-sidebar-backdrop";backdrop.id="sidebarBackdrop";backdrop.setAttribute("aria-hidden","true");
-document.body.append(trigger,aside,backdrop);
-aside.querySelector("#avpSidebarOpenReview")?.addEventListener("click",()=>window.AVPSiteReview?.open?.());
-aside.querySelector("#avpSidebarOpenSurvey")?.addEventListener("click",()=>window.AVPResearchSurvey?.open?.());
-aside.querySelector("#avpSidebarOpenAdminChat")?.addEventListener("click",()=>{
- window.dispatchEvent(new CustomEvent("avp:surface-open",{detail:{surface:"chat",source:"sidebar"}}));
- window.AVPAdminChatOpen?.();
- window.dispatchEvent(new CustomEvent("avp:admin-chat-request-open"));
-});
-aside.querySelector("#avpSidebarOpenAI")?.addEventListener("click",()=>{
- window.dispatchEvent(new CustomEvent("avp:surface-open",{detail:{surface:"aihub"}}));
- window.dispatchEvent(new CustomEvent("avp:open-ai-chat"));
-});
-
-const current=location.pathname.split("/").pop()||"index.html";
-aside.querySelectorAll("a").forEach(a=>{if(a.getAttribute("href")===current){a.classList.add("active");a.setAttribute("aria-current","page")}});
-let open=false,timer=0;
-function setOpen(value){open=!!value;document.body.classList.toggle("avp-global-sidebar-open",open);aside.classList.toggle("is-open",open);backdrop.classList.toggle("is-open",open);trigger.setAttribute("aria-expanded",String(open));backdrop.setAttribute("aria-hidden",String(!open));}
-trigger.addEventListener("click",()=>setOpen(!open));backdrop.addEventListener("click",()=>setOpen(false));
-aside.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setOpen(false)));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)setOpen(false)});
-function recover(){clearTimeout(timer);timer=setTimeout(()=>{setOpen(false);document.body.classList.remove("avp-nav-v2-open","sidebar-lock");document.querySelectorAll(".avp-nav-v2-shade").forEach(n=>{n.classList.remove("is-open");n.style.pointerEvents="none"});void document.documentElement.offsetHeight},250)}
-window.addEventListener("orientationchange",recover,{passive:true});window.addEventListener("resize",recover,{passive:true});window.addEventListener("pageshow",recover,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener("resize",recover,{passive:true});
+const oldNav=document.querySelector(".top-simple-nav");
+if(oldNav)oldNav.remove();
+document.querySelector(".top-mobile-toggle")?.remove();
+const header=document.createElement("header");header.className="avp-global-topbar";
+header.innerHTML='<button class="avp-global-menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button><a class="avp-global-brand" href="index.html"><img src="avp-logo.svg" alt=""><strong>LearnExcelwithme</strong></a><label class="avp-global-search"><span>⌕</span><input id="avpGlobalSearchInput" type="search" placeholder="Tìm bài học, file mẫu, công cụ..." autocomplete="off"></label><a class="avp-global-help" href="contact.html" aria-label="Trợ giúp">?</a><a class="avp-global-account" href="account.html" aria-label="Tài khoản"><span>AVP</span></a>';
+const trigger=header.querySelector(".avp-global-menu-toggle");
+const aside=document.createElement("aside");aside.className="avp-global-sidebar";aside.setAttribute("aria-label","Điều hướng chính");
+aside.innerHTML='<nav class="avp-global-primary-nav"><a href="index.html"><span>⌂</span>Trang chủ</a><button type="button" id="avpSidebarOpenReview"><span>☆</span>Đánh giá website</button><button type="button" id="avpSidebarOpenSurvey"><span>▤</span>Khảo sát ý kiến</button><a href="excel-race.html"><span>▦</span>Excel Arena</a><button type="button" id="avpSidebarOpenAdminChat"><span>✉</span>Chat với Admin</button><button type="button" id="avpSidebarOpenAI"><span>✧</span>Chat với AI</button><a href="account.html"><span>⚙</span>Cài đặt</a></nav><div class="avp-global-side-glow"></div>';
+const backdrop=document.createElement("div");backdrop.className="avp-global-sidebar-backdrop";
+document.body.prepend(backdrop,aside);document.body.prepend(header);
+function setOpen(v){const open=!!v;document.body.classList.toggle("avp-global-sidebar-open",open);trigger.setAttribute("aria-expanded",String(open));trigger.textContent=open?"×":"☰";backdrop.setAttribute("aria-hidden",String(!open))}
+trigger.addEventListener("click",()=>setOpen(!document.body.classList.contains("avp-global-sidebar-open")));
+backdrop.addEventListener("click",()=>setOpen(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
+aside.querySelectorAll("a").forEach(a=>{const page=location.pathname.split("/").pop()||"index.html";if(a.getAttribute("href")===page){a.classList.add("active");a.setAttribute("aria-current","page")}a.addEventListener("click",()=>setOpen(false))});
+aside.querySelector("#avpSidebarOpenReview").addEventListener("click",()=>window.AVPSiteReview?.open?.());
+aside.querySelector("#avpSidebarOpenSurvey").addEventListener("click",()=>window.AVPResearchSurvey?.open?.());
+aside.querySelector("#avpSidebarOpenAdminChat").addEventListener("click",()=>{window.dispatchEvent(new CustomEvent("avp:surface-open",{detail:{surface:"chat",source:"sidebar"}}));window.AVPAdminChatOpen?.();window.dispatchEvent(new CustomEvent("avp:admin-chat-request-open"))});
+aside.querySelector("#avpSidebarOpenAI").addEventListener("click",()=>{window.dispatchEvent(new CustomEvent("avp:surface-open",{detail:{surface:"aihub"}}));window.dispatchEvent(new CustomEvent("avp:open-ai-chat"))});
+const search=header.querySelector("#avpGlobalSearchInput");
+search.addEventListener("keydown",e=>{if(e.key==="Enter"&&search.value.trim()){window.location.href="index.html?search="+encodeURIComponent(search.value.trim())}});
 window.AVPGlobalSidebar={open:()=>setOpen(true),close:()=>setOpen(false)};
 })();
