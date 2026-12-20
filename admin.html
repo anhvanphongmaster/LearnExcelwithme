@@ -23,13 +23,11 @@
 
   <link rel="stylesheet" href="avp-ui-system.css?v=20261001-ui2" data-avp-ui-system>
 <link rel="stylesheet" href="admin-control-center.css?v=20261218-survey-button3">
-<link rel="stylesheet" href="admin-project-control.css?v=20261220-contrast1">
-<link rel="stylesheet" href="admin-content-avp-folders.css?v=20261107-v3">
-<link rel="stylesheet" href="admin-content-avp-analysis.css?v=20261107-v3">
 <link rel="stylesheet" href="admin-research-survey.css?v=4">
 <link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-preferences1" data-avp-universal-sidebar-css="1">
 <link rel="stylesheet" href="admin-shell.css?v=20261220-shell5">
 <link rel="stylesheet" href="admin-theme-unify.css?v=20261220-unify4">
+<script>try{localStorage.removeItem("avp.analysis.checkpoints.v1");if(["projects","content"].includes(localStorage.getItem("avp_admin_view_v1")))localStorage.removeItem("avp_admin_view_v1")}catch(e){}</script>
 </head>
 <body>
 <script src="avp-ui-system.js?v=20261002-ui1" data-avp-ui-system></script>
@@ -128,7 +126,6 @@ where is_admin = true;</pre>
     </div>
   </section>
   <section class="admin-view-group"><h3>ĐIỀU HÀNH</h3><div class="admin-view-group-grid">
-    <button type="button" data-admin-view="projects" role="tab"><b>Project Control</b><small>Checkpoint & hồ sơ dự án</small></button>
     <button type="button" class="active" data-admin-view="overview" role="tab"><b>Tổng quan</b><small>Trạng thái & vận hành</small></button>
     <button type="button" data-admin-view="analytics" role="tab"><b>Phân tích</b><small>Xu hướng & nội dung</small></button>
     <button type="button" data-admin-view="retention" role="tab"><b>Giữ chân học viên</b><small>Quay lại sau đăng ký</small></button>
@@ -142,7 +139,6 @@ where is_admin = true;</pre>
   </div></section>
   <section class="admin-view-group"><h3>NỘI DUNG & TÀI NGUYÊN</h3><div class="admin-view-group-grid">
     <button type="button" data-admin-view="practice" role="tab"><b>Kho TikTok</b><small>Chủ đề, bài & video</small></button>
-    <button type="button" data-admin-view="content" role="tab"><b>Content AVP</b><small>5 dạng nội dung video</small></button>
     <button type="button" data-admin-view="youtube" role="tab"><b>YouTube Projects</b><small>Series & tài liệu</small></button>
     <button type="button" data-admin-view="downloads" role="tab"><b>Thư viện tải xuống</b><small>File & tài nguyên web</small></button>
     <button type="button" data-admin-view="tools" role="tab"><b>Kho công cụ</b><small>Tool & đề xuất</small></button>
@@ -157,24 +153,6 @@ where is_admin = true;</pre>
         <a href="practice-tiktok.html">📱 Kho TikTok</a>
         <a href="practice-youtube.html">▶️ Kho YouTube</a>
         <a href="index.html">🌐 Xem website</a>
-      </div>
-    </section>
-
-    <div class="admin-section-heading admin-view-section" data-admin-section="projects"><span>PROJECT CONTROL</span><h2>Tiến độ dự án</h2></div>
-    <section class="admin-panel admin-view-section" data-admin-section="projects" id="adminProjectControl">
-      <div class="pc-wrap pc-simple">
-        <header class="pc-hero"><div><span class="pc-kicker">HỒ SƠ DỰ ÁN</span><h2 id="pcProjectTitle">KPI Sales & Traffic</h2><p id="pcProjectMeta">Đang tải thông tin dự án…</p></div><span class="pc-status" id="pcProjectStatus">Đang đồng bộ</span></header>
-        <div class="pc-simple-summary"><div><small>Giai đoạn hiện tại</small><strong id="pcPhase">—</strong></div><div><small>Việc tiếp theo</small><strong id="pcNextAction">—</strong></div></div>
-        <div class="pc-card"><h3>Ghi nhận tiến độ</h3>
-          <div class="pc-form">
-            <label>Giai đoạn<input id="pcPhaseInput" placeholder="Ví dụ: Audit dữ liệu nguồn"></label>
-            <label>Việc tiếp theo<input id="pcNextInput" placeholder="Việc cần làm tiếp theo"></label>
-            <label class="wide">Ghi chú tiến độ / kết quả<textarea id="pcCheckpointInput" rows="4" placeholder="Đã làm gì, kết quả ra sao, còn vướng gì…"></textarea></label>
-          </div>
-          <div class="pc-actions"><button type="button" id="pcSaveCheckpoint">Lưu cập nhật</button><button type="button" class="secondary" id="pcReload">Tải lại</button></div>
-          <p id="pcNotice" class="pc-notice" role="status"></p>
-        </div>
-        <div class="pc-card"><h3>Lịch sử cập nhật</h3><div id="pcCheckpoints" class="pc-list"><p class="pc-muted">Đang tải…</p></div></div>
       </div>
     </section>
 
@@ -483,41 +461,6 @@ where is_admin = true;</pre>
         <p class="att-publish-note">Phát hành khi đã có video và file. Chủ đề đang ẩn sẽ giữ các bài bên trong ở trạng thái không công khai.</p>
         <div class="att-form-actions"><button type="submit" class="primary">Lưu bài</button><button type="button" data-att-close>Hủy</button></div><p class="att-form-message" role="status" hidden></p>
       </form>
-    </section>
-
-    <div class="admin-section-heading admin-view-section" data-admin-section="content"><span>CONTENT AVP</span><h2>Chọn dạng nội dung</h2></div>
-    <section class="admin-panel admin-view-section avp-category-folder-panel" data-admin-section="content" id="avpContentPanel">
-      <div class="avp-folder-heading">
-        <div><span>ANH VĂN PHÒNG · CONTENT LIBRARY</span><h2>Thư viện nội dung video</h2><p>Chọn một thư mục để quản lý từng dạng nội dung.</p></div>
-        <span class="avp-folder-count">05 DANH MỤC</span>
-      </div>
-      <div class="avp-category-grid" aria-label="Các dạng nội dung video">
-        <button type="button" class="avp-category-item" data-avp-category="analysis"><span class="avp-category-icon avp-cat-green">▥</span><small>DẠNG 01</small><strong>Excel Analysis</strong></button>
-        <button type="button" class="avp-category-item" data-avp-category="learning"><span class="avp-category-icon avp-cat-blue">▦</span><small>DẠNG 02</small><strong>Excel &amp; Power Query Learning</strong></button>
-        <button type="button" class="avp-category-item" data-avp-category="work"><span class="avp-category-icon avp-cat-purple">ƒx</span><small>DẠNG 03</small><strong>Real Work Cases</strong></button>
-        <button type="button" class="avp-category-item" data-avp-category="projects"><span class="avp-category-icon avp-cat-amber">▤</span><small>DẠNG 04</small><strong>YouTube Projects</strong></button>
-        <button type="button" class="avp-category-item" data-avp-category="series"><span class="avp-category-icon avp-cat-red">▶</span><small>DẠNG 05</small><strong>YouTube Topic Series</strong></button>
-      </div>
-
-      <section class="avp-analysis-view" id="avpAnalysisView" hidden>
-        <div class="avp-analysis-toolbar"><button type="button" id="avpAnalysisBack">← Tất cả dạng nội dung</button><span>EXCEL ANALYSIS · 21 VIDEO</span></div>
-        <div class="avp-analysis-title"><div><h3>Excel Analysis</h3><p>Quản lý video, checkpoint và hiệu quả của chuỗi Analysis.</p></div><strong>21 video</strong></div>
-        <nav class="avp-analysis-tabs" aria-label="Excel Analysis sections">
-          <button type="button" class="is-active" data-analysis-tab="videos">Videos</button><button type="button" data-analysis-tab="checkpoint">Checkpoint</button><button type="button" data-analysis-tab="performance">Performance</button><button type="button" data-analysis-tab="trends">Trends</button><button type="button" data-analysis-tab="nextcase">Next Case</button>
-        </nav>
-        <section class="avp-analysis-pane is-active" data-analysis-pane="videos"><div class="avp-analysis-table-wrap"><table class="avp-analysis-table"><thead><tr><th>#</th><th>Video</th><th>Ngày đăng</th><th>Views</th><th>Likes</th><th>Comments</th></tr></thead><tbody id="avpAnalysisRows"></tbody></table></div><p class="avp-analysis-note">Số liệu tại thời điểm chụp ảnh ngày 07/11/2026, không phải checkpoint sau 1 ngày.</p></section>
-        <section class="avp-analysis-pane" data-analysis-pane="checkpoint" hidden>
-          <div class="avp-pane-heading"><h4>Checkpoint sau 1 ngày</h4><p>Chọn video, đính kèm ảnh thống kê và nhập số liệu nhìn thấy trên nền tảng.</p></div>
-          <form id="avpCheckpointForm" class="avp-checkpoint-form">
-            <label>Video<select id="avpCheckpointVideo" required></select></label><label>Ngày giờ chụp<input id="avpCheckpointAt" type="datetime-local" required></label>
-            <label>Lượt xem<input id="avpCheckpointViews" type="number" min="0" required placeholder="Ví dụ: 12500"></label><label>Lượt thích<input id="avpCheckpointLikes" type="number" min="0" required placeholder="Ví dụ: 620"></label><label>Bình luận<input id="avpCheckpointComments" type="number" min="0" required placeholder="Ví dụ: 18"></label>
-            <label class="avp-file-field">Ảnh thống kê<input id="avpCheckpointImage" type="file" accept="image/*"><small>Ảnh đính kèm chỉ xem trong phiên này; xác nhận và nhập số liệu trước khi lưu.</small></label><div class="avp-checkpoint-preview" id="avpCheckpointPreview" hidden></div><button type="submit" class="avp-primary-action">Lưu checkpoint</button>
-          </form><div class="avp-saved-checkpoints"><h4>Checkpoint đã ghi nhận</h4><div id="avpCheckpointRows"></div></div>
-        </section>
-        <section class="avp-analysis-pane" data-analysis-pane="performance"><div class="avp-metric-grid" id="avpPerformanceMetrics"></div><div class="avp-analysis-table-wrap"><table class="avp-analysis-table"><thead><tr><th>Video</th><th>Views</th><th>Likes</th><th>Like rate</th><th>Comments</th><th>Comment rate</th></tr></thead><tbody id="avpPerformanceRows"></tbody></table></div><p class="avp-analysis-note">Tỷ lệ tính từ số liệu tổng hiện có, không phải cùng mốc thời gian. Trend Analysis đang được ghim và có thời gian tích lũy khác biệt.</p></section>
-        <section class="avp-analysis-pane" data-analysis-pane="trends"><div class="avp-trend-summary" id="avpTrendSummary"></div><div class="avp-analysis-table-wrap"><table class="avp-analysis-table"><thead><tr><th>Tín hiệu</th><th>Quan sát</th><th>Hàm ý</th></tr></thead><tbody id="avpTrendRows"></tbody></table></div><p class="avp-analysis-note">Phân tích nội bộ từ 21 video, chưa có dữ liệu tìm kiếm bên ngoài nền tảng.</p></section>
-        <section class="avp-analysis-pane" data-analysis-pane="nextcase"><div class="avp-pane-heading"><h4>Gợi ý case tiếp theo</h4><p>Đề xuất dựa trên lịch sử nội dung hiện có; chưa đại diện cho nhu cầu tìm kiếm thị trường.</p></div><div class="avp-nextcase-list" id="avpNextCaseList"></div></section>
-      </section>
     </section>
 
 <div class="admin-section-heading admin-view-section" data-admin-section="youtube"><span>▶️ YOUTUBE PROJECTS</span><h2>Quản lý project video dài</h2></div>
@@ -951,14 +894,12 @@ where is_admin = true;</pre>
 <script defer src="admin-grader.js?v=20261001-grader1"></script>
 <script defer src="admin-professional-track.js?v=20260909-pro-metadata2"></script>
 <script defer src="admin-youtube-projects.js?v=20260901-v2"></script>
+<script defer src="admin-homework.js?v=20261220-restore1"></script>
 <script defer src="global-search.js"></script>
 <script defer src="tiktok-catalog.js?v=20260906-catalog1"></script>
 <script defer src="admin-tiktok.js?v=20260906-catalog1"></script>
 <script defer src="admin-tools.js?v=20261001-tools1"></script>
 
-<script defer src="admin-project-control.js?v=20261104-simple1"></script>
-<script defer src="admin-content-avp-analysis.js?v=20261107-v3"></script>
-<script defer src="admin-content-avp-nav-fix.js?v=20261107-fix1"></script>
 
 <script src="avp-display-mode.js?v=1"></script><script defer src="avp-global-sidebar.js?v=20261220-preferences1" data-avp-universal-sidebar-js="1"></script>
 <script defer src="admin-shell.js?v=20261220-shell5"></script>
