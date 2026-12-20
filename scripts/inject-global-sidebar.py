@@ -14,22 +14,22 @@ for page in ROOT.rglob("*.html"):
     source = page.read_text(encoding="utf-8")
     updated = source
 
-    css_pattern = r'<link\\b(?=[^>]*\\bhref=["\\'][^"\\']*avp-global-sidebar\\.css(?:\\?[^"\\']*)?["\\'])[^>]*>'
-    js_pattern = r'<script\\b(?=[^>]*\\bsrc=["\\'][^"\\']*avp-global-sidebar\\.js(?:\\?[^"\\']*)?["\\'])[^>]*>\\s*</script>'
+    css_pattern = r'<link\b(?=[^>]*\bhref=["\'][^"\']*avp-global-sidebar\.css(?:\?[^"\']*)?["\'])[^>]*>'
+    js_pattern = r'<script\b(?=[^>]*\bsrc=["\'][^"\']*avp-global-sidebar\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script>'
 
     if re.search(css_pattern, updated, flags=re.I):
         updated = re.sub(css_pattern, CSS, updated, count=1, flags=re.I)
     elif "</head>" in updated:
-        updated = updated.replace("</head>", "  " + CSS + "\\n</head>", 1)
+        updated = updated.replace("</head>", "  " + CSS + "\n</head>", 1)
     else:
         continue
 
     if re.search(js_pattern, updated, flags=re.I):
         updated = re.sub(js_pattern, JS, updated, count=1, flags=re.I)
     elif "</body>" in updated:
-        updated = updated.replace("</body>", "  " + JS + "\\n</body>", 1)
+        updated = updated.replace("</body>", "  " + JS + "\n</body>", 1)
     else:
-        updated += "\\n" + JS + "\\n"
+        updated += "\n" + JS + "\n"
 
     if updated != source:
         page.write_text(updated, encoding="utf-8")
