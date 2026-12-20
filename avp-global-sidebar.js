@@ -15,7 +15,7 @@
     if(document.querySelector('script[data-avp-global-auth-guard="1"]')) return;
     const guard=document.createElement("script");
     guard.type="module";
-    guard.src=new URL("auth-guard.js?v=20261220-global-auth1",document.currentScript?.src||location.href).href;
+    guard.src=new URL("auth-guard.js?v=20261220-auth-hard-exclude2",document.currentScript?.src||location.href).href;
     guard.dataset.avpGlobalAuthGuard="1";
     document.head.appendChild(guard);
   };
