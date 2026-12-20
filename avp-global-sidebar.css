@@ -107,8 +107,6 @@ body.avp-global-sidebar-open .avp-global-sidebar-backdrop{opacity:1!important;vi
  .avp-global-account{width:31px!important}
  .avp-global-account span{width:31px!important;height:31px!important;font-size:9px!important}
 }
-/* Full-height support screen sits below the injected global header. */
-.support-app{height:calc(100dvh - 64px - env(safe-area-inset-top,0px))!important;height:calc(100svh - 64px - env(safe-area-inset-top,0px))!important;min-height:0!important}
 
 
 /* INNER PAGES: no shared header/search bar. Keep only the global hamburger. */
