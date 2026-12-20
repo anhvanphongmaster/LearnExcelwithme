@@ -121,6 +121,8 @@
       body.avp-spa-progress .metric-row>strong{font-size:21px!important}
       body.avp-spa-progress .event b{font-size:12px!important;line-height:1.35!important}
       body.avp-spa-progress .event small{font-size:10px!important;line-height:1.35!important}
+      body.avp-spa-progress .chapter-list{flex:1 1 auto!important;min-height:0!important;align-content:stretch!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;row-gap:8px!important}
+      body.avp-spa-progress .timeline{padding-bottom:16px!important}
       body.legal-hub{height:100%!important;min-height:0!important}
       body.legal-hub .legal-main{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:14px 18px!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;justify-content:stretch!important;gap:12px!important;overflow:hidden!important}
       body.legal-hub .legal-workspace{height:auto!important;min-height:0!important;flex:none!important;grid-template-columns:minmax(190px,224px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
