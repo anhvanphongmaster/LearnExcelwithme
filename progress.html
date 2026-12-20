@@ -375,23 +375,26 @@ main::-webkit-scrollbar,.timeline::-webkit-scrollbar{display:none!important}
 <script>
 (function(){
 'use strict';
-var $=function(id){return document.getElementById(id)},sb=null,user=null,rows=[],subs=[],arena=[],personalArena=null,videoTotal=0;
+var $=function(id){return document.getElementById(id)},sb=null,user=null,rows=[],subs=[],arena=[],personalArena=null,learnerProgress={},videoTotal=0;
 var fmt=function(n){return Number(n||0).toLocaleString('vi-VN')},clean=function(s){return String(s||'').replace(/[<>]/g,'').trim()};
 var cache=function(){try{return JSON.parse(localStorage.getItem('avp_content_state_cache_v1:'+user.id)||'[]')}catch(e){return []}};
 var text=function(id,v){if($(id))$(id).textContent=v};
 function types(t){return rows.filter(function(x){return x.content_type===t&&x.is_completed})}
+function legacyCompleted(key){try{var v=learnerProgress[key];if(typeof v==='string')v=JSON.parse(v);return Array.isArray(v&&v.completed)?v.completed.map(String):[]}catch(e){return []}}
 async function session(){for(var i=0;i<100&&!window.avpSupabase;i++)await new Promise(function(r){setTimeout(r,80)});sb=window.avpSupabase;if(!sb)return;try{var r=await sb.auth.getSession();user=r.data&&r.data.session&&r.data.session.user||null}catch(e){}}
 async function fetchAll(){
  if(!user)return;
  rows=cache();
  try{var r=await sb.from('avp_user_content_state').select('*').eq('user_id',user.id);if(!r.error){var m=new Map(rows.map(function(x){return[x.content_id,x]}));(r.data||[]).forEach(function(x){m.set(x.content_id,x)});rows=Array.from(m.values())}}catch(e){}
+ try{var lp=await sb.from('learner_progress_v1').select('progress').eq('user_id',user.id).maybeSingle();if(!lp.error)learnerProgress=lp.data&&lp.data.progress||{}}catch(e){}
  try{var g=await sb.rpc('practice_grader_my_submissions_v18');if(!g.error)subs=Array.isArray(g.data)?g.data:[]}catch(e){}
  try{var a=await sb.rpc('arena_list_leaderboard_v1',{p_topic:'mixed',p_limit:100});if(!a.error)arena=Array.isArray(a.data)?a.data:[]}catch(e){}
  try{var pa=await sb.rpc('arena_my_score_v1',{p_topic:'mixed'});if(!pa.error)personalArena=Array.isArray(pa.data)&&pa.data.length?pa.data[0]:null}catch(e){}
  try{var v=await sb.rpc('tiktok_catalog_v1');if(!v.error)videoTotal=Array.isArray(v.data&&v.data.lessons)?v.data.lessons.length:0}catch(e){}
 }
 function render(){
- var lessonN=types('operation').filter(function(x){return /^operation-C\d+L/.test(String(x.content_id||''))}).length,formulaN=types('formula').length,shortcutN=types('shortcut').length,videoN=types('video').length,workRows=types('workbook').filter(function(x){return String(x.content_id||'').startsWith('video-practice-')}),workN=workRows.length;
+ var lessonN=types('operation').filter(function(x){return /^operation-C\d+L/.test(String(x.content_id||''))}).length,videoN=types('video').length,workRows=types('workbook').filter(function(x){return String(x.content_id||'').startsWith('video-practice-')}),workN=workRows.length;
+ var fDoneIds=new Set(types('formula').map(function(x){return String(x.content_id).replace(/^formula-/,'')})),sDoneIds=new Set(types('shortcut').map(function(x){return String(x.content_id).replace(/^shortcut-/,'')}));legacyCompleted('avp_formula_library_catalog_v2').forEach(function(id){fDoneIds.add(id)});legacyCompleted('avp_shortcut_library_v1').forEach(function(id){sDoneIds.add(id)});var formulaN=fDoneIds.size,shortcutN=sDoneIds.size;
  var scored=subs.filter(function(x){return x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score))}),avg=scored.length?scored.reduce(function(s,x){return s+Number(x.score)},0)/scored.length:null,mine=personalArena;
  text('lessons',fmt(lessonN));text('lessonsMeta',lessonN?'Bài đã ghi nhận hoàn thành':'Chưa ghi nhận bài hoàn thành');
  text('formulas',fmt(formulaN));text('shortcuts',fmt(shortcutN));text('videos',fmt(videoN));
@@ -406,10 +409,10 @@ function render(){
  $('chapters').innerHTML=chapterHTML||'<p class="empty">Chưa tải được danh mục chương học.</p>';text('chapterSummary',complete+'/'+total+' bài đã ghi nhận');text('lessonsMeta',complete+'/'+total+' bài trong 12 chương');
  var fb=Array.isArray(window.AVP_FORMULA_BANK)?window.AVP_FORMULA_BANK:[],nb=Array.isArray(window.AVP_NESTED_BANK)?window.AVP_NESTED_BANK:[],all=fb.concat(nb),fGroups=new Map();
  all.forEach(function(x){var k=x.level||x.category||'Khác';fGroups.set(k,(fGroups.get(k)||0)+1)});
- var fDone=new Set(types('formula').map(function(x){return String(x.content_id).replace(/^formula-/,'')})),fhtml='',colors=['#25e89a','#25c8d8','#8b7cff','#f0c45b','#f08ab6'];
+ var fDone=fDoneIds,fhtml='',colors=['#25e89a','#25c8d8','#8b7cff','#f0c45b','#f08ab6'];
  Array.from(fGroups.entries()).forEach(function(pair,i){var n=all.filter(function(x){return(x.level||x.category||'Khác')===pair[0]&&fDone.has(String(x.id||x.name||''))}).length;fhtml+='<div><span>'+clean(pair[0])+'</span><b>'+n+'/'+pair[1]+'</b></div>'});
  $('formulaLegend').innerHTML=fhtml||'<p class="empty">Chưa có dữ liệu thư viện.</p>';text('formulaCount',fmt(formulaN));text('formulasMeta',formulaN+'/'+all.length+' công thức trong thư viện');$('donut').style.background='conic-gradient(#28e99b 0 '+(all.length?formulaN/all.length*100:0)+'%,#205542 0)';
- var sbank=Array.isArray(window.AVP_SHORTCUT_BANK)?window.AVP_SHORTCUT_BANK:[],sDone=new Set(types('shortcut').map(function(x){return String(x.content_id).replace(/^shortcut-/,'')})),sg=new Map();
+ var sbank=Array.isArray(window.AVP_SHORTCUT_BANK)?window.AVP_SHORTCUT_BANK:[],sDone=sDoneIds,sg=new Map();
  sbank.forEach(function(x){var k=x.category||'Khác';sg.set(k,(sg.get(k)||0)+1)});
  var shtml='';Array.from(sg.entries()).slice(0,5).forEach(function(pair){var n=sbank.filter(function(x){return(x.category||'Khác')===pair[0]&&sDone.has(String(x.id))}).length;shtml+='<div class="sc"><b>'+n+'</b><i style="--h:'+Math.max(3,n/pair[1]*100)+'%"></i><small>'+clean(pair[0])+'</small></div>'});
  $('shortcutBars').innerHTML=shtml||'<p class="empty">Chưa có dữ liệu phím tắt.</p>';text('shortcutsMeta',shortcutN+'/'+sbank.length+' phím tắt trong thư viện');
