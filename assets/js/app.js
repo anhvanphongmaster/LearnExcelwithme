@@ -103,8 +103,10 @@
       body.account-hub-page .account-shell{grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:auto!important;padding:clamp(12px,2vh,24px) clamp(14px,2vw,28px)!important}
       body.avp-saved-page .saved-dashboard{padding-top:20px!important}
       body.avp-saved-page .saved-wrap{width:100%!important;max-width:none!important}
-      body.avp-saved-page .saved-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;overflow:auto!important}
-      body.avp-saved-page .saved-category{min-height:118px!important}
+      body.avp-saved-page .saved-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:minmax(140px,auto)!important;align-content:start!important;gap:12px!important;overflow:auto!important;padding:2px 4px 8px!important}
+      body.avp-saved-page .saved-category{box-sizing:border-box!important;min-height:140px!important;justify-content:space-between!important;overflow:visible!important;padding:15px!important}
+      body.avp-saved-page .saved-category strong{margin-top:7px!important;line-height:1.35!important}
+      body.avp-saved-page .saved-category small{line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important}
       body.avp-saved-page .saved-category:last-child{grid-column:1/-1!important}
       #progress-app{padding:12px 20px!important}
       #progress-app .dashboard-heading{padding-left:0!important}
@@ -112,12 +114,15 @@
       body.legal-hub .legal-main{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:14px 18px!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;justify-content:stretch!important;gap:12px!important;overflow:hidden!important}
       body.legal-hub .legal-workspace{height:auto!important;min-height:0!important;flex:none!important;grid-template-columns:minmax(190px,224px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
       body.legal-hub .legal-panel{height:100%!important;min-height:0!important}
-      body.legal-hub .legal-section.active{padding-bottom:10px!important}
+      body.legal-hub .legal-section.active{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;align-content:stretch!important;gap:10px!important;overflow:hidden!important;padding:0 6px 10px 0!important}
+      body.legal-hub .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:minmax(90px,auto)!important;align-content:start!important;gap:9px!important;min-height:0!important;overflow:auto!important;padding:1px 3px 8px 0!important}
+      body.legal-hub .info-card{box-sizing:border-box!important;min-width:0!important;padding:12px 14px!important}
+      body.legal-hub .legal-note{position:relative!important;z-index:1!important;flex:none!important;margin:0!important}
       body.legal-hub .legal-footnote{position:static!important;align-self:end!important;margin:0 2px!important}
       .support-app{height:100%!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important}
       .support-main{height:100%!important;min-height:0!important;padding:18px!important;place-items:center!important}
       .support-card{width:min(1100px,100%)!important;max-height:100%!important;overflow:auto!important}
-      @media(max-width:700px){body.avp-new-home .app-shell>.dashboard{padding:12px!important}body.account-hub-page .account-shell{padding:10px!important}#progress-app{padding:8px!important}body.legal-hub .legal-main{padding:10px!important;grid-template-rows:auto minmax(0,1fr) auto!important}body.legal-hub .legal-workspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}body.avp-saved-page .saved-categories{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:minmax(100px,auto)!important}.support-main{padding:10px!important}}
+      @media(max-width:700px){body.avp-new-home .app-shell>.dashboard{padding:12px!important}body.account-hub-page .account-shell{padding:10px!important}#progress-app{padding:8px!important}body.legal-hub .legal-main{padding:10px!important;grid-template-rows:auto minmax(0,1fr) auto!important}body.legal-hub .legal-workspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}body.legal-hub .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(78px,auto)!important;gap:6px!important}body.avp-saved-page .saved-categories{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:minmax(122px,auto)!important}.support-main{padding:10px!important}}
     `;
     doc.body.classList.add("avp-spa-module-embedded");
   }
