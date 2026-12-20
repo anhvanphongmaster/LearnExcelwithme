@@ -265,3 +265,116 @@
  filter:brightness(1.12)!important;
  box-shadow:0 15px 38px rgba(0,0,0,.4),0 0 34px rgba(32,229,157,.34)!important;
 }
+
+/* ADMIN INBOX — replace the legacy white/grey surfaces inside the floating admin mailbox */
+#avpAdminChatRoot .avp-admin-float-panel{
+ display:flex!important;flex-direction:column!important;
+ width:min(920px,calc(100vw - 28px))!important;
+ height:min(760px,calc(100dvh - 36px))!important;
+ max-height:calc(100dvh - 36px)!important;
+}
+#avpAdminChatRoot .avp-admin-float-tools{
+ flex:0 0 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;
+ gap:9px!important;padding:10px 14px!important;
+ border:0!important;border-bottom:1px solid rgba(139,224,205,.14)!important;
+ background:linear-gradient(100deg,rgba(7,37,43,.98),rgba(8,49,52,.96))!important;
+}
+#avpAdminChatRoot .avp-admin-float-tools input{
+ min-width:0!important;width:100%!important;min-height:42px!important;
+ border:1px solid rgba(150,231,208,.2)!important;border-radius:12px!important;
+ padding:10px 13px!important;background:rgba(1,15,22,.78)!important;
+ color:#eafff5!important;font-size:12px!important;outline:none!important;
+}
+#avpAdminChatRoot .avp-admin-float-tools input::placeholder{color:#789d94!important}
+#avpAdminChatRoot .avp-admin-float-tools input:focus{border-color:rgba(76,239,177,.62)!important;box-shadow:0 0 0 3px rgba(36,219,151,.09)!important}
+#avpAdminChatRoot .avp-admin-float-tools button{
+ width:44px!important;height:42px!important;border:1px solid rgba(126,235,194,.22)!important;
+ border-radius:12px!important;background:rgba(28,116,91,.25)!important;color:#aaffd7!important;
+}
+#avpAdminChatRoot .avp-admin-float-body{
+ flex:1 1 0!important;min-height:0!important;display:grid!important;
+ grid-template-columns:minmax(190px,32%) minmax(0,1fr)!important;
+ background:transparent!important;overflow:hidden!important;
+}
+#avpAdminChatRoot .avp-admin-float-threads{
+ min-width:0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+ border:0!important;border-right:1px solid rgba(139,224,205,.14)!important;
+ background:linear-gradient(180deg,rgba(6,35,42,.96),rgba(4,24,33,.98))!important;
+ scrollbar-width:thin!important;scrollbar-color:rgba(91,215,174,.32) transparent!important;
+}
+#avpAdminChatRoot .avp-admin-float-thread{
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ overflow:hidden!important;padding:12px 11px!important;text-align:left!important;
+ border:0!important;border-bottom:1px solid rgba(139,224,205,.10)!important;
+ background:transparent!important;color:#e5f8f0!important;
+}
+#avpAdminChatRoot .avp-admin-float-thread:hover,
+#avpAdminChatRoot .avp-admin-float-thread.active{
+ background:linear-gradient(100deg,rgba(22,139,101,.27),rgba(28,91,105,.18))!important;
+ box-shadow:inset 3px 0 #48e6ae!important;
+}
+#avpAdminChatRoot .avp-admin-float-thread>div{min-width:0!important;max-width:100%!important;overflow:hidden!important}
+#avpAdminChatRoot .avp-admin-float-thread b{
+ display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ color:#eafff5!important;font-size:12px!important;
+}
+#avpAdminChatRoot .avp-admin-float-thread small{
+ display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ color:#83aaa0!important;font-size:9px!important;
+}
+#avpAdminChatRoot .avp-admin-float-thread p{
+ display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+ overflow:hidden!important;color:#a8c5bb!important;font-size:10px!important;line-height:1.4!important;
+}
+#avpAdminChatRoot .avp-admin-float-person{
+ flex:0 0 auto!important;padding:12px 15px!important;
+ border:0!important;border-bottom:1px solid rgba(139,224,205,.14)!important;
+ background:linear-gradient(100deg,rgba(8,48,51,.96),rgba(8,38,52,.96))!important;
+}
+#avpAdminChatRoot .avp-admin-float-person strong{color:#eafff5!important;font-size:13px!important}
+#avpAdminChatRoot .avp-admin-float-person small{color:#8fb6aa!important;font-size:10px!important}
+#avpAdminChatRoot .avp-admin-float-conversation{
+ display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;
+ overflow:hidden!important;background:
+  radial-gradient(ellipse at 80% 0%,rgba(26,131,114,.15),transparent 45%),
+  radial-gradient(ellipse at 0% 100%,rgba(44,113,158,.11),transparent 46%),
+  linear-gradient(180deg,#08232c,#04151f)!important;
+}
+#avpAdminChatRoot .avp-admin-float-conversation #avpAdminFloatMessages{
+ flex:1 1 0!important;min-height:0!important;height:0!important;
+ overflow-y:auto!important;overflow-x:hidden!important;padding:15px!important;
+ background:transparent!important;
+}
+#avpAdminChatRoot .avp-admin-float-conversation #avpAdminFloatMessages .avp-chat-empty{
+ color:#91b8ad!important;background:transparent!important;
+}
+#avpAdminChatRoot .avp-admin-float-compose{
+ flex:0 0 auto!important;display:grid!important;
+ grid-template-columns:40px minmax(0,1fr) 54px!important;
+ gap:8px!important;padding:10px!important;
+ border:0!important;border-top:1px solid rgba(139,224,205,.15)!important;
+ background:linear-gradient(180deg,rgba(7,38,45,.97),rgba(3,21,29,.99))!important;
+}
+#avpAdminChatRoot #avpAdminFloatFilePreview{
+ flex:0 0 auto!important;background:rgba(8,40,45,.98)!important;
+ border-color:rgba(139,224,205,.16)!important;color:#eafff5!important;
+}
+#avpAdminChatRoot .avp-admin-float-compose textarea:disabled{opacity:.58!important}
+@media(max-width:600px){
+ #avpAdminChatRoot .avp-admin-float-body{grid-template-columns:minmax(118px,34%) minmax(0,1fr)!important}
+ #avpAdminChatRoot .avp-admin-float-thread{padding:10px 8px!important}
+ #avpAdminChatRoot .avp-admin-float-compose{grid-template-columns:36px minmax(0,1fr) 48px!important;padding:8px!important;gap:6px!important}
+ #avpAdminChatRoot .avp-chat-attach{width:36px!important}
+ #avpAdminChatRoot .avp-chat-send{min-width:48px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #avpAdminChatRoot .avp-admin-float-panel{
+  top:8px!important;bottom:8px!important;left:50%!important;right:auto!important;
+  width:min(940px,calc(100vw - 24px))!important;height:auto!important;
+  max-height:none!important;transform:translateX(-50%)!important;
+ }
+ #avpAdminChatRoot .avp-chat-head{min-height:50px!important;padding:7px 12px!important}
+ #avpAdminChatRoot .avp-admin-float-tools{padding:7px 12px!important}
+ #avpAdminChatRoot .avp-admin-float-person{padding:7px 12px!important}
+ #avpAdminChatRoot .avp-admin-float-compose{padding:7px!important}
+}
