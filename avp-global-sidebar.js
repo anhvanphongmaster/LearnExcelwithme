@@ -25,10 +25,10 @@ aside.className="avp-global-sidebar";
 aside.setAttribute("aria-label","Điều hướng chính");
 aside.innerHTML='<nav class="avp-global-primary-nav">'+
 '<a href="index.html" data-page="index.html"><span>⌂</span>Trang chủ</a>'+
-'<button type="button" data-action="review"><span>☆</span>Đánh giá website</button>'+
-'<button type="button" data-action="survey"><span>▤</span>Khảo sát ý kiến</button>'+
-'<button type="button" data-action="admin-chat"><span>✉</span>Chat với Admin</button>'+
-'<button type="button" data-action="ai-chat"><span>✧</span>Chat với AI</button>'+
+'<button type="button" id="avpSidebarOpenReview" data-action="review"><span>☆</span>Đánh giá website</button>'+
+'<button type="button" id="avpSidebarOpenSurvey" data-action="survey"><span>▤</span>Khảo sát ý kiến</button>'+
+'<button type="button" id="avpSidebarOpenAdminChat" data-action="admin-chat"><span>✉</span>Chat với Admin</button>'+
+'<button type="button" id="avpSidebarOpenAI" data-action="ai-chat"><span>✧</span>Chat với AI</button>'+
 '<a href="excel-race.html" data-page="excel-race.html"><span>▦</span>Excel Arena</a>'+
 '<a href="account.html" data-page="account.html"><span>⚙</span>Cài đặt</a>'+
 '</nav><div class="avp-global-side-glow" aria-hidden="true"></div>';
@@ -70,12 +70,14 @@ aside.addEventListener("click",e=>{
    break;
   case "admin-chat":
    window.dispatchEvent(new CustomEvent("avp:surface-open",{detail:{surface:"chat",source:"global-sidebar"}}));
-   window.AVPAdminChatOpen?.();
-   window.dispatchEvent(new CustomEvent("avp:admin-chat-request-open"));
+   if(window.AVPAdminChatOpen)window.AVPAdminChatOpen();
+   else {window.dispatchEvent(new CustomEvent("avp:admin-chat-request-open"));let tries=0;const timer=setInterval(()=>{if(window.AVPAdminChatOpen){clearInterval(timer);window.AVPAdminChatOpen()}else if(++tries>=80)clearInterval(timer)},100)}
    break;
   case "ai-chat":
    window.dispatchEvent(new CustomEvent("avp:surface-open",{detail:{surface:"aihub"}}));
    window.dispatchEvent(new CustomEvent("avp:open-ai-chat"));
+   if(window.AVPAIChat?.open)window.AVPAIChat.open();
+   else {let tries=0;const timer=setInterval(()=>{if(window.AVPAIChat?.open){clearInterval(timer);window.AVPAIChat.open()}else if(++tries>=60)clearInterval(timer)},100)}
    break;
  }
 });
