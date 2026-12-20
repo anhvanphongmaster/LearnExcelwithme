@@ -544,7 +544,7 @@ document.addEventListener("DOMContentLoaded",function(){
     (document.head||document.documentElement).appendChild(el);
   }
   loadAsset("link",'link[data-avp-global-sidebar-css]',"avp-global-sidebar.css?v=20261220-hamburger-only1");
-  loadAsset("script",'script[data-avp-global-sidebar-js]',"avp-global-sidebar.js?v=20261220-hamburger-only1");
+  loadAsset("script",'script[data-avp-global-sidebar-js]',"avp-global-sidebar.js?v=20261220-hamburger-only2");
 })();
 
 /* AVP GLOBAL LEGAL FOOTER — one consistent bar across pages */
