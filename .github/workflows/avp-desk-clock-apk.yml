@@ -1,5 +1,9 @@
 name: Build AVP Desk Clock APK
 on:
+  push:
+    paths:
+      - 'desk-clock/android/**'
+      - '.github/workflows/avp-desk-clock-apk.yml'
   workflow_dispatch:
   pull_request:
     paths:
