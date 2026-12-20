@@ -1,7 +1,8 @@
 /* AVP GLOBAL SIDEBAR — persistent site-wide menu trigger; homepage owns its own full header. */
 (()=>{"use strict";
 if(window.self!==window.top||window.__AVP_GLOBAL_SIDEBAR__)return;
-if(document.body.classList.contains("avp-new-home"))return;
+const currentPage=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+if(currentPage==="index.html")return;
 window.__AVP_GLOBAL_SIDEBAR__=true;
 const oldNav=document.querySelector(".top-simple-nav");if(oldNav)oldNav.remove();
 document.querySelector(".top-mobile-toggle")?.remove();
