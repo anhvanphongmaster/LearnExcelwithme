@@ -1,5 +1,5 @@
 (function(){
-  // Theme state is owned exclusively by site-navigation-v2.js. This file only loads page upgrades.
+  // Shared theme state is handled by the current page shell. This file loads the admin tab grouping module.
 
   function loadCss(href,key){
     if(document.querySelector('link[data-'+key+']'))return;
@@ -16,12 +16,6 @@
     loadCss('admin-ui-v2.css?v=20260913-adminui3','avp-admin-ui-v2');
     loadCss('admin-ui-v2-final.css?v=20260914-adminfinal4','avp-admin-ui-v2-final');
     loadJs('admin-groups-v1.js?v=20261001-groups1','avp-admin-groups-v1');
-  }else if(page!=='auth.html'){
-    // theme-polish-v33.css already imports site-upgrade-v1.css on pages that use it.
-    // Avoid applying that stylesheet twice through a second dynamic <link>.
-    var hasPolishCss=!!document.querySelector('link[href*="theme-polish-v33.css"]');
-    if(!hasPolishCss)loadCss('site-upgrade-v1.css?v=20260914-site2','avp-site-upgrade-v1');
-    loadJs('site-upgrade-v1.js?v=20260914-site4','avp-site-upgrade-v1');
   }
 
   // Respect the user's saved theme. Navigation V2 owns the theme controls.
