@@ -75,7 +75,7 @@ async function fetchAll(){
  try{var v=await sb.rpc('tiktok_catalog_v1');if(!v.error)videoTotal=Array.isArray(v.data&&v.data.lessons)?v.data.lessons.length:0}catch(e){}
 }
 function render(){
- var lessonN=types('knowledge').length+types('operation').length,formulaN=types('formula').length,shortcutN=types('shortcut').length,videoN=types('video').length,workRows=types('workbook').filter(function(x){return String(x.content_id||'').startsWith('video-practice-')}),workN=workRows.length;
+ var lessonN=types('operation').filter(function(x){return /^operation-C\\d+L/.test(String(x.content_id||''))}).length,formulaN=types('formula').length,shortcutN=types('shortcut').length,videoN=types('video').length,workRows=types('workbook').filter(function(x){return String(x.content_id||'').startsWith('video-practice-')}),workN=workRows.length;
  var scored=subs.filter(function(x){return x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score))}),avg=scored.length?scored.reduce(function(s,x){return s+Number(x.score)},0)/scored.length:null,mine=arena.find(function(x){return x.is_me});
  text('lessons',fmt(lessonN));text('lessonsMeta',lessonN?'Bài đã ghi nhận hoàn thành':'Chưa ghi nhận bài hoàn thành');
  text('formulas',fmt(formulaN));text('shortcuts',fmt(shortcutN));text('videos',fmt(videoN));
