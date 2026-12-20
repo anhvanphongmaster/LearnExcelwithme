@@ -631,3 +631,16 @@ body.avp-new-home .app-shell>.topbar{position:absolute!important;z-index:400!imp
 body.avp-new-home .app-shell>.topbar .sidebar-toggle{position:relative!important;z-index:410!important}
 body.avp-new-home .app-shell.sidebar-open>.sidebar{transform:translateX(0)!important;pointer-events:auto!important}
 body.avp-new-home .app-shell.sidebar-open>.sidebar-backdrop{display:block!important;visibility:visible!important;opacity:1!important}
+
+
+/* AVP SIDEBAR — full-height drawer aligned to the complete header band. */
+body.avp-new-home .app-shell>.sidebar{
+  top:0!important;
+  bottom:0!important;
+  height:100%!important;
+  box-sizing:border-box!important;
+  padding-top:var(--avp-head,60px)!important;
+}
+body.avp-new-home .app-shell>.sidebar-backdrop{
+  inset:0!important;
+}
