@@ -102,7 +102,7 @@ async function fetchAll(){
 }
 function renderChapters(){
  const lessons=[].concat(window.AVP_LESSON_PROCEDURES_V2||[],window.AVP_LESSON_PROCEDURES_CH5_12||[]);
- const doneIds=new Set(completed('operation').filter(x=>/^operation-C\d+L/.test(String(x.content_id||''))).map(x=>String(x.content_id).replace(/^operation-/,'') ));
+ const doneIds=new Set(completed('chapter_lesson').filter(x=>/^chapter-C\d+L/.test(String(x.content_id||''))).map(x=>String(x.content_id).replace(/^chapter-/,'') ));
  const names={1:'Nền tảng Excel',2:'Xử lý dữ liệu',3:'Hàm Excel',4:'Pivot Table & Pivot Chart',5:'Power Query',6:'Dashboard & Báo cáo',7:'PivotTable nâng cao',8:'Power Query nâng cao',9:'Dashboard chuyên sâu',10:'Các lỗi Excel thường gặp',11:'Quy trình xử lý file',12:'Checklist Excel A–Z'};
  const groups=new Map();
  lessons.forEach(x=>{const m=String(x.id||'').match(/^C(\d+)L/);if(m){const k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat(x))}});
