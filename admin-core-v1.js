@@ -792,9 +792,7 @@
       window.dispatchEvent(new CustomEvent("avp:admin-community-open"));
     }
     if(view==="projects") window.dispatchEvent(new CustomEvent("avp:admin-project-control-open"));
-    if(opts&&opts.scroll){
-      document.querySelector(".admin-command-center")?.scrollIntoView({behavior:"smooth",block:"start"});
-    }
+    window.dispatchEvent(new CustomEvent("avp:admin-view-change",{detail:{view}}));
   }
   function bindAdminViews(){
     const buttons=document.querySelectorAll(".admin-view-tabs [data-admin-view], .admin-quick-links [data-admin-view]");
