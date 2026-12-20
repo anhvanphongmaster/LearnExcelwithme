@@ -101,3 +101,17 @@ body.account-hub-page .avp-nav-v2-foot,body.account-hub-page footer,body.account
  .account-panel .account-kpi span:not(.account-kpi-icon){margin-top:2px;font-size:11px}
  .account-panel .account-kpi small{margin-top:2px;font-size:9px}
 }
+
+/* Account settings panel */
+.avp-settings-list{display:grid;gap:10px;max-width:760px}
+.avp-setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 15px;border:1px solid rgba(126,211,171,.2);border-radius:12px;background:#08251b;color:#edfff5;cursor:pointer}
+.avp-setting-row span{display:grid;gap:5px;min-width:0}
+.avp-setting-row strong{font-size:13px}
+.avp-setting-row small{font-size:11px;line-height:1.45;color:#9ebcaf}
+.avp-setting-row input{position:absolute;opacity:0;pointer-events:none}
+.avp-setting-row i{position:relative;flex:0 0 42px;width:42px;height:24px;border-radius:99px;background:#29483b;transition:background .2s}
+.avp-setting-row i:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#d9eee3;transition:transform .2s}
+.avp-setting-row input:checked+i{background:#0eaa70}
+.avp-setting-row input:checked+i:after{transform:translateX(18px)}
+.avp-setting-row input:focus-visible+i{outline:2px solid #8fffc2;outline-offset:3px}
+body.avp-reduce-motion *,body.avp-reduce-motion *:before,body.avp-reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
