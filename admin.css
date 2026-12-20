@@ -70,11 +70,8 @@ body.dark-mode .admin-rank-track{background:#26362e}
 .admin-pass-rate{min-width:62px;text-align:center;padding:7px 8px;border-radius:999px;background:#e9f5ee;color:#17613a;font-size:10px;font-weight:900}
 .admin-pass-rate.hard{background:#fff0ec;color:#9c432e}
 .admin-panel-footnote{margin:12px 0 0;color:#84938b;font-size:9px}
-body.dark-mode .admin-learning-kpis article,body.dark-mode .admin-quiz-row{background:#151f1a;border-color:#2d3d35}
-body.dark-mode .admin-learning-kpis strong{color:#96dbaf}
 body.dark-mode .admin-funnel-track{background:#26362e}
-@media(max-width:1000px){.admin-learning-kpis{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:700px){.admin-learning-kpis{grid-template-columns:repeat(2,1fr)}.admin-learning-kpis article:last-child{grid-column:1/-1}.admin-funnel-row{grid-template-columns:74px 1fr 58px}}
+@media(max-width:700px){.admin-funnel-row{grid-template-columns:74px 1fr 58px}}
 
 .admin-denied-steps{text-align:left;max-width:420px;margin:14px auto;padding-left:20px;color:#5c6f65;font-size:13px;line-height:1.7}
 .admin-denied-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
