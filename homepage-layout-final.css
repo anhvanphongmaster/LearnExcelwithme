@@ -616,3 +616,18 @@ body.avp-new-home .welcome:after{
 }
 body.avp-new-home .welcome-copy,body.avp-new-home .visual-stage{position:relative!important;z-index:2!important}
 @media(max-width:760px){body.avp-new-home .welcome{overflow:visible!important}body.avp-new-home .welcome:before{inset:-18% -28%!important}}
+
+
+/* AVP HOME NAV STACK FIX — drawer must sit above hero, cards and galaxy layers. */
+body.avp-new-home .app-shell{isolation:isolate!important}
+body.avp-new-home .app-shell>.dashboard{z-index:1!important}
+body.avp-new-home .app-shell>.sidebar-backdrop{
+ position:absolute!important;z-index:200!important;pointer-events:auto!important;
+}
+body.avp-new-home .app-shell>.sidebar{
+ position:absolute!important;z-index:300!important;
+}
+body.avp-new-home .app-shell>.topbar{position:absolute!important;z-index:400!important}
+body.avp-new-home .app-shell>.topbar .sidebar-toggle{position:relative!important;z-index:410!important}
+body.avp-new-home .app-shell.sidebar-open>.sidebar{transform:translateX(0)!important;pointer-events:auto!important}
+body.avp-new-home .app-shell.sidebar-open>.sidebar-backdrop{display:block!important;visibility:visible!important;opacity:1!important}
