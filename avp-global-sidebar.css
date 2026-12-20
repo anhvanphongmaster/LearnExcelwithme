@@ -19,9 +19,9 @@ body.avp-global-sidebar-open .avp-global-sidebar-backdrop{opacity:1!important;vi
    only the drawer, leaving the injected header and logo at browser defaults. */
 .avp-global-topbar{
  position:relative!important;z-index:13000!important;
- width:100%!important;height:64px!important;min-height:64px!important;
+ width:100%!important;height:calc(64px + env(safe-area-inset-top,0px))!important;min-height:calc(64px + env(safe-area-inset-top,0px))!important;
  box-sizing:border-box!important;display:flex!important;align-items:center!important;
- gap:12px!important;padding:0 16px!important;margin:0!important;
+ gap:12px!important;padding:env(safe-area-inset-top,0px) 16px 0!important;margin:0!important;
  border:0!important;border-bottom:1px solid rgba(125,220,180,.16)!important;
  background:rgba(3,22,18,.96)!important;color:#effff7!important;
  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
@@ -96,7 +96,7 @@ body.avp-global-sidebar-open .avp-global-sidebar-backdrop{opacity:1!important;vi
  background:#ffffff0d!important;border-color:#78e6bb30!important;
 }
 @media(max-width:560px){
- .avp-global-topbar{height:64px!important;min-height:64px!important;padding:0 10px!important;gap:7px!important}
+ .avp-global-topbar{height:calc(64px + env(safe-area-inset-top,0px))!important;min-height:calc(64px + env(safe-area-inset-top,0px))!important;padding:env(safe-area-inset-top,0px) 10px 0!important;gap:7px!important}
  .avp-global-menu-toggle{width:42px!important;height:42px!important;flex-basis:42px!important}
  .avp-global-brand{gap:7px!important;font-size:13px!important}
  .avp-global-brand img{width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important}
@@ -108,4 +108,4 @@ body.avp-global-sidebar-open .avp-global-sidebar-backdrop{opacity:1!important;vi
  .avp-global-account span{width:31px!important;height:31px!important;font-size:9px!important}
 }
 /* Full-height support screen sits below the injected global header. */
-.support-app{height:calc(100dvh - 64px)!important;height:calc(100svh - 64px)!important;min-height:0!important}
+.support-app{height:calc(100dvh - 64px - env(safe-area-inset-top,0px))!important;height:calc(100svh - 64px - env(safe-area-inset-top,0px))!important;min-height:0!important}
