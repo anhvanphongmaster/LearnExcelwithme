@@ -22,7 +22,7 @@
     try{if(sessionStorage.getItem('avp_research_survey_dismissed_v1')==='1')return}catch(_){}
     root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','avpResearchSurveyTitle');
     const head=root.querySelector('.avp-research-head');
-    if(head&&!$('avpResearchSurveyClose')){const b=document.createElement('button');b.type='button';b.id='avpResearchSurveyClose';b.className='avp-research-close';b.setAttribute('aria-label','Đóng khảo sát');b.textContent='×';head.appendChild(b);b.addEventListener('click',closeSurvey)}
+    let closeButton=$('avpResearchSurveyClose');if(!closeButton&&head){closeButton=document.createElement('button');closeButton.type='button';closeButton.id='avpResearchSurveyClose';closeButton.className='avp-research-close';closeButton.textContent='×';head.appendChild(closeButton)}if(closeButton){closeButton.setAttribute('aria-label','Đóng khảo sát');closeButton.addEventListener('click',closeSurvey)}
     const fields=[...form.querySelectorAll('.avp-research-field')],grid=form.querySelector('.avp-research-grid');
     if(!fields.length||!grid)return;
     const progress=document.createElement('div');progress.className='avp-wizard-progress';progress.innerHTML='<div class="avp-wizard-progress-top"><span class="avp-wizard-step-label">CÂU HỎI 01 / 07</span><span class="avp-wizard-percent">14%</span></div><div class="avp-wizard-track"><i></i></div>';
