@@ -8,7 +8,8 @@
 <meta name="description" content="Học Excel theo lộ trình thực tế, thư viện file mẫu, công cụ và mẫu báo cáo.">
 <link rel="canonical" href="https://anhvanphongmaster.github.io/LearnExcelwithme/">
 <link rel="icon" href="avp-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="homepage-rebuild.css?v=9"><link rel="stylesheet" href="avp-app-shell.css?v=4"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LearnExcel">
+<link rel="stylesheet" href="homepage-rebuild.css?v=9">
+<link rel="stylesheet" href="avp-research-survey.css?v=20261220-redesign"><link rel="stylesheet" href="avp-app-shell.css?v=4"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LearnExcel">
 <link rel="stylesheet" href="home-code-hub.css?v=20261220-avp-dark14">
 <link rel="stylesheet" href="homepage-layout-final.css?v=5">
 <link rel="stylesheet" href="ai-chat.css?v=20261220-sidebar-chat">
@@ -672,6 +673,107 @@ body.avp-learning-open{overflow:hidden!important}
 <script src="professional-track-content.js?v=20261220-nativeflow2"></script>
 <script src="practice-library-native.js?v=20261220-guides-modal-close13"></script>
 <script src="chapter-lesson-procedures-v2.js"></script><script src="chapter-lesson-procedures-ch5-12.js"></script>
+<!-- AVP PRODUCT RESEARCH SURVEY — inline, one submission per browser -->
+<section class="avp-research-survey" id="avpResearchSurvey" hidden aria-labelledby="avpResearchSurveyTitle">
+  <div class="avp-research-shell">
+    <header class="avp-research-head">
+      <span class="avp-research-kicker">AVP PRODUCT RESEARCH</span>
+      <h2 id="avpResearchSurveyTitle">Giúp AVP xây dựng công cụ giải quyết vấn đề thật</h2>
+      <p>Chúng tôi đang tìm hiểu những khó khăn thực tế trong công việc và cuộc sống để phát triển sản phẩm hữu ích. Khảo sát mất khoảng 2 phút; câu trả lời không yêu cầu tên, email hay số điện thoại.</p>
+    </header>
+    <form class="avp-research-form" id="avpResearchSurveyForm">
+      <div class="avp-research-grid">
+        <label class="avp-research-field">
+          <span>1. Công việc hiện tại của bạn *</span>
+          <select name="occupation" required>
+            <option value="">Chọn nhóm công việc</option>
+            <option value="office">Văn phòng / hành chính</option>
+            <option value="factory">Sản xuất / nhà máy</option>
+            <option value="quality">QC / QA / kỹ thuật</option>
+            <option value="business">Kinh doanh / chủ shop</option>
+            <option value="student">Sinh viên / học viên</option>
+            <option value="other">Khác</option>
+          </select>
+        </label>
+        <label class="avp-research-field">
+          <span>2. Vấn đề nào đang làm bạn mất công nhất? *</span>
+          <select name="problem_category" required>
+            <option value="">Chọn vấn đề gần nhất</option>
+            <option value="excel_data">Nhập liệu / xử lý Excel</option>
+            <option value="reporting">Báo cáo / tổng hợp dữ liệu</option>
+            <option value="task_tracking">Theo dõi công việc / tiến độ</option>
+            <option value="sales_inventory">Đơn hàng / tồn kho / khách hàng</option>
+            <option value="quality_process">Lỗi / chất lượng / quy trình</option>
+            <option value="personal_admin">Thủ tục / giấy tờ cá nhân</option>
+            <option value="other">Vấn đề khác</option>
+          </select>
+        </label>
+        <label class="avp-research-field">
+          <span>3. Vấn đề này xảy ra thường xuyên thế nào? *</span>
+          <select name="frequency" required>
+            <option value="">Chọn tần suất</option>
+            <option value="daily">Hàng ngày</option>
+            <option value="several_weekly">Vài lần mỗi tuần</option>
+            <option value="weekly">Hàng tuần</option>
+            <option value="occasional">Thỉnh thoảng</option>
+          </select>
+        </label>
+        <label class="avp-research-field">
+          <span>4. Hiện bạn thường giải quyết bằng cách nào? *</span>
+          <select name="current_method" required>
+            <option value="">Chọn cách đang dùng</option>
+            <option value="excel">Microsoft Excel</option>
+            <option value="sheets">Google Sheets</option>
+            <option value="paper">Giấy tờ / ghi chép thủ công</option>
+            <option value="software">Phần mềm chuyên dụng</option>
+            <option value="ai">ChatGPT / công cụ AI</option>
+            <option value="mixed">Kết hợp nhiều công cụ</option>
+            <option value="other">Cách khác</option>
+          </select>
+        </label>
+        <label class="avp-research-field">
+          <span>5. Hậu quả lớn nhất của vấn đề này là gì? *</span>
+          <select name="impact" required>
+            <option value="">Chọn ảnh hưởng chính</option>
+            <option value="time">Mất nhiều thời gian</option>
+            <option value="errors">Dễ sai sót</option>
+            <option value="money">Mất tiền / mất cơ hội</option>
+            <option value="stress">Chậm trễ / áp lực</option>
+            <option value="minor">Ảnh hưởng không đáng kể</option>
+          </select>
+        </label>
+        <label class="avp-research-field">
+          <span>6. Nếu có công cụ giải quyết tốt vấn đề này, bạn sẽ… *</span>
+          <select name="pay_intent" required>
+            <option value="">Chọn câu trả lời</option>
+            <option value="yes">Sẵn sàng trả phí nếu hiệu quả</option>
+            <option value="free_then_paid">Dùng thử miễn phí rồi cân nhắc trả phí</option>
+            <option value="free_only">Chỉ sử dụng nếu miễn phí</option>
+            <option value="company_pays">Muốn công ty chi trả</option>
+            <option value="unsure">Chưa xác định</option>
+          </select>
+        </label>
+        <label class="avp-research-field wide">
+          <span>7. Hãy mô tả một tình huống cụ thể bạn vừa gặp *</span>
+          <textarea name="problem_detail" required minlength="10" maxlength="1500" placeholder="Ví dụ: Mỗi cuối ca tôi phải tổng hợp dữ liệu từ nhiều file Excel, mất khoảng 40 phút và thường phải kiểm tra lại vì dễ sai…"></textarea>
+          <small>Đừng nhập tên, số điện thoại, email, thông tin nội bộ hoặc dữ liệu cá nhân nhạy cảm.</small>
+        </label>
+      </div>
+      <div class="avp-research-footer">
+        <p class="avp-research-privacy">Câu trả lời được lưu để nghiên cứu nhu cầu và định hướng sản phẩm AVP. Mỗi trình duyệt chỉ gửi một lần theo mã định danh ẩn danh được lưu trên thiết bị. Xem <a href="privacy.html">Chính sách quyền riêng tư</a>.</p>
+        <button class="avp-research-submit" type="submit">Gửi câu trả lời <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="avp-research-status" id="avpResearchSurveyStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="avp-research-success" id="avpResearchSurveySuccess" hidden>
+      <span class="avp-research-success-mark" aria-hidden="true">✓</span>
+      <h3>Cảm ơn bạn đã đóng góp!</h3>
+      <p>Phản hồi đã được ghi nhận. AVP sẽ sử dụng dữ liệu tổng hợp để lựa chọn vấn đề cần giải quyết trước.</p>
+    </div>
+  </div>
+</section>
+
+
 <div class="avp-codehub-modal" id="avpCodeHubModal" hidden role="dialog" aria-modal="true" aria-labelledby="avpCodeHubTitle">
  <div class="avp-codehub-backdrop"></div><section class="avp-codehub-dialog"><header class="avp-codehub-head"><div><span class="avp-codehub-kicker">⌨ Excel Code Hub</span><h2 id="avpCodeHubTitle">Code thực dụng cho Excel &amp; Automation</h2><p>Chọn code, xem cách dùng và sao chép.</p></div><button type="button" class="avp-codehub-close" id="avpCodeHubClose">×</button></header><div class="avp-codehub-toolbar"><input class="avp-codehub-search" id="avpCodeHubSearch" type="search" placeholder="Tìm: gộp file, audit header, PDF, backup..."><div class="avp-codehub-filters"><button type="button" class="avp-codehub-filter is-active" data-code-filter="all">Tất cả</button><button type="button" class="avp-codehub-filter" data-code-filter="Python">Python</button><button type="button" class="avp-codehub-filter" data-code-filter="VBA">VBA</button><button type="button" class="avp-codehub-filter" data-code-filter="Power Query">Power Query</button></div><span class="avp-codehub-count" id="avpCodeHubCount"></span></div><div class="avp-codehub-list" id="avpCodeHubList"></div></section>
 </div>
@@ -1068,6 +1170,7 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 
 <script defer src="ai-chat.js?v=20261220-sidebar-chat"></script>
 <script defer src="avp-site-review.js?v=1"></script>
+<script defer src="avp-research-survey.js?v=20261220-redesign"></script>
 <script>
 document.getElementById('avpSidebarOpenAI')?.addEventListener('click',()=>{
  if(window.AVPAIChat?.open) window.AVPAIChat.open();
