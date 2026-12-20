@@ -233,3 +233,31 @@ body.avp-home-page .app-shell>.dashboard{grid-column:1!important;grid-row:2!impo
   color:#69cfa5!important;font:700 9px/1.3 'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important;
   letter-spacing:1.7px!important;
 }
+
+
+/* UX POLISH: idle hamburger softens after five seconds; home brand clears its hit area. */
+.avp-global-menu-toggle{
+ opacity:1!important;
+ transition:opacity .45s ease,background .2s ease,box-shadow .2s ease!important;
+}
+.avp-global-menu-toggle.is-idle{
+ opacity:.42!important;
+}
+.avp-global-menu-toggle.is-idle:hover,
+.avp-global-menu-toggle.is-idle:focus-visible,
+body.avp-global-sidebar-open .avp-global-menu-toggle{
+ opacity:1!important;
+}
+body.avp-home-page .app-shell>.topbar>.brand,
+body.avp-home-page body>.topbar>.brand{
+ margin-left:62px!important;
+}
+@media(max-width:560px){
+ body.avp-home-page .app-shell>.topbar>.brand,
+ body.avp-home-page body>.topbar>.brand{
+  margin-left:56px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .avp-global-menu-toggle{transition:none!important}
+}
