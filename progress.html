@@ -44,7 +44,7 @@
 
   <section class="panel-grid secondary-grid" aria-label="Video, bài tập và Excel Arena">
    <article class="panel video-panel">
-    <div class="panel-head"><div><small class="eyebrow">HỌC QUA VIDEO</small><h2>Video và thực hành</h2></div><a href="practice-video.html">Xem thư viện ↗</a></div>
+    <div class="panel-head"><div><small class="eyebrow">HỌC QUA VIDEO</small><h2>Video và thực hành</h2></div><a href="index.html?openPracticeFlow=tiktok">Mở thư viện ↗</a></div>
     <div class="video-content">
      <div class="metric-row"><span class="metric-icon" aria-hidden="true">▷</span><div class="metric-copy"><b>Video đã ghi nhận</b><small id="watchMeta">Lượt hoàn thành được đồng bộ</small><div class="bar"><i id="watchBar" style="width:0%"></i></div></div><strong id="watchCount">0</strong></div>
      <div class="metric-row"><span class="metric-icon" aria-hidden="true">✓</span><div class="metric-copy"><b>Bài thực hành hoàn thành</b><small id="workMeta">Từ thư viện video</small><div class="bar"><i id="workBar" style="width:0%"></i></div></div><strong id="workCount">0</strong></div>
@@ -102,10 +102,10 @@ async function fetchAll(){
 }
 function renderChapters(){
  const lessons=[].concat(window.AVP_LESSON_PROCEDURES_V2||[],window.AVP_LESSON_PROCEDURES_CH5_12||[]);
- const doneIds=new Set(completed('operation').filter(x=>/^operation-C\\d+L/.test(String(x.content_id||''))).map(x=>String(x.content_id).replace(/^operation-/,'') ));
+ const doneIds=new Set(completed('operation').filter(x=>/^operation-C\d+L/.test(String(x.content_id||''))).map(x=>String(x.content_id).replace(/^operation-/,'') ));
  const names={1:'Nền tảng Excel',2:'Xử lý dữ liệu',3:'Hàm Excel',4:'Pivot Table & Pivot Chart',5:'Power Query',6:'Dashboard & Báo cáo',7:'PivotTable nâng cao',8:'Power Query nâng cao',9:'Dashboard chuyên sâu',10:'Các lỗi Excel thường gặp',11:'Quy trình xử lý file',12:'Checklist Excel A–Z'};
  const groups=new Map();
- lessons.forEach(x=>{const m=String(x.id||'').match(/^C(\\d+)L/);if(m){const k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat(x))}});
+ lessons.forEach(x=>{const m=String(x.id||'').match(/^C(\d+)L/);if(m){const k=Number(m[1]);groups.set(k,(groups.get(k)||[]).concat(x))}});
  let total=0,done=0;
  const html=[...groups.entries()].sort((a,b)=>a[0]-b[0]).map(([k,list])=>{
   const n=list.filter(x=>doneIds.has(String(x.id))).length,p=list.length?Math.round(n/list.length*100):0;
@@ -148,12 +148,12 @@ function renderShortcuts(){
 }
 function renderVideo(){
  const videoN=completed('video').length;
- const workN=completed('workbook').filter(x=>String(x.content_id||'').startsWith('video-practice-')).length;
+ const workN=completed('practice').filter(x=>String(x.content_id||'').startsWith('practice-tiktok-')).length;
  put('watchCount',fmt(videoN));put('workCount',fmt(workN));
  put('watchMeta',videoTotal?videoN+' / '+videoTotal+' video trong thư viện':'Lượt hoàn thành được ghi nhận');
  put('workMeta','Bài thực hành đã đánh dấu hoàn thành');
  setBar('watchBar',videoTotal?videoN/videoTotal*100:0);
- setBar('workBar',Math.max(videoN,workN,1)?workN/Math.max(videoN,workN,1)*100:0);
+ setBar('workBar',videoTotal?workN/videoTotal*100:0);
 }
 function renderPractice(){
  const scored=subs.filter(x=>x.score!==null&&x.score!==undefined&&Number.isFinite(Number(x.score)));
