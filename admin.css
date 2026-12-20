@@ -53,12 +53,6 @@ body.dark-mode .admin-rank-track{background:#26362e}
 @media(max-width:1000px){.admin-kpi-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.admin-hero{align-items:stretch;flex-direction:column}.admin-period{width:100%}.admin-period label{flex:1}.admin-period select{width:100%}.admin-two-column{grid-template-columns:1fr}.admin-kpi-grid{grid-template-columns:repeat(2,1fr)}}
 
-/* V15 — Learning Analytics */
-.admin-learning-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 14px}
-.admin-learning-kpis article{padding:16px;border:1px solid #dce7e1;border-radius:14px;background:linear-gradient(180deg,#fff,#f8fcfa)}
-.admin-learning-kpis small{display:block;color:#72877b;font-size:9px;font-weight:900;text-transform:uppercase}
-.admin-learning-kpis strong{display:block;color:#1e6840;font-size:27px;margin:7px 0 3px}
-.admin-learning-kpis em{display:block;color:#8a9991;font-size:9px;font-style:normal;line-height:1.45}
 .admin-funnel{display:flex;flex-direction:column;gap:14px}
 .admin-funnel-row{display:grid;grid-template-columns:90px 1fr 66px;gap:10px;align-items:center}
 .admin-funnel-name{font-size:11px;font-weight:900;color:#4a6657}
@@ -509,53 +503,6 @@ body.dark-mode .admin-download-editor{background:#142119;border-color:#2d4737}bo
   .admin-maintenance-full,
   .admin-maintenance-compact{grid-column:1}
   .admin-maintenance-head{align-items:flex-start}
-}
-
-
-/* Dictionary + Excel Doctor usage */
-.admin-feature-usage-kpis{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  margin-top:12px;
-}
-.admin-feature-usage-kpis article{
-  padding:14px;
-  border:1px solid #dce8e0;
-  border-radius:14px;
-  background:linear-gradient(145deg,#fbfdfb,#f2f9f5);
-}
-.admin-feature-usage-kpis small,
-.admin-feature-usage-kpis strong,
-.admin-feature-usage-kpis em{display:block}
-.admin-feature-usage-kpis small{color:#587064;font-size:10px;font-weight:850}
-.admin-feature-usage-kpis strong{margin:6px 0 3px;color:#185c37;font-size:25px;line-height:1}
-.admin-feature-usage-kpis em{color:#829087;font-size:9px;font-style:normal}
-.admin-feature-usage-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:12px;
-}
-.admin-feature-usage-grid>article{
-  min-width:0;
-  padding:13px;
-  border:1px solid #e0e9e3;
-  border-radius:14px;
-  background:#fff;
-}
-.admin-feature-usage-subhead{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:8px;
-}
-.admin-feature-usage-subhead strong{color:#234f35;font-size:11px}
-.admin-feature-usage-subhead span{color:#88968e;font-size:8px;font-weight:800}
-@media(max-width:900px){
-  .admin-feature-usage-kpis{grid-template-columns:1fr 1fr}
-  .admin-feature-usage-grid{grid-template-columns:1fr}
-}
-@media(max-width:560px){
-  .admin-feature-usage-kpis{grid-template-columns:1fr}
 }
 
 
