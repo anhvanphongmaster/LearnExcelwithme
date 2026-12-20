@@ -346,3 +346,50 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
  .medal{width:76px;height:76px}.arena-copy strong{font-size:24px}.rank strong{font-size:10px}
 }
 
+
+
+/* MOBILE ARENA CARD — keep medal, score, rank and note inside the card. */
+@media (orientation:portrait),(max-width:650px){
+  .panel-grid.secondary-grid{
+    grid-template-rows:minmax(0,1fr) minmax(126px,.62fr)!important;
+  }
+  .arena-panel{
+    min-height:126px!important;
+  }
+  .arena-panel .arena-content{
+    flex:1 0 82px!important;
+    min-height:82px!important;
+    align-items:center!important;
+    padding:3px 8px 2px!important;
+  }
+  .arena-panel .medal{
+    width:72px!important;
+    height:72px!important;
+  }
+  .arena-panel .arena-copy{
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  .arena-panel .arena-copy strong{
+    font-size:clamp(23px,6vw,28px)!important;
+    line-height:1!important;
+    margin:3px 0!important;
+  }
+  .arena-panel .arena-note{
+    display:block!important;
+    flex:0 0 auto!important;
+    min-height:14px!important;
+    padding:0 8px 6px!important;
+    font-size:6px!important;
+    line-height:1.25!important;
+    white-space:normal!important;
+    overflow:visible!important;
+  }
+}
+@media (max-width:390px){
+  .arena-panel .arena-content{grid-template-columns:64px minmax(0,1fr) 50px!important;gap:4px!important}
+  .arena-panel .medal{width:60px!important;height:60px!important}
+  .arena-panel .arena-copy strong{font-size:22px!important}
+  .arena-panel .rank{padding-left:4px!important}
+  .arena-panel .rank strong{font-size:10px!important}
+}
