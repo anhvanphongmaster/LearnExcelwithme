@@ -13,7 +13,8 @@
       const dashboard = document.querySelector(".dashboard");
       const outlet = document.querySelector("[data-avp-app-outlet]");
       if (dashboard) { dashboard.hidden = false; dashboard.style.removeProperty("display"); }
-      if (outlet) { outlet.hidden = true; outlet.innerHTML = ""; }
+      if (outlet) { outlet.hidden = true; outlet.innerHTML = ""; outlet.classList.remove("avp-settings-overlay-open"); }
+      document.body.classList.remove("avp-settings-modal-open");
       document.body.dataset.avpCurrentView = "home";
     }
   });
@@ -21,13 +22,12 @@
   // Settings is the first fully embedded SPA view; its markup is rendered in the shared app shell.
   router.register("/settings", {
     render: ({ outlet }) => {
-      const dashboard = document.querySelector(".dashboard");
-      if (dashboard) { dashboard.hidden = false; dashboard.style.removeProperty("display"); }
-      if (!outlet) { console.error("[AVP] SPA outlet missing"); return; }
-      if (!window.AVPSettingsView) { console.error("[AVP] Settings module missing"); outlet.hidden = false; outlet.innerHTML = "<p style=\"padding:40px;color:#fff\">Không tải được mô-đun Cài đặt. Hãy tải lại trang.</p>"; return; }
+      if (!outlet) return;
       outlet.hidden = false;
       outlet.innerHTML = window.AVPSettingsView.render();
-      window.AVPSettingsView?.mount(outlet);
+      outlet.classList.add("avp-settings-overlay-open");
+      window.AVPSettingsView.mount(outlet);
+      document.body.classList.add("avp-settings-modal-open");
       document.body.dataset.avpCurrentView = "settings";
     }
   });
