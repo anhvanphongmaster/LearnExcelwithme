@@ -27,7 +27,8 @@ aside.innerHTML='<nav class="avp-global-primary-nav">'+
 '<a href="index.html" data-page="index.html"><span>⌂</span>Trang chủ</a>'+
 '<button type="button" id="avpSidebarOpenAdminChat" data-action="admin-chat"><span>✉</span>Chat với Admin</button>'+
 '<button type="button" id="avpSidebarOpenAI" data-action="ai-chat"><span>✧</span>Chat với AI</button>'+
-'<a href="excel-race.html" data-page="excel-race.html"><span>▦</span>Excel Arena</a>'+
+'<a href="excel-race.html" data-page="excel-race.html"><span>▦</span>Excel Arena</a>
+'<button type="button" data-action="reference-library"><span>▱</span>Tài liệu tham khảo</button>'+'+
 '<a href="account.html" data-page="account.html"><span>⚙</span>Cài đặt</a>'+
 '<div class="avp-global-nav-divider" role="separator"></div>'+
 '<div class="avp-global-nav-group-label">ĐÓNG GÓP &amp; PHẢN HỒI</div>'+
@@ -62,6 +63,9 @@ aside.addEventListener("click",e=>{
  const b=e.target.closest("button[data-action]");if(!b)return;
  setOpen(false);
  switch(b.dataset.action){
+  case "reference-library":
+   window.dispatchEvent(new CustomEvent("avp:open-reference-library"));
+   break;
   case "review":
    if(window.AVPSiteReview?.open)window.AVPSiteReview.open();
    else window.dispatchEvent(new CustomEvent("avp:open-site-review"));
