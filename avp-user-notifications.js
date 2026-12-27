@@ -34,29 +34,7 @@
   const storageGet = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
   const storageSet = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
 
-  // PWA install prompt: capture the browser event early, then invoke it only
-  // from the explicit "Cài ứng dụng" button in the setup dialog.
-  let deferredInstallPrompt = null;
-  window.AVPInstallPromptAvailable = false;
-  window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-    window.AVPInstallPromptAvailable = true;
-    window.dispatchEvent(new CustomEvent("avp:install-available"));
-  });
-  window.addEventListener("appinstalled", () => {
-    deferredInstallPrompt = null;
-    window.AVPInstallPromptAvailable = false;
-    window.dispatchEvent(new CustomEvent("avp:install-completed"));
-  });
-  window.AVPInstallApp = async function () {
-    if (!deferredInstallPrompt) throw new Error("Trình duyệt chưa cung cấp lời mời cài đặt. Hãy dùng menu trình duyệt để cài ứng dụng.");
-    const promptEvent = deferredInstallPrompt;
-    deferredInstallPrompt = null;
-    window.AVPInstallPromptAvailable = false;
-    await promptEvent.prompt();
-    return await promptEvent.userChoice;
-  };
+  // The shared AVP core owns beforeinstallprompt and exposes AVPInstallApp.
 
   async function registerAppServiceWorker() {
     if (!("serviceWorker" in navigator)) return null;
