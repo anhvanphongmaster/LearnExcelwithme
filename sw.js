@@ -1,4 +1,4 @@
-const CACHE="learnexcel-assets-v20261227-user-notifications1";
+const CACHE="learnexcel-assets-v20261227-push-diagnostics2";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css",
   "./simple-nav.js","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./global-search.js",
@@ -99,24 +99,77 @@ self.addEventListener("fetch",event=>{
   event.respondWith(cacheFirst(req));
 });
 
-self.addEventListener("push",event=>{
-  let data={};
-  try{data=event.data?event.data.json():{};}catch(e){data={title:"Anh Văn Phòng",body:event.data?event.data.text():""};}
-  const title=data.title||"LearnExcelwithme";
-  const options={
-    body:data.body||"Bạn có thông báo mới từ LearnExcelwithme.",
-    icon:data.icon||"icon-192.png",
-    badge:data.badge||"icon-192.png",
-    tag:data.tag||"avp-notification",
-    renotify:true,
-    data:{url:data.url||"index.html"},
-    vibrate:[120,70,120]
-  };
-  event.waitUntil(self.registration.showNotification(title,options).then(()=>{
-    if("setAppBadge" in self.navigator)return self.navigator.setAppBadge().catch(()=>{});
-  }));
-});
+const PUSH_DIAGNOSTICS_DB = "avp-push-diagnostics";
+function savePushDiagnostic(entry) {
+  return new Promise((resolve) => {
+    if (!("indexedDB" in self)) { resolve(false); return; }
+    let request;
+    try { request = indexedDB.open(PUSH_DIAGNOSTICS_DB, 1); }
+    catch (_) { resolve(false); return; }
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("events")) db.createObjectStore("events", { keyPath: "id", autoIncrement: true });
+    };
+    request.onerror = () => resolve(false);
+    request.onsuccess = () => {
+      const db = request.result;
+      try {
+        const tx = db.transaction("events", "readwrite");
+        tx.objectStore("events").add({ ...entry, receivedAt: new Date().toISOString() });
+        tx.oncomplete = () => { db.close(); resolve(true); };
+        tx.onerror = () => { db.close(); resolve(false); };
+        tx.onabort = () => { db.close(); resolve(false); };
+      } catch (_) { db.close(); resolve(false); }
+    };
+  });
+}
 
+async function notifyPushClients(detail) {
+  try {
+    const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of list) client.postMessage({ type: "AVP_PUSH_DIAGNOSTIC", detail });
+  } catch (_) {}
+}
+
+self.addEventListener("push", event => {
+  event.waitUntil((async () => {
+    let data = {};
+    try {
+      data = event.data ? event.data.json() : {};
+    } catch (_) {
+      data = { title: "Anh Văn Phòng", body: event.data ? event.data.text() : "" };
+    }
+    const title = data.title || "LearnExcelwithme";
+    const options = {
+      body: data.body || "Bạn có thông báo mới từ LearnExcelwithme.",
+      icon: data.icon || "icon-192.png",
+      badge: data.badge || "icon-192.png",
+      tag: data.tag || "avp-notification",
+      renotify: true,
+      data: { url: data.url || "index.html" },
+      vibrate: [120, 70, 120]
+    };
+    try {
+      await self.registration.showNotification(title, options);
+      const detail = { result: "shown", title, tag: options.tag, receivedAt: new Date().toISOString() };
+      await savePushDiagnostic(detail);
+      await notifyPushClients(detail);
+      if ("setAppBadge" in self.navigator) {
+        try { await self.navigator.setAppBadge(); } catch (_) {}
+      }
+    } catch (error) {
+      const detail = {
+        result: "show_failed",
+        title,
+        tag: options.tag,
+        error: String(error && error.message ? error.message : error).slice(0, 500),
+        receivedAt: new Date().toISOString()
+      };
+      await savePushDiagnostic(detail);
+      await notifyPushClients(detail);
+    }
+  })());
+});
 self.addEventListener("notificationclick",event=>{
   event.notification.close();
   if("clearAppBadge" in self.navigator)self.navigator.clearAppBadge().catch(()=>{});
