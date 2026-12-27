@@ -27,7 +27,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Inject the shared global navigation into every page
+      - name: Build searchable file catalogue
+        run: python3 scripts/build-search-catalog.py
+
+      - name: Inject the shared global navigation and search into every page
         run: python3 scripts/inject-global-sidebar.py
 
       - name: Upload site
