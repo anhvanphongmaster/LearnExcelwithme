@@ -68,7 +68,25 @@
     deferredInstallPrompt=event;
     window.AVPInstallPromptAvailable=true;
     window.dispatchEvent(new Event('avp:install-available'));
+    // Keep the legacy prompt on non-home pages. The homepage uses the
+    // post-login setup dialog in avp-user-notifications.js instead.
+    if(page!=='index.html')showLegacyInstallBanner();
   });
+  function showLegacyInstallBanner(){
+    if(sessionStorage.getItem('avp_install_hide')||document.querySelector('.avp-install-banner'))return;
+    const banner=document.createElement('div');
+    banner.className='avp-install-banner show';
+    banner.innerHTML='<strong>📱 Cài Learn Excel như ứng dụng</strong><p>Mở nhanh hơn và dùng được một phần nội dung khi mạng yếu.</p><div class="avp-hub-actions"><button class="avp-hub-btn" data-install>Cài ứng dụng</button><button class="avp-hub-btn secondary" data-hide>Để sau</button></div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-install]').onclick=async()=>{
+      const result=await window.AVPInstallApp();
+      if(result?.available)banner.remove();
+    };
+    banner.querySelector('[data-hide]').onclick=()=>{
+      sessionStorage.setItem('avp_install_hide','1');
+      banner.remove();
+    };
+  }
   window.AVPInstallApp=async function(){
     if(!deferredInstallPrompt)return {available:false};
     const event=deferredInstallPrompt;
@@ -82,6 +100,7 @@
   window.addEventListener('appinstalled',()=>{
     deferredInstallPrompt=null;
     window.AVPInstallPromptAvailable=false;
+    document.querySelector('.avp-install-banner')?.remove();
     window.dispatchEvent(new Event('avp:app-installed'));
   });
 })();
