@@ -530,9 +530,11 @@ function saveRecent(item) {
 }
 
 function resultUrl(item) {
-  const url = String(item.url || 'index.html');
+  const url = String(item.url || 'index.html').trim();
   if (/^https?:\/\//i.test(url)) return url;
-  return new URL(url, location.href).href;
+  const siteRoot = new URL('/LearnExcelwithme/', location.origin);
+  if (url.startsWith('/')) return new URL(url, location.origin).href;
+  return new URL(url, siteRoot).href;
 }
 
 function renderVisible() {
