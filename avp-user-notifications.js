@@ -242,6 +242,11 @@
     const subscription = await getSubscription();
     if (!subscription) return;
     try {
+      const uaResult = await client.rpc("avp_chat_set_push_user_agent", {
+        p_endpoint: subscription.endpoint,
+        p_user_agent: navigator.userAgent || deviceLabel()
+      });
+      if (uaResult.error) throw uaResult.error;
       if (storageGet(PUSH_SYNC_KEY + currentUser.id) !== "1") {
         await saveSubscription(subscription);
       }
