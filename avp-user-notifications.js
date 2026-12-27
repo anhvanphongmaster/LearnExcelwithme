@@ -34,6 +34,42 @@
   const storageGet = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
   const storageSet = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
 
+  // PWA install prompt: capture the browser event early, then invoke it only
+  // from the explicit "Cài ứng dụng" button in the setup dialog.
+  let deferredInstallPrompt = null;
+  window.AVPInstallPromptAvailable = false;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    window.AVPInstallPromptAvailable = true;
+    window.dispatchEvent(new CustomEvent("avp:install-available"));
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    window.AVPInstallPromptAvailable = false;
+    window.dispatchEvent(new CustomEvent("avp:install-completed"));
+  });
+  window.AVPInstallApp = async function () {
+    if (!deferredInstallPrompt) throw new Error("Trình duyệt chưa cung cấp lời mời cài đặt. Hãy dùng menu trình duyệt để cài ứng dụng.");
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    window.AVPInstallPromptAvailable = false;
+    await promptEvent.prompt();
+    return await promptEvent.userChoice;
+  };
+
+  async function registerAppServiceWorker() {
+    if (!("serviceWorker" in navigator)) return null;
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      await navigator.serviceWorker.ready;
+      return registration;
+    } catch (error) {
+      console.warn("[AVP Notifications] Service Worker registration failed", error);
+      return null;
+    }
+  }
+
   function injectCss() {
     if (document.querySelector('link[data-avp-user-notify-css]')) return;
     const link = document.createElement("link");
@@ -686,6 +722,7 @@
 
   async function init() {
     injectCss();
+    await registerAppServiceWorker();
     await waitClient();
     ensurePanel();
     const user = await getSessionUser();
