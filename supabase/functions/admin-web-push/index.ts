@@ -8,7 +8,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const VAPID_PUBLIC_KEY = Deno.env.get("VAPID_PUBLIC_KEY")!;
 const VAPID_PRIVATE_KEY = Deno.env.get("VAPID_PRIVATE_KEY")!;
-const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") || "https://doananhtuant02.github.io/LearnExcelwithme/";
+const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") || "https://anhvanphongmaster.github.io/LearnExcelwithme/";
 const ADMIN_PUSH_WEBHOOK_SECRET = Deno.env.get("ADMIN_PUSH_WEBHOOK_SECRET")!;
 
 const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: false, autoRefreshToken: false } });
