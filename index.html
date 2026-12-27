@@ -683,7 +683,7 @@ body.avp-learning-open{overflow:hidden!important}
 <header class="topbar">
  <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ẩn hoặc hiện thanh điều hướng" aria-expanded="true">☰</button>
  <a class="brand" href="index.html"><img src="avp-logo.svg" alt=""><span><strong>LearnExcelwithme</strong><small>Học Excel · Ứng dụng · Hiệu quả</small></span></a>
- <label class="global-search"><span>⌕</span><input id="avpDashSearch" type="search" placeholder="Tìm bài học, file mẫu, công cụ..." autocomplete="off"><kbd>Ctrl + K</kbd></label>
+ <label class="global-search"><span>⌕</span><input id="avpDashSearch" type="search" placeholder="Tìm tất cả: file, bài học, hàm, phím tắt…" autocomplete="off" aria-label="Tìm trong tất cả file, bài học, hàm, phím tắt và công cụ"><kbd>Ctrl + K</kbd></label>
  <div class="top-actions"><button class="icon-btn notification" aria-label="Thông báo" type="button">♧<i></i></button><a class="icon-btn" href="lienhe.html" aria-label="Trợ giúp">?</a><button class="profile" id="profileToggle" type="button" aria-label="Mở menu tài khoản" aria-expanded="false" aria-controls="profileMenu"><span class="avatar">T</span><strong class="profile-name">Tài khoản</strong><span>⌄</span></button></div>
 </header>
 <div class="profile-backdrop" id="profileBackdrop" hidden></div>
@@ -944,9 +944,9 @@ body.avp-learning-open{overflow:hidden!important}
  backdrop.addEventListener('click',()=>setOpen(false));
  sidebar.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
- const s=document.getElementById('avpDashSearch'),cards=[...document.querySelectorAll('.feature')];
- s.addEventListener('input',()=>{const q=s.value.trim().toLocaleLowerCase('vi');cards.forEach(c=>{c.hidden=!!q&&!c.innerText.toLocaleLowerCase('vi').includes(q);});});
- document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();s.focus();}});
+ const s=document.getElementById('avpDashSearch');
+ if(s){s.setAttribute('aria-label','Tìm trong tất cả file, bài học, hàm, phím tắt và công cụ');}
+
  document.getElementById('openCodeHubShortcut')?.addEventListener('click',e=>{e.preventDefault();window.AVPToolLibrary?.open();});
  const toolCard=document.getElementById('homeCodeHubCard');
  if(toolCard)toolCard.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(window.AVPToolLibrary?.open)window.AVPToolLibrary.open();else console.error('[AVP] Tool Library chưa được khởi tạo.');});
