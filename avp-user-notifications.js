@@ -659,11 +659,18 @@
     }
     const subscription = await getSubscription();
     if (subscription && Notification.permission === "granted") {
-      panel._status.textContent = "Thông báo đẩy đang bật trên thiết bị này";
+      const lastPush = await readLastPushDiagnostic();
+      if (lastPush?.result === "shown") {
+        panel._status.textContent = "Service Worker đã nhận Push lúc " + new Date(lastPush.receivedAt).toLocaleTimeString("vi-VN") + "; trình duyệt đã chấp nhận hiển thị.";
+      } else if (lastPush?.result === "show_failed") {
+        panel._status.textContent = "Đã nhận Push nhưng hiển thị lỗi: " + (lastPush.error || "không rõ nguyên nhân");
+      } else {
+        panel._status.textContent = "Đã đăng ký Push trên thiết bị này; chưa có xác nhận nhận Push từ máy chủ.";
+      }
     } else if (Notification.permission === "denied") {
       panel._status.textContent = "Thông báo đã bị chặn trong trình duyệt";
     } else {
-      panel._status.textContent = "Thông báo đẩy chưa bật trên thiết bị này";
+      panel._status.textContent = "Thiết bị này chưa hoàn tất đăng ký Push";
     }
   }
 
