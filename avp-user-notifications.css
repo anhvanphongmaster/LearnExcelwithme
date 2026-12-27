@@ -68,3 +68,8 @@
   .avp-user-setup-section{grid-template-columns:minmax(0,1fr);gap:10px}
   .avp-user-setup-section button{width:100%;max-width:none}
 }
+/* The existing home-page stylesheet hides this control on small screens.
+   Keep the notification center accessible on phones. */
+body.avp-new-home .top-actions .icon-btn.notification,
+body.avp-new-home .icon-btn.notification{display:grid!important;flex:none}
+body.avp-new-home .icon-btn.notification>i{display:none!important}
