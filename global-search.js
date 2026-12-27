@@ -90,7 +90,7 @@ function categoryBucket(type) {
   const t = String(type || '');
   if (['Hàm Excel','Công thức'].includes(t)) return 'formula';
   if (t === 'Phím tắt') return 'shortcut';
-  if (['Workbook','Tệp tải về','Tệp thực hành','Tài liệu Excel','Tài nguyên','Tài nguyên bài học'].includes(t)) return 'file';
+  if (['Workbook','Tệp tải về','Tệp thực hành','Tài liệu Excel','Tài nguyên','Tài nguyên bài học'].includes(t) || t.startsWith('Tệp ')) return 'file';
   if (['Thực hành','Bài thực hành','Bài học theo chương','Quy trình bài học','Bài học'].includes(t)) return 'lesson';
   if (['Kho Tool','Công cụ Excel','Công cụ'].includes(t)) return 'tool';
   if (['Kiến thức Excel','Thư viện kiến thức','Thư viện công thức & kiến thức','Kiến thức','Định dạng & dữ liệu'].includes(t)) return 'knowledge';
@@ -452,7 +452,7 @@ function termMatch(term, item) {
 function scoreItem(item, query) {
   const q = norm(query);
   if (q.length < 2) return 0;
-  const queryTokens = q.split(' ').filter(token => token && (!STOP_WORDS.has(token) || token.length <= 2));
+  const queryTokens = q.split(' ').filter(token => token && !STOP_WORDS.has(token));
   if (!queryTokens.length) return 0;
   let score = 0;
   let matched = 0;
