@@ -460,7 +460,9 @@
     const pushStatus = one("#avpPushStatus", setup);
     const support = pushSupport();
     const subscription = support.ok ? await getSubscription() : null;
-    if (subscription && Notification.permission === "granted") {
+    const pushIsEnabled = !!subscription && Notification.permission === "granted";
+    setupPushButton.dataset.enabled = pushIsEnabled ? "1" : "0";
+    if (pushIsEnabled) {
       pushStatus.textContent = "Thông báo đang bật trên thiết bị này.";
       setupPushButton.textContent = "Tắt thông báo trên thiết bị này";
       setupPushButton.classList.add("is-enabled");
@@ -472,7 +474,7 @@
       setupPushButton.classList.remove("is-enabled");
       setupPushButton.disabled = !support.ok;
     }
-    if (subscription && support.ok) setupPushButton.disabled = false;
+    if (pushIsEnabled && support.ok) setupPushButton.disabled = false;
   }
 
   async function handleInstallClick() {
@@ -509,22 +511,24 @@
   }
 
   async function handlePushClick() {
-    setSetupPushButton.disabled = true;
+    const wasEnabled = setupPushButton?.dataset.enabled === "1";
+    setupPushButton.disabled = true;
     setSetupMessage("");
     try {
-      const subscription = await getSubscription();
-      if (subscription && Notification.permission === "granted") {
+      if (wasEnabled) {
         if (!window.confirm("Tắt thông báo đẩy trên thiết bị này?")) return;
         await disablePush();
         setSetupMessage("Đã tắt thông báo đẩy trên thiết bị này.");
       } else {
+        // Call enablePush without an earlier await so requestPermission retains
+        // the browser's direct user-gesture activation.
         await enablePush();
         setSetupMessage("Đã bật thông báo. Thiết bị này sẽ nhận tin nhắn Admin và thông báo cộng đồng.");
       }
     } catch (error) {
       setSetupMessage(error?.message || "Không thể thay đổi cài đặt thông báo.", true);
     } finally {
-      setSetupPushButton.disabled = false;
+      setupPushButton.disabled = false;
       await refreshSetupStatus();
       updatePushStatus();
     }
