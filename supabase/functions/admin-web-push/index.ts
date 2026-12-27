@@ -32,7 +32,7 @@ async function resolveUserPayload(record: EventRecord) {
       title: String(data.title || "Bạn có thông báo mới"),
       body: data.source_type === "admin_chat" ? "Admin đã gửi cho bạn một tin nhắn mới. Mở LearnExcelwithme để xem." : String(data.content || "Có thông báo mới từ LearnExcelwithme."),
       url: data.source_type === "admin_chat" ? "index.html?avp-open-chat=1" : "index.html?avp-open-notifications=1",
-      tag: "avp-user-" + (data.type || "notification"),
+      tag: "avp-user-" + data.id,
     };
   }
 
