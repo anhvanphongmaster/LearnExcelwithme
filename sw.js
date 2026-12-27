@@ -1,8 +1,9 @@
-const CACHE="learnexcel-assets-v20261220-auth-page-no-global-nav1";
+const CACHE="learnexcel-assets-v20261227-user-notifications1";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css",
   "./simple-nav.js","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./global-search.js",
-  "./analytics-tracker.js","./daily-header-badge-v1.js"
+  "./analytics-tracker.js","./daily-header-badge-v1.js",
+  "./avp-user-notifications.js","./avp-user-notifications.css"
 ];
 
 self.addEventListener("install",event=>{
@@ -101,14 +102,14 @@ self.addEventListener("fetch",event=>{
 self.addEventListener("push",event=>{
   let data={};
   try{data=event.data?event.data.json():{};}catch(e){data={title:"Anh Văn Phòng",body:event.data?event.data.text():""};}
-  const title=data.title||"Anh Văn Phòng";
+  const title=data.title||"LearnExcelwithme";
   const options={
-    body:data.body||"Có phản hồi mới từ người dùng.",
+    body:data.body||"Bạn có thông báo mới từ LearnExcelwithme.",
     icon:data.icon||"icon-192.png",
     badge:data.badge||"icon-192.png",
-    tag:data.tag||"avp-admin-push",
+    tag:data.tag||"avp-notification",
     renotify:true,
-    data:{url:data.url||"admin.html"},
+    data:{url:data.url||"index.html"},
     vibrate:[120,70,120]
   };
   event.waitUntil(self.registration.showNotification(title,options).then(()=>{
