@@ -73,3 +73,8 @@
 body.avp-new-home .top-actions .icon-btn.notification,
 body.avp-new-home .icon-btn.notification{display:grid!important;flex:none}
 body.avp-new-home .icon-btn.notification>i{display:none!important}
+
+.avp-user-setup-diagnostics{display:grid;gap:7px;margin-top:12px;padding:12px;border:1px solid #ffffff1c;border-radius:12px;background:#020f0b66}
+.avp-user-setup-diagnostics>strong{font-size:11px;color:#a9edc5}
+.avp-user-setup-diagnostics>small{display:block;color:#b7cfc0;font-size:10px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.avp-user-setup-diagnostics>button{justify-self:start;border:1px solid #ffffff24;border-radius:8px;background:#ffffff0b;color:#e3f6ea;padding:6px 9px;font:700 10px system-ui;cursor:pointer}
