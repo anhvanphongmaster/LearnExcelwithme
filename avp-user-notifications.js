@@ -52,7 +52,7 @@
     if (document.querySelector('link[data-avp-user-notify-css]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "avp-user-notifications.css?v=20261227-user-push1";
+    link.href = "avp-user-notifications.css?v=20261227-push-diagnostics2";
     link.dataset.avpUserNotifyCss = "1";
     document.head.appendChild(link);
   }
@@ -153,7 +153,41 @@
       p_thread_id: null
     });
     if (error) throw error;
+    const uaResult = await client.rpc("avp_chat_set_push_user_agent", {
+      p_endpoint: keys.endpoint,
+      p_user_agent: navigator.userAgent || deviceLabel()
+    });
+    if (uaResult.error) throw uaResult.error;
     storageSet(PUSH_SYNC_KEY + currentUser.id, "1");
+  }
+
+  async function readLastPushDiagnostic() {
+    if (!("indexedDB" in window)) return null;
+    return new Promise((resolve) => {
+      let request;
+      try { request = indexedDB.open("avp-push-diagnostics", 1); }
+      catch (_) { resolve(null); return; }
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains("events")) db.createObjectStore("events", { keyPath: "id", autoIncrement: true });
+      };
+      request.onerror = () => resolve(null);
+      request.onsuccess = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains("events")) { db.close(); resolve(null); return; }
+        try {
+          const tx = db.transaction("events", "readonly");
+          const get = tx.objectStore("events").getAll();
+          get.onsuccess = () => {
+            const rows = Array.isArray(get.result) ? get.result : [];
+            rows.sort((a, b) => String(b.receivedAt || "").localeCompare(String(a.receivedAt || "")));
+            resolve(rows[0] || null);
+            db.close();
+          };
+          get.onerror = () => { db.close(); resolve(null); };
+        } catch (_) { db.close(); resolve(null); }
+      };
+    });
   }
 
   async function enablePush() {
@@ -429,6 +463,7 @@
       '    <div><strong>Bật thông báo</strong><small id="avpPushStatus">Nhận tin nhắn riêng và thông báo cộng đồng.</small></div>',
       '    <button type="button" id="avpPushAction">Bật thông báo</button>',
       '  </div>',
+      '  <div class="avp-user-setup-diagnostics"><strong>Chẩn đoán thiết bị</strong><small id="avpPushDiagnostics">Đang kiểm tra quyền, Service Worker và đăng ký Push…</small><button type="button" id="avpPushRefresh">Kiểm tra lại</button></div>',
       '  <p class="avp-user-setup-message" id="avpSetupMessage" role="status"></p>',
       '  <div class="avp-user-setup-actions"><button type="button" id="avpSetupLater">Để sau</button></div>',
       '</section>'
@@ -444,6 +479,7 @@
     setup.addEventListener("click", (event) => { if (event.target === setup) dismissSetup(); });
     setupInstallButton.addEventListener("click", handleInstallClick);
     setupPushButton.addEventListener("click", handlePushClick);
+    one("#avpPushRefresh", setup).addEventListener("click", refreshSetupStatus);
   }
 
   function setSetupMessage(message, isError = false) {
@@ -475,8 +511,32 @@
 
     const pushStatus = one("#avpPushStatus", setup);
     const support = pushSupport();
+    const registration = ("serviceWorker" in navigator)
+      ? await navigator.serviceWorker.getRegistration("./").catch(() => null)
+      : null;
     const subscription = support.ok ? await getSubscription() : null;
     const pushIsEnabled = !!subscription && Notification.permission === "granted";
+    const diagnosticNode = one("#avpPushDiagnostics", setup);
+    if (diagnosticNode) {
+      const permission = "Notification" in window ? Notification.permission : "không hỗ trợ";
+      const worker = registration?.active || registration?.waiting || registration?.installing;
+      const lastPush = await readLastPushDiagnostic();
+      const lines = [
+        "Thiết bị: " + deviceLabel(),
+        "Quyền thông báo: " + permission,
+        "Service Worker: " + (worker ? worker.state : "chưa đăng ký") + (registration?.scope ? " | " + registration.scope : ""),
+        "Trang đang được Service Worker điều khiển: " + (navigator.serviceWorker?.controller ? "Có" : "Không"),
+        "Đăng ký Push: " + (subscription ? "Có" : "Chưa có")
+      ];
+      if (lastPush?.result === "shown") {
+        lines.push("Push gần nhất: Service Worker đã nhận và trình duyệt chấp nhận showNotification lúc " + new Date(lastPush.receivedAt).toLocaleString("vi-VN") + ".");
+      } else if (lastPush?.result === "show_failed") {
+        lines.push("Push gần nhất: Service Worker nhận được nhưng không hiển thị được: " + (lastPush.error || "lỗi không xác định"));
+      } else {
+        lines.push("Push gần nhất: chưa ghi nhận sự kiện Push từ máy chủ trên thiết bị này.");
+      }
+      diagnosticNode.textContent = lines.join("\n");
+    }
     setupPushButton.dataset.enabled = pushIsEnabled ? "1" : "0";
     if (pushIsEnabled) {
       pushStatus.textContent = "Thông báo đang bật trên thiết bị này.";
@@ -716,6 +776,12 @@
 
     window.addEventListener("avp:auth-guard-ready", (event) => {
       if (event.detail?.user) handleUser(event.detail.user);
+    });
+    navigator.serviceWorker?.addEventListener("message", (event) => {
+      if (event.data?.type !== "AVP_PUSH_DIAGNOSTIC") return;
+      storageSet("avp_push_last_diagnostic", JSON.stringify(event.data.detail || {}));
+      if (setup) refreshSetupStatus();
+      updatePushStatus();
     });
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && currentUser) loadNotifications();
