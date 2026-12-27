@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS = '<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-feedback-nav-v5">'
-JS = '<script defer src="avp-global-sidebar.js?v=20261220-feedback-nav-v5"></script>'
+CSS = '<link rel="stylesheet" href="avp-global-sidebar.css?v=20261220-feedback-nav-v5">\n<link rel="stylesheet" href="global-search.css?v=20261227-all-search-v1">'
+JS = '<script defer src="avp-global-sidebar.js?v=20261220-feedback-nav-v5"></script>\n<script defer src="global-search.js?v=20261227-all-search-v1"></script>'
 changed = 0
 
 for page in ROOT.rglob("*.html"):
