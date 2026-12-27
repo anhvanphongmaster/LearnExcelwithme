@@ -28,5 +28,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!root.hidden)close(
 $('homeCodeHubOpen')?.addEventListener('click',e=>{e.preventDefault();open()});
 $('homeCodeHubCard')?.addEventListener('click',e=>{e.preventDefault();open()});
 $('openCodeHubShortcut')?.addEventListener('click',e=>{e.preventDefault();open()});
-window.AVPToolLibrary={open,close,refresh:load};
+async function openSearch(query,id){
+ open();
+ if(!tools.length){
+  if(!loading)await load();
+  let tries=0;
+  while(loading&&tries++<120)await new Promise(resolve=>setTimeout(resolve,50));
+ }
+ showList();
+ const search=$('avpToolLibrarySearch');
+ if(search){search.value=String(query||'');render();}
+ if(id&&tools.some(item=>String(item.id)===String(id)))openDetail(id);
+ else if(search)search.focus({preventScroll:true});
+ return true;
+}
+window.AVPToolLibrary={open,close,refresh:load,openSearch};
 })();
