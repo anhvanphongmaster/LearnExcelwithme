@@ -1,0 +1,70 @@
+.avp-notification-count{
+  position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;
+  display:grid;place-items:center;border:2px solid #06241a;border-radius:999px;
+  background:#e34343;color:#fff;font:800 10px/1 system-ui;box-sizing:border-box
+}
+.icon-btn.notification{position:relative}
+.avp-user-notification-panel{
+  position:fixed;z-index:25000;top:calc(70px + env(safe-area-inset-top));right:16px;
+  width:min(430px,calc(100vw - 24px));max-height:min(680px,calc(100dvh - 90px));
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
+  border:1px solid rgba(113,221,168,.28);border-radius:18px;
+  background:linear-gradient(160deg,#09291f,#061b16);color:#f1fff7;
+  box-shadow:0 24px 70px rgba(0,0,0,.42);backdrop-filter:blur(18px)
+}
+.avp-user-notification-panel[hidden],.avp-user-setup-backdrop[hidden]{display:none!important}
+.avp-user-notification-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 15px 12px;border-bottom:1px solid #ffffff18}
+.avp-user-notification-title{display:grid;gap:4px;min-width:0}
+.avp-user-notification-title strong{font-size:16px}
+.avp-user-notification-title small{color:#9ab9a9;font-size:10px}
+.avp-user-notification-head-actions{display:flex;align-items:center;gap:7px}
+.avp-user-notification-head-actions button{border:1px solid #ffffff20;border-radius:9px;background:#ffffff0b;color:#b8e6cc;padding:7px 9px;font:700 10px system-ui;cursor:pointer}
+.avp-user-notification-close{width:31px;height:31px;border-radius:50%!important;padding:0!important;font:400 22px/1 system-ui!important;color:#d7eee0!important}
+.avp-user-notification-list{overflow:auto;overscroll-behavior:contain;padding:8px}
+.avp-user-notification-empty{padding:25px 12px;color:#9ab9a9;text-align:center;font-size:12px}
+.avp-user-notification-item{width:100%;display:flex;align-items:flex-start;gap:10px;padding:12px 9px;border:0;border-bottom:1px solid #ffffff12;border-radius:10px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.avp-user-notification-item:hover{background:#ffffff0a}
+.avp-user-notification-item.is-unread{background:#0d3c2b}
+.avp-user-notification-marker{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:10px;background:#13583c;color:#a2f3c3;font-size:15px}
+.avp-user-notification-copy{display:grid;gap:5px;min-width:0;flex:1}
+.avp-user-notification-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.avp-user-notification-item-top strong{font-size:12px;line-height:1.4}
+.avp-user-notification-item-top time{flex:none;color:#7fa08e;font-size:9px}
+.avp-user-notification-body{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#b6d3c3;font-size:10px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.avp-user-notification-meta{color:#6ed5a2;font-size:9px}
+.avp-user-notification-pinned{align-self:flex-start;color:#e7cf7b;font-size:9px}
+.avp-user-notification-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-top:1px solid #ffffff18}
+.avp-user-push-status{color:#91ad9e;font-size:9px;line-height:1.4}
+.avp-user-push-manage{flex:none;border:1px solid #2c9565;border-radius:10px;background:#0b5136;color:#dcffea;padding:8px 10px;font:700 10px system-ui;cursor:pointer}
+.avp-user-notification-detail-backdrop{position:fixed;inset:0;z-index:26000;display:grid;place-items:center;padding:18px;background:#020d09b8;backdrop-filter:blur(8px)}
+.avp-user-notification-detail{position:relative;width:min(460px,100%);max-height:80dvh;overflow:auto;padding:22px;border:1px solid #6ac99a55;border-radius:18px;background:#09251b;color:#effff6;box-shadow:0 22px 65px #0009}
+.avp-user-notification-detail .avp-user-notification-close{position:absolute;top:10px;right:10px;border:1px solid #ffffff20;background:#ffffff0b}
+.avp-user-notification-detail h3{margin:8px 35px 8px 0;font-size:18px;line-height:1.4}
+.avp-user-notification-detail time{color:#78b997;font-size:10px}
+.avp-user-notification-detail p{margin:16px 0 0;color:#c7e2d3;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.avp-user-setup-backdrop{position:fixed;inset:0;z-index:27000;display:grid;place-items:center;padding:18px;background:rgba(0,10,7,.72);backdrop-filter:blur(12px)}
+.avp-user-setup-card{position:relative;width:min(500px,100%);max-height:calc(100dvh - 36px);overflow:auto;padding:25px;border:1px solid rgba(101,218,157,.38);border-radius:23px;background:linear-gradient(155deg,#0b3023,#061b15);color:#f0fff6;box-shadow:0 28px 90px #000b}
+.avp-user-setup-close{position:absolute;top:12px;right:13px;width:34px;height:34px;border:1px solid #ffffff21;border-radius:50%;background:#ffffff0c;color:#eafff2;font:400 23px system-ui;cursor:pointer}
+.avp-user-setup-kicker{color:#7fe3ad;font-size:9px;font-weight:900;letter-spacing:2px}
+.avp-user-setup-card h2{margin:8px 30px 7px 0;font-size:23px;line-height:1.25}
+.avp-user-setup-intro{margin:0 0 18px;color:#a9c9b7;font-size:12px;line-height:1.55}
+.avp-user-setup-section{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 12px;margin-top:10px;padding:14px;border:1px solid #ffffff1c;border-radius:14px;background:#ffffff08}
+.avp-user-setup-section[hidden]{display:none}
+.avp-user-setup-section>div{display:grid;gap:4px}
+.avp-user-setup-section strong{font-size:12px}
+.avp-user-setup-section small{color:#9bbba8;font-size:10px;line-height:1.5}
+.avp-user-setup-section button{max-width:170px;min-height:38px;padding:8px 11px;border:1px solid #2ca36d;border-radius:10px;background:#0b7047;color:#f0fff6;font:800 10px system-ui;cursor:pointer}
+.avp-user-setup-section button.is-enabled{background:#173d2c;border-color:#5b9974;color:#bfe8cd}
+.avp-user-setup-section button:disabled{opacity:.45;cursor:not-allowed}
+.avp-user-setup-help{grid-column:1/-1;margin:4px 0 0;color:#f0d88a;font-size:10px;line-height:1.6}
+.avp-user-setup-message{min-height:18px;margin:12px 2px 0;color:#9fe8bc;font-size:10px;line-height:1.5}
+.avp-user-setup-message.is-error{color:#ffb0a7}
+.avp-user-setup-actions{display:flex;justify-content:flex-end;margin-top:6px}
+.avp-user-setup-actions button{border:1px solid #ffffff24;border-radius:10px;background:#ffffff08;color:#d5e9dc;padding:9px 14px;font:700 11px system-ui;cursor:pointer}
+@media(max-width:520px){
+  .avp-user-notification-panel{top:calc(61px + env(safe-area-inset-top));right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 80px)}
+  .avp-user-setup-card{padding:21px 17px;border-radius:19px}
+  .avp-user-setup-card h2{font-size:20px}
+  .avp-user-setup-section{grid-template-columns:minmax(0,1fr);gap:10px}
+  .avp-user-setup-section button{width:100%;max-width:none}
+}
