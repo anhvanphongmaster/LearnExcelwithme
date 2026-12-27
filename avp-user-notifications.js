@@ -398,6 +398,7 @@
     if (setup) return;
     setup = make("div", "avp-user-setup-backdrop");
     setup.id = "avpUserSetup";
+    setup.hidden = true;
     setup.innerHTML = [
       '<section class="avp-user-setup-card" role="dialog" aria-modal="true" aria-labelledby="avpUserSetupTitle">',
       '  <button class="avp-user-setup-close" type="button" aria-label="Đóng">×</button>',
@@ -549,7 +550,6 @@
     if (!force && storageGet(PROMPT_KEY + currentUser.id) === "1") return;
 
     createSetup();
-    setup.hidden = false;
     setSetupMessage("");
     await refreshSetupStatus();
 
@@ -564,6 +564,7 @@
       setup = null;
       return;
     }
+    setup.hidden = false;
   }
 
   async function updatePushStatus() {
