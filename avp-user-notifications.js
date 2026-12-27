@@ -551,7 +551,7 @@
   }
 
   function dismissSetup() {
-    if (currentUser) storageSet(PROMPT_KEY + currentUser.id, "1");
+    // Dismiss only this display. Until Push is enabled, ask again on a later visit.
     setup?.remove();
     setup = null;
     setupMessage = null;
@@ -562,19 +562,18 @@
 
   async function showSetup(force = false) {
     if (!currentUser || isAdmin) return;
-    if (!force && storageGet(PROMPT_KEY + currentUser.id) === "1") return;
 
     createSetup();
     setSetupMessage("");
     await refreshSetupStatus();
 
-    const installed = isStandalone();
     const support = pushSupport();
     const subscription = support.ok ? await getSubscription() : null;
-    const installDone = installed;
     const pushDone = !!subscription && Notification.permission === "granted";
 
-    if (!force && installDone && pushDone) {
+    // Push is the goal. Do not hide the prompt just because the user already
+    // installed the PWA; keep asking on future visits until this device subscribes.
+    if (!force && pushDone) {
       setup.remove();
       setup = null;
       return;
@@ -673,7 +672,7 @@
     await loadNotifications();
     if (!isAdmin) {
       await syncExistingSubscription();
-      window.setTimeout(() => showSetup(false), 1100);
+      window.setTimeout(() => showSetup(false), 500);
     }
     maybeOpenDeepLink();
     if (refreshTimer) clearInterval(refreshTimer);
