@@ -21,6 +21,7 @@
   let setupPushButton = null;
   let setupInstallHelp = null;
   let refreshTimer = null;
+  let realtimeChannel = null;
   let lastRows = [];
 
   const one = (selector, root = document) => root.querySelector(selector);
@@ -613,11 +614,48 @@
     }
   }
 
+  async function connectRealtime() {
+    if (!client || !currentUser) return;
+    if (realtimeChannel) {
+      try { await client.removeChannel(realtimeChannel); } catch (_) {}
+      realtimeChannel = null;
+    }
+
+    const userId = currentUser.id;
+    realtimeChannel = client
+      .channel("avp-user-notifications-" + userId)
+      .on("postgres_changes", {
+        event: "INSERT",
+        schema: "public",
+        table: "user_notifications",
+        filter: "user_id=eq." + userId
+      }, () => {
+        if (currentUser?.id === userId) loadNotifications();
+      })
+      .on("postgres_changes", {
+        event: "INSERT",
+        schema: "public",
+        table: "system_notifications"
+      }, (payload) => {
+        if (currentUser?.id !== userId) return;
+        const row = payload?.new || {};
+        const isForAll = row.target_type === "all";
+        const isForThisUser = row.target_type === "user" && row.target_user_id === userId;
+        if (isForAll || isForThisUser) loadNotifications();
+      })
+      .subscribe((status) => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          console.warn("[AVP Notifications] Realtime status:", status);
+        }
+      });
+  }
+
   async function handleUser(user) {
     if (!user || !user.id || currentUser?.id === user.id) return;
     currentUser = user;
     ensurePanel();
     isAdmin = await checkAdmin();
+    await connectRealtime();
     await loadNotifications();
     if (!isAdmin) {
       await syncExistingSubscription();
@@ -633,6 +671,10 @@
   function handleSignedOut() {
     currentUser = null;
     isAdmin = false;
+    if (realtimeChannel && client) {
+      client.removeChannel(realtimeChannel).catch(() => {});
+      realtimeChannel = null;
+    }
     closePanel();
     if (refreshTimer) clearInterval(refreshTimer);
     if (setup) {
