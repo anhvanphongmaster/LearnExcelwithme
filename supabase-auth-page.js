@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       );
       if(error){ msg("loginMessage",friendlyAuthError(error)); return; }
       if(!data || !data.session){ msg("loginMessage","Đăng nhập chưa tạo được phiên. Tắt Confirm email rồi thử lại."); return; }
-      msg("loginMessage","✓ Đăng nhập thành công. Đang chuyển trang...",true);
+      msg("loginMessage","✓ Đăng nhập thành công. Sau khi vào trang học, chọn Cho phép thông báo để nhận tin nhắn Admin và thông báo mới.",true);
       setTimeout(goAfterAuth, 250);
     }catch(error){
       msg("loginMessage",friendlyAuthError(error));
@@ -190,8 +190,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       const pw=document.getElementById("loginPassword");
       if(pw){ pw.value=""; pw.focus(); }
       showForm("loginForm");
-      msg("loginMessage","Đăng ký thành công. Nhập lại mật khẩu để đăng nhập.",true);
-      msg("registerMessage","Đăng ký thành công. Hãy đăng nhập.",true);
+      msg("loginMessage","Đăng ký thành công. Hãy đăng nhập; sau khi vào trang học, chọn Cho phép thông báo để nhận tin nhắn Admin và thông báo mới.",true);
+      msg("registerMessage","Đăng ký thành công. Sau khi đăng nhập, LearnExcelwithme sẽ hỏi quyền bật thông báo trên thiết bị này.",true);
     }catch(error){
       msg("registerMessage",friendlyAuthError(error));
     }finally{
