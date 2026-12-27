@@ -1,9 +1,18 @@
-const CACHE="learnexcel-assets-v20261227-push-diagnostics2";
+const CACHE="learnexcel-assets-v20261227-global-search-all1";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css",
   "./simple-nav.js","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./global-search.js",
   "./analytics-tracker.js","./daily-header-badge-v1.js",
-  "./avp-user-notifications.js","./avp-user-notifications.css"
+  "./avp-user-notifications.js","./avp-user-notifications.css",
+  "./global-search.js","./global-search.css",
+  "./search-index-10.json","./search-deep-index.json",
+  "./search-content-01.json","./search-content-02.json","./search-content-03.json",
+  "./search-resources.json","./search-files.json",
+  "./excel-formula-library-data.js","./excel-knowledge-library-data.js",
+  "./excel-shortcut-library-data.js","./excel-data-format-library-data.js",
+  "./excel-reference-library-data.js","./excel-workbook-library-data.js",
+  "./practice-lessons.js","./chapter-lesson-procedures-v2.js",
+  "./chapter-lesson-procedures-ch5-12.js"
 ];
 
 self.addEventListener("install",event=>{
