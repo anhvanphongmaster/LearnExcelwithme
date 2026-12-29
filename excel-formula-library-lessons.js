@@ -112,7 +112,7 @@ LEFT:[['Mã sản phẩm','Ba ký tự đầu'],[['FPC-A01',''],['FPC-B02',''],[
 RIGHT:[['Mã sản phẩm','Bốn ký tự cuối'],[['FPC-A0125',''],['FPC-B0290','']], '=RIGHT(A2,4)','0125','A2 = FPC-A0125; lấy bốn ký tự cuối','Bốn ký tự cuối là 0125; kết quả văn bản giữ số 0 đầu.'],
 LEN:[['Nội dung','Số ký tự'],[['FPC-A01',''],['PASS',''],['QC TEAM','']], '=LEN(A2)','7','A2 = FPC-A01','Chuỗi FPC-A01 có 7 ký tự, tính cả dấu gạch ngang.'],
 TRIM:[['Dữ liệu gốc'],[['  FPC-A01   '],[' QC TEAM ']], '=TRIM(A2)','FPC-A01','A2 có khoảng trắng thừa đầu và cuối','TRIM loại bỏ khoảng trắng thừa.'],
-XLOOKUP:[['Mã cần tìm','Mã nhân viên','Tên'],[['NV002','NV001','Lan'],['','NV002','Minh'],['','','Huy']], '=XLOOKUP(A2,B2:B4,C2:C4,"Không tìm thấy")','Minh','Tìm NV002 trong B2:B4 và trả tên ở C2:C4','NV002 ở dòng thứ hai của vùng tra cứu; tên tương ứng là Minh.'],
+XLOOKUP:[['Mã cần tìm','Mã nhân viên','Tên'],[['NV002','NV001','Lan'],['','NV002','Minh'],['','NV003','Huy']], '=XLOOKUP(A2,B2:B4,C2:C4,"Không tìm thấy")','Minh','Tìm NV002 trong B2:B4 và trả tên ở C2:C4','NV002 ở dòng thứ hai của vùng tra cứu; tên tương ứng là Minh.'],
 VLOOKUP:[['Mã hàng','Tên hàng','Đơn giá'],[['SP001','Băng dính',12000],['SP002','Tem nhãn',8500],['SP003','Túi PE',1500]], '=VLOOKUP("SP002",A2:C4,2,FALSE)','Tem nhãn','Tìm SP002 ở cột đầu, trả về cột thứ hai; khớp chính xác','SP002 khớp dòng thứ hai; cột thứ hai là Tem nhãn.'],
 INDEX:[['Vị trí','Tên nhân viên'],[[1,'Lan'],[2,'Minh'],[3,'Huy']], '=INDEX(B2:B4,2)','Minh','Lấy phần tử thứ hai trong B2:B4','Phần tử thứ hai là Minh.'],
 MATCH:[['Mã hàng','Vị trí'],[['SP001',''],['SP002',''],['SP003','']], '=MATCH("SP002",A2:A4,0)','2','Tìm SP002 với kiểu khớp chính xác 0','SP002 là phần tử thứ hai trong vùng.']

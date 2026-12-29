@@ -70,6 +70,14 @@
 .avp-selfcheck-answer>summary::before{content:"▸ ";color:#4ceead}
 .avp-selfcheck-answer[open]>summary::before{content:"▾ "}
 .avp-selfcheck-answer>p{margin:8px 0 2px;color:#dff7ec;font-size:12px;line-height:1.6}
+.avp-lesson-diagram{margin:12px 0 16px;padding:10px;border:1px solid rgba(57,239,155,.28);border-radius:14px;background:rgba(4,24,18,.82)}
+.avp-lesson-diagram img{display:block;width:100%;height:auto;border-radius:10px}
+.avp-lesson-diagram figcaption{margin-top:8px;color:#a8d9c2;font-size:11px;line-height:1.4;text-align:center}
+.avp-lesson-files{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px;padding:10px 12px;border:1px solid rgba(57,239,155,.28);border-radius:12px;background:rgba(10,60,44,.45)}
+.avp-lesson-files>small{color:#79f0b8;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-right:4px}
+.avp-lesson-file-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid rgba(57,239,155,.42);border-radius:9px;background:rgba(14,120,78,.55);color:#f0fff7;text-decoration:none;font-size:11px;font-weight:700}
+.avp-lesson-file-btn:hover{background:#0f8f5d}
+.avp-learning-lesson.is-done b{background:#128056;color:#ecfff5}
 @media(max-width:700px){.avp-lesson-highlight{margin:9px 0 11px;padding:10px 12px}.avp-lesson-highlight>p{font-size:11px;line-height:1.5}}
 .avp-related-sidebar{position:sticky;top:0;max-height:100%;min-width:0;border:1px solid #ffffff1b;border-radius:15px;background:linear-gradient(160deg,#092c22,#061d18);overflow:hidden;display:flex;flex-direction:column}
 .avp-related-head{padding:13px 13px 10px;border-bottom:1px solid #ffffff16;display:grid;gap:4px}.avp-related-head small,.avp-related-preview>small{color:#8ef0b7;font-size:9px;font-weight:900;letter-spacing:1.2px}.avp-related-head b{font-size:13px;color:#effff6}.avp-related-head span{font-size:9px;color:#8fb7a3}
@@ -795,7 +803,7 @@ body.avp-practice-library-open .visual-stage,body.avp-practice-library-open .orb
 <script src="professional-track-content.js?v=20261220-nativeflow2"></script>
 <script src="practice-grader.js?v=20261220-restore"></script>
 <script src="practice-library-native.js?v=20261220-guides-modal-close13"></script>
-<script src="chapter-lesson-procedures-v2.js"></script><script src="chapter-lesson-procedures-ch5-12.js"></script>
+<script src="chapter-lesson-procedures-v2.js"></script><script src="chapter-lesson-supplement-ch1-4.js?v=20261229-dot2"></script><script src="chapter-lesson-procedures-ch5-12.js"></script>
 <!-- AVP PRODUCT RESEARCH SURVEY — inline, one submission per browser -->
 <section class="avp-research-survey" id="avpResearchSurvey" hidden aria-labelledby="avpResearchSurveyTitle">
   <div class="avp-research-shell">
@@ -996,7 +1004,22 @@ function showLibrary(){
  }).join('')+'</div>';
  content.querySelector('#avpLpRetakeBtn')?.addEventListener('click',()=>window.AVPLearningPath?.openQuiz?.());
 }
-function showChapter(n){activeChapter=n;document.getElementById('avpLearningNavBack').hidden=false;activeLessonId='';const c=data.find(x=>x[0]===n);if(!c)return;const lessons=all.filter(x=>x.id?.startsWith('C'+Number(n)+'L')).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));title.textContent=c[1];content.innerHTML='<p class="avp-learning-intro">CHƯƠNG '+n+' · '+lessons.length+' bài học</p><div class="avp-learning-lesson-list">'+lessons.map((x,i)=>'<button class="avp-learning-lesson" type="button" data-lesson="'+esc(x.id)+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x.title)+'</span><em>›</em></button>').join('')+'</div>'+(lessons.length?'':'<p class="avp-learning-intro">Chưa có dữ liệu bài học trong nguồn hiện tại.</p>');}
+const chapterFiles={
+ '01':[['Chuong_1_Thuc_hanh_Nhap_mon_Excel.xlsx','File thực hành Chương 1']],
+ '02':[['downloads/phim-tat-thuc-hanh.xlsx','Phím tắt thực hành'],['downloads/find-replace-thuc-hanh.xlsx','Find & Replace']],
+ '03':[['downloads/cong-thuc-co-ban-thuc-hanh.xlsx','Công thức cơ bản']],
+ '04':[['downloads/if-countif-sumif-thuc-hanh.xlsx','IF / COUNTIF / SUMIF'],['downloads/vlookup-xlookup-thuc-hanh.xlsx','VLOOKUP / XLOOKUP']],
+ '05':[['downloads/conditional-formatting-qc-thuc-hanh.xlsx','Định dạng & Conditional Formatting']],
+ '06':[['downloads/excel-table-thuc-hanh.xlsx','Excel Table'],['downloads/filter-sort-thuc-hanh.xlsx','Filter & Sort']],
+ '07':[['downloads/pivot-thuc-hanh.xlsx','PivotTable thực hành'],['downloads/slicer-timeline-thuc-hanh.xlsx','Slicer & Timeline']],
+ '08':[['downloads/pareto-thuc-hanh.xlsx','Biểu đồ Pareto'],['downloads/kpi-cards-thuc-hanh.xlsx','KPI Cards']],
+ '09':[['downloads/pq-refresh-staging-thuc-hanh.xlsx','Power Query Staging & Refresh']],
+ '10':[['downloads/reconciliation-thuc-hanh.xlsx','Đối soát dữ liệu']],
+ '11':[['downloads/workbook-3-lop-thuc-hanh.xlsx','Cấu trúc Workbook 3 lớp']],
+ '12':[['downloads/bao-cao-qc.xlsx','Báo cáo QC hoàn chỉnh'],['downloads/youtube-practice/Du_An_Sales_Du_Lieu_Tho.xlsx','Dữ liệu thô Sales Dashboard']]
+};
+function fileBar(chKey){const list=chapterFiles[String(chKey||'').padStart(2,'0')]||[];return list.length?'<div class="avp-lesson-files"><small>📥 File thực hành:</small>'+list.map(f=>'<a class="avp-lesson-file-btn" href="'+esc(f[0])+'" download>↓ '+esc(f[1])+' (.xlsx)</a>').join('')+'</div>':'';}
+function showChapter(n){activeChapter=n;document.getElementById('avpLearningNavBack').hidden=false;activeLessonId='';const c=data.find(x=>x[0]===n);if(!c)return;const lessons=all.filter(x=>x.id?.startsWith('C'+Number(n)+'L')).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));const doneN=lessons.filter(l=>!!window.AVPContentState?.get('chapter-'+l.id)?.is_completed).length;title.textContent=c[1];content.innerHTML='<p class="avp-learning-intro">CHƯƠNG '+n+' · '+doneN+'/'+lessons.length+' bài đã học</p>'+fileBar(n)+'<div class="avp-learning-lesson-list">'+lessons.map((x,i)=>{const isDone=!!window.AVPContentState?.get('chapter-'+x.id)?.is_completed;return '<button class="avp-learning-lesson'+(isDone?' is-done':'')+'" type="button" data-lesson="'+esc(x.id)+'"><b>'+(isDone?'✓':String(i+1).padStart(2,'0'))+'</b><span>'+esc(x.title)+'</span><em>›</em></button>';}).join('')+'</div>'+(lessons.length?'':'<p class="avp-learning-intro">Chưa có dữ liệu bài học trong nguồn hiện tại.</p>');}
 let activeLessonId='';
 function showLesson(id){
  const x=all.find(a=>a.id===id);if(!x)return;document.getElementById('avpLearningNavBack').hidden=false;activeLessonId=id;title.textContent=x.title;
@@ -1011,7 +1034,8 @@ function showLesson(id){
  });
  const done=!!window.AVPContentState?.get('chapter-'+id)?.is_completed;
  const callout=(label,value,kind='')=>value?'<section class="avp-lesson-highlight '+kind+'"><b>'+label+'</b><p>'+esc(value)+'</p></section>':'';
- const main='<article class="avp-learning-detail avp-learning-main">'+callout('MỤC TIÊU CẦN ĐẠT',x.goal,'goal')+callout('KIẾN THỨC QUAN TRỌNG',x.concept,'core')+(x.example?'<h3>VÍ DỤ MINH HỌA</h3><p>'+esc(x.example)+'</p>':'')+(Array.isArray(x.steps)&&x.steps.length?'<h3>CÁC BƯỚC THỰC HIỆN</h3><ol>'+x.steps.map(s=>'<li>'+esc(String(s).replace(/^\s*\d+\.\s*/,''))+'</li>').join('')+'</ol>':'')+(x.mouse?'<h3>THAO TÁC CHUỘT</h3><p>'+esc(x.mouse)+'</p>':'')+(x.practice?'<h3>THỰC HÀNH</h3><p>'+esc(x.practice)+'</p>':'')+callout('KẾT QUẢ CẦN ĐẠT',x.expected,'expected')+callout('⚠ ĐIỂM DỄ SAI / CẦN TRÁNH',x.errors,'warning')+(x.selfCheck?'<h3>TỰ KIỂM TRA</h3><p>'+esc(x.selfCheck)+'</p>':'')+(x.answer?'<details class="avp-selfcheck-answer"><summary>Xem đáp án &amp; giải thích</summary><p>'+esc(x.answer)+'</p></details>':'')+callout('TIÊU CHÍ HOÀN THÀNH',x.passCriteria,'criteria')+'</article>';
+ const diagramHtml=x.diagram?'<figure class="avp-lesson-diagram"><img src="'+esc(x.diagram)+'" alt="'+esc(x.diagramCaption||x.title)+'" loading="lazy"><figcaption>'+esc(x.diagramCaption||'')+'</figcaption></figure>':'';
+ const main='<article class="avp-learning-detail avp-learning-main">'+callout('MỤC TIÊU CẦN ĐẠT',x.goal,'goal')+diagramHtml+callout('KIẾN THỨC QUAN TRỌNG',x.concept,'core')+(x.example?'<h3>VÍ DỤ MINH HỌA</h3><p>'+esc(x.example)+'</p>':'')+(Array.isArray(x.steps)&&x.steps.length?'<h3>CÁC BƯỚC THỰC HIỆN</h3><ol>'+x.steps.map(s=>'<li>'+esc(String(s).replace(/^\s*\d+\.\s*/,''))+'</li>').join('')+'</ol>':'')+(x.mouse?'<h3>THAO TÁC CHUỘT</h3><p>'+esc(x.mouse)+'</p>':'')+(x.practice?'<h3>THỰC HÀNH</h3><p>'+esc(x.practice)+'</p>'+fileBar(activeChapter):fileBar(activeChapter))+callout('KẾT QUẢ CẦN ĐẠT',x.expected,'expected')+callout('⚠ ĐIỂM DỄ SAI / CẦN TRÁNH',x.errors,'warning')+(x.selfCheck?'<h3>TỰ KIỂM TRA</h3><p>'+esc(x.selfCheck)+'</p>':'')+(x.answer?'<details class="avp-selfcheck-answer"><summary>Xem đáp án &amp; giải thích</summary><p>'+esc(x.answer)+'</p></details>':'')+callout('TIÊU CHÍ HOÀN THÀNH',x.passCriteria,'criteria')+'</article>';
  const side='<aside class="avp-related-sidebar"><div class="avp-related-head"><small>HỌC SÂU HƠN</small><b>Nội dung liên quan</b><span>'+related.length+' mục tham chiếu</span></div><div class="avp-related-list">'+related.map((r,i)=>'<button type="button" class="avp-related-item '+(i===0?'active':'')+'" data-related="'+i+'"><span class="avp-related-type">'+(r.type==='knowledge'?'K':r.type==='format'?'DF':r.type==='shortcut'?'⌨':'ƒ')+'</span><span><b>'+esc(r.name)+'</b><small>'+esc(r.ref)+'</small></span><em>›</em></button>').join('')+'</div><section class="avp-related-preview" id="avpRelatedPreview">'+(related.length?'<small>GIẢI THÍCH LIÊN QUAN</small><h3>'+esc(related[0].name)+'</h3><p>'+esc(related[0].summary)+'</p>'+(related[0].detail?'<p>'+esc(related[0].detail)+'</p>':'')+(related[0].example?'<div class="avp-related-example">'+esc(related[0].example)+'</div>':'')+'<a class="avp-related-open" href="'+esc(related[0].url)+'">Mở trong thư viện <span>›</span></a>':'<p>Bài học này chưa khai báo nội dung thư viện liên quan.</p>')+'</section></aside>';
  const actions='<div class="avp-chapter-actions"><button type="button" id="chapterLessonComplete" class="'+(done?'is-complete':'')+'">'+(done?'✓ Đã đánh dấu hoàn thành':'Đánh dấu đã hoàn thành')+'</button></div>';
  content.innerHTML='<div class="avp-learning-reader">'+main+side+'</div>'+actions;

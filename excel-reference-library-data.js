@@ -24,7 +24,7 @@ window.AVP_REFERENCE_LIBRARY={
     {
       "id": "R001",
       "group": "official",
-      "title": "Excel cơ bản – Microsoft Support",
+      "title": "Excel cơ bản – Microsoft Support [Tiếng Anh]",
       "summary": "Tài liệu chính thức về workbook, worksheet, ô, hàng, cột, công thức và thao tác nền tảng.",
       "level": "Người mới bắt đầu",
       "publisher": "Microsoft Support",
@@ -35,7 +35,7 @@ window.AVP_REFERENCE_LIBRARY={
     {
       "id": "R002",
       "group": "official",
-      "title": "Tổng quan về công thức Excel",
+      "title": "Tổng quan về công thức Excel [Tiếng Anh]",
       "summary": "Giải thích cách tạo công thức, tham chiếu ô và sử dụng hàm tích hợp.",
       "level": "Cơ bản",
       "publisher": "Microsoft Support",
@@ -46,7 +46,7 @@ window.AVP_REFERENCE_LIBRARY={
     {
       "id": "R003",
       "group": "official",
-      "title": "Phím tắt trong Excel",
+      "title": "Phím tắt trong Excel [Tiếng Anh]",
       "summary": "Danh sách phím tắt theo Windows, Mac, web và thiết bị di động.",
       "level": "Cơ bản – Nâng cao",
       "publisher": "Microsoft Support",
@@ -57,18 +57,18 @@ window.AVP_REFERENCE_LIBRARY={
     {
       "id": "R004",
       "group": "official",
-      "title": "Nhập và phân tích dữ liệu",
+      "title": "Nhập và phân tích dữ liệu [Tiếng Anh]",
       "summary": "Tài liệu tổng hợp về Table, Sort, Filter, biểu đồ, PivotTable và mô hình dữ liệu.",
       "level": "Trung cấp",
       "publisher": "Microsoft Support",
-      "url": "https://support.microsoft.com/en-au/excel/import-and-analyze-data?nochrome=true",
+      "url": "https://support.microsoft.com/en-us/excel/import-and-analyze-data",
       "topics": "Nhập dữ liệu; Table; lọc; sắp xếp; biểu đồ; PivotTable; Data Model.",
       "note": "Dùng khi xây dựng báo cáo và phân tích dữ liệu."
     },
     {
       "id": "R005",
       "group": "official",
-      "title": "Power Query và Power Pivot trong Excel",
+      "title": "Power Query và Power Pivot trong Excel [Tiếng Anh]",
       "summary": "Giới thiệu quy trình kết nối, biến đổi, kết hợp dữ liệu và phân tích nâng cao.",
       "level": "Trung cấp – Nâng cao",
       "publisher": "Microsoft Support",
@@ -79,7 +79,7 @@ window.AVP_REFERENCE_LIBRARY={
     {
       "id": "R006",
       "group": "official",
-      "title": "Nhập dữ liệu từ nguồn ngoài bằng Power Query",
+      "title": "Nhập dữ liệu từ nguồn ngoài bằng Power Query [Tiếng Anh]",
       "summary": "Hướng dẫn tạo truy vấn từ Table hoặc Range và kết nối nguồn dữ liệu.",
       "level": "Trung cấp",
       "publisher": "Microsoft Support",

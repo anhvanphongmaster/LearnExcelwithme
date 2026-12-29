@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" role="img" aria-label="Sơ đồ các vùng chính trên giao diện Microsoft Excel">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a2921"/>
+      <stop offset="100%" stop-color="#061914"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#134e3a"/>
+      <stop offset="100%" stop-color="#0d382a"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="920" height="510" rx="18" fill="url(#bg)" stroke="#2fd08e" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Title bar -->
+  <rect x="24" y="20" width="872" height="32" rx="8" fill="#0d3f2e"/>
+  <circle cx="44" cy="36" r="5" fill="#ff6b6b"/>
+  <circle cx="62" cy="36" r="5" fill="#ffd166"/>
+  <circle cx="80" cy="36" r="5" fill="#39ef9b"/>
+  <text x="108" y="41" fill="#c9f7e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">① Thanh tiêu đề · Bao_cao_ban_hang.xlsx</text>
+  <!-- Ribbon -->
+  <rect x="24" y="58" width="872" height="72" rx="8" fill="url(#ribbon)" stroke="#3be09a" stroke-opacity="0.4"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700">
+    <rect x="38" y="66" width="54" height="22" rx="5" fill="#22c980"/>
+    <text x="65" y="81" text-anchor="middle" fill="#042419">Home</text>
+    <text x="122" y="81" text-anchor="middle" fill="#b4e8cf">Insert</text>
+    <text x="180" y="81" text-anchor="middle" fill="#b4e8cf">Page Layout</text>
+    <text x="255" y="81" text-anchor="middle" fill="#b4e8cf">Formulas</text>
+    <text x="315" y="81" text-anchor="middle" fill="#b4e8cf">Data</text>
+    <text x="368" y="81" text-anchor="middle" fill="#b4e8cf">Review</text>
+    <text x="418" y="81" text-anchor="middle" fill="#b4e8cf">View</text>
+  </g>
+  <g fill="#08281d" stroke="#2fb87f" stroke-opacity="0.45">
+    <rect x="38" y="94" width="110" height="28" rx="6"/>
+    <rect x="156" y="94" width="146" height="28" rx="6"/>
+    <rect x="310" y="94" width="150" height="28" rx="6"/>
+    <rect x="468" y="94" width="140" height="28" rx="6"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8df4c5" text-anchor="middle">
+    <text x="93" y="112">Clipboard</text>
+    <text x="229" y="112">Font (Chữ, Màu)</text>
+    <text x="385" y="112">Alignment (Căn lề)</text>
+    <text x="538" y="112">Number (Định dạng số)</text>
+  </g>
+  <rect x="646" y="72" width="234" height="44" rx="8" fill="#072219" stroke="#39ef9b" stroke-width="1.2"/>
+  <text x="660" y="92" fill="#5ef0b1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800">② Ribbon (Thanh công cụ)</text>
+  <text x="660" y="108" fill="#cbeee0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Chứa toàn bộ nút lệnh chia theo Tab</text>
+
+  <!-- Name Box & Formula Bar -->
+  <rect x="24" y="138" width="106" height="34" rx="7" fill="#0a2d21" stroke="#ffd166" stroke-width="1.8"/>
+  <text x="77" y="160" text-anchor="middle" fill="#ffe38a" font-family="Consolas, monospace" font-size="14" font-weight="700">B3</text>
+  <rect x="138" y="138" width="758" height="34" rx="7" fill="#0a2d21" stroke="#53c7f7" stroke-width="1.6"/>
+  <text x="156" y="160" fill="#7cd8ff" font-family="Consolas, monospace" font-size="14" font-weight="700">fx</text>
+  <line x1="184" y1="145" x2="184" y2="165" stroke="#3a6b59"/>
+  <text x="198" y="160" fill="#e8fff5" font-family="Consolas, monospace" font-size="13.5">=SUM(B2:B2)  ← Hiển thị công thức thật của ô đang chọn</text>
+
+  <!-- Labels for Name Box & Formula Bar -->
+  <text x="24" y="191" fill="#ffe38a" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">③ Name Box (Địa chỉ ô)</text>
+  <text x="198" y="191" fill="#7cd8ff" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">④ Formula Bar (Thanh công thức — luôn kiểm tra ô tại đây)</text>
+
+  <!-- Grid -->
+  <g transform="translate(24, 204)">
+    <rect width="872" height="214" rx="8" fill="#091f19" stroke="#2f6b54" stroke-width="1.2"/>
+    <!-- Column Headers -->
+    <rect x="0" y="0" width="46" height="30" rx="6" fill="#113d2e"/>
+    <g fill="#113d2e" stroke="#2a5d4a">
+      <rect x="46" y="0" width="165" height="30"/>
+      <rect x="211" y="0" width="165" height="30"/>
+      <rect x="376" y="0" width="165" height="30"/>
+      <rect x="541" y="0" width="165" height="30"/>
+      <rect x="706" y="0" width="166" height="30"/>
+    </g>
+    <g fill="#a4e8c9" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">
+      <text x="128" y="20">A (Cột)</text>
+      <text x="293" y="20" fill="#ffe38a">B</text>
+      <text x="458" y="20">C</text>
+      <text x="623" y="20">D</text>
+      <text x="789" y="20">E</text>
+    </g>
+    <!-- Row Headers -->
+    <g fill="#113d2e" stroke="#2a5d4a">
+      <rect x="0" y="30" width="46" height="36"/>
+      <rect x="0" y="66" width="46" height="36"/>
+      <rect x="0" y="102" width="46" height="36"/>
+      <rect x="0" y="138" width="46" height="36"/>
+      <rect x="0" y="174" width="46" height="40"/>
+    </g>
+    <g fill="#a4e8c9" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+      <text x="23" y="53">1</text>
+      <text x="23" y="89">2</text>
+      <text x="23" y="125" fill="#ffe38a">3</text>
+      <text x="23" y="161">4</text>
+      <text x="23" y="198">5</text>
+    </g>
+    <!-- Cells lines -->
+    <g stroke="#204a3b" stroke-width="1">
+      <line x1="211" y1="30" x2="211" y2="214"/>
+      <line x1="376" y1="30" x2="376" y2="214"/>
+      <line x1="541" y1="30" x2="541" y2="214"/>
+      <line x1="706" y1="30" x2="706" y2="214"/>
+      <line x1="46" y1="66" x2="872" y2="66"/>
+      <line x1="46" y1="102" x2="872" y2="102"/>
+      <line x1="46" y1="138" x2="872" y2="138"/>
+      <line x1="46" y1="174" x2="872" y2="174"/>
+    </g>
+    <!-- Sample table text -->
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="12">
+      <text x="60" y="53" fill="#7df2bd" font-weight="700">Sản phẩm</text>
+      <text x="225" y="53" fill="#7df2bd" font-weight="700">Doanh thu</text>
+      <text x="390" y="53" fill="#7df2bd" font-weight="700">Ghi chú</text>
+      <text x="60" y="89" fill="#d9f3e7">Áo polo</text>
+      <text x="358" y="89" fill="#d9f3e7" text-anchor="end">1.200.000</text>
+      <text x="60" y="125" fill="#fff">Tổng cộng</text>
+      <text x="358" y="125" fill="#39ef9b" font-weight="800" text-anchor="end">1.200.000</text>
+    </g>
+    <!-- Active Cell B3 -->
+    <rect x="211" y="102" width="165" height="36" fill="#39ef9b" fill-opacity="0.14" stroke="#39ef9b" stroke-width="2.6"/>
+    <rect x="371" y="133" width="9" height="9" fill="#39ef9b" stroke="#061914" stroke-width="1"/>
+    <!-- Annotation inside grid -->
+    <g filter="url(#sh)">
+      <rect x="404" y="100" width="276" height="58" rx="9" fill="#0d3c2d" stroke="#39ef9b" stroke-width="1.4"/>
+      <text x="418" y="121" fill="#5ef0b1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800">⑤ Ô đang chọn (Active Cell: B3)</text>
+      <text x="418" y="138" fill="#d8f7e9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Giao nhau giữa cột B và dòng 3. Góc dưới</text>
+      <text x="418" y="151" fill="#d8f7e9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">phải có chấm vuông nhỏ (Fill Handle) để kéo.</text>
+    </g>
+    <text x="698" y="182" fill="#9bd2b8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">← Vùng ô (Range) ví dụ: A1:C3</text>
+  </g>
+
+  <!-- Sheet Tabs -->
+  <rect x="24" y="426" width="872" height="36" rx="8" fill="#0c3225" stroke="#2f7056"/>
+  <rect x="36" y="432" width="84" height="24" rx="5" fill="#22c980"/>
+  <text x="78" y="448" text-anchor="middle" fill="#052419" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800">Data</text>
+  <rect x="126" y="432" width="84" height="24" rx="5" fill="#134e3a"/>
+  <text x="168" y="448" text-anchor="middle" fill="#cceee0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Master</text>
+  <rect x="216" y="432" width="84" height="24" rx="5" fill="#134e3a"/>
+  <text x="258" y="448" text-anchor="middle" fill="#cceee0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Report</text>
+  <circle cx="320" cy="444" r="10" fill="#1b6b4f"/>
+  <text x="320" y="448" text-anchor="middle" fill="#e8fff5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">+</text>
+  <text x="348" y="448" fill="#7df2bd" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700">⑥ Thanh Sheet Tabs — Một file (Workbook) chứa nhiều trang (Worksheet)</text>
+
+  <!-- Status Bar -->
+  <rect x="24" y="468" width="872" height="26" rx="6" fill="#072118"/>
+  <text x="40" y="485" fill="#9bcbb6" font-family="Segoe UI, Arial, sans-serif" font-size="11">⑦ Thanh trạng thái (Status Bar) · Khi quét vùng số, xem nhanh SUM / COUNT / AVERAGE ở đây</text>
+  <text x="880" y="485" text-anchor="end" fill="#5ef0b1" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">100%</text>
+</svg>
