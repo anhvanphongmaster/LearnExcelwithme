@@ -1,4 +1,4 @@
-const CACHE="learnexcel-assets-v20261227-global-search-all1";
+const CACHE="learnexcel-assets-v20261229-global-search-nonblocking2";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css",
   "./simple-nav.js","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./global-search.js",
