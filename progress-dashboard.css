@@ -107,7 +107,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 }
 .donut:after{content:"";position:absolute;inset:18px;border-radius:50%;background:#06281e}
 .donut b{z-index:1;font-size:clamp(22px,2vw,29px);font-weight:800;font-variant-numeric:tabular-nums}
-.legend{display:grid;align-content:center;gap:7px;min-width:0;min-height:0;overflow:hidden;padding-left:0}
+.legend{display:grid;align-content:start;gap:6px;min-width:0;min-height:0;max-height:100%;overflow-y:auto;padding-left:0}
 .legend-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0}
 .legend-row i{width:8px;height:8px;border-radius:2px;background:var(--swatch)}
 .legend-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c8e6d6;font-size:clamp(8px,.70vw,10px);line-height:1.25}

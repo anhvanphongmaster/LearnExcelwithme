@@ -271,6 +271,7 @@ body.avp-reduce-motion *,body.avp-reduce-motion *:before,body.avp-reduce-motion 
 .avp-global-sidebar-backdrop{z-index:2147483645!important}
 .avp-global-sidebar{z-index:2147483646!important}
 body.avp-learning-open .avp-global-menu-toggle,
+body.avp-practice-library-open .avp-global-menu-toggle,
 body.avp-tool-library-lock .avp-global-menu-toggle,
 body.avp-settings-modal-open .avp-global-menu-toggle,
 body.avp-module-modal-open .avp-global-menu-toggle{
