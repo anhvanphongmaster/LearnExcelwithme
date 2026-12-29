@@ -186,13 +186,13 @@
 
   function ensureBanner() {
     if (bannerEl) return bannerEl;
-    const grid = document.querySelector(".feature-grid");
-    if (!grid || !grid.parentElement) return null;
-    bannerEl = document.createElement("section");
+    const host = document.querySelector(".welcome-copy") || document.querySelector(".hero-live")?.parentElement;
+    if (!host) return null;
+    bannerEl = document.createElement("div");
     bannerEl.className = "avp-lp-banner";
     bannerEl.id = "avpLearningPathBanner";
     bannerEl.hidden = true;
-    grid.parentElement.insertBefore(bannerEl, grid);
+    host.appendChild(bannerEl);
     return bannerEl;
   }
 
@@ -202,27 +202,16 @@
     el.hidden = false;
     if (!currentPlan) {
       el.innerHTML =
-        '<div class="avp-lp-banner-main">' +
-        '<span class="avp-lp-kicker">✦ LỘ TRÌNH CÁ NHÂN HÓA</span>' +
-        '<strong>Chưa biết bắt đầu từ chương nào trong 12 chương?</strong>' +
-        '<small>Trả lời 4 câu ngắn (15 giây) để hệ thống gợi ý 3 chương ưu tiên — tất cả 12 chương vẫn mở đầy đủ.</small>' +
-        '</div>' +
-        '<div class="avp-lp-banner-actions">' +
-        '<button type="button" class="avp-lp-btn" data-lp-open>Thiết lập lộ trình</button>' +
-        '</div>';
+        '<span class="avp-lp-pill-text"><b>✦ Lộ trình riêng:</b> Gợi ý thứ tự học trên đủ 12 chương</span>' +
+        '<button type="button" class="avp-lp-chip-btn" data-lp-open>Thiết lập (15s)</button>';
     } else {
       const first = currentPlan.top[0];
-      const meta = CHAPTER_META[first] || { title: "Chương " + first };
       el.innerHTML =
-        '<div class="avp-lp-banner-main">' +
-        '<span class="avp-lp-kicker">★ GỢI Ý CHO BẠN · ' + esc(currentPlan.label) + '</span>' +
-        '<strong>Bắt đầu ưu tiên: Chương ' + esc(first) + ' — ' + esc(meta.title) + '</strong>' +
-        '<small>Ưu tiên ' + currentPlan.top.map((c) => "Ch." + c).join(" → ") + ' (giữ đủ 12 chương) · Ước tính ~' + currentPlan.estDaysTop3 + ' ngày</small>' +
-        '</div>' +
-        '<div class="avp-lp-banner-actions">' +
-        '<button type="button" class="avp-lp-btn" data-lp-start="' + esc(first) + '">Học Chương ' + esc(first) + ' ›</button>' +
-        '<button type="button" class="avp-lp-btn ghost" data-lp-open>Đổi mục tiêu</button>' +
-        '</div>';
+        '<span class="avp-lp-pill-text"><b>★ Gợi ý:</b> ' + currentPlan.top.map((c) => "Ch." + c).join(" → ") + ' <em class="avp-lp-pill-sub">(đủ 12 chương · ~' + currentPlan.estDaysTop3 + ' ngày)</em></span>' +
+        '<span class="avp-lp-pill-actions">' +
+        '<button type="button" class="avp-lp-chip-btn" data-lp-start="' + esc(first) + '">Học Ch.' + esc(first) + ' ›</button>' +
+        '<button type="button" class="avp-lp-chip-btn ghost" data-lp-open>Đổi</button>' +
+        '</span>';
     }
     el.querySelector("[data-lp-open]")?.addEventListener("click", () => openQuiz());
     el.querySelector("[data-lp-start]")?.addEventListener("click", (e) => {

@@ -6,7 +6,8 @@ body.avp-learning-open #avpAdminChatRoot .avp-chat-bubble,
 body.avp-practice-library-open #avpAdminChatRoot .avp-chat-bubble,
 body.avp-tool-library-lock #avpAdminChatRoot .avp-chat-bubble,
 body.avp-ai-open #avpAdminChatRoot .avp-chat-bubble,
-body.avp-settings-modal-open #avpAdminChatRoot .avp-chat-bubble{opacity:0!important;pointer-events:none!important;transform:scale(.85)!important}
+body.avp-settings-modal-open #avpAdminChatRoot .avp-chat-bubble,
+body:has(#avpSpotlightBackdrop.open) #avpAdminChatRoot .avp-chat-bubble{opacity:0!important;pointer-events:none!important;transform:scale(.85)!important}
 .avp-chat-bubble{position:fixed;right:18px;bottom:18px;width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;background:#217346;color:#fff;font-size:25px;box-shadow:0 14px 34px rgba(24,92,55,.28);cursor:grab;pointer-events:auto;touch-action:none;user-select:none;transition:transform .18s ease,box-shadow .18s ease}
 .avp-chat-bubble:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(24,92,55,.34)}
 .avp-chat-bubble:active{cursor:grabbing}

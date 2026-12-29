@@ -1,20 +1,43 @@
-/* AVP Personalized Learning Path — matches existing emerald-glass CSS tokens */
+/* Compact inline pill inside .welcome-copy so .dashboard keeps its exact fixed 2-row app layout */
 .avp-lp-banner {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 12px 0 0;
-  padding: 12px 16px;
-  border: 1px solid rgba(57, 239, 155, 0.34);
-  border-radius: 16px;
-  background: linear-gradient(120deg, rgba(8, 62, 46, 0.92), rgba(5, 34, 27, 0.94));
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  max-width: 100%;
+  margin: 10px 0 0;
+  padding: 6px 10px 6px 12px;
+  border: 1px solid rgba(57, 239, 155, 0.32);
+  border-radius: 999px;
+  background: rgba(8, 54, 40, 0.78);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   color: #effff7;
-  font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  font: 500 11.5px/1.25 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
 }
 .avp-lp-banner[hidden] { display: none !important; }
-.avp-lp-banner-main { min-width: 0; display: grid; gap: 3px; }
+.avp-lp-pill-text { min-width: 0; color: #d8f5e7; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.avp-lp-pill-text b { color: #67f3b5; font-weight: 800; }
+.avp-lp-pill-sub { font-style: normal; color: #9ec8b5; font-size: 10.5px; }
+.avp-lp-pill-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.avp-lp-chip-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(57, 239, 155, 0.5);
+  background: linear-gradient(120deg, #0ea968, #08784e);
+  color: #f4fff9;
+  font: 700 11px/1 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.avp-lp-chip-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.avp-lp-chip-btn.ghost {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(154, 219, 190, 0.3);
+  color: #cfeede;
+}
 .avp-lp-kicker {
   display: inline-flex;
   align-items: center;
@@ -24,23 +47,6 @@
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-}
-.avp-lp-banner strong {
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.3;
-  color: #f4fff9;
-}
-.avp-lp-banner small {
-  font-size: 11px;
-  color: #b4d8c7;
-  line-height: 1.35;
-}
-.avp-lp-banner-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
 }
 .avp-lp-btn {
   min-height: 36px;
@@ -323,9 +329,22 @@
   background: rgba(16, 110, 74, 0.18);
 }
 
+/* Keep app-like fixed frame (no page scroll, no pinch/double-tap zoom) */
+html, body.avp-new-home {
+  overscroll-behavior: none !important;
+  touch-action: manipulation;
+}
+body.avp-new-home .dashboard {
+  overflow: hidden !important;
+}
 @media (max-width: 640px) {
-  .avp-lp-banner { flex-direction: column; align-items: flex-start; padding: 11px 13px; gap: 10px; }
-  .avp-lp-banner-actions { width: 100%; flex-wrap: wrap; }
-  .avp-lp-btn { flex: 1 1 auto; }
+  .avp-lp-banner { border-radius: 12px; padding: 5px 8px; gap: 6px; margin-top: 7px; }
+  .avp-lp-pill-sub { display: none; }
+  .avp-lp-pill-text { font-size: 10.5px; }
+  .avp-lp-chip-btn { height: 24px; padding: 0 8px; font-size: 10px; }
   .avp-lp-modal { padding: 20px 16px 16px; border-radius: 20px; }
+}
+@media (max-height: 520px) {
+  .avp-lp-banner { margin-top: 5px; padding: 4px 8px; }
+  .avp-lp-pill-sub { display: none; }
 }
