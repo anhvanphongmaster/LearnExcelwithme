@@ -616,7 +616,11 @@
   }
 
   function dismissSetup() {
-    // Dismiss only this display. Until Push is enabled, ask again on a later visit.
+    if (currentUser?.id) {
+      storageSet(PROMPT_KEY + currentUser.id, "1");
+    } else {
+      storageSet(PROMPT_KEY + "guest", "1");
+    }
     setup?.remove();
     setup = null;
     setupMessage = null;
@@ -628,6 +632,9 @@
   async function showSetup(force = false) {
     if (!currentUser || isAdmin) return;
 
+    const dismissed = storageGet(PROMPT_KEY + currentUser.id) === "1" || storageGet(PROMPT_KEY + "guest") === "1";
+    if (!force && dismissed) return;
+
     createSetup();
     setSetupMessage("");
     await refreshSetupStatus();
@@ -636,8 +643,6 @@
     const subscription = support.ok ? await getSubscription() : null;
     const pushDone = !!subscription && Notification.permission === "granted";
 
-    // Push is the goal. Do not hide the prompt just because the user already
-    // installed the PWA; keep asking on future visits until this device subscribes.
     if (!force && pushDone) {
       setup.remove();
       setup = null;

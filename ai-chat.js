@@ -56,6 +56,7 @@
     if(e.detail?.surface==='aihub') return;
     const panel=$("avpAiChatPanel");
     if(panel) panel.hidden=true;
+    document.body.classList.remove("avp-ai-open");
   });
 
   function mount(){
@@ -1602,7 +1603,7 @@
     client=client||getClient();
 
     if(!client?.rpc){
-      alert("Cộng đồng chưa kết nối được Supabase.");
+      alert("Mục Cộng đồng đang bảo trì hoặc chưa kết nối được dữ liệu. Bạn có thể bấm \"Chuyển cho Admin\" để được hỗ trợ trực tiếp nhé.");
       return;
     }
 
@@ -1615,7 +1616,11 @@
       question=String(data||"").trim();
     }catch{}
 
-    await openCommunityPanel(question);
+    try{
+      await openCommunityPanel(question);
+    }catch(_){
+      alert("Mục Cộng đồng hiện chưa sẵn sàng. Bạn có thể bấm \"Chuyển cho Admin\" để được hỗ trợ ngay.");
+    }
   }
 
 
@@ -2300,6 +2305,7 @@
     if(!p) return;
 
     p.hidden=!open;
+    document.body.classList.toggle("avp-ai-open",!!open);
 
     if(open){
       client=client||getClient();

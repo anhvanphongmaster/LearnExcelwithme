@@ -32,6 +32,7 @@
  flex:0 0 auto;display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:12px;align-items:center;
  padding:14px 20px;background:#08231b;border-bottom:1px solid rgba(68,190,145,.2)
 }
+.avp-codehub-toolbar select{height:44px!important;min-height:44px!important;max-height:44px!important;align-self:center;box-sizing:border-box}
 .avp-codehub-search{
  width:100%;min-width:0;height:44px;box-sizing:border-box;border:1px solid #285b47;border-radius:12px;
  padding:0 14px;font:inherit;font-size:13px;color:#edfff5;background:#061811;outline:none
@@ -103,7 +104,8 @@ body.avp-codehub-lock{overflow:hidden}
 @media(max-width:900px){
  .avp-codehub-dialog{height:min(94dvh,900px)}
  .avp-codehub-toolbar{grid-template-columns:1fr auto}
- .avp-codehub-search{grid-column:1/-1}
+ .avp-codehub-toolbar select{height:44px!important;min-height:44px!important;max-height:44px!important;align-self:center;box-sizing:border-box}
+.avp-codehub-search{grid-column:1/-1}
  .avp-codehub-filters{grid-column:1}
  .avp-codehub-count{grid-column:2}
  .avp-codecard summary{grid-template-columns:38px minmax(0,1fr) 88px}

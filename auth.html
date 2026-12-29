@@ -319,6 +319,10 @@ body.avp-fixed-auth{position:fixed!important;inset:0!important}
  .auth-form>p{margin-bottom:9px!important}
  .auth-field{margin-bottom:7px!important}
  .auth-field input{height:40px!important}
+ .auth-pw-wrap{position:relative;display:flex;align-items:center}
+ .auth-pw-wrap input{width:100%;padding-right:58px!important}
+ .auth-pw-toggle{position:absolute;right:8px;height:28px;padding:0 9px;border:1px solid rgba(111,220,177,.28);border-radius:8px;background:rgba(10,56,42,.85);color:#9bf5c9;font:700 11px/1 system-ui,sans-serif;cursor:pointer}
+ .auth-pw-toggle:hover{background:rgba(16,88,64,.95)}
  .auth-submit{height:41px!important}
  .auth-switch{margin-top:7px!important}
  .auth-note{margin-top:6px!important;padding:6px 9px!important}
@@ -339,7 +343,8 @@ body.avp-fixed-auth{position:fixed!important;inset:0!important}
 <form id="loginForm" class="auth-form active">
 <h2>Chào mừng trở lại</h2><p>Đăng nhập để tiếp tục nơi bạn đã dừng lại.</p>
 <div class="auth-field"><label for="loginEmail">Tên đăng nhập hoặc email</label><input id="loginEmail" type="text" autocomplete="username" placeholder="Tên đăng nhập" required></div>
-<div class="auth-field"><label for="loginPassword">Mật khẩu</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></div>
+<div class="auth-field"><label for="loginPassword">Mật khẩu</label><div class="auth-pw-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button type="button" class="auth-pw-toggle" data-toggle-pw="loginPassword" aria-label="Hiện mật khẩu">Hiện</button></div></div>
+<div style="text-align:right;margin:-2px 0 10px"><button type="button" id="authForgotBtn" class="auth-switch-btn" style="font-size:12px">Quên mật khẩu?</button></div>
 <button class="auth-submit" type="submit">Đăng nhập</button>
 <p class="auth-switch">Chưa có tài khoản? <button type="button" id="authSwitchRegister" class="auth-switch-btn">Tạo tài khoản</button></p>
 <div id="loginMessage" aria-live="polite"></div><div class="auth-note">Tài khoản cũ dùng email vẫn có thể đăng nhập bình thường.</div>
@@ -348,8 +353,8 @@ body.avp-fixed-auth{position:fixed!important;inset:0!important}
 <h2>Tạo tài khoản mới</h2><p>Bắt đầu lưu lại hành trình học Excel của bạn.</p>
 <div class="auth-field"><label for="registerName">Tên hiển thị</label><input id="registerName" type="text" autocomplete="name" placeholder="Tên của bạn" required></div>
 <div class="auth-field"><label for="registerEmail">Tên đăng nhập</label><input id="registerEmail" type="text" autocomplete="username" placeholder="Ví dụ: anhvanphong" required></div>
-<div class="auth-field"><label for="registerPassword">Mật khẩu</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Ít nhất 6 ký tự" required></div>
-<div class="auth-field"><label for="registerPassword2">Nhập lại mật khẩu</label><input id="registerPassword2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required></div>
+<div class="auth-field"><label for="registerPassword">Mật khẩu</label><div class="auth-pw-wrap"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="Ít nhất 6 ký tự" required><button type="button" class="auth-pw-toggle" data-toggle-pw="registerPassword" aria-label="Hiện mật khẩu">Hiện</button></div></div>
+<div class="auth-field"><label for="registerPassword2">Nhập lại mật khẩu</label><div class="auth-pw-wrap"><input id="registerPassword2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required><button type="button" class="auth-pw-toggle" data-toggle-pw="registerPassword2" aria-label="Hiện mật khẩu">Hiện</button></div></div>
 <button class="auth-submit" type="submit">Tạo tài khoản</button>
 <p class="auth-switch">Đã có tài khoản? <button type="button" id="authSwitchLogin" class="auth-switch-btn">Đăng nhập</button></p>
 <div id="registerMessage" aria-live="polite"></div><div class="auth-note">Tên đăng nhập không dấu, tối thiểu 3 ký tự. Mật khẩu tối thiểu 6 ký tự.</div>
@@ -360,9 +365,11 @@ body.avp-fixed-auth{position:fixed!important;inset:0!important}
 </div>
 <script>
 (()=>{const login=document.getElementById('loginForm'),register=document.getElementById('registerForm'),a=document.getElementById('showLogin'),b=document.getElementById('showRegister');
-function show(mode){const isLogin=mode==='login';login.classList.toggle('active',isLogin);register.classList.toggle('active',!isLogin);a.classList.toggle('active',isLogin);b.classList.toggle('active',!isLogin);a.setAttribute('aria-selected',String(isLogin));b.setAttribute('aria-selected',String(!isLogin))}
+function show(mode,syncUrl=true){const isLogin=mode==='login';login.classList.toggle('active',isLogin);register.classList.toggle('active',!isLogin);a.classList.toggle('active',isLogin);b.classList.toggle('active',!isLogin);a.setAttribute('aria-selected',String(isLogin));b.setAttribute('aria-selected',String(!isLogin));if(syncUrl&&window.history?.replaceState){const u=new URL(location.href);u.searchParams.set('mode',isLogin?'login':'register');u.searchParams.delete('tab');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}}
 a.addEventListener('click',()=>show('login'));b.addEventListener('click',()=>show('register'));document.getElementById('authSwitchLogin').addEventListener('click',()=>show('login'));document.getElementById('authSwitchRegister').addEventListener('click',()=>show('register'));
-const q=new URLSearchParams(location.search),mode=(q.get('mode')||q.get('tab')||'login').toLowerCase();show(mode==='register'?'register':'login');
+document.querySelectorAll('[data-toggle-pw]').forEach(btn=>btn.addEventListener('click',()=>{const inp=document.getElementById(btn.dataset.togglePw);if(!inp)return;const showPw=inp.type==='password';inp.type=showPw?'text':'password';btn.textContent=showPw?'Ẩn':'Hiện';}));
+document.getElementById('authForgotBtn')?.addEventListener('click',()=>{const box=document.getElementById('loginMessage');if(box){box.className='auth-msg';box.textContent='Với tài khoản dùng tên đăng nhập, vui lòng nhắn Admin qua Zalo/TikTok @anhvanphongmaster hoặc gửi email hỗ trợ kèm tên đăng nhập để được cấp lại mật khẩu.';}});
+const q=new URLSearchParams(location.search),mode=(q.get('mode')||q.get('tab')||'login').toLowerCase();show(mode==='register'?'register':'login',false);
 })();
 </script>
 <script>

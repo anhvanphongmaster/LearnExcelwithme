@@ -232,9 +232,10 @@ function renderLessons(){
   const list=filteredLessons();
   const cards=list.length?list.map(l=>card(l)).join(""):`<article class="pg-card pg-coming"><h3>Không có bài phù hợp</h3></article>`;
   grid.innerHTML=`<div class="avp-native-lesson-list">${cards}</div><p class="avp-roll-hint">${list.length} bài tập · cuộn để xem toàn bộ danh sách</p>`;
-  const active=lessons().filter(x=>x.isActive).length;
-  const submitted=[...submissionCache.values()].filter(x=>x?.submitted).length;
-  if($("pgEngineSummary"))$("pgEngineSummary").textContent=`${active}/${lessons().length} bài đang mở · ${submitted} bài đã nộp`;
+  const topicAll=lessons().filter(x=>currentTopic==="all"||x.topic===currentTopic);
+  const topicActive=topicAll.filter(x=>x.isActive).length;
+  const topicSubmitted=topicAll.filter(x=>submissionCache.get(x.key)?.submitted).length;
+  if($("pgEngineSummary"))$("pgEngineSummary").textContent=`${topicActive}/${topicAll.length} bài chủ đề này đang mở · ${topicSubmitted} đã nộp`;
   const scope=grid;
   scope.querySelectorAll("[data-download]").forEach(b=>b.onclick=()=>{const l=lessons().find(x=>x.key===b.dataset.download);if(l)downloadLesson(l)});
   scope.querySelectorAll("[data-submit]").forEach(i=>{i.onchange=e=>{const f=e.target.files?.[0],lessonKey=i.dataset.submit,l=lessons().find(x=>x.key===lessonKey);if(l&&f)onFilePicked(l,f);e.target.value="";};});

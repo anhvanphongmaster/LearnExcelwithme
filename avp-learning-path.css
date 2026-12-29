@@ -1,0 +1,331 @@
+/* AVP Personalized Learning Path — matches existing emerald-glass CSS tokens */
+.avp-lp-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(57, 239, 155, 0.34);
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(8, 62, 46, 0.92), rgba(5, 34, 27, 0.94));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #effff7;
+  font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+}
+.avp-lp-banner[hidden] { display: none !important; }
+.avp-lp-banner-main { min-width: 0; display: grid; gap: 3px; }
+.avp-lp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5ef0b1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.avp-lp-banner strong {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #f4fff9;
+}
+.avp-lp-banner small {
+  font-size: 11px;
+  color: #b4d8c7;
+  line-height: 1.35;
+}
+.avp-lp-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.avp-lp-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(57, 239, 155, 0.45);
+  background: linear-gradient(120deg, #0ea968, #08784e);
+  color: #f4fff9;
+  font: 700 12px/1 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, filter 0.16s ease, border-color 0.16s ease;
+}
+.avp-lp-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.avp-lp-btn.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(154, 219, 190, 0.28);
+  color: #d2f0e1;
+}
+.avp-lp-btn:focus-visible { outline: 2px solid #5ef0b1; outline-offset: 2px; }
+
+/* Onboarding Wizard Modal */
+.avp-lp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482400;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(2, 12, 10, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: avpLpFadeIn 0.2s ease;
+}
+.avp-lp-backdrop[hidden] { display: none !important; }
+@keyframes avpLpFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.avp-lp-modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: min(680px, 92dvh);
+  overflow: auto;
+  padding: 24px 24px 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(93, 233, 173, 0.36);
+  background: linear-gradient(155deg, rgba(8, 46, 35, 0.99), rgba(4, 22, 18, 0.99));
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 48px rgba(24, 218, 134, 0.14);
+  color: #effff7;
+  font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+}
+.avp-lp-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #effff7;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.avp-lp-close:hover { background: rgba(255, 255, 255, 0.14); }
+
+.avp-lp-head { padding-right: 36px; margin-bottom: 16px; }
+.avp-lp-head h2 { margin: 6px 0 6px; font-size: clamp(19px, 3.2vw, 24px); line-height: 1.25; }
+.avp-lp-head p { margin: 0; color: #b4d8c7; font-size: 13px; line-height: 1.5; }
+
+.avp-lp-step-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.avp-lp-step-bar i {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.25s ease;
+}
+.avp-lp-step-bar i.done { background: #39ef9b; box-shadow: 0 0 8px rgba(57, 239, 155, 0.45); }
+
+.avp-lp-question { margin-bottom: 14px; font-size: 15px; font-weight: 700; color: #f3fff9; }
+.avp-lp-options { display: grid; gap: 9px; }
+.avp-lp-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(130, 214, 179, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ecfff5;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.avp-lp-option:hover { border-color: rgba(57, 239, 155, 0.55); background: rgba(18, 92, 65, 0.34); transform: translateX(2px); }
+.avp-lp-option.selected {
+  border-color: #39ef9b;
+  background: linear-gradient(120deg, rgba(16, 130, 86, 0.55), rgba(8, 69, 48, 0.58));
+  box-shadow: 0 0 0 1px rgba(57, 239, 155, 0.25), 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+.avp-lp-opt-ico {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(57, 239, 155, 0.12);
+  border: 1px solid rgba(57, 239, 155, 0.22);
+  font-size: 18px;
+}
+.avp-lp-opt-copy { min-width: 0; display: grid; gap: 2px; }
+.avp-lp-opt-copy strong { font-size: 13px; font-weight: 700; color: #f4fff9; }
+.avp-lp-opt-copy small { font-size: 11px; color: #a7cbb9; line-height: 1.35; }
+
+.avp-lp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Modern analysis animation */
+.avp-lp-analyzing {
+  text-align: center;
+  padding: 20px 8px 10px;
+}
+.avp-lp-orb {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(57, 239, 155, 0.24), rgba(10, 82, 56, 0.35) 68%, transparent 72%);
+  font-size: 32px;
+}
+.avp-lp-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(57, 239, 155, 0.18);
+  border-top-color: #39ef9b;
+  animation: avpLpSpin 0.9s linear infinite;
+}
+@keyframes avpLpSpin { to { transform: rotate(360deg); } }
+.avp-lp-progress-track {
+  width: 100%;
+  height: 7px;
+  margin: 14px 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.avp-lp-progress-track i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #5ef0b1);
+  transition: width 0.38s ease;
+}
+.avp-lp-check-list { display: grid; gap: 7px; text-align: left; max-width: 380px; margin: 0 auto; }
+.avp-lp-check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #82a796;
+  transition: color 0.2s ease;
+}
+.avp-lp-check-item.is-done { color: #d8ffeb; font-weight: 600; }
+.avp-lp-check-item b {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #779f8d;
+}
+.avp-lp-check-item.is-done b { background: #14a86e; color: #fff; }
+
+/* Result Card */
+.avp-lp-result-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(57, 239, 155, 0.14);
+  border: 1px solid rgba(57, 239, 155, 0.34);
+  color: #72f4bc;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.avp-lp-result-list { display: grid; gap: 8px; margin: 14px 0 10px; }
+.avp-lp-result-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(114, 244, 188, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+}
+.avp-lp-result-rank {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #0d6a49;
+  color: #d8ffeb;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.avp-lp-result-item strong { display: block; font-size: 12.5px; color: #f2fff8; }
+.avp-lp-result-item small { display: block; font-size: 10.5px; color: #9fc6b4; }
+.avp-lp-result-note {
+  margin: 8px 0 0;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(130, 214, 179, 0.28);
+  font-size: 11.5px;
+  color: #bce0cf;
+  line-height: 1.45;
+}
+
+/* Badges inside Học Excel 12-chapter modal */
+.avp-lp-modal-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(57, 239, 155, 0.3);
+  background: rgba(11, 72, 52, 0.45);
+  color: #e4fff1;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.avp-lp-modal-strip strong { color: #7ff7c1; }
+.avp-learning-app { position: relative; }
+.avp-lp-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+}
+.avp-lp-chip.priority-1 { background: #10b981; color: #052619; }
+.avp-lp-chip.priority-2 { background: rgba(57, 239, 155, 0.22); color: #8affc8; border: 1px solid rgba(57, 239, 155, 0.4); }
+.avp-lp-chip.priority-3 { background: rgba(108, 223, 255, 0.16); color: #9cecff; border: 1px solid rgba(108, 223, 255, 0.34); }
+.avp-lp-chip.done { background: rgba(57, 239, 155, 0.15); color: #72f4bc; }
+.avp-learning-app.is-recommended {
+  border-color: rgba(57, 239, 155, 0.42);
+  background: rgba(16, 110, 74, 0.18);
+}
+
+@media (max-width: 640px) {
+  .avp-lp-banner { flex-direction: column; align-items: flex-start; padding: 11px 13px; gap: 10px; }
+  .avp-lp-banner-actions { width: 100%; flex-wrap: wrap; }
+  .avp-lp-btn { flex: 1 1 auto; }
+  .avp-lp-modal { padding: 20px 16px 16px; border-radius: 20px; }
+}

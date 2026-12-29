@@ -266,7 +266,13 @@ body.avp-home-page body>.topbar>.brand{
 html[data-avp-sidebar-dim="off"] .avp-global-menu-toggle.is-idle{opacity:1!important}
 body.avp-reduce-motion *,body.avp-reduce-motion *:before,body.avp-reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 
-/* One persistent site menu must stay above every page and modal surface. */
+/* One persistent site menu stays above page chrome, but yields to full-screen learning modals. */
 .avp-global-menu-toggle{z-index:2147483647!important}
 .avp-global-sidebar-backdrop{z-index:2147483645!important}
 .avp-global-sidebar{z-index:2147483646!important}
+body.avp-learning-open .avp-global-menu-toggle,
+body.avp-tool-library-lock .avp-global-menu-toggle,
+body.avp-settings-modal-open .avp-global-menu-toggle,
+body.avp-module-modal-open .avp-global-menu-toggle{
+ opacity:0!important;pointer-events:none!important;
+}

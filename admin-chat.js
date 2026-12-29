@@ -1,7 +1,7 @@
 /* AVP Chat Loader V3 — Chat Admin is opened from vertical navigation; no floating bubble. */
 (function(){
   'use strict';
-  if(window.__AVP_CHAT_LOADER_V1__)return;
+  if(window.self!==window.top||window.__AVP_CHAT_LOADER_V1__)return;
   window.__AVP_CHAT_LOADER_V1__=1;
 
   // Chat CSS must not depend on the Supabase auth module.
