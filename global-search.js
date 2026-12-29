@@ -68,10 +68,19 @@ function safeJson(text) {
   catch (_) { return null; }
 }
 
+function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, {...options, signal: controller.signal}).finally(() => clearTimeout(timer));
+}
+
 function loadJson(file) {
-  return fetch('./' + file, { cache: 'no-store' })
+  return fetchWithTimeout('./' + file, { cache: 'no-store' }, 8000)
     .then(response => response.ok ? response.json() : null)
-    .catch(() => null);
+    .catch(error => {
+      console.warn('[AVP Global Search] Index unavailable:', file, error);
+      return null;
+    });
 }
 
 function loadScript(file, ready) {
@@ -80,8 +89,11 @@ function loadScript(file, ready) {
     const script = document.createElement('script');
     script.src = './' + file + '?v=20261227-all-search-v1';
     script.async = true;
-    script.onload = () => resolve(ready());
-    script.onerror = () => resolve(false);
+    let settled = false;
+    const finish = value => { if (settled) return; settled = true; clearTimeout(timer); resolve(value); };
+    const timer = setTimeout(() => { script.remove(); finish(false); }, 8000);
+    script.onload = () => finish(ready());
+    script.onerror = () => finish(false);
     document.head.appendChild(script);
   });
 }
@@ -338,12 +350,12 @@ function addFileRows(rows, source) {
 async function fetchRemoteCatalog() {
   const headers = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' };
   const [assetsResult, toolsResult] = await Promise.all([
-    fetch(SUPABASE_URL + '/rest/v1/download_assets?select=id,title,category,description,file_type,source_path,file_url,storage_path,created_at&is_active=eq.true&category=neq.Kho%20Tool&order=created_at.desc&limit=1000', {
+    fetchWithTimeout(SUPABASE_URL + '/rest/v1/download_assets?select=id,title,category,description,file_type,source_path,file_url,storage_path,created_at&is_active=eq.true&category=neq.Kho%20Tool&order=created_at.desc&limit=1000', {
       headers, cache: 'no-store'
-    }).then(r => r.ok ? r.json() : []).catch(() => []),
-    fetch(SUPABASE_URL + '/rest/v1/rpc/tool_catalog_v2', {
+    }, 8000).then(r => r.ok ? r.json() : []).catch(() => []),
+    fetchWithTimeout(SUPABASE_URL + '/rest/v1/rpc/tool_catalog_v2', {
       method: 'POST', headers, body: JSON.stringify({ p_search: '' }), cache: 'no-store'
-    }).then(r => r.ok ? r.json() : []).catch(() => [])
+    }, 8000).then(r => r.ok ? r.json() : []).catch(() => [])
   ]);
   addFileRows(assetsResult, 'database');
   (Array.isArray(toolsResult) ? toolsResult : []).forEach(item => {
@@ -719,4 +731,20 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 window.openGlobalSearch = open;
 window.closeGlobalSearch = close;
+window.AVPGlobalSearch = {
+  open,
+  close,
+  search,
+  diagnostics: () => ({
+    loaded,
+    loading: !!loadingPromise && !loaded,
+    indexedItems: catalog.length,
+    categories: catalog.reduce((out, item) => {
+      out[item.type] = (out[item.type] || 0) + 1;
+      return out;
+    }, {}),
+    searchInputFound: !!$('avpDashSearch'),
+    scriptLoaded: true
+  })
+};
 })();
