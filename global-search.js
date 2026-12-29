@@ -400,9 +400,18 @@ async function loadData() {
     });
     addIndexedDocuments(indexed);
     addLiveLibraries();
-    await fetchRemoteCatalog();
     finalizeCatalog();
     loaded = true;
+
+    // Remote catalogs are optional: never block the local search index on Supabase.
+    fetchRemoteCatalog().then(() => {
+      finalizeCatalog();
+      if (wrap && wrap.classList.contains('open') && input && input.value.trim()) {
+        draw(searchRows(input.value), input.value, false);
+      }
+    }).catch(error => {
+      console.warn('[AVP Global Search] Remote catalog unavailable:', error);
+    });
   })().catch(error => {
     console.error('[AVP Global Search] Cannot build search catalog', error);
     finalizeCatalog();
