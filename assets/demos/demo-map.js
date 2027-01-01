@@ -199,6 +199,48 @@
       caption: "Thao tác Excel thật: tổng hợp Chương 4 kết hợp Thành tiền, IF đánh giá và SUMIF."
     },
 
+    // Chapter 05 (10 clips)
+    c5l01: {
+      src: "assets/demos/c5l01.mp4",
+      caption: "Thao tác Excel thật: làm quen các nhóm lệnh chính trên tab Home, Insert, Formulas, Data."
+    },
+    c5l02: {
+      src: "assets/demos/c5l02.mp4",
+      caption: "Thao tác Excel thật: Copy (Ctrl+C), Paste (Ctrl+V) và Paste Values (Ctrl+Alt+V)."
+    },
+    c5l03: {
+      src: "assets/demos/c5l03.mp4",
+      caption: "Thao tác Excel thật: in đậm tiêu đề (Ctrl+B), tô nền và kẻ viền bảng rõ ràng."
+    },
+    c5l04: {
+      src: "assets/demos/c5l04.mp4",
+      caption: "Thao tác Excel thật: Merge tiêu đề báo cáo, căn trái chữ và căn phải số."
+    },
+    c5l05: {
+      src: "assets/demos/c5l05.mp4",
+      caption: "Thao tác Excel thật: định dạng số tiền (#,##0), phần trăm (Ctrl+Shift+%) và ngày dd/mm/yyyy."
+    },
+    c5l06: {
+      src: "assets/demos/c5l06.mp4",
+      caption: "Thao tác Excel thật: Conditional Formatting tô đỏ lỗi > 5% và thêm thanh Data Bars KPI."
+    },
+    c5l07: {
+      src: "assets/demos/c5l07.mp4",
+      caption: "Thao tác Excel thật: chèn dòng (Ctrl+Shift++), xóa dòng thừa (Ctrl+-) và AutoFit cột."
+    },
+    c5l08: {
+      src: "assets/demos/c5l08.mp4",
+      caption: "Thao tác Excel thật: tính tổng nhanh AutoSum (Alt+=) và xóa sạch định dạng bằng Clear All."
+    },
+    c5l09: {
+      src: "assets/demos/c5l09.mp4",
+      caption: "Thao tác Excel thật: lọc bỏ dòng trùng lặp nhanh bằng Data → Remove Duplicates."
+    },
+    c5l10: {
+      src: "assets/demos/c5l10.mp4",
+      caption: "Thao tác Excel thật: chuẩn hóa toàn bộ bảng báo cáo bằng các công cụ trên Ribbon."
+    },
+
     // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
@@ -283,8 +325,16 @@
       C4L10: CLIPS.c4l10,
       C4L11: CLIPS.c4l11,
       C4L12: CLIPS.c4l12,
-      C5L06: CLIPS.condFormat,
-      C5L08: CLIPS.autosumFill,
+      C5L01: CLIPS.c5l01,
+      C5L02: CLIPS.c5l02,
+      C5L03: CLIPS.c5l03,
+      C5L04: CLIPS.c5l04,
+      C5L05: CLIPS.c5l05,
+      C5L06: CLIPS.c5l06,
+      C5L07: CLIPS.c5l07,
+      C5L08: CLIPS.c5l08,
+      C5L09: CLIPS.c5l09,
+      C5L10: CLIPS.c5l10,
       C6L01: CLIPS.tableFilter,
       C6L04: CLIPS.tableFilter,
       C6L10: CLIPS.condFormat,
@@ -357,6 +407,7 @@
       "Ctrl+S": CLIPS.c1l10,
       "Ctrl+P": CLIPS.c1l11,
       "Ctrl+`": CLIPS.c3l06,
+      "Ctrl+B": CLIPS.c5l03,
       "Alt+F1": CLIPS.chart,
       "Ctrl+Shift+%": CLIPS.c1l07
     }
