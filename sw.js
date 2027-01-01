@@ -1,4 +1,4 @@
-const CACHE="learnexcel-assets-v20270101-v2ch8";
+const CACHE="learnexcel-assets-v20270101-speed05";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css",
   "./avp-learning-path.js","./avp-learning-path.css",

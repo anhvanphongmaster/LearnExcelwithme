@@ -73,12 +73,17 @@
 .avp-lesson-diagram{margin:12px 0 16px;padding:10px;border:1px solid rgba(57,239,155,.28);border-radius:14px;background:rgba(4,24,18,.82)}
 .avp-lesson-diagram img,.avp-lesson-diagram video,.avp-demo-clip video{display:block;width:100%;height:auto;border-radius:10px;background:#041610}
 .avp-demo-clip{margin:12px 0 16px;padding:10px;border:1px solid rgba(174,125,255,.32);border-radius:14px;background:rgba(20,12,34,.75)}
-.avp-demo-clip figcaption{margin-top:8px;color:#dcc8ff;font-size:11px;line-height:1.4;text-align:center}
+.avp-demo-clip figcaption{margin-top:8px;color:#dcc8ff;font-size:11px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;text-align:left}
+.avp-caption-text{flex:1 1 220px;min-width:0}
+.avp-speed-group{display:inline-flex;align-items:center;gap:3px;padding:2px;border-radius:999px;border:1px solid rgba(57,239,155,.32);background:rgba(4,24,18,.88);flex:0 0 auto}
+.avp-speed-btn{height:22px;padding:0 7px;border:0;border-radius:999px;background:transparent;color:#9ec8b5;font:700 10px/1 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;cursor:pointer;transition:background .15s ease,color .15s ease}
+.avp-speed-btn:hover{color:#effff7}
+.avp-speed-btn.is-active{background:linear-gradient(120deg,#10b981,#08784e);color:#fff;box-shadow:0 0 8px rgba(57,239,155,.3)}
 .avp-clip-badge{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 6px;border-radius:999px;background:rgba(57,239,155,.16);border:1px solid rgba(57,239,155,.38);color:#7ef5be;font-size:9px;font-weight:800;vertical-align:middle;white-space:nowrap}
 .avp-clip-badge.purple{background:rgba(174,125,255,.18);border-color:rgba(174,125,255,.42);color:#e2ccff}
 .avp-lesson-bundle-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 13px;border:1px solid rgba(57,239,155,.32);border-radius:13px;background:rgba(10,60,44,.42);color:#e4fff1;font-size:11.5px}
 .avp-lesson-bundle-bar small{color:#a8d5bf;display:block;font-size:10.5px}
-.avp-lesson-diagram figcaption{margin-top:8px;color:#a8d9c2;font-size:11px;line-height:1.4;text-align:center}
+.avp-lesson-diagram figcaption{margin-top:8px;color:#a8d9c2;font-size:11px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;text-align:left}
 .avp-lesson-files{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px;padding:10px 12px;border:1px solid rgba(57,239,155,.28);border-radius:12px;background:rgba(10,60,44,.45)}
 .avp-lesson-files>small{color:#79f0b8;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-right:4px}
 .avp-lesson-file-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid rgba(57,239,155,.42);border-radius:9px;background:rgba(14,120,78,.55);color:#f0fff7;text-decoration:none;font-size:11px;font-weight:700}
@@ -1425,23 +1430,73 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
 <script defer src="global-search.js?v=20261229-dot1b"></script>
 <script>
 (()=>{'use strict';
+  const SPEED_KEY='avp_demo_speed',SPEEDS=[0.5,0.75,1];
+  let currentSpeed=0.5;
+  try{
+    const saved=Number(localStorage.getItem(SPEED_KEY));
+    if(SPEEDS.includes(saved))currentSpeed=saved;
+  }catch(_){}
+  const syncSpeedButtons=()=>document.querySelectorAll('.avp-speed-btn').forEach(b=>b.classList.toggle('is-active',Number(b.dataset.speed)===currentSpeed));
+  const applySpeed=rate=>{
+    if(!SPEEDS.includes(rate))return;
+    currentSpeed=rate;
+    try{localStorage.setItem(SPEED_KEY,String(rate));}catch(_){}
+    document.querySelectorAll('video.avp-demo-video').forEach(v=>{v.defaultPlaybackRate=rate;v.playbackRate=rate;});
+    syncSpeedButtons();
+  };
+  const ensureSpeedControls=v=>{
+    const fig=v.closest('figure');
+    const cap=fig?.querySelector('figcaption');
+    if(!cap||cap.dataset.avpSpeedBound)return;
+    cap.dataset.avpSpeedBound='1';
+    const textWrap=document.createElement('span');
+    textWrap.className='avp-caption-text';
+    while(cap.firstChild)textWrap.appendChild(cap.firstChild);
+    const group=document.createElement('span');
+    group.className='avp-speed-group';
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label','Tốc độ phát');
+    SPEEDS.forEach(r=>{
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='avp-speed-btn'+(r===currentSpeed?' is-active':'');
+      btn.dataset.speed=String(r);
+      btn.textContent=r+'x';
+      btn.addEventListener('click',e=>{e.stopPropagation();applySpeed(r);});
+      group.appendChild(btn);
+    });
+    cap.appendChild(textWrap);
+    cap.appendChild(group);
+  };
   const pauseAll=()=>document.querySelectorAll('video.avp-demo-video').forEach(v=>{try{v.pause();}catch(_){}});
-  const resumeVisible=()=>{if(document.hidden)return;document.querySelectorAll('video.avp-demo-video').forEach(v=>{if(v.dataset.avpInView==='1')v.play().catch(()=>{});});};
+  const resumeVisible=()=>{if(document.hidden)return;document.querySelectorAll('video.avp-demo-video').forEach(v=>{if(v.dataset.avpInView==='1'){v.playbackRate=currentSpeed;v.play().catch(()=>{});}});};
   document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('avp-tab-hidden',document.hidden);if(document.hidden)pauseAll();else resumeVisible();});
+  let io=null;
   if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(entries=>{
+    io=new IntersectionObserver(entries=>{
       entries.forEach(e=>{
         const v=e.target;
         v.dataset.avpInView=e.isIntersecting?'1':'0';
-        if(e.isIntersecting&&!document.hidden)v.play().catch(()=>{});
+        if(e.isIntersecting&&!document.hidden){v.playbackRate=currentSpeed;v.play().catch(()=>{});}
         else try{v.pause();}catch(_){}
       });
     },{threshold:0.15});
-    const observeVideos=root=>root.querySelectorAll?.('video.avp-demo-video').forEach(v=>{if(!v.dataset.avpObserved){v.dataset.avpObserved='1';io.observe(v);}});
-    observeVideos(document);
-    const mo=new MutationObserver(muts=>{muts.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.('video.avp-demo-video')){if(!n.dataset.avpObserved){n.dataset.avpObserved='1';io.observe(n);}}else observeVideos(n);}}));});
-    mo.observe(document.body,{childList:true,subtree:true});
   }
+  const bindVideo=v=>{
+    if(!v.dataset.avpObserved){
+      v.dataset.avpObserved='1';
+      v.defaultPlaybackRate=currentSpeed;
+      v.playbackRate=currentSpeed;
+      v.addEventListener('loadedmetadata',()=>{v.defaultPlaybackRate=currentSpeed;v.playbackRate=currentSpeed;});
+      v.addEventListener('play',()=>{if(v.playbackRate!==currentSpeed)v.playbackRate=currentSpeed;});
+      if(io)io.observe(v);
+    }
+    ensureSpeedControls(v);
+  };
+  const observeVideos=root=>root.querySelectorAll?.('video.avp-demo-video').forEach(bindVideo);
+  observeVideos(document);
+  const mo=new MutationObserver(muts=>{muts.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.('video.avp-demo-video'))bindVideo(n);else observeVideos(n);}}));});
+  mo.observe(document.body,{childList:true,subtree:true});
   document.getElementById('avpLibraryClose')?.addEventListener('click',()=>document.querySelectorAll('#avpLibraryOverlay video').forEach(v=>{try{v.pause();}catch(_){}}));
 })();
 </script>
