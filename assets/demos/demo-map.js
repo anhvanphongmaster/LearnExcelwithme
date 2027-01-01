@@ -379,54 +379,54 @@
       caption: "Thao tác Excel thật: ráp hoàn chỉnh Dashboard điều hành kinh doanh cuối Chương 8."
     },
 
-    // Chapter 09 (12 clips - Power Query)
+    // Chapter 09 (12 clips - Real Power Query Editor)
     c9l01: {
       src: "assets/demos/c9l01.mp4",
-      caption: "Thao tác Excel thật: tổng quan Power Query (tab Data → Get Data) làm sạch dữ liệu lặp lại."
+      caption: "Power Query thật: chọn Data → From Table/Range mở Power Query Editor và Close & Load về Excel."
     },
     c9l02: {
       src: "assets/demos/c9l02.mp4",
-      caption: "Thao tác Excel thật: kết nối file CSV/Excel chuẩn UTF-8 tách sạch 3 cột dữ liệu."
+      caption: "Power Query thật: Data → From Text/CSV chọn file UTF-8, kiểm tra preview và mở Editor."
     },
     c9l03: {
       src: "assets/demos/c9l03.mp4",
-      caption: "Thao tác Excel thật: làm quen Applied Steps — tự động lưu mọi bước biến đổi để Refresh."
+      caption: "Power Query thật: tham quan 4 vùng giao diện, thanh công thức M và tua lại Applied Steps."
     },
     c9l04: {
       src: "assets/demos/c9l04.mp4",
-      caption: "Thao tác Excel thật: đổi đúng kiểu dữ liệu (Number/Date) và Replace Errors về 0."
+      caption: "Power Query thật: giữ mã Text, đổi SoLuong sang Whole Number và Replace Errors về 0."
     },
     c9l05: {
       src: "assets/demos/c9l05.mp4",
-      caption: "Thao tác Excel thật: xóa dòng rác đầu bảng (Remove Top Rows) và bỏ cột thừa."
+      caption: "Power Query thật: Remove Top Rows, Use First Row as Headers, Remove Blank Rows và Remove Columns."
     },
     c9l06: {
       src: "assets/demos/c9l06.mp4",
-      caption: "Thao tác Excel thật: Split Column, Replace Values và Merge Columns chuẩn hóa chuỗi."
+      caption: "Power Query thật: Replace Values (HN → Hà Nội), Split Column by Delimiter và Merge Columns."
     },
     c9l07: {
       src: "assets/demos/c9l07.mp4",
-      caption: "Thao tác Excel thật: Append Queries nối dọc nhiều bảng cùng cấu trúc bằng VSTACK."
+      caption: "Power Query thật: Append Queries as New nối dọc 2 bảng tháng thành Append1 (6 dòng)."
     },
     c9l08: {
       src: "assets/demos/c9l08.mp4",
-      caption: "Thao tác Excel thật: Merge Queries (Left Join) ghép đơn giá từ bảng danh mục."
+      caption: "Power Query thật: Merge Queries as New (Left Outer) và Expand cột TenSP, DonGia."
     },
     c9l09: {
       src: "assets/demos/c9l09.mp4",
-      caption: "Thao tác Excel thật: Group By gom nhóm theo Khu vực tính Tổng doanh thu và Số đơn."
+      caption: "Power Query thật: Group By theo KhuVuc đếm số đơn (Count Rows) thành bảng tổng hợp gọn."
     },
     c9l10: {
       src: "assets/demos/c9l10.mp4",
-      caption: "Thao tác Excel thật: Unpivot Other Columns chuyển bảng ngang thành dọc chuẩn PivotTable."
+      caption: "Power Query thật: Unpivot Other Columns xoay bảng ngang 3 tháng thành 9 dòng dọc chuẩn."
     },
     c9l11: {
       src: "assets/demos/c9l11.mp4",
-      caption: "Thao tác Excel thật: Load dữ liệu và nhấn Alt+F5 (Refresh All) tự động cập nhật."
+      caption: "Power Query thật: Close & Load ra Query Table và nhấn Refresh All (Alt+F5) cập nhật dòng DH05."
     },
     c9l12: {
       src: "assets/demos/c9l12.mp4",
-      caption: "Thao tác Excel thật: tự động tổng hợp nhiều file tháng (T10, T11, T12) theo Khu vực."
+      caption: "Power Query thật: Get Data → From Folder gộp tự động nhiều file CSV và Refresh All (Alt+F5)."
     },
 
     // Chapter 10 (11 clips - Data Analysis)
