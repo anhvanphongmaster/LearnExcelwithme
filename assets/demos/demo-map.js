@@ -694,6 +694,10 @@
     }
   };
 
+  Object.values(CLIPS).forEach((c) => {
+    if (c && c.src && !c.src.includes("?")) c.src += "?v=20270101-nowarn";
+  });
+
   window.AVP_DEMO_CLIPS = {
     lessons: {
       C1L01: CLIPS.c1l01,
