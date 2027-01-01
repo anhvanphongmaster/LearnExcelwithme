@@ -521,6 +521,48 @@
       caption: "Thao tác Excel thật: tự động hóa báo cáo định kỳ — 1 click format, SUM & cảnh báo đỏ."
     },
 
+    // Chapter 12 (10 clips - Complete Reporting Project)
+    c12l01: {
+      src: "assets/demos/c12l01.mp4",
+      caption: "Thao tác Excel thật: xác định bảng KPI mục tiêu, công thức & người phụ trách."
+    },
+    c12l02: {
+      src: "assets/demos/c12l02.mp4",
+      caption: "Thao tác Excel thật: kiểm tra chất lượng dữ liệu nguồn (ô trống, tổng dòng, trùng mã)."
+    },
+    c12l03: {
+      src: "assets/demos/c12l03.mp4",
+      caption: "Thao tác Excel thật: chuẩn hóa dữ liệu đầu vào bằng PROPER(TRIM(...)) và Ctrl+T."
+    },
+    c12l04: {
+      src: "assets/demos/c12l04.mp4",
+      caption: "Thao tác Excel thật: thiết kế cấu trúc 3 lớp rõ ràng (01_Data, 02_Master, 03_Report)."
+    },
+    c12l05: {
+      src: "assets/demos/c12l05.mp4",
+      caption: "Thao tác Excel thật: xây bảng tính chỉ tiêu an toàn bằng IFERROR(XLOOKUP(...),0)."
+    },
+    c12l06: {
+      src: "assets/demos/c12l06.mp4",
+      caption: "Thao tác Excel thật: tổng hợp bằng PivotTable gắn liền PivotChart trực quan."
+    },
+    c12l07: {
+      src: "assets/demos/c12l07.mp4",
+      caption: "Thao tác Excel thật: thiết lập dòng kiểm soát đối soát tự động (KHỚP ✓ / LỆCH !)."
+    },
+    c12l08: {
+      src: "assets/demos/c12l08.mp4",
+      caption: "Thao tác Excel thật: chuẩn hóa quy trình cập nhật định kỳ chỉ 1 phím Alt+F5."
+    },
+    c12l09: {
+      src: "assets/demos/c12l09.mp4",
+      caption: "Thao tác Excel thật: đóng gói bàn giao (Protect Sheet & Print Preview Ctrl+P)."
+    },
+    c12l10: {
+      src: "assets/demos/c12l10.mp4",
+      caption: "Thao tác Excel thật: hoàn tất Dự án báo cáo quản trị doanh nghiệp 12 chương."
+    },
+
     // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
@@ -669,7 +711,17 @@
       C11L08: CLIPS.c11l08,
       C11L09: CLIPS.c11l09,
       C11L10: CLIPS.c11l10,
-      C11L11: CLIPS.c11l11
+      C11L11: CLIPS.c11l11,
+      C12L01: CLIPS.c12l01,
+      C12L02: CLIPS.c12l02,
+      C12L03: CLIPS.c12l03,
+      C12L04: CLIPS.c12l04,
+      C12L05: CLIPS.c12l05,
+      C12L06: CLIPS.c12l06,
+      C12L07: CLIPS.c12l07,
+      C12L08: CLIPS.c12l08,
+      C12L09: CLIPS.c12l09,
+      C12L10: CLIPS.c12l10
     },
     formulas: {
       SUM: CLIPS.c4l01,
@@ -741,6 +793,7 @@
       "Alt+F1": CLIPS.c8l02,
       "Alt+F8": CLIPS.c11l01,
       "Alt+F11": CLIPS.c11l02,
+      "Shift+F11": CLIPS.c12l04,
       "Ctrl+Shift+%": CLIPS.c1l07
     }
   };
