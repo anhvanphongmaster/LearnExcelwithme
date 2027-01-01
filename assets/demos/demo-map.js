@@ -47,6 +47,54 @@
       src: "assets/demos/c1l12.mp4",
       caption: "Thao tác Excel thật: hoàn thiện bảng đơn hàng mẫu Chương 1 sạch và sẵn sàng in."
     },
+    c2l01: {
+      src: "assets/demos/c2l01.mp4",
+      caption: "Thao tác Excel thật: dùng Name Box, Ctrl+↓ và Ctrl+Home để di chuyển nhanh trong bảng."
+    },
+    c2l02: {
+      src: "assets/demos/c2l02.mp4",
+      caption: "Thao tác Excel thật: chọn vùng siêu tốc bằng Shift+→, Ctrl+Shift+→ và Ctrl+Shift+↓."
+    },
+    c2l03: {
+      src: "assets/demos/c2l03.mp4",
+      caption: "Thao tác Excel thật: Copy (Ctrl+C), Cut (Ctrl+X) và Paste (Ctrl+V) đúng vị trí."
+    },
+    c2l04: {
+      src: "assets/demos/c2l04.mp4",
+      caption: "Thao tác Excel thật: Paste Values (Ctrl+Alt+V → V) để giữ nguyên số, bỏ công thức."
+    },
+    c2l05: {
+      src: "assets/demos/c2l05.mp4",
+      caption: "Thao tác Excel thật: hoàn tác Ctrl+Z và làm lại Ctrl+Y khi lỡ xóa hoặc sửa nhầm."
+    },
+    c2l06: {
+      src: "assets/demos/c2l06.mp4",
+      caption: "Thao tác Excel thật: Tìm & Thay thế hàng loạt bằng Ctrl+H (Replace All)."
+    },
+    c2l07: {
+      src: "assets/demos/c2l07.mp4",
+      caption: "Thao tác Excel thật: chèn dòng mới (Ctrl+Shift++) và xóa dòng (Ctrl+-) đúng cách."
+    },
+    c2l08: {
+      src: "assets/demos/c2l08.mp4",
+      caption: "Thao tác Excel thật: kéo Fill Handle điền STT, tháng và ngày tăng dần tự động."
+    },
+    c2l09: {
+      src: "assets/demos/c2l09.mp4",
+      caption: "Thao tác Excel thật: bật Freeze Panes cố định dòng tiêu đề khi cuộn xuống sâu."
+    },
+    c2l10: {
+      src: "assets/demos/c2l10.mp4",
+      caption: "Thao tác Excel thật: bật lọc nhanh (Ctrl+Shift+L) và sắp xếp doanh thu giảm dần."
+    },
+    c2l11: {
+      src: "assets/demos/c2l11.mp4",
+      caption: "Thao tác Excel thật: chọn cả bảng (Ctrl+A) và thao tác phím tắt làm việc nhanh."
+    },
+    c2l12: {
+      src: "assets/demos/c2l12.mp4",
+      caption: "Thao tác Excel thật: bỏ lọc và tính tổng nhanh bằng Alt+= cho bài tổng hợp Chương 2."
+    },
     c3l04: {
       src: "assets/demos/c3l04.mp4",
       caption: "Thao tác Excel thật: nhấn F4 khóa tham chiếu tuyệt đối $E$1 rồi kéo Fill Handle tính VAT."
@@ -126,8 +174,18 @@
       C1L10: CLIPS.c1l10,
       C1L11: CLIPS.c1l11,
       C1L12: CLIPS.c1l12,
-      C2L08: CLIPS.autosumFill,
-      C2L10: CLIPS.tableFilter,
+      C2L01: CLIPS.c2l01,
+      C2L02: CLIPS.c2l02,
+      C2L03: CLIPS.c2l03,
+      C2L04: CLIPS.c2l04,
+      C2L05: CLIPS.c2l05,
+      C2L06: CLIPS.c2l06,
+      C2L07: CLIPS.c2l07,
+      C2L08: CLIPS.c2l08,
+      C2L09: CLIPS.c2l09,
+      C2L10: CLIPS.c2l10,
+      C2L11: CLIPS.c2l11,
+      C2L12: CLIPS.c2l12,
       C3L04: CLIPS.c3l04,
       C3L06: CLIPS.showFormulas,
       C4L01: CLIPS.sumIf,
@@ -179,8 +237,22 @@
     },
     shortcuts: {
       "Ctrl+T": CLIPS.tableFilter,
-      "Ctrl+Shift+L": CLIPS.tableFilter,
-      "Alt+=": CLIPS.autosumFill,
+      "Ctrl+Shift+L": CLIPS.c2l10,
+      "Ctrl+Home": CLIPS.c2l01,
+      "Ctrl+End": CLIPS.c2l01,
+      "Ctrl+Arrow": CLIPS.c2l01,
+      "Shift+Arrow": CLIPS.c2l02,
+      "Ctrl+Shift+Arrow": CLIPS.c2l02,
+      "Ctrl+C": CLIPS.c2l03,
+      "Ctrl+X": CLIPS.c2l03,
+      "Ctrl+V": CLIPS.c2l03,
+      "Ctrl+Z": CLIPS.c2l05,
+      "Ctrl+Y": CLIPS.c2l05,
+      "Ctrl+H": CLIPS.c2l06,
+      "Ctrl+A": CLIPS.c2l11,
+      "Ctrl+Shift++": CLIPS.c2l07,
+      "Ctrl+-": CLIPS.c2l07,
+      "Alt+=": CLIPS.c2l12,
       "Ctrl+D": CLIPS.autosumFill,
       "F2": CLIPS.c1l05,
       "F4": CLIPS.c3l04,
