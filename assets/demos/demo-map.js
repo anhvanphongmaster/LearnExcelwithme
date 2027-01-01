@@ -337,6 +337,48 @@
       caption: "Thao tác Excel thật: báo cáo doanh số 2 chiều theo cửa hàng kèm Slicer lọc nhóm SP."
     },
 
+    // Chapter 08 (10 clips)
+    c8l01: {
+      src: "assets/demos/c8l01.mp4",
+      caption: "Thao tác Excel thật: chọn đúng loại biểu đồ — Cột (so sánh), Đường (xu hướng), Tròn (tỷ trọng)."
+    },
+    c8l02: {
+      src: "assets/demos/c8l02.mp4",
+      caption: "Thao tác Excel thật: quét vùng số liệu rồi nhấn Alt+F1 tạo biểu đồ cột so sánh."
+    },
+    c8l03: {
+      src: "assets/demos/c8l03.mp4",
+      caption: "Thao tác Excel thật: bật Data Labels, đổi tiêu đề rõ ràng và phối màu nhấn đồng nhất."
+    },
+    c8l04: {
+      src: "assets/demos/c8l04.mp4",
+      caption: "Thao tác Excel thật: sắp xếp bảng nguồn giảm dần để biểu đồ tự xếp hạng từ cao xuống thấp."
+    },
+    c8l05: {
+      src: "assets/demos/c8l05.mp4",
+      caption: "Thao tác Excel thật: vẽ biểu đồ kết hợp Combo (Cột + Đường trục phụ Secondary Axis)."
+    },
+    c8l06: {
+      src: "assets/demos/c8l06.mp4",
+      caption: "Thao tác Excel thật: tắt lưới và tạo 3 thẻ KPI Cards tự cập nhật bằng công thức SUM."
+    },
+    c8l07: {
+      src: "assets/demos/c8l07.mp4",
+      caption: "Thao tác Excel thật: thiết kế bố cục Dashboard 3 tầng gọn đẹp (Tiêu đề → KPI → Biểu đồ)."
+    },
+    c8l08: {
+      src: "assets/demos/c8l08.mp4",
+      caption: "Thao tác Excel thật: nối PivotTable + PivotChart + Slicer lọc động bằng 1 cú click."
+    },
+    c8l09: {
+      src: "assets/demos/c8l09.mp4",
+      caption: "Thao tác Excel thật: kiểm tra tính dễ đọc — đủ đơn vị, nhãn rõ, không rối màu."
+    },
+    c8l10: {
+      src: "assets/demos/c8l10.mp4",
+      caption: "Thao tác Excel thật: ráp hoàn chỉnh Dashboard điều hành kinh doanh cuối Chương 8."
+    },
+
     // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
@@ -357,18 +399,6 @@
     autosumFill: {
       src: "assets/demos/sc-autosum-fill.mp4",
       caption: "Thao tác Excel thật: sao chép công thức bằng Ctrl+D và tự tính tổng bằng Alt+=."
-    },
-    condFormat: {
-      src: "assets/demos/c5-cond-format.mp4",
-      caption: "Thao tác Excel thật: Conditional Formatting tự tô đỏ tỷ lệ lỗi > 5% và thêm thanh Data Bars."
-    },
-    pivotTable: {
-      src: "assets/demos/c7-pivottable.mp4",
-      caption: "Thao tác Excel thật: tạo PivotTable tổng hợp 2 chiều Doanh thu theo Khu vực & Sản phẩm."
-    },
-    chart: {
-      src: "assets/demos/c8-chart.mp4",
-      caption: "Thao tác Excel thật: nhấn Alt+F1 chèn biểu đồ cột so sánh Doanh thu vs Mục tiêu."
     }
   };
 
@@ -454,9 +484,16 @@
       C7L09: CLIPS.c7l09,
       C7L10: CLIPS.c7l10,
       C7L11: CLIPS.c7l11,
-      C8L01: CLIPS.chart,
-      C8L02: CLIPS.chart,
-      C8L03: CLIPS.chart
+      C8L01: CLIPS.c8l01,
+      C8L02: CLIPS.c8l02,
+      C8L03: CLIPS.c8l03,
+      C8L04: CLIPS.c8l04,
+      C8L05: CLIPS.c8l05,
+      C8L06: CLIPS.c8l06,
+      C8L07: CLIPS.c8l07,
+      C8L08: CLIPS.c8l08,
+      C8L09: CLIPS.c8l09,
+      C8L10: CLIPS.c8l10
     },
     formulas: {
       SUM: CLIPS.c4l01,
@@ -522,7 +559,7 @@
       "Ctrl+B": CLIPS.c5l03,
       "Ctrl+E": CLIPS.c6l09,
       "Alt+F5": CLIPS.c7l09,
-      "Alt+F1": CLIPS.chart,
+      "Alt+F1": CLIPS.c8l02,
       "Ctrl+Shift+%": CLIPS.c1l07
     }
   };
