@@ -346,3 +346,11 @@ body.avp-new-home .dashboard {
   .avp-lp-banner { margin-top: 5px; padding: 4px 8px; }
   .avp-lp-pill-sub { display: none; }
 }
+@media (orientation: landscape) and (min-width: 761px) {
+  body.avp-new-home .dashboard {
+    grid-template-rows: minmax(0, 1.08fr) minmax(0, .72fr) !important;
+  }
+  body.avp-new-home .hero-live {
+    margin-top: clamp(10px, 1.6vh, 18px) !important;
+  }
+}

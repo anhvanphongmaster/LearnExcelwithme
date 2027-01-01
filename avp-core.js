@@ -59,7 +59,21 @@
   }
   /* Legacy floating robot, draggable launcher, mini-preview and floating hub
      were removed. Page context and local learning history above remain intact. */
-  if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));
+  if('serviceWorker'in navigator)window.addEventListener('load',()=>{
+    const hadController=!!navigator.serviceWorker.controller;
+    let refreshing=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!hadController||refreshing)return;
+      try{
+        const nowTs=Date.now(),last=Number(sessionStorage.getItem('avp_sw_reload_ts')||0);
+        if(nowTs-last<15000)return;
+        sessionStorage.setItem('avp_sw_reload_ts',String(nowTs));
+      }catch(_){}
+      refreshing=true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg?.update?.().catch(()=>{})).catch(()=>{});
+  });
   // Lưu lời mời cài PWA để giao diện sau đăng nhập gọi trong thao tác nhấn của người dùng.
   let deferredInstallPrompt=null;
   window.AVPInstallPromptAvailable=false;

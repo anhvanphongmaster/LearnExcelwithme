@@ -3,6 +3,54 @@
   "use strict";
 
   const CLIPS = {
+    c1l01: {
+      src: "assets/demos/c1l01.mp4",
+      caption: "Thao tác Excel thật: làm quen giao diện, xem Name Box, Formula Bar và đổi tên Sheet."
+    },
+    c1l02: {
+      src: "assets/demos/c1l02.mp4",
+      caption: "Thao tác Excel thật: tạo & tách 3 sheet Data, Master, Report trong Workbook."
+    },
+    c1l03: {
+      src: "assets/demos/c1l03.mp4",
+      caption: "Thao tác Excel thật: đọc đúng địa chỉ ô (C5) và chọn vùng dữ liệu (A1:C10)."
+    },
+    c1l04: {
+      src: "assets/demos/c1l04.mp4",
+      caption: "Thao tác Excel thật: chọn vùng bằng chuột và phân biệt con trỏ chọn / kéo Fill Handle."
+    },
+    c1l05: {
+      src: "assets/demos/c1l05.mp4",
+      caption: "Thao tác Excel thật: nhập dữ liệu, sửa nội dung bằng F2, xác nhận Enter và hủy bằng Esc."
+    },
+    c1l07: {
+      src: "assets/demos/c1l07.mp4",
+      caption: "Thao tác Excel thật: định dạng số tiền, ngày và tỷ lệ phần trăm chuẩn (Ctrl+Shift+%)."
+    },
+    c1l08: {
+      src: "assets/demos/c1l08.mp4",
+      caption: "Thao tác Excel thật: chỉnh độ rộng cột tự động tránh lỗi ###, căn lề rõ ràng."
+    },
+    c1l09: {
+      src: "assets/demos/c1l09.mp4",
+      caption: "Thao tác Excel thật: kéo Fill Handle (AutoFill) tạo nhanh STT và dãy dữ liệu."
+    },
+    c1l10: {
+      src: "assets/demos/c1l10.mp4",
+      caption: "Thao tác Excel thật: lưu file chuẩn .xlsx (Ctrl+S) và đặt tên rõ ràng dễ tìm."
+    },
+    c1l11: {
+      src: "assets/demos/c1l11.mp4",
+      caption: "Thao tác Excel thật: xem Print Preview (Ctrl+P) và chỉnh trang in vừa 1 chiều ngang."
+    },
+    c1l12: {
+      src: "assets/demos/c1l12.mp4",
+      caption: "Thao tác Excel thật: hoàn thiện bảng đơn hàng mẫu Chương 1 sạch và sẵn sàng in."
+    },
+    c3l04: {
+      src: "assets/demos/c3l04.mp4",
+      caption: "Thao tác Excel thật: nhấn F4 khóa tham chiếu tuyệt đối $E$1 rồi kéo Fill Handle tính VAT."
+    },
     autofill: {
       src: "assets/demos/c1-autofill.mp4",
       caption: "Excel thật: kéo AutoFill tạo nhanh STT (1, 2 → 10), ngày làm việc và thứ trong tuần."
@@ -67,11 +115,20 @@
 
   window.AVP_DEMO_CLIPS = {
     lessons: {
-      C1L07: CLIPS.percent,
-      C1L09: CLIPS.autofill,
+      C1L01: CLIPS.c1l01,
+      C1L02: CLIPS.c1l02,
+      C1L03: CLIPS.c1l03,
+      C1L04: CLIPS.c1l04,
+      C1L05: CLIPS.c1l05,
+      C1L07: CLIPS.c1l07,
+      C1L08: CLIPS.c1l08,
+      C1L09: CLIPS.c1l09,
+      C1L10: CLIPS.c1l10,
+      C1L11: CLIPS.c1l11,
+      C1L12: CLIPS.c1l12,
       C2L08: CLIPS.autosumFill,
       C2L10: CLIPS.tableFilter,
-      C3L04: CLIPS.absRef,
+      C3L04: CLIPS.c3l04,
       C3L06: CLIPS.showFormulas,
       C4L01: CLIPS.sumIf,
       C4L04: CLIPS.sumIf,
@@ -125,10 +182,13 @@
       "Ctrl+Shift+L": CLIPS.tableFilter,
       "Alt+=": CLIPS.autosumFill,
       "Ctrl+D": CLIPS.autosumFill,
-      "F4": CLIPS.absRef,
+      "F2": CLIPS.c1l05,
+      "F4": CLIPS.c3l04,
+      "Ctrl+S": CLIPS.c1l10,
+      "Ctrl+P": CLIPS.c1l11,
       "Ctrl+`": CLIPS.showFormulas,
       "Alt+F1": CLIPS.chart,
-      "Ctrl+Shift+%": CLIPS.percent
+      "Ctrl+Shift+%": CLIPS.c1l07
     }
   };
 })();

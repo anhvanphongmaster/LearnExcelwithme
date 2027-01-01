@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="homepage-rebuild.css?v=9">
 <link rel="stylesheet" href="avp-research-survey.css?v=20261220-landscape"><link rel="stylesheet" href="avp-app-shell.css?v=4"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LearnExcel">
 <link rel="stylesheet" href="home-code-hub.css?v=20261220-avp-dark14">
-<link rel="stylesheet" href="homepage-layout-final.css?v=9">
+<link rel="stylesheet" href="homepage-layout-final.css?v=20270101-v2ch1">
 <link rel="stylesheet" href="ai-chat.css?v=20261220-sidebar-chat">
 <link rel="stylesheet" href="avp-chat-galaxy.css?v=20261220-galaxy4">
 <link rel="stylesheet" href="avp-site-review.css?v=1">
 <link rel="stylesheet" href="global-search.css?v=20261229-dot1b">
-<link rel="stylesheet" href="avp-learning-path.css?v=20261229-dot1c">
+<link rel="stylesheet" href="avp-learning-path.css?v=20270101-v2ch1">
 <script src="supabase-config.js?v=20261031-chat-consistency1"></script>
 <script type="module" src="supabase-auth.js?v=20261031-chat-consistency1"></script>
 <script defer src="avp-content-state.js?v=1"></script>
@@ -808,7 +808,7 @@ body.avp-practice-library-open .visual-stage,body.avp-practice-library-open .orb
 <script src="professional-track-content.js?v=20261220-nativeflow2"></script>
 <script src="practice-grader.js?v=20261220-restore"></script>
 <script src="practice-library-native.js?v=20261220-guides-modal-close13"></script>
-<script src="chapter-lesson-procedures-v2.js"></script><script src="chapter-lesson-supplement-ch1-4.js?v=20261229-dot3"></script><script src="chapter-lesson-procedures-ch5-12.js"></script><script src="assets/demos/demo-map.js?v=20270101-fix"></script>
+<script src="chapter-lesson-procedures-v2.js"></script><script src="chapter-lesson-supplement-ch1-4.js?v=20270101-v2ch1"></script><script src="chapter-lesson-procedures-ch5-12.js"></script><script src="assets/demos/demo-map.js?v=20270101-v2ch1"></script>
 <!-- AVP PRODUCT RESEARCH SURVEY — inline, one submission per browser -->
 <section class="avp-research-survey" id="avpResearchSurvey" hidden aria-labelledby="avpResearchSurveyTitle">
   <div class="avp-research-shell">
@@ -942,7 +942,7 @@ body.avp-practice-library-open .visual-stage,body.avp-practice-library-open .orb
  }catch(_){location.replace(url);}
 })();
 </script>
-<script defer src="analytics-tracker.js"></script><script defer src="avp-core.js?v=20261031-chat-consistency1"></script><script defer src="cloud-sync-v11.js"></script><script defer src="home-code-hub.js?v=20261220-native-library2"></script>
+<script defer src="analytics-tracker.js"></script><script defer src="avp-core.js?v=20270101-v2ch1"></script><script defer src="cloud-sync-v11.js"></script><script defer src="home-code-hub.js?v=20261220-native-library2"></script>
 <div class="avp-tool-library" id="avpToolLibrary" hidden role="dialog" aria-modal="true" aria-labelledby="avpToolLibraryTitle">
  <div class="avp-tool-library-backdrop" data-tool-library-close></div>
  <section class="avp-tool-library-window">
@@ -1346,7 +1346,7 @@ const launchParams=new URLSearchParams(location.search),savedKnowledgeId=launchP
 if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if(savedArticle){state.category=savedArticle.categoryId;state.current=savedArticle.id;state.answered=false;open();setView('article');}else{console.warn('Không tìm thấy bài Kiến thức Excel đã lưu:',savedKnowledgeId);}}else if(savedFormulaId){const f=formulaBank.find(x=>x.id===savedFormulaId)||nestedBank.find(x=>x.id===savedFormulaId);if(f){formulaState.group=formulaBank.some(x=>x.id===f.id)?f.level:'__nested';formulaState.current=f.id;open();setView('formula-detail')}else console.warn('Không tìm thấy hàm đã lưu:',savedFormulaId)}else if(savedShortcutId){const item=shortcutBank.find(x=>String(x.id)===String(savedShortcutId));if(item){shortcutState.category=item.category;shortcutState.current=item.id;shortcutState.answered=false;open();setView('shortcut-detail')}else console.warn('Không tìm thấy phím tắt đã lưu:',savedShortcutId);}else if(savedFormatId){const item=formatItems.find(x=>String(x.id)===String(savedFormatId));if(item){formatState.category=item.category;formatState.current=item.id;open();setView('format-detail')}else console.warn('Không tìm thấy chủ đề Định dạng & dữ liệu đã lưu:',savedFormatId);}else if(savedOperationId){const item=operationGuides.find(x=>String(x.id)===String(savedOperationId));if(item){operationState.category=item.category;operationState.current=item.id;open();setView('operation-detail')}else console.warn('Không tìm thấy hướng dẫn thao tác đã lưu:',savedOperationId);}else if(savedWorkbookId){const item=workbookItems.find(x=>String(x.id)===String(savedWorkbookId));if(item){workbookState.category=item.group;workbookState.current=item.id;open();setView('workbook-detail')}else console.warn('Không tìm thấy workbook đã lưu:',savedWorkbookId);}else if(savedReferenceId){const item=referenceItems.find(x=>String(x.id)===String(savedReferenceId));if(item){referenceState.category=item.group;referenceState.current=item.id;open();setView('reference-detail')}else console.warn('Không tìm thấy tài liệu đã lưu:',savedReferenceId);}else if(openReferenceLibrary==='1'){open();setView('reference-groups')}else if(openWorkbookLibrary==='1'){open();setView('workbook-groups')}else if(openOperationLibrary==='1'){open();setView('operation-groups')}else if(openFormatLibrary==='1'){open();setView('format-groups')}else if(openShortcutLibrary==='1'){open();setView('shortcut-groups')}else if(openFormulaLibrary==='1'){open();setView('formula-groups')}else if(openKnowledgeLibrary==='1'){const kq=(launchParams.get('q')||'').trim().toLocaleLowerCase('vi');const match=kq?bank.find(x=>String(x.title||'').toLocaleLowerCase('vi')===kq)||bank.find(x=>String(x.title||'').toLocaleLowerCase('vi').includes(kq)):null;if(match){state.category=match.categoryId;state.current=match.id;state.answered=false;open();setView('article');}else{open();setView('categories');}}
 })();
 </script>
-<script defer src="avp-interaction.js?v=20261219-ripple1"></script>
+<script defer src="avp-interaction.js?v=20270101-v2ch1"></script>
 
 
 
@@ -1388,7 +1388,7 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
  }
 })();
 </script>
-<script defer src="avp-global-sidebar.js?v=20261220-feedback-nav-v5" data-avp-universal-sidebar-js="1"></script>
+<script defer src="avp-global-sidebar.js?v=20270101-v2ch1" data-avp-universal-sidebar-js="1"></script>
 
 <style id="avp-unified-overlay-exit">
 /* Shared circular back control, aligned to the upper-left corner of every app window. */
@@ -1445,6 +1445,6 @@ if(savedKnowledgeId){const savedArticle=bank.find(x=>x.id===savedKnowledgeId);if
   document.getElementById('avpLibraryClose')?.addEventListener('click',()=>document.querySelectorAll('#avpLibraryOverlay video').forEach(v=>{try{v.pause();}catch(_){}}));
 })();
 </script>
-<script defer src="avp-learning-path.js?v=20261229-dot1c"></script>
-<script defer src="avp-user-notifications.js?v=20261229-dot1"></script>
+<script defer src="avp-learning-path.js?v=20270101-v2ch1"></script>
+<script defer src="avp-user-notifications.js?v=20270101-v2ch1"></script>
 </body></html>

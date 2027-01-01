@@ -43,8 +43,6 @@
       passCriteria: "Nhập, sửa bằng F2, hủy bằng Esc và xóa bằng Delete thành thạo."
     },
     C1L07: {
-      demoVideo: "assets/demos/c1-percent-format.mp4",
-      demoCaption: "Minh họa Excel thật: so sánh gõ sai 8.5 (thành 850%) và gõ đúng 0.085 (thành 8.5%), rồi tính tỷ trọng.",
       concept: "Định dạng hiển thị (Number Format) chỉ đổi cách nhìn, KHÔNG đổi giá trị thật. Quan trọng nhất: gõ phần trăm thì gõ 8.5% (hoặc 0.085 rồi bấm %).",
       example: "Gõ 8.5 rồi bấm % sẽ biến thành 850% (sai gấp 100 lần). Hãy gõ 0.085 rồi bấm nút % để thành 8,5%.",
       selfCheck: "Gõ số 5 rồi bấm nút % trong Excel sẽ hiện bao nhiêu?",
@@ -59,8 +57,6 @@
       passCriteria: "Bảng không bị cắt chữ, không lỗi ###, số/chữ căn lề nhất quán."
     },
     C1L09: {
-      demoVideo: "assets/demos/c1-autofill.mp4",
-      demoCaption: "Minh họa Excel thật: kéo AutoFill tạo nhanh STT (1, 2 → 10), ngày làm việc và thứ trong tuần.",
       concept: "AutoFill (Fill Handle) tự nhận diện quy luật khi bạn kéo góc dưới phải ô: ngày tăng từng ngày, Thứ 2 → Thứ 3, hoặc dãy số 1, 2 → 3, 4.",
       example: "Gõ 1 vào A2, gõ 2 vào A3, quét cả hai ô rồi kéo xuống để tạo số thứ tự 1–20 nhanh chóng.",
       selfCheck: "Chỉ gõ số 1 rồi kéo thẳng xuống thì mặc định Excel điền gì?",
@@ -89,8 +85,6 @@
       passCriteria: "Hoàn thành file đơn hàng sạch, đẹp, có thể mở lại và in gọn trên 1 trang."
     },
     C3L04: {
-      demoVideo: "assets/demos/c3-abs-ref.mp4",
-      demoCaption: "Minh họa Excel thật: quên dấu $ khi kéo công thức VAT làm sai dòng dưới vs khóa $E$1 cho kết quả đúng.",
       concept: "Nhấn F4 để khóa địa chỉ ô cố định thành $E$1. Khi kéo công thức xuống nhiều dòng, Excel luôn giữ nguyên ô thuế suất/tỷ giá đó.",
       example: "=B3*$E$1 → kéo xuống dòng 4 vẫn là =B4*$E$1 (không bị trượt sang E2).",
       selfCheck: "Nếu quên dấu $ khi kéo công thức nhân với ô thuế suất E1 xuống dòng dưới, chuyện gì xảy ra?",
@@ -98,8 +92,6 @@
       passCriteria: "Dùng đúng phím F4 khóa ô cố định và kiểm tra công thức dòng 2 trở đi."
     },
     C4L01: {
-      demoVideo: "assets/demos/c4-sum-if.mp4",
-      demoCaption: "Minh họa Excel thật: dùng SUM tính tổng, AVERAGE tính trung bình và IF đánh giá Đạt / Chưa đạt.",
       concept: "SUM cộng toàn bộ số trong vùng, AVERAGE tính trung bình cộng (bỏ qua ô trống), và kéo Fill Handle để áp dụng công thức cho cả cột.",
       example: "=SUM(B2:B6) tính tổng doanh số; =AVERAGE(B2:B6) tính doanh số trung bình.",
       selfCheck: "Khác biệt giữa =SUM(B2:B6) và =AVERAGE(B2:B6) là gì?",
@@ -107,8 +99,6 @@
       passCriteria: "Tính đúng tổng và trung bình cho bảng doanh số và kiểm tra nhanh trên Status Bar."
     },
     C4L04: {
-      demoVideo: "assets/demos/c4-sum-if.mp4",
-      demoCaption: "Minh họa Excel thật: áp dụng hàm IF phân loại Đạt / Chưa đạt tự động theo ngưỡng doanh số.",
       concept: "Cú pháp =IF(điều_kiện, giá_trị_nếu_đúng, giá_trị_nếu_sai). Nếu kết quả là chữ, nhớ đặt trong dấu ngoặc kép \" \".",
       example: "=IF(B2>=10000000,\"Đạt\",\"Chưa đạt\") — doanh số từ 10 triệu trở lên ghi Đạt.",
       selfCheck: "Khi gõ =IF(B2>=10000000,Đạt,Chưa đạt) thiếu dấu ngoặc kép thì Excel báo lỗi gì?",
