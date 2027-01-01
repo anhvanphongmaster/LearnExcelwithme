@@ -429,6 +429,52 @@
       caption: "Thao tác Excel thật: tự động tổng hợp nhiều file tháng (T10, T11, T12) theo Khu vực."
     },
 
+    // Chapter 10 (11 clips - Data Analysis)
+    c10l01: {
+      src: "assets/demos/c10l01.mp4",
+      caption: "Thao tác Excel thật: khảo sát dữ liệu bằng COUNTA, COUNTBLANK, MIN và MAX."
+    },
+    c10l02: {
+      src: "assets/demos/c10l02.mp4",
+      caption: "Thao tác Excel thật: thống kê mô tả với AVERAGE, MEDIAN, STDEV.S và PERCENTILE.INC."
+    },
+    c10l03: {
+      src: "assets/demos/c10l03.mp4",
+      caption: "Thao tác Excel thật: phân tích doanh thu theo phân khúc khách hàng kèm tỷ trọng %."
+    },
+    c10l04: {
+      src: "assets/demos/c10l04.mp4",
+      caption: "Thao tác Excel thật: so sánh Thực tế vs Mục tiêu bằng % chênh lệch và Data Bars."
+    },
+    c10l05: {
+      src: "assets/demos/c10l05.mp4",
+      caption: "Thao tác Excel thật: phân tích xu hướng thời gian (% MoM) kèm biểu đồ Đường."
+    },
+    c10l06: {
+      src: "assets/demos/c10l06.mp4",
+      caption: "Thao tác Excel thật: phân tích tỷ trọng cơ cấu bằng =B2/$B$5 và biểu đồ Tròn."
+    },
+    c10l07: {
+      src: "assets/demos/c10l07.mp4",
+      caption: "Thao tác Excel thật: phân tích Pareto 80/20 (Cột số lỗi + Đường % lũy kế trục phụ)."
+    },
+    c10l08: {
+      src: "assets/demos/c10l08.mp4",
+      caption: "Thao tác Excel thật: tính chênh lệch tuyệt đối (=C2-B2) và % biến động giữa 2 kỳ."
+    },
+    c10l09: {
+      src: "assets/demos/c10l09.mp4",
+      caption: "Thao tác Excel thật: phát hiện ngoại lệ bất thường bằng độ lệch chuẩn STDEV.S."
+    },
+    c10l10: {
+      src: "assets/demos/c10l10.mp4",
+      caption: "Thao tác Excel thật: trình bày Key Insight ngắn gọn ngay cạnh biểu đồ trực quan."
+    },
+    c10l11: {
+      src: "assets/demos/c10l11.mp4",
+      caption: "Thao tác Excel thật: tổng hợp phân tích hiệu quả kinh doanh với KPI Cards động."
+    },
+
     // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
@@ -555,7 +601,18 @@
       C9L09: CLIPS.c9l09,
       C9L10: CLIPS.c9l10,
       C9L11: CLIPS.c9l11,
-      C9L12: CLIPS.c9l12
+      C9L12: CLIPS.c9l12,
+      C10L01: CLIPS.c10l01,
+      C10L02: CLIPS.c10l02,
+      C10L03: CLIPS.c10l03,
+      C10L04: CLIPS.c10l04,
+      C10L05: CLIPS.c10l05,
+      C10L06: CLIPS.c10l06,
+      C10L07: CLIPS.c10l07,
+      C10L08: CLIPS.c10l08,
+      C10L09: CLIPS.c10l09,
+      C10L10: CLIPS.c10l10,
+      C10L11: CLIPS.c10l11
     },
     formulas: {
       SUM: CLIPS.c4l01,
@@ -592,7 +649,10 @@
       LEFT: CLIPS.c4l10,
       MID: CLIPS.c4l10,
       RIGHT: CLIPS.c4l10,
-      LEN: CLIPS.c4l10
+      LEN: CLIPS.c4l10,
+      MEDIAN: CLIPS.c10l02,
+      "STDEV.S": CLIPS.c10l02,
+      "PERCENTILE.INC": CLIPS.c10l02
     },
     shortcuts: {
       "Ctrl+T": CLIPS.tableFilter,
