@@ -95,9 +95,53 @@
       src: "assets/demos/c2l12.mp4",
       caption: "Thao tác Excel thật: bỏ lọc và tính tổng nhanh bằng Alt+= cho bài tổng hợp Chương 2."
     },
+    c3l01: {
+      src: "assets/demos/c3l01.mp4",
+      caption: "Thao tác Excel thật: gõ công thức cơ bản =B2*C2 rồi kéo Fill Handle xuống cả cột."
+    },
+    c3l02: {
+      src: "assets/demos/c3l02.mp4",
+      caption: "Thao tác Excel thật: so sánh thứ tự phép tính có ngoặc =(A2+B2)*C2 và không ngoặc."
+    },
+    c3l03: {
+      src: "assets/demos/c3l03.mp4",
+      caption: "Thao tác Excel thật: tham chiếu tương đối tự đổi dòng khi kéo công thức xuống dưới."
+    },
     c3l04: {
       src: "assets/demos/c3l04.mp4",
-      caption: "Thao tác Excel thật: nhấn F4 khóa tham chiếu tuyệt đối $E$1 rồi kéo Fill Handle tính VAT."
+      caption: "Thao tác Excel thật: nhấn F4 khóa tham chiếu tuyệt đối $F$1 rồi kéo Fill Handle tính VAT."
+    },
+    c3l05: {
+      src: "assets/demos/c3l05.mp4",
+      caption: "Thao tác Excel thật: tham chiếu hỗn hợp =$A2*B$1 hoàn thiện nhanh cả bảng tính."
+    },
+    c3l06: {
+      src: "assets/demos/c3l06.mp4",
+      caption: "Thao tác Excel thật: điền nhanh công thức bằng Ctrl+D và kiểm tra bằng Ctrl+`."
+    },
+    c3l07: {
+      src: "assets/demos/c3l07.mp4",
+      caption: "Thao tác Excel thật: nối chuỗi bằng toán tử & để ghép Họ tên và tạo mã nhân viên."
+    },
+    c3l08: {
+      src: "assets/demos/c3l08.mp4",
+      caption: "Thao tác Excel thật: làm tròn số với ROUND, ROUNDUP và ROUNDDOWN."
+    },
+    c3l09: {
+      src: "assets/demos/c3l09.mp4",
+      caption: "Thao tác Excel thật: trừ 2 ngày tính số ngày và cộng 7 ngày ra hạn xử lý."
+    },
+    c3l10: {
+      src: "assets/demos/c3l10.mp4",
+      caption: "Thao tác Excel thật: dùng hàm IF cơ bản tự phân loại Đạt / Chưa đạt."
+    },
+    c3l11: {
+      src: "assets/demos/c3l11.mp4",
+      caption: "Thao tác Excel thật: bọc công thức trong IFERROR để xử lý sạch lỗi #DIV/0!."
+    },
+    c3l12: {
+      src: "assets/demos/c3l12.mp4",
+      caption: "Thao tác Excel thật: bài tổng hợp Chương 3 kết hợp VAT cố định và hàm IF phân loại."
     },
     autofill: {
       src: "assets/demos/c1-autofill.mp4",
@@ -186,8 +230,18 @@
       C2L10: CLIPS.c2l10,
       C2L11: CLIPS.c2l11,
       C2L12: CLIPS.c2l12,
+      C3L01: CLIPS.c3l01,
+      C3L02: CLIPS.c3l02,
+      C3L03: CLIPS.c3l03,
       C3L04: CLIPS.c3l04,
-      C3L06: CLIPS.showFormulas,
+      C3L05: CLIPS.c3l05,
+      C3L06: CLIPS.c3l06,
+      C3L07: CLIPS.c3l07,
+      C3L08: CLIPS.c3l08,
+      C3L09: CLIPS.c3l09,
+      C3L10: CLIPS.c3l10,
+      C3L11: CLIPS.c3l11,
+      C3L12: CLIPS.c3l12,
       C4L01: CLIPS.sumIf,
       C4L04: CLIPS.sumIf,
       C4L06: CLIPS.sumifCountif,
@@ -212,14 +266,17 @@
     formulas: {
       SUM: CLIPS.sumIf,
       AVERAGE: CLIPS.sumIf,
-      IF: CLIPS.sumIf,
+      IF: CLIPS.c3l10,
+      ROUND: CLIPS.c3l08,
+      ROUNDUP: CLIPS.c3l08,
+      ROUNDDOWN: CLIPS.c3l08,
       SUMIF: CLIPS.sumifCountif,
       COUNTIF: CLIPS.sumifCountif,
       SUMIFS: CLIPS.sumifCountif,
       COUNTIFS: CLIPS.sumifCountif,
       XLOOKUP: CLIPS.xlookupVlookup,
       VLOOKUP: CLIPS.xlookupVlookup,
-      IFERROR: CLIPS.xlookupVlookup,
+      IFERROR: CLIPS.c3l11,
       IFNA: CLIPS.xlookupVlookup,
       INDEX: CLIPS.indexMatch,
       MATCH: CLIPS.indexMatch,
@@ -253,12 +310,12 @@
       "Ctrl+Shift++": CLIPS.c2l07,
       "Ctrl+-": CLIPS.c2l07,
       "Alt+=": CLIPS.c2l12,
-      "Ctrl+D": CLIPS.autosumFill,
+      "Ctrl+D": CLIPS.c3l06,
       "F2": CLIPS.c1l05,
       "F4": CLIPS.c3l04,
       "Ctrl+S": CLIPS.c1l10,
       "Ctrl+P": CLIPS.c1l11,
-      "Ctrl+`": CLIPS.showFormulas,
+      "Ctrl+`": CLIPS.c3l06,
       "Alt+F1": CLIPS.chart,
       "Ctrl+Shift+%": CLIPS.c1l07
     }
