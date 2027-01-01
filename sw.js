@@ -1,8 +1,8 @@
-const CACHE="learnexcel-assets-v20261229-dot3-demos-zip";
+const CACHE="learnexcel-assets-v20270101-demos-b2";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css",
   "./avp-learning-path.js","./avp-learning-path.css",
-  "./chapter-lesson-supplement-ch1-4.js","./assets/excel-ui-diagram.svg",
+  "./chapter-lesson-supplement-ch1-4.js","./assets/excel-ui-diagram.svg","./assets/demos/demo-map.js",
   "./simple-nav.js","./theme-unified-v32.js","./avp-logo.svg","./avp-core.js","./global-search.js",
   "./analytics-tracker.js","./daily-header-badge-v1.js",
   "./avp-user-notifications.js","./avp-user-notifications.css",
