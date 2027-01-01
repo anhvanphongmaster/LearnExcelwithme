@@ -291,6 +291,52 @@
       caption: "Thao tác Excel thật: kiểm soát dữ liệu đầu vào hoàn chỉnh (bỏ trùng, Table, Dropdown, Total)."
     },
 
+    // Chapter 07 (11 clips)
+    c7l01: {
+      src: "assets/demos/c7l01.mp4",
+      caption: "Thao tác Excel thật: tạo PivotTable từ bảng dữ liệu gốc và đặt ngay cạnh để đối chiếu."
+    },
+    c7l02: {
+      src: "assets/demos/c7l02.mp4",
+      caption: "Thao tác Excel thật: sắp xếp đủ 4 vùng Filters (Năm), Rows, Columns và Values."
+    },
+    c7l03: {
+      src: "assets/demos/c7l03.mp4",
+      caption: "Thao tác Excel thật: đổi phép tính từ Sum sang Average và định dạng số #,##0."
+    },
+    c7l04: {
+      src: "assets/demos/c7l04.mp4",
+      caption: "Thao tác Excel thật: gom nhóm (Group) dữ liệu doanh thu theo từng tháng."
+    },
+    c7l05: {
+      src: "assets/demos/c7l05.mp4",
+      caption: "Thao tác Excel thật: lọc Label Filters giữ riêng các thị trường trọng điểm HN & HCM."
+    },
+    c7l06: {
+      src: "assets/demos/c7l06.mp4",
+      caption: "Thao tác Excel thật: chèn Slicer Khu vực và bấm lọc tương tác chỉ 1 cú click."
+    },
+    c7l07: {
+      src: "assets/demos/c7l07.mp4",
+      caption: "Thao tác Excel thật: tạo PivotChart tự động cập nhật theo PivotTable."
+    },
+    c7l08: {
+      src: "assets/demos/c7l08.mp4",
+      caption: "Thao tác Excel thật: nối 1 Slicer (Report Connections) điều khiển đồng thời 2 PivotTable."
+    },
+    c7l09: {
+      src: "assets/demos/c7l09.mp4",
+      caption: "Thao tác Excel thật: sửa số nguồn và nhấn Alt+F5 (Refresh) cập nhật PivotTable ngay."
+    },
+    c7l10: {
+      src: "assets/demos/c7l10.mp4",
+      caption: "Thao tác Excel thật: thêm cột Tỷ trọng % (% of Column Total) cho báo cáo tổng hợp."
+    },
+    c7l11: {
+      src: "assets/demos/c7l11.mp4",
+      caption: "Thao tác Excel thật: báo cáo doanh số 2 chiều theo cửa hàng kèm Slicer lọc nhóm SP."
+    },
+
     // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
@@ -397,10 +443,17 @@
       C6L10: CLIPS.c6l10,
       C6L11: CLIPS.c6l11,
       C6L12: CLIPS.c6l12,
-      C7L01: CLIPS.pivotTable,
-      C7L02: CLIPS.pivotTable,
-      C7L03: CLIPS.pivotTable,
-      C7L10: CLIPS.pivotTable,
+      C7L01: CLIPS.c7l01,
+      C7L02: CLIPS.c7l02,
+      C7L03: CLIPS.c7l03,
+      C7L04: CLIPS.c7l04,
+      C7L05: CLIPS.c7l05,
+      C7L06: CLIPS.c7l06,
+      C7L07: CLIPS.c7l07,
+      C7L08: CLIPS.c7l08,
+      C7L09: CLIPS.c7l09,
+      C7L10: CLIPS.c7l10,
+      C7L11: CLIPS.c7l11,
       C8L01: CLIPS.chart,
       C8L02: CLIPS.chart,
       C8L03: CLIPS.chart
@@ -468,6 +521,7 @@
       "Ctrl+`": CLIPS.c3l06,
       "Ctrl+B": CLIPS.c5l03,
       "Ctrl+E": CLIPS.c6l09,
+      "Alt+F5": CLIPS.c7l09,
       "Alt+F1": CLIPS.chart,
       "Ctrl+Shift+%": CLIPS.c1l07
     }
