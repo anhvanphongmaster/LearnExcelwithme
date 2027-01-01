@@ -583,6 +583,114 @@
     autosumFill: {
       src: "assets/demos/sc-autosum-fill.mp4",
       caption: "Thao tác Excel thật: sao chép công thức bằng Ctrl+D và tự tính tổng bằng Alt+=."
+    },
+
+    // Đợt 4D-1: Remaining Formulas (18 clips)
+    fMathBasic: {
+      src: "assets/demos/f-math-basic.mp4",
+      caption: "Thao tác Excel thật: dùng PRODUCT, ABS, INT và MOD để xử lý phép toán cơ bản."
+    },
+    fSubtotalAgg: {
+      src: "assets/demos/f-subtotal-agg.mp4",
+      caption: "Thao tác Excel thật: dùng SUBTOTAL & AGGREGATE bỏ qua dòng ẩn/lỗi khi lọc dữ liệu."
+    },
+    fIfsLogic: {
+      src: "assets/demos/f-ifs-logic.mp4",
+      caption: "Thao tác Excel thật: kiểm tra nhiều ngưỡng với IFS, đảo logic NOT và XOR."
+    },
+    fIsCheck: {
+      src: "assets/demos/f-is-check.mp4",
+      caption: "Thao tác Excel thật: kiểm tra kiểu dữ liệu từng ô bằng ISBLANK, ISNUMBER, ISTEXT."
+    },
+    fCondAdv: {
+      src: "assets/demos/f-cond-adv.mp4",
+      caption: "Thao tác Excel thật: thống kê có điều kiện nâng cao với AVERAGEIF(S), MAXIFS, MINIFS."
+    },
+    fHlookupChoose: {
+      src: "assets/demos/f-hlookup-choose.mp4",
+      caption: "Thao tác Excel thật: tra cứu ngang bằng HLOOKUP và chọn nhãn bằng CHOOSE."
+    },
+    fSortTakeDrop: {
+      src: "assets/demos/f-sort-take-drop.mp4",
+      caption: "Thao tác Excel thật: sắp xếp động bằng SORTBY và cắt dòng bằng TAKE / DROP."
+    },
+    fStackChoose: {
+      src: "assets/demos/f-stack-choose.mp4",
+      caption: "Thao tác Excel thật: ghép mảng VSTACK/HSTACK và chọn cột/dòng bằng CHOOSECOLS/CHOOSEROWS."
+    },
+    fTextConv: {
+      src: "assets/demos/f-text-conv.mp4",
+      caption: "Thao tác Excel thật: định dạng số thành chữ (TEXT), ép số (VALUE/NUMBERVALUE) và CLEAN."
+    },
+    fTextFindSub: {
+      src: "assets/demos/f-text-find-sub.mp4",
+      caption: "Thao tác Excel thật: dò vị trí (FIND/SEARCH) và thay thế chuỗi (SUBSTITUTE/REPLACE)."
+    },
+    fTextJoinSplit: {
+      src: "assets/demos/f-text-join-split.mp4",
+      caption: "Thao tác Excel thật: nối danh sách TEXTJOIN/CONCAT và tách chuỗi TEXTBEFORE/TEXTAFTER/TEXTSPLIT."
+    },
+    fDateTodayParts: {
+      src: "assets/demos/f-date-today-parts.mp4",
+      caption: "Thao tác Excel thật: lấy ngày hiện tại (TODAY/NOW), tạo ngày DATE và tách YEAR/MONTH/DAY."
+    },
+    fDateWorkEomonth: {
+      src: "assets/demos/f-date-work-eomonth.mp4",
+      caption: "Thao tác Excel thật: tính cuối tháng EOMONTH, cộng tháng EDATE, WORKDAY/NETWORKDAYS, WEEKNUM."
+    },
+    fDateDiff: {
+      src: "assets/demos/f-date-diff.mp4",
+      caption: "Thao tác Excel thật: tính số ngày bằng DAYS và chênh lệch tháng/năm tròn bằng DATEDIF."
+    },
+    fStatsRank: {
+      src: "assets/demos/f-stats-rank.mp4",
+      caption: "Thao tác Excel thật: xếp hạng RANK.EQ, lớn/nhỏ thứ k (LARGE/SMALL), MODE.SNGL, STDEV.P."
+    },
+    fSumproductMath: {
+      src: "assets/demos/f-sumproduct-math.mp4",
+      caption: "Thao tác Excel thật: nhân cộng mảng SUMPRODUCT, POWER, SQRT, QUOTIENT, SIGN, RAND/RANDBETWEEN."
+    },
+    fSeqLetLambda: {
+      src: "assets/demos/f-seq-let-lambda.mp4",
+      caption: "Thao tác Excel thật: tạo dãy động SEQUENCE/RANDARRAY, đặt biến LET và hàm tùy chỉnh LAMBDA."
+    },
+    fMapScanReduce: {
+      src: "assets/demos/f-map-scan-reduce.mp4",
+      caption: "Thao tác Excel thật: biến đổi mảng động bằng MAP, BYROW, BYCOL, SCAN và REDUCE."
+    },
+
+    // Đợt 4D-2: Remaining Shortcuts (8 clips)
+    scFindGoto: {
+      src: "assets/demos/sc-find-goto.mp4",
+      caption: "Thao tác Excel thật: tìm nhanh (Ctrl+F), nhảy tới ô (Ctrl+G) và chèn liên kết (Ctrl+K)."
+    },
+    scEditEnterDate: {
+      src: "assets/demos/sc-edit-enter-date.mp4",
+      caption: "Thao tác Excel thật: chèn ngày/giờ (Ctrl+; / Ctrl+Shift+;), xuống dòng Alt+Enter và Ctrl+Enter."
+    },
+    scFontFormat1: {
+      src: "assets/demos/sc-font-format-1.mp4",
+      caption: "Thao tác Excel thật: in nghiêng (Ctrl+I), gạch chân (Ctrl+U) và mở Format Cells (Ctrl+1)."
+    },
+    scRowColHide: {
+      src: "assets/demos/sc-row-col-hide.mp4",
+      caption: "Thao tác Excel thật: chọn nhanh dòng/cột (Shift/Ctrl+Space) và ẩn/hiện (Ctrl+9/0)."
+    },
+    scNumfmtPack: {
+      src: "assets/demos/sc-numfmt-pack.mp4",
+      caption: "Thao tác Excel thật: đổi nhanh định dạng số bằng Ctrl+Shift+ (! / $ / # / ~)."
+    },
+    scSheetNavWin: {
+      src: "assets/demos/sc-sheet-nav-win.mp4",
+      caption: "Thao tác Excel thật: chuyển Sheet (Ctrl+PgUp/PgDn), quản lý file (Ctrl+N/O/W) & cửa sổ."
+    },
+    scCalcF9Fx: {
+      src: "assets/demos/sc-calc-f9-fx.mp4",
+      caption: "Thao tác Excel thật: mở hộp hàm (Shift+F3), mở rộng thanh công thức và tính lại (F9)."
+    },
+    scFillRightSelect: {
+      src: "assets/demos/sc-fill-right-select.mp4",
+      caption: "Thao tác Excel thật: Fill Right (Ctrl+R), chọn bảng (Ctrl+Shift+*), Alt+↓ và tạo biểu đồ F11."
     }
   };
 
@@ -761,7 +869,93 @@
       LEN: CLIPS.c4l10,
       MEDIAN: CLIPS.c10l02,
       "STDEV.S": CLIPS.c10l02,
-      "PERCENTILE.INC": CLIPS.c10l02
+      "PERCENTILE.INC": CLIPS.c10l02,
+      PRODUCT: CLIPS.fMathBasic,
+      ABS: CLIPS.fMathBasic,
+      INT: CLIPS.fMathBasic,
+      MOD: CLIPS.fMathBasic,
+      SUBTOTAL: CLIPS.fSubtotalAgg,
+      AGGREGATE: CLIPS.fSubtotalAgg,
+      IFS: CLIPS.fIfsLogic,
+      NOT: CLIPS.fIfsLogic,
+      XOR: CLIPS.fIfsLogic,
+      ISBLANK: CLIPS.fIsCheck,
+      ISNUMBER: CLIPS.fIsCheck,
+      ISTEXT: CLIPS.fIsCheck,
+      AVERAGEIF: CLIPS.fCondAdv,
+      AVERAGEIFS: CLIPS.fCondAdv,
+      MAXIFS: CLIPS.fCondAdv,
+      MINIFS: CLIPS.fCondAdv,
+      HLOOKUP: CLIPS.fHlookupChoose,
+      CHOOSE: CLIPS.fHlookupChoose,
+      SORTBY: CLIPS.fSortTakeDrop,
+      TAKE: CLIPS.fSortTakeDrop,
+      DROP: CLIPS.fSortTakeDrop,
+      VSTACK: CLIPS.fStackChoose,
+      HSTACK: CLIPS.fStackChoose,
+      CHOOSECOLS: CLIPS.fStackChoose,
+      CHOOSEROWS: CLIPS.fStackChoose,
+      TEXT: CLIPS.fTextConv,
+      VALUE: CLIPS.fTextConv,
+      NUMBERVALUE: CLIPS.fTextConv,
+      CLEAN: CLIPS.fTextConv,
+      FIND: CLIPS.fTextFindSub,
+      SEARCH: CLIPS.fTextFindSub,
+      SUBSTITUTE: CLIPS.fTextFindSub,
+      REPLACE: CLIPS.fTextFindSub,
+      TEXTJOIN: CLIPS.fTextJoinSplit,
+      CONCAT: CLIPS.fTextJoinSplit,
+      TEXTSPLIT: CLIPS.fTextJoinSplit,
+      TEXTBEFORE: CLIPS.fTextJoinSplit,
+      TEXTAFTER: CLIPS.fTextJoinSplit,
+      TODAY: CLIPS.fDateTodayParts,
+      NOW: CLIPS.fDateTodayParts,
+      DATE: CLIPS.fDateTodayParts,
+      DATEVALUE: CLIPS.fDateTodayParts,
+      YEAR: CLIPS.fDateTodayParts,
+      MONTH: CLIPS.fDateTodayParts,
+      DAY: CLIPS.fDateTodayParts,
+      EOMONTH: CLIPS.fDateWorkEomonth,
+      EDATE: CLIPS.fDateWorkEomonth,
+      NETWORKDAYS: CLIPS.fDateWorkEomonth,
+      WORKDAY: CLIPS.fDateWorkEomonth,
+      WEEKDAY: CLIPS.fDateWorkEomonth,
+      WEEKNUM: CLIPS.fDateWorkEomonth,
+      DAYS: CLIPS.fDateDiff,
+      DATEDIF: CLIPS.fDateDiff,
+      LARGE: CLIPS.fStatsRank,
+      SMALL: CLIPS.fStatsRank,
+      "MODE.SNGL": CLIPS.fStatsRank,
+      "RANK.EQ": CLIPS.fStatsRank,
+      "STDEV.P": CLIPS.fStatsRank,
+      SUMPRODUCT: CLIPS.fSumproductMath,
+      QUOTIENT: CLIPS.fSumproductMath,
+      POWER: CLIPS.fSumproductMath,
+      SQRT: CLIPS.fSumproductMath,
+      SIGN: CLIPS.fSumproductMath,
+      RAND: CLIPS.fSumproductMath,
+      RANDBETWEEN: CLIPS.fSumproductMath,
+      SEQUENCE: CLIPS.fSeqLetLambda,
+      RANDARRAY: CLIPS.fSeqLetLambda,
+      LET: CLIPS.fSeqLetLambda,
+      LAMBDA: CLIPS.fSeqLetLambda,
+      MAP: CLIPS.fMapScanReduce,
+      BYROW: CLIPS.fMapScanReduce,
+      BYCOL: CLIPS.fMapScanReduce,
+      REDUCE: CLIPS.fMapScanReduce,
+      SCAN: CLIPS.fMapScanReduce,
+      "IF + AND": CLIPS.c4l05,
+      "IF + OR": CLIPS.c4l05,
+      "IF + COUNTIFS": CLIPS.c4l08,
+      "IF + SUMIFS": CLIPS.c4l08,
+      "IFERROR + XLOOKUP": CLIPS.xlookupVlookup,
+      "INDEX + MATCH + IFERROR": CLIPS.indexMatch,
+      "IF + LEFT": CLIPS.c4l10,
+      "IF + SEARCH": CLIPS.fTextFindSub,
+      "ROUND + SUMIFS": CLIPS.c3l08,
+      "LET + IF": CLIPS.fSeqLetLambda,
+      "FILTER + SORT": CLIPS.filterUnique,
+      "IF + XLOOKUP": CLIPS.xlookupVlookup
     },
     shortcuts: {
       "Ctrl+T": CLIPS.tableFilter,
@@ -794,7 +988,46 @@
       "Alt+F8": CLIPS.c11l01,
       "Alt+F11": CLIPS.c11l02,
       "Shift+F11": CLIPS.c12l04,
-      "Ctrl+Shift+%": CLIPS.c1l07
+      "Ctrl+Shift+%": CLIPS.c1l07,
+      "Ctrl+F": CLIPS.scFindGoto,
+      "Ctrl+G": CLIPS.scFindGoto,
+      "Ctrl+K": CLIPS.scFindGoto,
+      "Alt+Enter": CLIPS.scEditEnterDate,
+      "Ctrl+;": CLIPS.scEditEnterDate,
+      "Ctrl+Shift+;": CLIPS.scEditEnterDate,
+      "Ctrl+Enter": CLIPS.scEditEnterDate,
+      "Delete": CLIPS.scEditEnterDate,
+      "Ctrl+I": CLIPS.scFontFormat1,
+      "Ctrl+U": CLIPS.scFontFormat1,
+      "Ctrl+1": CLIPS.scFontFormat1,
+      "Shift+Space": CLIPS.scRowColHide,
+      "Ctrl+Space": CLIPS.scRowColHide,
+      "Ctrl+9": CLIPS.scRowColHide,
+      "Ctrl+0": CLIPS.scRowColHide,
+      "Ctrl+Shift+9": CLIPS.scRowColHide,
+      "Ctrl+Shift+0": CLIPS.scRowColHide,
+      "Ctrl+Shift+$": CLIPS.scNumfmtPack,
+      "Ctrl+Shift+#": CLIPS.scNumfmtPack,
+      "Ctrl+Shift+!": CLIPS.scNumfmtPack,
+      "Ctrl+Shift+~": CLIPS.scNumfmtPack,
+      "Ctrl+PageUp": CLIPS.scSheetNavWin,
+      "Ctrl+PageDown": CLIPS.scSheetNavWin,
+      "Ctrl+N": CLIPS.scSheetNavWin,
+      "Ctrl+O": CLIPS.scSheetNavWin,
+      "Ctrl+W": CLIPS.scSheetNavWin,
+      "Ctrl+Tab": CLIPS.scSheetNavWin,
+      "Ctrl+F6": CLIPS.scSheetNavWin,
+      "Shift+F3": CLIPS.scCalcF9Fx,
+      "F9": CLIPS.scCalcF9Fx,
+      "Shift+F9": CLIPS.scCalcF9Fx,
+      "Ctrl+Alt+F9": CLIPS.scCalcF9Fx,
+      "Ctrl+Shift+U": CLIPS.scCalcF9Fx,
+      "Ctrl+R": CLIPS.scFillRightSelect,
+      "Ctrl+Shift+End": CLIPS.scFillRightSelect,
+      "Ctrl+Shift+*": CLIPS.scFillRightSelect,
+      "Ctrl+Shift+O": CLIPS.scFillRightSelect,
+      "Alt+Down": CLIPS.scFillRightSelect,
+      "F11": CLIPS.scFillRightSelect
     }
   };
 })();
