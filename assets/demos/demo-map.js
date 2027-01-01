@@ -241,6 +241,56 @@
       caption: "Thao tác Excel thật: chuẩn hóa toàn bộ bảng báo cáo bằng các công cụ trên Ribbon."
     },
 
+    // Chapter 06 (12 clips)
+    c6l01: {
+      src: "assets/demos/c6l01.mp4",
+      caption: "Thao tác Excel thật: nhấn Ctrl+T chuyển vùng dữ liệu thành Excel Table thông minh."
+    },
+    c6l02: {
+      src: "assets/demos/c6l02.mp4",
+      caption: "Thao tác Excel thật: đặt tên Table chuẩn (tblDoanhThu) và bật dòng Total Row."
+    },
+    c6l03: {
+      src: "assets/demos/c6l03.mp4",
+      caption: "Thao tác Excel thật: viết Structured Reference =[@SL]*[@[Đơn giá]] tự điền cả cột."
+    },
+    c6l04: {
+      src: "assets/demos/c6l04.mp4",
+      caption: "Thao tác Excel thật: sắp xếp giảm dần và lọc dữ liệu theo Khu vực trong Table."
+    },
+    c6l05: {
+      src: "assets/demos/c6l05.mp4",
+      caption: "Thao tác Excel thật: tạo danh sách chọn thả xuống (Data Validation List) tránh gõ sai."
+    },
+    c6l06: {
+      src: "assets/demos/c6l06.mp4",
+      caption: "Thao tác Excel thật: thiết lập danh sách chọn phụ thuộc theo Nhóm sản phẩm."
+    },
+    c6l07: {
+      src: "assets/demos/c6l07.mp4",
+      caption: "Thao tác Excel thật: phát hiện dòng trùng lặp và làm sạch bằng Remove Duplicates."
+    },
+    c6l08: {
+      src: "assets/demos/c6l08.mp4",
+      caption: "Thao tác Excel thật: tách chuỗi gộp thành nhiều cột bằng Data → Text to Columns."
+    },
+    c6l09: {
+      src: "assets/demos/c6l09.mp4",
+      caption: "Thao tác Excel thật: gõ 1 dòng mẫu rồi nhấn Ctrl+E (Flash Fill) tự tách cả cột."
+    },
+    c6l10: {
+      src: "assets/demos/c6l10.mp4",
+      caption: "Thao tác Excel thật: dùng Conditional Formatting tô đỏ lỗi > 5% và thêm Data Bars."
+    },
+    c6l11: {
+      src: "assets/demos/c6l11.mp4",
+      caption: "Thao tác Excel thật: mở khóa ô nhập liệu rồi Protect Sheet bảo vệ công thức."
+    },
+    c6l12: {
+      src: "assets/demos/c6l12.mp4",
+      caption: "Thao tác Excel thật: kiểm soát dữ liệu đầu vào hoàn chỉnh (bỏ trùng, Table, Dropdown, Total)."
+    },
+
     // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
@@ -335,9 +385,18 @@
       C5L08: CLIPS.c5l08,
       C5L09: CLIPS.c5l09,
       C5L10: CLIPS.c5l10,
-      C6L01: CLIPS.tableFilter,
-      C6L04: CLIPS.tableFilter,
-      C6L10: CLIPS.condFormat,
+      C6L01: CLIPS.c6l01,
+      C6L02: CLIPS.c6l02,
+      C6L03: CLIPS.c6l03,
+      C6L04: CLIPS.c6l04,
+      C6L05: CLIPS.c6l05,
+      C6L06: CLIPS.c6l06,
+      C6L07: CLIPS.c6l07,
+      C6L08: CLIPS.c6l08,
+      C6L09: CLIPS.c6l09,
+      C6L10: CLIPS.c6l10,
+      C6L11: CLIPS.c6l11,
+      C6L12: CLIPS.c6l12,
       C7L01: CLIPS.pivotTable,
       C7L02: CLIPS.pivotTable,
       C7L03: CLIPS.pivotTable,
@@ -408,6 +467,7 @@
       "Ctrl+P": CLIPS.c1l11,
       "Ctrl+`": CLIPS.c3l06,
       "Ctrl+B": CLIPS.c5l03,
+      "Ctrl+E": CLIPS.c6l09,
       "Alt+F1": CLIPS.chart,
       "Ctrl+Shift+%": CLIPS.c1l07
     }
