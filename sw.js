@@ -1,4 +1,4 @@
-const CACHE="learnexcel-assets-v20270101-demos-b2";
+const CACHE="learnexcel-assets-v20270101-demos-fix";
 const ASSETS=[
   "./simple-nav.css","./avp-core.css",
   "./avp-learning-path.js","./avp-learning-path.css",
@@ -99,6 +99,7 @@ self.addEventListener("fetch",event=>{
   if(req.method!=="GET") return;
   const url=new URL(req.url);
   if(url.origin!==self.location.origin) return;
+  if(req.headers.has("range")||/\.(?:mp4|webm|zip|xlsx)$/i.test(url.pathname)) return;
   if(url.pathname.endsWith("/simple-nav.js")){
     event.respondWith(simpleNavWithDailyBadge(req));
     return;
