@@ -1,8 +1,9 @@
-/* Central registry mapping Excel lessons, formulas, and shortcuts to real Excel MP4 demo clips. */
+/* Central registry mapping Excel lessons, formulas, and shortcuts to real Engine v2 Excel MP4 demo clips. */
 (() => {
   "use strict";
 
   const CLIPS = {
+    // Chapter 01 (11 clips)
     c1l01: {
       src: "assets/demos/c1l01.mp4",
       caption: "Thao tác Excel thật: làm quen giao diện, xem Name Box, Formula Bar và đổi tên Sheet."
@@ -47,6 +48,8 @@
       src: "assets/demos/c1l12.mp4",
       caption: "Thao tác Excel thật: hoàn thiện bảng đơn hàng mẫu Chương 1 sạch và sẵn sàng in."
     },
+
+    // Chapter 02 (12 clips)
     c2l01: {
       src: "assets/demos/c2l01.mp4",
       caption: "Thao tác Excel thật: dùng Name Box, Ctrl+↓ và Ctrl+Home để di chuyển nhanh trong bảng."
@@ -95,6 +98,8 @@
       src: "assets/demos/c2l12.mp4",
       caption: "Thao tác Excel thật: bỏ lọc và tính tổng nhanh bằng Alt+= cho bài tổng hợp Chương 2."
     },
+
+    // Chapter 03 (12 clips)
     c3l01: {
       src: "assets/demos/c3l01.mp4",
       caption: "Thao tác Excel thật: gõ công thức cơ bản =B2*C2 rồi kéo Fill Handle xuống cả cột."
@@ -143,65 +148,89 @@
       src: "assets/demos/c3l12.mp4",
       caption: "Thao tác Excel thật: bài tổng hợp Chương 3 kết hợp VAT cố định và hàm IF phân loại."
     },
-    autofill: {
-      src: "assets/demos/c1-autofill.mp4",
-      caption: "Excel thật: kéo AutoFill tạo nhanh STT (1, 2 → 10), ngày làm việc và thứ trong tuần."
+
+    // Chapter 04 (12 clips)
+    c4l01: {
+      src: "assets/demos/c4l01.mp4",
+      caption: "Thao tác Excel thật: gõ =SUM và =AVERAGE tính tổng và trung bình doanh số."
     },
-    percent: {
-      src: "assets/demos/c1-percent-format.mp4",
-      caption: "Excel thật: gõ sai 8.5 (thành 850%) vs gõ đúng 0.085 (thành 8.5%) rồi tính tỷ trọng."
+    c4l02: {
+      src: "assets/demos/c4l02.mp4",
+      caption: "Thao tác Excel thật: tìm giá trị nhỏ nhất (MIN), lớn nhất (MAX) và đếm số (COUNT)."
     },
-    absRef: {
-      src: "assets/demos/c3-abs-ref.mp4",
-      caption: "Excel thật: thiếu dấu $ khi kéo công thức VAT làm sai dòng dưới vs khóa $E$1 bằng phím F4."
+    c4l03: {
+      src: "assets/demos/c4l03.mp4",
+      caption: "Thao tác Excel thật: đếm ô đã nhập (COUNTA) và phát hiện ô trống (COUNTBLANK)."
     },
-    sumIf: {
-      src: "assets/demos/c4-sum-if.mp4",
-      caption: "Excel thật: tính tổng SUM, trung bình AVERAGE và phân loại Đạt / Chưa đạt bằng IF."
+    c4l04: {
+      src: "assets/demos/c4l04.mp4",
+      caption: "Thao tác Excel thật: dùng hàm IF phân loại Không lỗi / Có lỗi và kéo Fill Handle."
     },
-    sumifCountif: {
-      src: "assets/demos/f-sumif-countif.mp4",
-      caption: "Excel thật: tổng hợp & đếm có điều kiện với SUMIF, COUNTIF, SUMIFS và COUNTIFS."
+    c4l05: {
+      src: "assets/demos/c4l05.mp4",
+      caption: "Thao tác Excel thật: kết hợp AND / OR trong IF để kiểm tra nhiều điều kiện cùng lúc."
     },
+    c4l06: {
+      src: "assets/demos/c4l06.mp4",
+      caption: "Thao tác Excel thật: tính tổng doanh thu theo cửa hàng bằng SUMIF."
+    },
+    c4l07: {
+      src: "assets/demos/c4l07.mp4",
+      caption: "Thao tác Excel thật: đếm số đơn Đạt / Lỗi tự động bằng COUNTIF."
+    },
+    c4l08: {
+      src: "assets/demos/c4l08.mp4",
+      caption: "Thao tác Excel thật: tổng hợp và đếm đa điều kiện với SUMIFS và COUNTIFS."
+    },
+    c4l09: {
+      src: "assets/demos/c4l09.mp4",
+      caption: "Thao tác Excel thật: bọc công thức trong IFERROR để thay lỗi #DIV/0! bằng chữ dễ hiểu."
+    },
+    c4l10: {
+      src: "assets/demos/c4l10.mp4",
+      caption: "Thao tác Excel thật: tách mã nhân viên bằng LEFT, MID, RIGHT và đếm độ dài LEN."
+    },
+    c4l11: {
+      src: "assets/demos/c4l11.mp4",
+      caption: "Thao tác Excel thật: làm sạch chữ thừa với TRIM và chuẩn hóa hoa/thường bằng PROPER, UPPER."
+    },
+    c4l12: {
+      src: "assets/demos/c4l12.mp4",
+      caption: "Thao tác Excel thật: tổng hợp Chương 4 kết hợp Thành tiền, IF đánh giá và SUMIF."
+    },
+
+    // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
-      caption: "Excel thật: tra cứu mã nhân viên bằng XLOOKUP, VLOOKUP và bắt lỗi bằng IFERROR."
+      caption: "Thao tác Excel thật: tra cứu mã NV bằng XLOOKUP, IFERROR+VLOOKUP và bắt gọn mã không tồn tại."
     },
     indexMatch: {
       src: "assets/demos/f-index-match.mp4",
-      caption: "Excel thật: tra cứu ngược sang cột bên trái bằng bộ đôi INDEX + MATCH."
+      caption: "Thao tác Excel thật: tra cứu ngược sang cột bên trái bằng bộ đôi INDEX + MATCH."
     },
     filterUnique: {
       src: "assets/demos/f-filter-unique.mp4",
-      caption: "Excel thật: tách danh sách duy nhất bằng UNIQUE và lọc động theo điều kiện bằng FILTER."
-    },
-    textClean: {
-      src: "assets/demos/f-text-clean.mp4",
-      caption: "Excel thật: làm sạch & tách chuỗi bằng TRIM, UPPER, LEFT, MID, RIGHT và LEN."
+      caption: "Thao tác Excel thật: tách danh sách không trùng bằng UNIQUE và lọc động bằng FILTER."
     },
     tableFilter: {
       src: "assets/demos/sc-table-filter.mp4",
-      caption: "Excel thật: biến vùng dữ liệu thành Table (Ctrl+T) và lọc nhanh theo khu vực (Ctrl+Shift+L)."
+      caption: "Thao tác Excel thật: biến bảng thành Excel Table (Ctrl+T) và lọc nhanh theo Khu vực (Ctrl+Shift+L)."
     },
     autosumFill: {
       src: "assets/demos/sc-autosum-fill.mp4",
-      caption: "Excel thật: điền công thức hàng loạt bằng Ctrl+D và tính tổng tự động bằng Alt+=."
-    },
-    showFormulas: {
-      src: "assets/demos/sc-show-formulas.mp4",
-      caption: "Excel thật: nhấn Ctrl+` để hiện/ẩn toàn bộ công thức đang nằm dưới ô."
+      caption: "Thao tác Excel thật: sao chép công thức bằng Ctrl+D và tự tính tổng bằng Alt+=."
     },
     condFormat: {
       src: "assets/demos/c5-cond-format.mp4",
-      caption: "Excel thật: Conditional Formatting tự tô đỏ tỷ lệ lỗi > 5% và thêm thanh Data Bars."
-    },
-    chart: {
-      src: "assets/demos/c8-chart.mp4",
-      caption: "Excel thật: tạo biểu đồ cột so sánh Doanh thu vs Mục tiêu (Alt+F1) kèm nhãn số liệu."
+      caption: "Thao tác Excel thật: Conditional Formatting tự tô đỏ tỷ lệ lỗi > 5% và thêm thanh Data Bars."
     },
     pivotTable: {
       src: "assets/demos/c7-pivottable.mp4",
-      caption: "Excel thật: tạo PivotTable tổng hợp doanh thu theo Khu vực và Sản phẩm trong vài giây."
+      caption: "Thao tác Excel thật: tạo PivotTable tổng hợp 2 chiều Doanh thu theo Khu vực & Sản phẩm."
+    },
+    chart: {
+      src: "assets/demos/c8-chart.mp4",
+      caption: "Thao tác Excel thật: nhấn Alt+F1 chèn biểu đồ cột so sánh Doanh thu vs Mục tiêu."
     }
   };
 
@@ -242,14 +271,18 @@
       C3L10: CLIPS.c3l10,
       C3L11: CLIPS.c3l11,
       C3L12: CLIPS.c3l12,
-      C4L01: CLIPS.sumIf,
-      C4L04: CLIPS.sumIf,
-      C4L06: CLIPS.sumifCountif,
-      C4L07: CLIPS.sumifCountif,
-      C4L08: CLIPS.sumifCountif,
-      C4L09: CLIPS.xlookupVlookup,
-      C4L10: CLIPS.textClean,
-      C4L11: CLIPS.textClean,
+      C4L01: CLIPS.c4l01,
+      C4L02: CLIPS.c4l02,
+      C4L03: CLIPS.c4l03,
+      C4L04: CLIPS.c4l04,
+      C4L05: CLIPS.c4l05,
+      C4L06: CLIPS.c4l06,
+      C4L07: CLIPS.c4l07,
+      C4L08: CLIPS.c4l08,
+      C4L09: CLIPS.c4l09,
+      C4L10: CLIPS.c4l10,
+      C4L11: CLIPS.c4l11,
+      C4L12: CLIPS.c4l12,
       C5L06: CLIPS.condFormat,
       C5L08: CLIPS.autosumFill,
       C6L01: CLIPS.tableFilter,
@@ -264,33 +297,41 @@
       C8L03: CLIPS.chart
     },
     formulas: {
-      SUM: CLIPS.sumIf,
-      AVERAGE: CLIPS.sumIf,
-      IF: CLIPS.c3l10,
+      SUM: CLIPS.c4l01,
+      AVERAGE: CLIPS.c4l01,
+      MIN: CLIPS.c4l02,
+      MAX: CLIPS.c4l02,
+      COUNT: CLIPS.c4l02,
+      COUNTA: CLIPS.c4l03,
+      COUNTBLANK: CLIPS.c4l03,
+      IF: CLIPS.c4l04,
+      AND: CLIPS.c4l05,
+      OR: CLIPS.c4l05,
       ROUND: CLIPS.c3l08,
       ROUNDUP: CLIPS.c3l08,
       ROUNDDOWN: CLIPS.c3l08,
-      SUMIF: CLIPS.sumifCountif,
-      COUNTIF: CLIPS.sumifCountif,
-      SUMIFS: CLIPS.sumifCountif,
-      COUNTIFS: CLIPS.sumifCountif,
+      SUMIF: CLIPS.c4l06,
+      COUNTIF: CLIPS.c4l07,
+      SUMIFS: CLIPS.c4l08,
+      COUNTIFS: CLIPS.c4l08,
       XLOOKUP: CLIPS.xlookupVlookup,
       VLOOKUP: CLIPS.xlookupVlookup,
-      IFERROR: CLIPS.c3l11,
-      IFNA: CLIPS.xlookupVlookup,
+      IFERROR: CLIPS.c4l09,
+      IFNA: CLIPS.c4l09,
       INDEX: CLIPS.indexMatch,
       MATCH: CLIPS.indexMatch,
       XMATCH: CLIPS.indexMatch,
       FILTER: CLIPS.filterUnique,
       UNIQUE: CLIPS.filterUnique,
       SORT: CLIPS.filterUnique,
-      TRIM: CLIPS.textClean,
-      UPPER: CLIPS.textClean,
-      LOWER: CLIPS.textClean,
-      LEFT: CLIPS.textClean,
-      MID: CLIPS.textClean,
-      RIGHT: CLIPS.textClean,
-      LEN: CLIPS.textClean
+      TRIM: CLIPS.c4l11,
+      UPPER: CLIPS.c4l11,
+      LOWER: CLIPS.c4l11,
+      PROPER: CLIPS.c4l11,
+      LEFT: CLIPS.c4l10,
+      MID: CLIPS.c4l10,
+      RIGHT: CLIPS.c4l10,
+      LEN: CLIPS.c4l10
     },
     shortcuts: {
       "Ctrl+T": CLIPS.tableFilter,
@@ -309,8 +350,8 @@
       "Ctrl+A": CLIPS.c2l11,
       "Ctrl+Shift++": CLIPS.c2l07,
       "Ctrl+-": CLIPS.c2l07,
-      "Alt+=": CLIPS.c2l12,
-      "Ctrl+D": CLIPS.c3l06,
+      "Alt+=": CLIPS.autosumFill,
+      "Ctrl+D": CLIPS.autosumFill,
       "F2": CLIPS.c1l05,
       "F4": CLIPS.c3l04,
       "Ctrl+S": CLIPS.c1l10,
