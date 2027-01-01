@@ -475,6 +475,52 @@
       caption: "Thao tác Excel thật: tổng hợp phân tích hiệu quả kinh doanh với KPI Cards động."
     },
 
+    // Chapter 11 (11 clips - Macro & VBA)
+    c11l01: {
+      src: "assets/demos/c11l01.mp4",
+      caption: "Thao tác Excel thật: ghi & chạy Macro an toàn (Alt+F8) tự định dạng bảng và tính tổng."
+    },
+    c11l02: {
+      src: "assets/demos/c11l02.mp4",
+      caption: "Thao tác Excel thật: mở VBA Editor (Alt+F11), tạo Module và chạy Sub đầu tiên."
+    },
+    c11l03: {
+      src: "assets/demos/c11l03.mp4",
+      caption: "Thao tác Excel thật: khai báo biến Dim (Long, Double) và xuất kết quả ra ô Excel."
+    },
+    c11l04: {
+      src: "assets/demos/c11l04.mp4",
+      caption: "Thao tác Excel thật: rẽ nhánh điều kiện If...Then...Else phân loại kết quả tự động."
+    },
+    c11l05: {
+      src: "assets/demos/c11l05.mp4",
+      caption: "Thao tác Excel thật: dùng vòng lặp For i = 2 To 5 xử lý hàng loạt từng dòng."
+    },
+    c11l06: {
+      src: "assets/demos/c11l06.mp4",
+      caption: "Thao tác Excel thật: tham chiếu đúng cấp Workbook → Worksheet → Range trong VBA."
+    },
+    c11l07: {
+      src: "assets/demos/c11l07.mp4",
+      caption: "Thao tác Excel thật: chạy Macro tự định dạng tiêu đề, kẻ viền và số tiền #,##0."
+    },
+    c11l08: {
+      src: "assets/demos/c11l08.mp4",
+      caption: "Thao tác Excel thật: tạo nút bấm ▶ CHẠY BÁO CÁO (Assign Macro) dùng 1 click."
+    },
+    c11l09: {
+      src: "assets/demos/c11l09.mp4",
+      caption: "Thao tác Excel thật: kiểm soát lỗi an toàn bằng On Error GoTo & MsgBox."
+    },
+    c11l10: {
+      src: "assets/demos/c11l10.mp4",
+      caption: "Thao tác Excel thật: lưu file chứa Macro đúng định dạng .xlsm (Ctrl+S)."
+    },
+    c11l11: {
+      src: "assets/demos/c11l11.mp4",
+      caption: "Thao tác Excel thật: tự động hóa báo cáo định kỳ — 1 click format, SUM & cảnh báo đỏ."
+    },
+
     // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
@@ -612,7 +658,18 @@
       C10L08: CLIPS.c10l08,
       C10L09: CLIPS.c10l09,
       C10L10: CLIPS.c10l10,
-      C10L11: CLIPS.c10l11
+      C10L11: CLIPS.c10l11,
+      C11L01: CLIPS.c11l01,
+      C11L02: CLIPS.c11l02,
+      C11L03: CLIPS.c11l03,
+      C11L04: CLIPS.c11l04,
+      C11L05: CLIPS.c11l05,
+      C11L06: CLIPS.c11l06,
+      C11L07: CLIPS.c11l07,
+      C11L08: CLIPS.c11l08,
+      C11L09: CLIPS.c11l09,
+      C11L10: CLIPS.c11l10,
+      C11L11: CLIPS.c11l11
     },
     formulas: {
       SUM: CLIPS.c4l01,
@@ -682,6 +739,8 @@
       "Ctrl+E": CLIPS.c6l09,
       "Alt+F5": CLIPS.c7l09,
       "Alt+F1": CLIPS.c8l02,
+      "Alt+F8": CLIPS.c11l01,
+      "Alt+F11": CLIPS.c11l02,
       "Ctrl+Shift+%": CLIPS.c1l07
     }
   };
