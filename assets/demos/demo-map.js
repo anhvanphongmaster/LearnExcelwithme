@@ -379,6 +379,56 @@
       caption: "Thao tác Excel thật: ráp hoàn chỉnh Dashboard điều hành kinh doanh cuối Chương 8."
     },
 
+    // Chapter 09 (12 clips - Power Query)
+    c9l01: {
+      src: "assets/demos/c9l01.mp4",
+      caption: "Thao tác Excel thật: tổng quan Power Query (tab Data → Get Data) làm sạch dữ liệu lặp lại."
+    },
+    c9l02: {
+      src: "assets/demos/c9l02.mp4",
+      caption: "Thao tác Excel thật: kết nối file CSV/Excel chuẩn UTF-8 tách sạch 3 cột dữ liệu."
+    },
+    c9l03: {
+      src: "assets/demos/c9l03.mp4",
+      caption: "Thao tác Excel thật: làm quen Applied Steps — tự động lưu mọi bước biến đổi để Refresh."
+    },
+    c9l04: {
+      src: "assets/demos/c9l04.mp4",
+      caption: "Thao tác Excel thật: đổi đúng kiểu dữ liệu (Number/Date) và Replace Errors về 0."
+    },
+    c9l05: {
+      src: "assets/demos/c9l05.mp4",
+      caption: "Thao tác Excel thật: xóa dòng rác đầu bảng (Remove Top Rows) và bỏ cột thừa."
+    },
+    c9l06: {
+      src: "assets/demos/c9l06.mp4",
+      caption: "Thao tác Excel thật: Split Column, Replace Values và Merge Columns chuẩn hóa chuỗi."
+    },
+    c9l07: {
+      src: "assets/demos/c9l07.mp4",
+      caption: "Thao tác Excel thật: Append Queries nối dọc nhiều bảng cùng cấu trúc bằng VSTACK."
+    },
+    c9l08: {
+      src: "assets/demos/c9l08.mp4",
+      caption: "Thao tác Excel thật: Merge Queries (Left Join) ghép đơn giá từ bảng danh mục."
+    },
+    c9l09: {
+      src: "assets/demos/c9l09.mp4",
+      caption: "Thao tác Excel thật: Group By gom nhóm theo Khu vực tính Tổng doanh thu và Số đơn."
+    },
+    c9l10: {
+      src: "assets/demos/c9l10.mp4",
+      caption: "Thao tác Excel thật: Unpivot Other Columns chuyển bảng ngang thành dọc chuẩn PivotTable."
+    },
+    c9l11: {
+      src: "assets/demos/c9l11.mp4",
+      caption: "Thao tác Excel thật: Load dữ liệu và nhấn Alt+F5 (Refresh All) tự động cập nhật."
+    },
+    c9l12: {
+      src: "assets/demos/c9l12.mp4",
+      caption: "Thao tác Excel thật: tự động tổng hợp nhiều file tháng (T10, T11, T12) theo Khu vực."
+    },
+
     // Flagship Engine v2 clips (8 remade)
     xlookupVlookup: {
       src: "assets/demos/f-xlookup-vlookup.mp4",
@@ -493,7 +543,19 @@
       C8L07: CLIPS.c8l07,
       C8L08: CLIPS.c8l08,
       C8L09: CLIPS.c8l09,
-      C8L10: CLIPS.c8l10
+      C8L10: CLIPS.c8l10,
+      C9L01: CLIPS.c9l01,
+      C9L02: CLIPS.c9l02,
+      C9L03: CLIPS.c9l03,
+      C9L04: CLIPS.c9l04,
+      C9L05: CLIPS.c9l05,
+      C9L06: CLIPS.c9l06,
+      C9L07: CLIPS.c9l07,
+      C9L08: CLIPS.c9l08,
+      C9L09: CLIPS.c9l09,
+      C9L10: CLIPS.c9l10,
+      C9L11: CLIPS.c9l11,
+      C9L12: CLIPS.c9l12
     },
     formulas: {
       SUM: CLIPS.c4l01,
