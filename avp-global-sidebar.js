@@ -68,8 +68,9 @@ function setActivePage(page){
 setActivePage(path);
 trigger.addEventListener("click",()=>setOpen(!document.body.classList.contains("avp-global-sidebar-open")));
  /* Fade the menu affordance only after five seconds of inactivity. */
- let idleTimer=0;
- const clearIdle=()=>{
+ let idleTimer=0,lastIdleMove=0;
+ const clearIdle=(e)=>{
+  if(e&&e.type==="pointermove"){const now=Date.now();if(now-lastIdleMove<400)return;lastIdleMove=now;}
   trigger.classList.remove("is-idle");
   window.clearTimeout(idleTimer);
   if(!document.body.classList.contains("avp-global-sidebar-open")&&getAVPPreferences().sidebarDim!==false){

@@ -91,15 +91,15 @@ body.avp-new-home .eyebrow:before{
 body.avp-new-home .welcome h1{
  max-width:780px;
  background:linear-gradient(100deg,#f4fff9 0%,#f4fff9 38%,#75f5b0 52%,#d7ffe9 63%,#f4fff9 78%);
- background-size:220% 100%;background-position:100% 50%;
+ background-size:220% 100%;background-position:50% 50%;
  -webkit-background-clip:text;background-clip:text;color:transparent;
- animation:avpTitleShine 8s ease-in-out infinite;
+ animation:none;
 }
 body.avp-new-home .welcome h1 em{
  color:#6df4a7;
  background:linear-gradient(100deg,#45e995,#b5ffd1,#38e88e,#45e995);
  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;
- -webkit-text-fill-color:transparent;animation:avpNameFlow 7s linear infinite;
+ -webkit-text-fill-color:transparent;animation:none;
 }
 body.avp-new-home .welcome p{max-width:660px}
 body.avp-new-home .benefits span{transition:transform .35s ease,color .35s ease}
@@ -115,7 +115,7 @@ body.avp-new-home .orbit{animation:avpOrbitFloat 9s ease-in-out infinite}
 body.avp-new-home .sheet{transform-origin:50% 55%;animation:avpSheetFloat 7s ease-in-out infinite}
 body.avp-new-home .sheet-grid{
  background-size:22px 17px;
- animation:avpGridSweep 8s linear infinite;
+ animation:none;
 }
 body.avp-new-home .sheet-bars i{transform-origin:bottom;animation:avpBarPulse 3.8s ease-in-out infinite alternate}
 body.avp-new-home .sheet-bars i:nth-child(2){animation-delay:.3s}
@@ -139,14 +139,14 @@ body.avp-new-home .feature:after{
 body.avp-new-home .feature:nth-child(2):after{animation-delay:1.5s}
 body.avp-new-home .feature:nth-child(3):after{animation-delay:3s}
 body.avp-new-home .feature:nth-child(4):after{animation-delay:4.5s}
-@keyframes avpEyebrowGlow{0%,100%{opacity:.78;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.35)}}
-@keyframes avpPulseDot{0%,100%{transform:scale(.82);box-shadow:0 0 0 4px #55f5a414,0 0 10px #55f5a4}50%{transform:scale(1.08);box-shadow:0 0 0 8px #55f5a41a,0 0 22px #55f5a4}}
+@keyframes avpEyebrowGlow{0%,100%{opacity:.76}50%{opacity:1}}
+@keyframes avpPulseDot{0%,100%{transform:scale(.86);opacity:.82}50%{transform:scale(1.12);opacity:1}}
 @keyframes avpTitleShine{0%,15%{background-position:100% 50%}55%,100%{background-position:0% 50%}}
 @keyframes avpNameFlow{to{background-position:250% 50%}}
 @keyframes avpOrbitFloat{0%,100%{transform:rotate(-7deg) scale(.96)}50%{transform:rotate(5deg) scale(1.04)}}
 @keyframes avpSheetFloat{0%,100%{transform:translateY(3px) rotate(5deg) skewY(-2deg)}50%{transform:translateY(-12px) rotate(1deg) skewY(-2deg)}}
 @keyframes avpGridSweep{0%{background-position:0 0}100%{background-position:0 34px}}
-@keyframes avpBarPulse{0%{filter:brightness(.8);transform:scaleY(.88)}100%{filter:brightness(1.3);transform:scaleY(1.04)}}
+@keyframes avpBarPulse{0%{opacity:.78;transform:scaleY(.88)}100%{opacity:1;transform:scaleY(1.04)}}
 @keyframes avpIconDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:5deg}}
 @keyframes avpRadar{0%{transform:rotate(0deg) scale(.88);opacity:.25}50%{opacity:.8}100%{transform:rotate(360deg) scale(1.08);opacity:.25}}
 @keyframes avpCardArrive{from{opacity:.45;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -478,7 +478,7 @@ body.avp-new-home .float-icon.bars{animation-delay:-2.5s!important}
 body.avp-new-home .hero-live{filter:drop-shadow(0 5px 18px rgba(44,226,150,.08))}
 body.avp-new-home .live-line{background:linear-gradient(90deg,#48f4a899,rgba(78,151,255,.45),transparent)!important}
 @keyframes avpHeroDrift{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(2%,2%,0)}}
-@keyframes avpHeroOrbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes avpHeroOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes avpHeroBreathe{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.06);opacity:1}}
 @keyframes avpHeroFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(1deg)}}
 @media(orientation:portrait) and (max-width:760px){
@@ -512,7 +512,7 @@ body.avp-new-home .welcome:before{
   radial-gradient(circle,rgba(133,255,210,.22) 0 1px,transparent 1.8px)!important;
  background-size:auto,auto,auto,auto,auto,42px 42px!important;
  mask-image:radial-gradient(ellipse at 60% 50%,#000 35%,rgba(0,0,0,.7) 72%,transparent 100%)!important;
- filter:saturate(1.18);
+ contain:layout style paint;will-change:transform;
  animation:avpHeroDrift 30s ease-in-out infinite alternate!important;
 }
 body.avp-new-home .welcome:after{
@@ -531,7 +531,7 @@ body.avp-new-home .welcome:after{
 body.avp-new-home .visual-stage:before{
  inset:-2%!important;
  background:conic-gradient(from 0deg,transparent 0 31%,rgba(68,255,183,.34) 38%,transparent 45% 68%,rgba(91,154,255,.27) 76%,transparent 84%)!important;
- filter:blur(2px) drop-shadow(0 0 18px rgba(53,255,177,.2))!important;
+ will-change:transform;filter:none!important;
 }
 body.avp-new-home .visual-stage:after{
  border:0!important;
@@ -543,7 +543,7 @@ body.avp-new-home .sheet{
  box-shadow:0 30px 90px rgba(0,0,0,.42),0 0 55px rgba(42,255,166,.16)!important;
 }
 body.avp-new-home .hero-live{
- filter:drop-shadow(0 8px 26px rgba(44,226,150,.12))!important;
+ filter:none!important;
 }
 @media(orientation:portrait) and (max-width:760px){
  body.avp-new-home .welcome:before{inset:-12% -35%!important;mask-image:radial-gradient(ellipse at 62% 40%,#000 25%,transparent 100%)!important}
@@ -725,4 +725,14 @@ body.avp-new-home .feature-grid .feature:hover{
   body.avp-new-home .feature-grid .feature h2{font-size:clamp(14px,3.7vw,17px)!important}
   body.avp-new-home .feature-grid .feature p{font-size:clamp(10px,2.7vw,12px)!important}
   body.avp-new-home .feature-grid .feature .arrow{right:8px!important;width:27px!important;height:27px!important;font-size:19px!important}
+}
+
+/* AVP PERF — pause occluded/hidden homepage animations so modals & background tabs stay cool */
+body.avp-learning-open *,body.avp-learning-open *::before,body.avp-learning-open *::after,
+body.avp-practice-library-open *,body.avp-practice-library-open *::before,body.avp-practice-library-open *::after,
+body.avp-tool-library-lock *,body.avp-tool-library-lock *::before,body.avp-tool-library-lock *::after,
+body.avp-settings-modal-open *,body.avp-settings-modal-open *::before,body.avp-settings-modal-open *::after,
+body.avp-module-modal-open *,body.avp-module-modal-open *::before,body.avp-module-modal-open *::after,
+body.avp-tab-hidden *,body.avp-tab-hidden *::before,body.avp-tab-hidden *::after{
+  animation-play-state:paused!important;
 }

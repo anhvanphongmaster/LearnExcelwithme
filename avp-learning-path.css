@@ -76,9 +76,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(2, 12, 10, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(2, 12, 10, 0.92);
   animation: avpLpFadeIn 0.2s ease;
 }
 .avp-lp-backdrop[hidden] { display: none !important; }
